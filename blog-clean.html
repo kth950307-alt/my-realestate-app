@@ -548,8 +548,8 @@
   }
 
   function buildBlocks(lines){
-    var blocks = [], cur = null, headOnly = false;
-    function close(){ if(cur !== null){ blocks.push({text:cur}); cur = null; headOnly = false; } }
+    var blocks = [], cur = null, headOnly = false, curHead = false;
+    function close(){ if(cur !== null){ blocks.push({text:cur, head:curHead}); cur = null; headOnly = false; curHead = false; } }
     for(var i=0;i<lines.length;i++){
       var rawLn = lines[i];
       var atom = rawLn.charAt(0) === ATOMIC;
@@ -559,10 +559,12 @@
       if(cur === null){
         cur = ln;
         headOnly = atom || TBL_TOKEN.test(ln) || (isHeading(ln) && !/^•/.test(ln));   /* 소제목은 한 줄로 따로 */
+        curHead = headOnly;
       } else if(fresh || headOnly){
         close();
         cur = ln;
         headOnly = atom || TBL_TOKEN.test(ln) || (isHeading(ln) && !/^•/.test(ln));
+        curHead = headOnly;
       } else {
         cur += " " + ln;
       }
@@ -581,9 +583,10 @@
       var body = bullet ? b.text.replace(/^•\s*/, "") : b.text;
       var w = bullet ? 16 : 18;
       var parts = wrapLine(body, w);
+      var pre = b.head ? ATOMIC : "";          /* 소제목 표시를 모드 변환 뒤에도 유지 */
       for(var k=0;k<parts.length;k++){
-        if(k === 0){ out.push((bullet ? "• " : "") + parts[k].trim()); }
-        else { out.push((bullet ? "  " : "") + parts[k].trim()); }
+        if(k === 0){ out.push(pre + (bullet ? "• " : "") + parts[k].trim()); }
+        else { out.push(pre + (bullet ? "  " : "") + parts[k].trim()); }
       }
     }
     while(out.length && out[out.length-1] === "") out.pop();
@@ -706,12 +709,14 @@
         continue;
       }
       var esc = escLine(s);
-      if(mobile){
-        buf.push(esc);
-      } else if(atom || isHeading(s)){
+      var head = atom || isHeading(s);
+      if(mobile && !atom) head = false;   /* 모바일은 소제목 표시(atom)만 굵게 — 18자로 끊긴 본문 줄이 소제목으로 오인되지 않도록 */
+      if(head){
         flush();
-        html.push('<p style="margin:24px 0 10px;line-height:1.7;text-align:left;">' +
+        html.push('<p style="margin:24px 0 10px;line-height:1.7;text-align:' + align + ';">' +
                   '<strong style="font-weight:800;font-size:1.06em;">' + esc + "</strong></p>");
+      } else if(mobile){
+        buf.push(esc);
       } else {
         flush();
         html.push('<p style="margin:0 0 14px;line-height:1.85;text-align:left;">' + esc + "</p>");
