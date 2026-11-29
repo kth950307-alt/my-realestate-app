@@ -592,8 +592,14 @@ function photoLayer(item, W, H){
   return cv;
 }
 function paintAt(c, item, x, y, W, H){
-  if (!needsLayer(item)) { drawCover(c, item.img, x, y, W, H); return; }
-  c.drawImage(photoLayer(item, W, H), x, y);
+  /* 사진은 자기 칸 밖으로 삐져나가지 않게 잘라서 그린다 (2분할에서 옆 사진 덮는 것 방지) */
+  c.save();
+  c.beginPath();
+  c.rect(x, y, W, H);
+  c.clip();
+  if (!needsLayer(item)) drawCover(c, item.img, x, y, W, H);
+  else c.drawImage(photoLayer(item, W, H), x, y);
+  c.restore();
 }
 
 function drawWatermark(c, w, h){
