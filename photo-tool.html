@@ -1284,7 +1284,7 @@ function bind(){
     b.addEventListener('click', function(){
       ST.bright = parseInt(b.dataset.b, 10) || 0;
       syncOutputs(); scheduleRender(); saveState();
-      toast(ST.bright ? '밝기 ' + b.textContent + '로 보정했어요' : '밝기 보정을 꺼두었어요');
+      toast(ST.bright ? '밝기 ' + b.textContent + ' 단계로 보정했어요' : '밝기 보정을 꺼두었어요');
     });
   });
 
