@@ -91,6 +91,13 @@
     width:100%; min-width:64px; padding:9px 10px; border:1.5px solid #E2E5E0; border-radius:8px;
     font-size:13px; font-weight:600; color:var(--ink); background:#fff;
   }
+  @media (max-width:600px){
+    table.gridEd{border-spacing:3px}
+    table.gridEd input[type=text]{min-width:0; padding:8px 8px; font-size:12.5px}
+    table.gridEd td.rowctl{width:22px}
+    table.gridEd button.x{width:21px; height:21px}
+    .gridWrap{padding:5px}
+  }
   table.gridEd input[type=text]:focus{outline:none; border-color:var(--forest); box-shadow:0 0 0 2px #E7EFE9}
   table.gridEd tr.head input[type=text]{
     background:var(--forest); color:#fff; border-color:var(--forest); font-weight:700;

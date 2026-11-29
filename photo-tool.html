@@ -159,7 +159,7 @@
     display:flex; align-items:center; justify-content:center; padding:10px;
   }
   .msPanel{
-    width:100%; max-width:1080px; height:100%; max-height:100%;
+    width:100%; max-width:1080px; height:auto; max-height:100%;
     display:flex; flex-direction:column; gap:9px;
     background:#0f1a2a; border-radius:16px; padding:11px 12px 13px;
     box-shadow:0 20px 60px rgba(0,0,0,.5);
@@ -171,7 +171,7 @@
     background:#fff; color:#0f1a2a; border:0; border-radius:9px;
     font-family:inherit; font-size:13px; font-weight:900; padding:9px 17px; cursor:pointer;
   }
-  .msStage{flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; overflow:hidden}
+  .msStage{flex:0 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; overflow:hidden}
   .msStage canvas{display:block; border-radius:8px; touch-action:none; cursor:crosshair; background:#0e1b2e}
   .msTools{display:flex; gap:8px; align-items:center; flex-wrap:wrap; flex:0 0 auto}
   .msTools .seg{flex:1 1 180px; background:#1b2a3d}
@@ -508,8 +508,8 @@ function pixelated(src, block){
 function blockFor(item, s){
   const iw = (item.img && item.img.naturalWidth) || 1;
   const ih = (item.img && item.img.naturalHeight) || 1;
-  const tile = Math.max(6, Math.min(iw, ih) / 100);
-  return Math.max(5, Math.round(tile * s));
+  const tile = Math.max(7, Math.min(iw, ih) / 80);   /* 원본 기준 모자이크 알갱이 */
+  return Math.max(6, Math.round(tile * s));
 }
 function segDist(px, py, ax, ay, bx, by){
   const dx = bx - ax, dy = by - ay;
@@ -904,6 +904,7 @@ function openMosaic(item){
   $('msModal').hidden = false;
   document.body.style.overflow = 'hidden';
   syncMsBrush();
+  fitMosaic();
   msRedraw();
   msNote();
   requestAnimationFrame(function(){ fitMosaic(); });
@@ -927,9 +928,9 @@ function msNote(){
 }
 function fitMosaic(){
   if (!ms) return;
-  const cv = $('msCanvas'), stage = $('msStage');
-  const bw = Math.max(120, stage.clientWidth - 4);
-  const bh = Math.max(120, stage.clientHeight - 4);
+  const cv = $('msCanvas');
+  const bw = Math.max(120, Math.min(1080, window.innerWidth - 20) - 26);
+  const bh = Math.max(150, window.innerHeight - 205);
   let sc = Math.min(bw / ms.W, bh / ms.H);
   if (!isFinite(sc) || sc <= 0) sc = 1;
   cv.style.width = Math.round(ms.W * sc) + 'px';
@@ -1049,13 +1050,14 @@ function addFiles(files){
   const imgs = list.filter(function(f){ return f && /^image\//.test(f.type); });
   if (!imgs.length){ toast('사진 파일(JPG · PNG)만 올릴 수 있어요'); return; }
   let added = 0, failed = 0;
-  imgs.forEach(function(file){
+  const startAt = ST.items.length;   /* 이번에 올린 사진이 들어갈 자리 */
+  imgs.forEach(function(file, fileIdx){
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = function(){
       if (!img.naturalWidth){ failed++; done(); return; }
       ST.items.push({ key: 'p' + (++seq), name: file.name || 'photo.jpg', img: img, url: url,
-        w: img.naturalWidth, h: img.naturalHeight, strokes: [] });
+        w: img.naturalWidth, h: img.naturalHeight, strokes: [], fileIdx: fileIdx });
       added++;
       done();
     };
@@ -1068,6 +1070,11 @@ function addFiles(files){
   });
   function done(){
     if (added + failed < imgs.length) { scheduleRender(); renderStrip(); return; }
+    /* 사진이 다 열렸으면 고른 순서대로 정리 (불러오는 속도와 상관없이) */
+    if (added > 1){
+      const tail = ST.items.slice(startAt).sort(function(a, b){ return a.fileIdx - b.fileIdx; });
+      ST.items = ST.items.slice(0, startAt).concat(tail);
+    }
     scheduleRender();
     renderStrip();
     if (failed) toast(failed + '장은 열 수 없어 건너뛰었어요 (JPG·PNG로 저장 후 다시 올려 주세요)');
