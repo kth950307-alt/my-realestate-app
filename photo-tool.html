@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>우리부동산 사진 워터마크 · 2분할 합치기</title>
-<meta name="description" content="현장 사진 여러 장에 우리부동산 워터마크를 한 번에 넣고, 두 장씩 가로로 합쳐 저장하는 도구">
+<title>우리부동산 사진 보정 · 워터마크 · 2분할 합치기</title>
+<meta name="description" content="어두운 공장 사진을 한 번에 밝게 보정하고, 차량 번호판·간판을 문질러 모자이크한 뒤, 우리부동산 워터마크와 두 장 합치기까지 한 번에 저장하는 도구">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
@@ -140,6 +140,53 @@
   .secT{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 10px}
   .secT h2{margin:0; font-size:14.5px; font-weight:900; color:var(--navy); letter-spacing:-.4px}
   .secT span{font-size:11px; font-weight:700; color:var(--muted)}
+  /* ── 번호판 가리기 썸네일 ── */
+  .msStrip{display:grid; grid-template-columns:repeat(auto-fill,minmax(72px,1fr)); gap:7px; margin:1px 0 3px}
+  .msStrip .none{margin:0; font-size:11.5px; color:#8494a8; grid-column:1 / -1; line-height:1.55}
+  .msThumb{
+    position:relative; padding:0; border:1px solid var(--line); background:#0e1b2e;
+    border-radius:9px; overflow:hidden; aspect-ratio:4 / 3; cursor:pointer; transition:.12s;
+  }
+  .msThumb:hover{border-color:var(--royal); box-shadow:0 0 0 2px #dbe8fb}
+  .msThumb img{display:block; width:100%; height:100%; object-fit:cover}
+  .msThumb .cnt{
+    position:absolute; right:3px; bottom:3px; background:rgba(220,38,38,.94); color:#fff;
+    font-size:10px; font-weight:800; padding:1px 5px; border-radius:999px; line-height:1.35;
+  }
+  /* ── 모자이크 편집 창 ── */
+  .msModal{
+    position:fixed; inset:0; z-index:70; background:rgba(10,18,30,.88);
+    display:flex; align-items:center; justify-content:center; padding:10px;
+  }
+  .msPanel{
+    width:100%; max-width:1080px; height:100%; max-height:100%;
+    display:flex; flex-direction:column; gap:9px;
+    background:#0f1a2a; border-radius:16px; padding:11px 12px 13px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+  }
+  .msHead{display:flex; align-items:center; gap:9px; color:#fff; flex-wrap:wrap; flex:0 0 auto}
+  .msHead b{font-size:14.5px; font-weight:900; letter-spacing:-.3px}
+  .msHead span{font-size:11.5px; font-weight:600; color:#9fb0c6; margin-left:auto}
+  .msHead .msClose{
+    background:#fff; color:#0f1a2a; border:0; border-radius:9px;
+    font-family:inherit; font-size:13px; font-weight:900; padding:9px 17px; cursor:pointer;
+  }
+  .msStage{flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; overflow:hidden}
+  .msStage canvas{display:block; border-radius:8px; touch-action:none; cursor:crosshair; background:#0e1b2e}
+  .msTools{display:flex; gap:8px; align-items:center; flex-wrap:wrap; flex:0 0 auto}
+  .msTools .seg{flex:1 1 180px; background:#1b2a3d}
+  .msTools .seg button{color:#b9c7d8; font-size:12.5px; padding:9px 6px}
+  .msTools .seg button.on{background:#fff; color:#0f1a2a; box-shadow:none}
+  .msTools .msBtns{display:flex; gap:6px; flex:1 1 210px}
+  .msTools .msBtns .btn{flex:1; background:#fff; padding:10px 8px; font-size:12.5px}
+  @media (max-width:520px){
+    .msPanel{padding:9px 9px 11px; border-radius:12px}
+    .msHead b{font-size:13px}
+    .msHead .msClose{padding:8px 13px; font-size:12.5px}
+    .msTools .seg button{font-size:12px}
+    .msTools .msBtns .btn{font-size:12px}
+  }
+
   /* ── 토스트 ── */
   .toast{
     position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(12px);
@@ -175,8 +222,8 @@
 <div class="topbar">
   <div class="logo" aria-hidden="true">📸</div>
   <div class="brandT">
-    <h1>사진 워터마크 · 2분할 합치기</h1>
-    <p>현장 사진 여러 장을 한 번에 — 워터마크 넣고, 두 장씩 합쳐서 저장</p>
+    <h1>사진 보정 · 워터마크 · 합치기</h1>
+    <p>밝게 보정 · 번호판 가리기 · 워터마크 · 두 장 합치기를 한 화면에서</p>
   </div>
   <div class="topBtns">
     <button type="button" class="btn ghost" id="btnClearAll">모두 지우기</button>
@@ -200,7 +247,7 @@
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty">
       <b>아직 사진이 없어요</b>
-      위 칸을 눌러 현장 사진을 올려 주세요.<br>워터마크만 넣기 / 두 장씩 가로로 합치기 중에서 고르면 바로 결과가 나옵니다.
+      위 칸을 눌러 현장 사진을 올려 주세요.<br>밝기 보정 · 번호판 가리기 · 워터마크 · 두 장 합치기를 한 번에 할 수 있습니다.
     </div>
   </section>
 
@@ -226,7 +273,24 @@
     </div>
 
     <div class="card">
-      <div class="cardT">2. 워터마크 <span class="tag">글자·위치</span></div>
+      <div class="cardT">2. 사진 밝기 보정 <span class="tag">공장 내부</span></div>
+      <div class="seg col4" id="brightSeg">
+        <button type="button" data-b="0" class="on">원본</button>
+        <button type="button" data-b="1">약하게</button>
+        <button type="button" data-b="2">보통</button>
+        <button type="button" data-b="3">강하게</button>
+      </div>
+      <p class="hint">어두운 사진은 <b>보통</b> 하나면 환해집니다. 올린 <b>모든 사진</b>에 같이 적용되고, 저장되는 사진에도 똑같이 들어갑니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="cardT">3. 번호판·간판 가리기 <span class="tag gray">모자이크</span></div>
+      <div class="msStrip" id="msStrip"></div>
+      <p class="hint">사진을 <b>누르면 크게 열립니다.</b> 가릴 곳을 손가락(마우스)으로 <b>쓱 문지르면</b> 바로 모자이크돼요.</p>
+    </div>
+
+    <div class="card">
+      <div class="cardT">4. 워터마크 <span class="tag">글자·위치</span></div>
       <label class="f"><span>워터마크 문구</span>
         <input type="text" id="wmText" maxlength="40" placeholder="우리부동산 032-576-2600">
       </label>
@@ -244,7 +308,7 @@
     </div>
 
     <div class="card">
-      <div class="cardT">3. 저장 설정</div>
+      <div class="cardT">5. 저장 설정</div>
       <div class="seg" id="fmtSeg" style="margin-bottom:10px">
         <button type="button" data-fmt="jpg" class="on">JPG (용량 작음)</button>
         <button type="button" data-fmt="png">PNG (원본 화질)</button>
@@ -260,7 +324,7 @@
     </div>
 
     <div class="card">
-      <div class="cardT">4. 한 번에 저장</div>
+      <div class="cardT">6. 한 번에 저장</div>
       <button type="button" class="btn primary" id="btnZip" style="width:100%; padding:14px; font-size:15px">전체 일괄 저장 (ZIP)</button>
       <p class="hint">휴대폰에서는 <b>파일 앱 → 다운로드</b> 폴더에 ZIP이 받아집니다. 압축이 안 되면 사진을 한 장씩 저장해 주세요.</p>
     </div>
@@ -285,6 +349,28 @@
   <button type="button" class="btn primary" id="btnZipM">전체 일괄 저장</button>
 </div>
 
+<div class="msModal" id="msModal" hidden>
+  <div class="msPanel" role="dialog" aria-modal="true" aria-label="번호판·간판 모자이크 편집">
+    <div class="msHead">
+      <b>🩹 번호판·간판 가리기</b>
+      <span id="msNote">가릴 곳을 문지르세요</span>
+      <button type="button" class="msClose" id="msClose">완료</button>
+    </div>
+    <div class="msStage" id="msStage"><canvas id="msCanvas"></canvas></div>
+    <div class="msTools">
+      <div class="seg" id="msBrushSeg">
+        <button type="button" data-brush="1">작게</button>
+        <button type="button" data-brush="2" class="on">보통</button>
+        <button type="button" data-brush="3">크게</button>
+      </div>
+      <div class="msBtns">
+        <button type="button" class="btn" id="msUndo">↩ 되돌리기</button>
+        <button type="button" class="btn" id="msReset">초기화</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -306,7 +392,9 @@ const ST = {
   opacity: 55,
   size: 4,
   fmt: 'jpg',
-  maxSide: 1600
+  maxSide: 1600,
+  bright: 0,                    /* 0 원본 · 1 약하게 · 2 보통 · 3 강하게 */
+  brush: 2                      /* 1 작게 · 2 보통 · 3 크게 */
 };
 let seq = 0;
 
@@ -317,7 +405,7 @@ function saveState(){
     localStorage.setItem(LS_KEY, JSON.stringify({
       mode: ST.mode, ratio: ST.ratio, wmOnPair: ST.wmOnPair,
       text: ST.text, pos: ST.pos, opacity: ST.opacity, size: ST.size,
-      fmt: ST.fmt, maxSide: ST.maxSide
+      fmt: ST.fmt, maxSide: ST.maxSide, bright: ST.bright, brush: ST.brush
     }));
   } catch(e){}
 }
@@ -335,6 +423,8 @@ function loadState(){
     if (isFinite(d.size)) ST.size = Math.min(12, Math.max(1.5, d.size));
     if (d.fmt) ST.fmt = d.fmt;
     if (isFinite(d.maxSide)) ST.maxSide = d.maxSide;
+    if (isFinite(d.bright)) ST.bright = Math.min(3, Math.max(0, parseInt(d.bright, 10) || 0));
+    if (isFinite(d.brush)) ST.brush = Math.min(3, Math.max(1, parseInt(d.brush, 10) || 2));
   } catch(e){}
 }
 
@@ -359,6 +449,151 @@ function drawCover(c, img, x, y, w, h){
   const s = Math.max(w / iw, h / ih);
   const dw = iw * s, dh = ih * s;
   c.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+
+/* --------------------------------------------------------------- 밝기 보정 */
+/* 어두운 공장 안 사진을 환하게: 감마로 어둠을 열고 + 살짝 진하게 (LUT 한 장으로 처리) */
+const LUTS = {};
+const TONE = [null,
+  { g: 0.88, c: 1.02, b: 0.008 },
+  { g: 0.76, c: 1.05, b: 0.012 },
+  { g: 0.64, c: 1.08, b: 0.016 }
+];
+function toneLUT(level){
+  if (!level) return null;
+  if (LUTS[level]) return LUTS[level];
+  const p = TONE[level] || TONE[1];
+  const lut = new Uint8ClampedArray(256);
+  for (let i = 0; i < 256; i++){
+    let x = i / 255;
+    x = Math.pow(x, p.g);
+    x = (x - 0.5) * p.c + 0.5 + p.b;
+    lut[i] = Math.round(Math.min(1, Math.max(0, x)) * 255);
+  }
+  LUTS[level] = lut;
+  return lut;
+}
+function applyTone(cv){
+  const lut = toneLUT(ST.bright);
+  if (!lut || !cv.width || !cv.height) return;
+  const c = cv.getContext('2d');
+  let id;
+  try { id = c.getImageData(0, 0, cv.width, cv.height); } catch(e){ return; }
+  const d = id.data;
+  for (let i = 0; i < d.length; i += 4){
+    d[i] = lut[d[i]]; d[i + 1] = lut[d[i + 1]]; d[i + 2] = lut[d[i + 2]];
+  }
+  c.putImageData(id, 0, 0);
+}
+
+/* --------------------------------------------------------------- 모자이크 */
+const BRUSH_R = { 1: 0.020, 2: 0.040, 3: 0.075 };   /* 사진 가로 폭 대비 지름 반지름 */
+
+function pixelated(src, block){
+  const w = src.width, h = src.height;
+  const sw = Math.max(1, Math.round(w / block));
+  const sh = Math.max(1, Math.round(h / block));
+  const small = document.createElement('canvas');
+  small.width = sw; small.height = sh;
+  const sc = small.getContext('2d');
+  sc.imageSmoothingEnabled = true;
+  sc.drawImage(src, 0, 0, sw, sh);
+  const out = document.createElement('canvas');
+  out.width = w; out.height = h;
+  const oc = out.getContext('2d');
+  oc.imageSmoothingEnabled = false;
+  oc.drawImage(small, 0, 0, sw, sh, 0, 0, w, h);
+  return out;
+}
+function blockFor(item, s){
+  const iw = (item.img && item.img.naturalWidth) || 1;
+  const ih = (item.img && item.img.naturalHeight) || 1;
+  const tile = Math.max(6, Math.min(iw, ih) / 100);
+  return Math.max(5, Math.round(tile * s));
+}
+function segDist(px, py, ax, ay, bx, by){
+  const dx = bx - ax, dy = by - ay;
+  const l2 = dx * dx + dy * dy;
+  let t = l2 ? ((px - ax) * dx + (py - ay) * dy) / l2 : 0;
+  t = t < 0 ? 0 : (t > 1 ? 1 : t);
+  const qx = ax + dx * t, qy = ay + dy * t;
+  return Math.hypot(px - qx, py - qy);
+}
+/* 문지른 자리에 걸린 모자이크 블록만 골라 하나의 도형으로 */
+function mosaicPath(groups, W, H, block){
+  const path = new Path2D();
+  const maxBX = Math.max(0, Math.ceil(W / block) - 1);
+  const maxBY = Math.max(0, Math.ceil(H / block) - 1);
+  groups.forEach(function(g){
+    const pts = g.pts;
+    if (!pts || !pts.length) return;
+    const r = g.r;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (let i = 0; i < pts.length; i++){
+      const p = pts[i];
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+    const bx0 = Math.max(0, Math.floor((minX - r) / block));
+    const bx1 = Math.min(maxBX, Math.floor((maxX + r) / block));
+    const by0 = Math.max(0, Math.floor((minY - r) / block));
+    const by1 = Math.min(maxBY, Math.floor((maxY + r) / block));
+    for (let by = by0; by <= by1; by++){
+      for (let bx = bx0; bx <= bx1; bx++){
+        const cx = bx * block + block / 2, cy = by * block + block / 2;
+        let d;
+        if (pts.length === 1){
+          d = Math.hypot(cx - pts[0].x, cy - pts[0].y);
+        } else {
+          d = Infinity;
+          for (let i = 1; i < pts.length; i++){
+            const dd = segDist(cx, cy, pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y);
+            if (dd < d) d = dd;
+          }
+        }
+        if (d <= r + block * 0.45) path.rect(bx * block, by * block, block, block);
+      }
+    }
+  });
+  return path;
+}
+function hasMosaic(item){ return !!(item && item.strokes && item.strokes.length); }
+function needsLayer(item){ return !!ST.bright || hasMosaic(item); }
+
+/* 사진 한 장을 W×H 칸에 꽉 채워 그리고, 밝기·모자이크까지 적용한 캔버스를 돌려준다 */
+function photoLayer(item, W, H){
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(W));
+  cv.height = Math.max(1, Math.round(H));
+  const c = cv.getContext('2d');
+  const iw = item.img.naturalWidth || 1, ih = item.img.naturalHeight || 1;
+  const s = Math.max(cv.width / iw, cv.height / ih);
+  const dw = iw * s, dh = ih * s;
+  const ox = (cv.width - dw) / 2, oy = (cv.height - dh) / 2;
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(item.img, ox, oy, dw, dh);
+  applyTone(cv);
+  if (hasMosaic(item)){
+    const block = blockFor(item, s);
+    const groups = item.strokes.map(function(st){
+      return {
+        r: st.r * iw * s,
+        pts: st.pts.map(function(p){ return { x: ox + p.u * iw * s, y: oy + p.v * ih * s }; })
+      };
+    });
+    const pix = pixelated(cv, block);
+    c.save();
+    c.clip(mosaicPath(groups, cv.width, cv.height, block));
+    c.drawImage(pix, 0, 0);
+    c.restore();
+  }
+  return cv;
+}
+function paintAt(c, item, x, y, W, H){
+  if (!needsLayer(item)) { drawCover(c, item.img, x, y, W, H); return; }
+  c.drawImage(photoLayer(item, W, H), x, y);
 }
 
 function drawWatermark(c, w, h){
@@ -461,22 +696,26 @@ function paint(job, canvas){
   const w = job.w, h = job.h;
   const scale = canvas.width / w;
   canvas.height = Math.max(1, Math.round(h * scale));
+  const W = canvas.width, H = canvas.height;
   const c = canvas.getContext('2d');
   c.setTransform(1, 0, 0, 1, 0, 0);
-  c.clearRect(0, 0, canvas.width, canvas.height);
-  c.setTransform(scale, 0, 0, scale, 0, 0);
+  c.clearRect(0, 0, W, H);
   c.fillStyle = '#0e1b2e';
-  c.fillRect(0, 0, w, h);
+  c.fillRect(0, 0, W, H);
   if (job.type === 'pair'){
-    const half = w / 2;
-    drawCover(c, job.items[0].img, 0, 0, half, h);
-    drawCover(c, job.items[1].img, half, 0, w - half, h);
+    const half = Math.round(W / 2);
+    paintAt(c, job.items[0], 0, 0, half, H);
+    paintAt(c, job.items[1], half, 0, W - half, H);
     c.fillStyle = 'rgba(255,255,255,.85)';
-    c.fillRect(half - 1, 0, 2, h);
+    c.fillRect(half - 1, 0, 2, H);
   } else {
-    drawCover(c, job.items[0].img, 0, 0, w, h);
+    paintAt(c, job.items[0], 0, 0, W, H);
   }
-  if (job.wm) drawWatermark(c, w, h);
+  if (job.wm){
+    c.setTransform(scale, 0, 0, H / h, 0, 0);
+    drawWatermark(c, w, h);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+  }
 }
 
 /* --------------------------------------------------------------- 미리보기 */
@@ -525,7 +764,8 @@ function renderGrid(){
     } else {
       nm.textContent = (idx + 1) + '. ' + shortName(job.items[0].name);
       const s = document.createElement('small');
-      s.textContent = job.w + ' × ' + job.h + 'px';
+      const extra = hasMosaic(job.items[0]) ? ' · 모자이크 ' + job.items[0].strokes.length + '군데' : '';
+      s.textContent = job.w + ' × ' + job.h + 'px' + extra;
       nm.appendChild(s);
     }
     foot.appendChild(nm);
@@ -542,6 +782,7 @@ function renderGrid(){
       const pos = ST.items.indexOf(it);
       btns.appendChild(mkBtn('◀', '앞으로', function(){ moveItem(pos, -1); }, pos === 0));
       btns.appendChild(mkBtn('▶', '뒤로', function(){ moveItem(pos, 1); }, pos === ST.items.length - 1 || ST.mode === 'pair'));
+      btns.appendChild(mkBtn('가리기', '번호판·간판 모자이크', function(){ openMosaic(it); }));
     }
 
     const saveBtn = document.createElement('button');
@@ -609,7 +850,197 @@ function removeJob(job){
     if (it.url) { try { URL.revokeObjectURL(it.url); } catch(e){} }
   });
   scheduleRender();
+  renderStrip();
   toast(job.items.length > 1 ? '두 장을 지웠어요' : '사진을 지웠어요');
+}
+
+/* --------------------------------------------------------------- 번호판 가리기 */
+function renderStrip(){
+  const box = $('msStrip');
+  if (!box) return;
+  box.textContent = '';
+  if (!ST.items.length){
+    const p = document.createElement('p');
+    p.className = 'none';
+    p.textContent = '사진을 올리면 여기에 보여요.';
+    box.appendChild(p);
+    return;
+  }
+  ST.items.forEach(function(it){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'msThumb';
+    b.title = '눌러서 번호판·간판 가리기';
+    const im = document.createElement('img');
+    im.src = it.url;
+    im.alt = shortName(it.name);
+    b.appendChild(im);
+    if (hasMosaic(it)){
+      const t = document.createElement('span');
+      t.className = 'cnt';
+      t.textContent = String(it.strokes.length);
+      b.appendChild(t);
+    }
+    b.addEventListener('click', function(){ openMosaic(it); });
+    box.appendChild(b);
+  });
+}
+
+let ms = null;   /* 모자이크 편집 중인 상태 */
+
+function openMosaic(item){
+  if (!item || !item.img) return;
+  const iw = item.img.naturalWidth || 1, ih = item.img.naturalHeight || 1;
+  const k = Math.min(1, 1500 / Math.max(iw, ih));
+  const W = Math.max(1, Math.round(iw * k)), H = Math.max(1, Math.round(ih * k));
+  const base = document.createElement('canvas');
+  base.width = W; base.height = H;
+  base.getContext('2d').drawImage(item.img, 0, 0, W, H);
+  applyTone(base);
+  const block = blockFor(item, W / iw);
+  const cv = $('msCanvas');
+  cv.width = W; cv.height = H;
+  ms = { item: item, iw: iw, ih: ih, W: W, H: H, base: base, pix: pixelated(base, block), block: block, cur: null, drawing: false };
+  $('msModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  syncMsBrush();
+  msRedraw();
+  msNote();
+  requestAnimationFrame(function(){ fitMosaic(); });
+}
+function closeMosaic(){
+  if (!ms) return;
+  if (ms.cur && ms.cur.pts.length){
+    ms.item.strokes.push({ r: ms.cur.r, pts: ms.cur.pts });
+    ms.cur = null;
+    scheduleRender();
+    renderStrip();
+  }
+  ms = null;
+  $('msModal').hidden = true;
+  document.body.style.overflow = '';
+}
+function msNote(){
+  if (!ms) return;
+  const n = ms.item.strokes.length;
+  $('msNote').textContent = n ? '가린 곳 ' + n + '군데 · 계속 문질러도 됩니다' : '가릴 곳을 문지르세요';
+}
+function fitMosaic(){
+  if (!ms) return;
+  const cv = $('msCanvas'), stage = $('msStage');
+  const bw = Math.max(120, stage.clientWidth - 4);
+  const bh = Math.max(120, stage.clientHeight - 4);
+  let sc = Math.min(bw / ms.W, bh / ms.H);
+  if (!isFinite(sc) || sc <= 0) sc = 1;
+  cv.style.width = Math.round(ms.W * sc) + 'px';
+  cv.style.height = Math.round(ms.H * sc) + 'px';
+}
+/* 이 사진의 획을 편집 화면 픽셀 좌표로 */
+function msGroups(withCur){
+  const out = [];
+  const sx = ms.W / ms.iw, sy = ms.H / ms.ih;
+  ms.item.strokes.forEach(function(st){
+    out.push({
+      r: st.r * ms.iw * sx,
+      pts: st.pts.map(function(p){ return { x: p.u * ms.iw * sx, y: p.v * ms.ih * sy }; })
+    });
+  });
+  if (withCur && ms.cur && ms.cur.px.length){
+    out.push({ r: ms.cur.r * ms.iw * sx, pts: ms.cur.px.slice() });
+  }
+  return out;
+}
+function msRedraw(){
+  if (!ms) return;
+  const c = $('msCanvas').getContext('2d');
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.drawImage(ms.base, 0, 0);
+  const g = msGroups(false);
+  if (g.length){
+    c.save();
+    c.clip(mosaicPath(g, ms.W, ms.H, ms.block));
+    c.drawImage(ms.pix, 0, 0);
+    c.restore();
+  }
+}
+function msPoint(e){
+  const cv = $('msCanvas');
+  const r = cv.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (cv.width / (r.width || 1));
+  const y = (e.clientY - r.top) * (cv.height / (r.height || 1));
+  return { x: Math.max(0, Math.min(cv.width, x)), y: Math.max(0, Math.min(cv.height, y)) };
+}
+function msSeg(p, last){
+  const c = $('msCanvas').getContext('2d');
+  const r = (BRUSH_R[ST.brush] || BRUSH_R[2]) * ms.W;
+  const pts = last ? [{ x: last.x, y: last.y }, { x: p.x, y: p.y }] : [{ x: p.x, y: p.y }];
+  c.save();
+  c.clip(mosaicPath([{ r: r, pts: pts }], ms.W, ms.H, ms.block));
+  c.drawImage(ms.pix, 0, 0);
+  c.restore();
+}
+function msDown(e){
+  if (!ms) return;
+  if (e.button != null && e.button !== 0 && e.pointerType === 'mouse') return;
+  e.preventDefault();
+  const p = msPoint(e);
+  ms.drawing = true;
+  ms.cur = { r: BRUSH_R[ST.brush] || BRUSH_R[2], pts: [], px: [] };
+  msAddPoint(p);
+  if ($('msCanvas').setPointerCapture && e.pointerId != null){
+    try { $('msCanvas').setPointerCapture(e.pointerId); } catch(err){}
+  }
+}
+function msMove(e){
+  if (!ms || !ms.drawing || !ms.cur) return;
+  e.preventDefault();
+  msAddPoint(msPoint(e));
+}
+function msUp(e){
+  if (!ms || !ms.drawing) return;
+  ms.drawing = false;
+  if (ms.cur && ms.cur.pts.length){
+    ms.item.strokes.push({ r: ms.cur.r, pts: ms.cur.pts });
+  }
+  ms.cur = null;
+  msRedraw();
+  msNote();
+  scheduleRender();
+  renderStrip();
+}
+function msAddPoint(p){
+  if (!ms || !ms.cur) return;
+  const last = ms.cur.px[ms.cur.px.length - 1];
+  ms.cur.pts.push({ u: p.x / ms.W, v: p.y / ms.H });
+  ms.cur.px.push(p);
+  msSeg(p, last);
+}
+function msUndo(){
+  if (!ms) return;
+  if (ms.cur && ms.cur.pts.length){ ms.cur = null; ms.drawing = false; msRedraw(); return; }
+  if (!ms.item.strokes.length){ toast('되돌릴 모자이크가 없어요'); return; }
+  ms.item.strokes.pop();
+  msRedraw();
+  msNote();
+  scheduleRender();
+  renderStrip();
+}
+function msReset(){
+  if (!ms) return;
+  if (!ms.item.strokes.length && !(ms.cur && ms.cur.pts.length)){ toast('모자이크가 없어요'); return; }
+  ms.item.strokes = [];
+  ms.cur = null;
+  ms.drawing = false;
+  msRedraw();
+  msNote();
+  scheduleRender();
+  renderStrip();
+  toast('모자이크를 모두 지웠어요');
+}
+function syncMsBrush(){
+  Array.prototype.forEach.call(document.querySelectorAll('#msBrushSeg button'), function(b){
+    b.classList.toggle('on', parseInt(b.dataset.brush, 10) === ST.brush);
+  });
 }
 
 /* --------------------------------------------------------------- 파일 읽기 */
@@ -624,7 +1055,7 @@ function addFiles(files){
     img.onload = function(){
       if (!img.naturalWidth){ failed++; done(); return; }
       ST.items.push({ key: 'p' + (++seq), name: file.name || 'photo.jpg', img: img, url: url,
-        w: img.naturalWidth, h: img.naturalHeight });
+        w: img.naturalWidth, h: img.naturalHeight, strokes: [] });
       added++;
       done();
     };
@@ -636,8 +1067,9 @@ function addFiles(files){
     img.src = url;
   });
   function done(){
-    if (added + failed < imgs.length) { scheduleRender(); return; }
+    if (added + failed < imgs.length) { scheduleRender(); renderStrip(); return; }
     scheduleRender();
+    renderStrip();
     if (failed) toast(failed + '장은 열 수 없어 건너뛰었어요 (JPG·PNG로 저장 후 다시 올려 주세요)');
     else toast(added + '장 올렸어요');
   }
@@ -764,6 +1196,10 @@ function syncOutputs(){
   Array.prototype.forEach.call(document.querySelectorAll('#fmtSeg button'), function(b){
     b.classList.toggle('on', b.dataset.fmt === ST.fmt);
   });
+  Array.prototype.forEach.call(document.querySelectorAll('#brightSeg button'), function(b){
+    b.classList.toggle('on', parseInt(b.dataset.b, 10) === ST.bright);
+  });
+  syncMsBrush();
   $('pairOptBox').hidden = ST.mode !== 'pair';
   syncSaveBtns();
 }
@@ -837,6 +1273,35 @@ function bind(){
       syncOutputs(); saveState();
     });
   });
+  Array.prototype.forEach.call(document.querySelectorAll('#brightSeg button'), function(b){
+    b.addEventListener('click', function(){
+      ST.bright = parseInt(b.dataset.b, 10) || 0;
+      syncOutputs(); scheduleRender(); saveState();
+      toast(ST.bright ? '밝기 ' + b.textContent + '로 보정했어요' : '밝기 보정을 꺼두었어요');
+    });
+  });
+
+  /* 모자이크 편집 창 */
+  Array.prototype.forEach.call(document.querySelectorAll('#msBrushSeg button'), function(b){
+    b.addEventListener('click', function(){
+      ST.brush = parseInt(b.dataset.brush, 10) || 2;
+      syncMsBrush(); saveState();
+    });
+  });
+  $('msClose').addEventListener('click', closeMosaic);
+  $('msUndo').addEventListener('click', msUndo);
+  $('msReset').addEventListener('click', msReset);
+  $('msModal').addEventListener('click', function(e){ if (e.target === $('msModal')) closeMosaic(); });
+  const msCv = $('msCanvas');
+  msCv.addEventListener('pointerdown', msDown);
+  msCv.addEventListener('pointermove', msMove);
+  msCv.addEventListener('pointerup', msUp);
+  msCv.addEventListener('pointercancel', msUp);
+  msCv.addEventListener('pointerleave', function(e){ if (ms && ms.drawing) msUp(e); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && ms) closeMosaic();
+  });
+  window.addEventListener('resize', function(){ if (ms) fitMosaic(); });
 
   $('wmText').addEventListener('input', function(){
     ST.text = $('wmText').value;
@@ -869,7 +1334,7 @@ function bind(){
     if (!confirm('올린 사진 ' + ST.items.length + '장을 모두 지울까요?\n(원본 사진은 그대로 남아 있습니다)')) return;
     ST.items.forEach(function(it){ if (it.url) { try { URL.revokeObjectURL(it.url); } catch(e){} } });
     ST.items = [];
-    renderGrid(); syncOutputs();
+    renderGrid(); syncOutputs(); renderStrip();
     toast('모두 지웠어요');
   };
   $('btnClearAll').addEventListener('click', clearAll);
@@ -886,6 +1351,7 @@ loadState();
 syncOutputs();
 bind();
 renderGrid();
+renderStrip();
 
 /* 글꼴이 늦게 준비되면 미리보기를 다시 그린다 */
 if (document.fonts && document.fonts.ready){
@@ -893,7 +1359,11 @@ if (document.fonts && document.fonts.ready){
 }
 
 /* 확인용 */
-window.__photoTool = { state: ST, plan: buildPlan, add: addFiles, render: renderGrid };
+window.__photoTool = {
+  state: ST, plan: buildPlan, add: addFiles, render: renderGrid,
+  openMosaic: openMosaic, closeMosaic: closeMosaic, strip: renderStrip,
+  current: function(){ return ms; }
+};
 })();
 </script>
 </body>

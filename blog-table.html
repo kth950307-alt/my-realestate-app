@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>블로그용 표 이미지 생성기 | 우리부동산 사장님 작업실</title>
+<meta name="description" content="네이버 블로그에 표가 복사되지 않을 때, 항목만 입력하면 매트 화이트·딥 포레스트 그린 톤의 깔끔한 표 PNG 이미지로 바로 저장되는 도구">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --forest:#1B4332; --forest-2:#2D6A4F; --forest-soft:#EDF2EE;
+    --paper:#F8F9F7; --line:#E2E5E0; --ink:#16202B; --ink2:#3F4A56; --muted:#6B7684;
+    --bg:#F4F6F4; --white:#fff; --danger:#b91c1c;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%; line-height:1.5;
+  }
+  button{font-family:inherit; cursor:pointer; border:0; border-radius:11px; font-weight:800; letter-spacing:-.2px;}
+  button:disabled{opacity:.4; cursor:not-allowed}
+  input,textarea{font-family:inherit}
+
+  /* ───── 상단 바 ───── */
+  .topbar{
+    position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    padding:10px 16px; background:#fff; border-bottom:1px solid var(--line);
+    box-shadow:0 2px 12px rgba(27,67,50,.06);
+  }
+  .brand{display:flex; align-items:center; gap:9px; min-width:0}
+  .brand .leaf{
+    width:34px; height:34px; border-radius:10px; background:var(--forest); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:17px; flex:0 0 auto;
+  }
+  .brand h1{margin:0; font-size:15.5px; font-weight:900; letter-spacing:-.5px; color:var(--forest); white-space:nowrap}
+  .brand p{margin:1px 0 0; font-size:11px; font-weight:600; color:var(--muted); white-space:nowrap}
+  .topbtns{display:flex; gap:6px; margin-left:auto; flex-wrap:wrap}
+  .topbtns button{padding:9px 12px; font-size:12.5px; background:#EDF1ED; color:var(--forest)}
+  .topbtns button:hover{background:#E3EAE4}
+  .topbtns button.primary{background:var(--forest); color:#fff; box-shadow:0 3px 10px rgba(27,67,50,.24)}
+  .topbtns button.primary:hover{background:var(--forest-2)}
+  .topbtns button.ghost{background:#fff; border:1px solid var(--line); color:var(--ink2); font-weight:700}
+
+  /* ───── 본문 2단 ───── */
+  .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(340px,500px); gap:16px; padding:16px; max-width:1400px; margin:0 auto; align-items:start}
+  @media (max-width:980px){ .wrap{grid-template-columns:1fr; gap:12px; padding:12px} }
+
+  .panel{background:#fff; border:1px solid var(--line); border-radius:16px; padding:15px 16px 17px; margin-bottom:12px}
+  .panel h2{margin:0 0 3px; font-size:14px; font-weight:900; letter-spacing:-.4px; color:var(--forest); display:flex; align-items:center; gap:6px}
+  .panel .sub{margin:0 0 13px; font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.55}
+
+  .field{margin-bottom:12px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:block; font-size:11.5px; font-weight:800; color:var(--ink2); margin-bottom:5px; letter-spacing:-.1px}
+  .field label .t{font-weight:600; color:#8A94A0; font-size:10.5px; margin-left:4px}
+  .field input[type=text], .field textarea{
+    width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px;
+    font-size:14px; font-weight:600; color:var(--ink); background:#FCFDFC; line-height:1.5;
+    transition:border-color .12s, background .12s;
+  }
+  .field textarea{resize:vertical; min-height:56px}
+  .field input[type=text]:focus, .field textarea:focus{outline:none; border-color:var(--forest); background:#fff}
+  .field input::placeholder, .field textarea::placeholder{color:#A9B2BC; font-weight:500}
+
+  /* ───── 표 그리드 편집기 ───── */
+  .gridBar{display:flex; gap:5px; flex-wrap:wrap; margin:0 0 9px}
+  .gridBar button{
+    padding:8px 11px; font-size:12px; background:#EDF1ED; color:var(--forest);
+  }
+  .gridBar button:hover{background:#E2EAE4}
+  .gridBar .sp{flex:1}
+  .gridWrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; padding:7px; background:#FCFDFC}
+  table.gridEd{width:100%; border-collapse:separate; border-spacing:4px; table-layout:auto}
+  table.gridEd td{padding:0}
+  table.gridEd tr.ctl td{text-align:right}
+  table.gridEd button.x{
+    width:24px; height:22px; border-radius:7px; background:#F1F4F1; color:#8A948D;
+    font-size:11px; font-weight:800; line-height:1; padding:0;
+  }
+  table.gridEd button.x:hover{background:#FDE8E8; color:var(--danger)}
+  table.gridEd td.rowctl{width:26px}
+  table.gridEd input[type=text]{
+    width:100%; min-width:64px; padding:9px 10px; border:1.5px solid #E2E5E0; border-radius:8px;
+    font-size:13px; font-weight:600; color:var(--ink); background:#fff;
+  }
+  table.gridEd input[type=text]:focus{outline:none; border-color:var(--forest); box-shadow:0 0 0 2px #E7EFE9}
+  table.gridEd tr.head input[type=text]{
+    background:var(--forest); color:#fff; border-color:var(--forest); font-weight:700;
+  }
+  table.gridEd tr.head input[type=text]::placeholder{color:#A9C3B5}
+  table.gridEd tr.head button.x{background:#245741; color:#BFD4C8}
+  table.gridEd tr.head button.x:hover{background:#7f1d1d; color:#fff}
+  .chkRow{display:flex; gap:14px; flex-wrap:wrap; margin:10px 0 0}
+  .chk{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:#41505f; cursor:pointer}
+  .chk input{width:18px; height:18px; accent-color:var(--forest); margin:0}
+
+  /* ───── 텍스트로 한 번에 ───── */
+  #bulk{
+    width:100%; min-height:104px; padding:11px 12px; border:1.5px solid var(--line); border-radius:10px;
+    font-size:13px; font-weight:600; color:var(--ink); background:#FCFDFC; line-height:1.6; resize:vertical;
+    font-family:"Noto Sans KR",ui-monospace,monospace;
+  }
+  #bulk:focus{outline:none; border-color:var(--forest); background:#fff}
+  .bulkRow{display:flex; gap:7px; margin-top:9px; flex-wrap:wrap}
+  .bulkRow button{padding:10px 14px; font-size:13px; background:var(--forest); color:#fff; flex:1 1 150px}
+  .bulkRow button.ghost2{background:#fff; border:1.5px solid #CFDBD3; color:var(--forest); flex:0 0 auto}
+  .hintbox{
+    margin-top:9px; padding:10px 12px; background:var(--forest-soft); border-radius:10px;
+    font-size:11.5px; font-weight:600; color:#3C5B49; line-height:1.65;
+  }
+  .hintbox b{color:var(--forest)}
+
+  /* ───── 미리보기 ───── */
+  .previewPane{position:sticky; top:74px}
+  @media (max-width:980px){ .previewPane{position:static} }
+  .previewCard{background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px}
+  .previewHead{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px}
+  .previewHead strong{font-size:12.5px; font-weight:900; color:var(--forest)}
+  .previewHead span{font-size:10.5px; font-weight:700; color:#8A948D; background:#F1F4F1; padding:3px 8px; border-radius:999px; white-space:nowrap}
+  .canvasShell{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff}
+  #cv{display:block; width:100%; height:auto}
+  .saveRow{display:grid; gap:7px; margin-top:11px}
+  .saveRow button{padding:14px; font-size:14.5px; background:var(--forest); color:#fff; box-shadow:0 4px 14px rgba(27,67,50,.2)}
+  .saveRow button:hover{background:var(--forest-2)}
+  .saveRow button.ghost2{background:#fff; color:var(--forest); border:1.5px solid #CFDBD3; box-shadow:none; font-size:12.5px; padding:10px}
+  .saveNote{font-size:10.5px; font-weight:600; color:#95A0AA; text-align:center; margin-top:2px; line-height:1.5}
+
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px); z-index:60;
+    background:var(--forest); color:#fff; font-size:13px; font-weight:700; letter-spacing:-.2px;
+    padding:12px 18px; border-radius:12px; box-shadow:0 8px 24px rgba(27,67,50,.3);
+    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; max-width:88vw; text-align:center;
+  }
+  .toast.on{opacity:1; transform:translate(-50%, 0)}
+
+  /* ───── 모바일 하단 저장 ───── */
+  .mobar{display:none}
+  @media (max-width:980px){
+    body{padding-bottom:80px}
+    .mobar{
+      display:flex; position:fixed; left:0; right:0; bottom:0; z-index:40; gap:8px;
+      padding:9px 12px calc(9px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.97);
+      border-top:1px solid var(--line); box-shadow:0 -4px 18px rgba(16,27,46,.08);
+    }
+    .mobar button{flex:1; padding:14px 10px; font-size:15px; background:var(--forest); color:#fff}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="leaf" aria-hidden="true">📋</div>
+    <div>
+      <h1>블로그용 표 이미지</h1>
+      <p>매트 화이트 &amp; 포레스트 그린 · 네이버에 그대로 올라가는 표</p>
+    </div>
+  </div>
+  <div class="topbtns">
+    <button type="button" class="ghost" id="btnSample">예시 불러오기</button>
+    <button type="button" class="ghost" id="btnClear">비우기</button>
+    <button type="button" class="primary" id="btnSaveTop">🖼️ PNG 저장</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ───────── 입력 ───────── -->
+  <div>
+    <section class="panel">
+      <h2><span aria-hidden="true">✍️</span> 제목과 안내 문구</h2>
+      <p class="sub">표 위에 들어갈 제목, 부제목, 표 아래 안내 문구입니다. 부제목·안내는 비워도 됩니다.</p>
+      <div class="field">
+        <label for="fTitle">표 제목</label>
+        <input type="text" id="fTitle" maxlength="60" placeholder="대전 성심당 인기 빵 가격 정리">
+      </div>
+      <div class="field">
+        <label for="fSub">부제목 <span class="t">선택</span></label>
+        <input type="text" id="fSub" maxlength="70" placeholder="2026. 11. 28 · 우리부동산 김소장">
+      </div>
+      <div class="field">
+        <label for="fNote">표 아래 안내 문구 <span class="t">선택</span></label>
+        <textarea id="fNote" rows="2" maxlength="140" placeholder="가격은 2026년 11월 기준이며 매장 상황에 따라 달라질 수 있습니다."></textarea>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span aria-hidden="true">🧮</span> 표 내용 <span style="font-weight:600; font-size:11px; color:#8A94A0">칸을 눌러 바로 고치세요</span></h2>
+      <p class="sub">첫 줄은 진한 초록 머리글입니다. 빈 줄·빈 열은 이미지에서 자동으로 빠집니다.</p>
+      <div class="gridBar">
+        <button type="button" id="btnAddRow">＋ 줄</button>
+        <button type="button" id="btnDelRow">− 줄</button>
+        <button type="button" id="btnAddCol">＋ 칸</button>
+        <button type="button" id="btnDelCol">− 칸</button>
+      </div>
+      <div class="gridWrap">
+        <table class="gridEd" id="gridEd"><tbody></tbody></table>
+      </div>
+      <div class="chkRow">
+        <label class="chk"><input type="checkbox" id="chkHead" checked> 첫 줄을 머리글로</label>
+        <label class="chk"><input type="checkbox" id="chkEmph"> 마지막 줄 강조(합계)</label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span aria-hidden="true">📥</span> 텍스트로 한 번에 채우기</h2>
+      <p class="sub">엑셀·카톡·메모장에서 복사한 내용을 그대로 붙여넣고 <b>표에 채우기</b>를 누르면 끝입니다.</p>
+      <textarea id="bulk" placeholder="품목&#9;가격&#9;메모&#10;튀김소보로&#9;2,800원&#9;당일~2일&#10;소보로&#9;1,800원&#9;2~3일"></textarea>
+      <div class="bulkRow">
+        <button type="button" id="btnBulkApply">표에 채우기</button>
+        <button type="button" class="ghost2" id="btnBulkSample">예시 넣어보기</button>
+      </div>
+      <div class="hintbox">
+        <b>구분 방법</b> — 엑셀에서 복사하면 <b>탭</b>, 표로 된 글은 <b>|</b>, 간단한 목록은 <b>쉼표</b>로 자동 인식합니다.<br>
+        금액의 쉼표(2,800원)처럼 헷갈리는 내용은 엑셀에서 복사(탭)하는 편이 안전합니다.
+      </div>
+    </section>
+  </div>
+
+  <!-- ───────── 미리보기 ───────── -->
+  <section class="previewPane" aria-label="미리보기">
+    <div class="previewCard">
+      <div class="previewHead">
+        <strong>미리보기 (실시간)</strong>
+        <span id="sizeNote">2400 × 0 px</span>
+      </div>
+      <div class="canvasShell">
+        <canvas id="cv" width="2400" height="1600" aria-label="표 이미지 미리보기"></canvas>
+      </div>
+      <div class="saveRow">
+        <button type="button" id="btnSave">🖼️ PNG 이미지 저장 (고해상도)</button>
+        <button type="button" class="ghost2" id="btnSave1x">가로 1200px로 저장</button>
+        <div class="saveNote">저장한 PNG를 블로그 본문에 그대로 올리면 표가 깨지지 않습니다</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="mobar">
+  <button type="button" id="btnSaveM">🖼️ PNG 이미지 저장</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ══════════════════════════════════════════════════════
+   디자인 (매트 화이트 + 딥 포레스트 그린 에디토리얼)
+   ══════════════════════════════════════════════════════ */
+var D = {
+  W: 1200, SCALE: 2,
+  PAD: 64, PADT: 58, PADB: 54,
+  BG: '#FFFFFF',
+  INK: '#16202B',
+  GREEN: '#1B4332', GREEN2: '#2D6A4F',
+  SOFT: '#EDF2EE',
+  BODY: '#26313B',
+  MUTED: '#6C7A72',
+  LINE: '#E4E7E2',
+  ZEBRA: '#FAFBF9',
+  TITLE: 46, SUB: 22, HEAD: 22, CELL: 22, NOTE: 20,
+  CX: 26, CY: 20,
+  FONT: '"Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif'
+};
+
+var $ = function(id){ return document.getElementById(id); };
+var cv = $('cv');
+var ctx = cv.getContext('2d');
+var toastEl = $('toast');
+var toastTimer = null;
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2200);
+}
+function font(w, s){ return w + ' ' + s + 'px ' + D.FONT; }
+function measure(text, w, s){ ctx.font = font(w, s); return ctx.measureText(String(text || '')).width; }
+
+function wrapText(text, weight, size, maxW){
+  var out = [];
+  var raw = String(text == null ? '' : text);
+  if (!raw.trim()) return out;
+  ctx.font = font(weight, size);
+  raw.split('\n').forEach(function(par){
+    par = par.replace(/\s+/g, ' ').trim();
+    if (!par) return;
+    var line = '';
+    par.split(' ').forEach(function(word){
+      var test = line ? line + ' ' + word : word;
+      if (line && ctx.measureText(test).width > maxW){
+        out.push(line);
+        line = word;
+        if (ctx.measureText(line).width > maxW){
+          var chunk = '';
+          for (var i = 0; i < line.length; i++){
+            var ch = line.charAt(i);
+            if (chunk && ctx.measureText(chunk + ch).width > maxW){ out.push(chunk); chunk = ch; }
+            else chunk += ch;
+          }
+          line = chunk;
+        }
+      } else {
+        line = test;
+      }
+    });
+    if (line) out.push(line);
+  });
+  return out;
+}
+
+function roundRect(c, x, y, w, h, r){
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.lineTo(x + w - r, y);
+  c.quadraticCurveTo(x + w, y, x + w, y + r);
+  c.lineTo(x + w, y + h - r);
+  c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  c.lineTo(x + r, y + h);
+  c.quadraticCurveTo(x, y + h, x, y + h - r);
+  c.lineTo(x, y + r);
+  c.quadraticCurveTo(x, y, x + r, y);
+  c.closePath();
+}
+
+/* ══════════════════════════════════════════════════════
+   상태
+   ══════════════════════════════════════════════════════ */
+var MIN_COLS = 2, MAX_COLS = 4, MIN_ROWS = 2, MAX_ROWS = 14;
+
+var ST = {
+  title: '', sub: '', note: '',
+  cols: 3,
+  rows: [],
+  head: true,
+  emph: false
+};
+
+var SAMPLE = {
+  title: '대전 성심당 인기 빵 가격·보관 정리',
+  sub: '2026. 11. 28 · 우리부동산 김소장 다녀온 후기',
+  note: '가격은 2026년 11월 기준이며 매장 상황에 따라 달라질 수 있습니다.',
+  head: true,
+  emph: true,
+  rows: [
+    ['품목', '가격', '보관·메모'],
+    ['튀김소보로', '2,800원', '당일~2일 · 실온'],
+    ['소보로', '1,800원', '2~3일 · 실온'],
+    ['판타롱', '3,500원', '당일 · 냉동 보관'],
+    ['명란바게트', '5,500원', '당일 · 냉동 보관'],
+    ['합계 (4종)', '13,600원', '선물 포장 +500원']
+  ]
+};
+
+function blankGrid(rows, cols){
+  var g = [];
+  for (var r = 0; r < rows; r++){
+    var row = [];
+    for (var c = 0; c < cols; c++) row.push('');
+    g.push(row);
+  }
+  return g;
+}
+
+function normalize(){
+  ST.cols = Math.min(MAX_COLS, Math.max(MIN_COLS, parseInt(ST.cols, 10) || 3));
+  if (!Array.isArray(ST.rows) || !ST.rows.length) ST.rows = blankGrid(4, ST.cols);
+  ST.rows = ST.rows.slice(0, MAX_ROWS);
+  while (ST.rows.length < MIN_ROWS) ST.rows.push(new Array(ST.cols).fill(''));
+  ST.rows = ST.rows.map(function(row){
+    row = Array.isArray(row) ? row.slice(0, ST.cols) : [];
+    while (row.length < ST.cols) row.push('');
+    return row.map(function(v){ return String(v == null ? '' : v); });
+  });
+  ST.head = !!ST.head;
+  ST.emph = !!ST.emph;
+}
+
+var STORE = 'woori_blog_table_v1';
+function saveState(){
+  try {
+    localStorage.setItem(STORE, JSON.stringify({
+      title: ST.title, sub: ST.sub, note: ST.note,
+      cols: ST.cols, rows: ST.rows, head: ST.head, emph: ST.emph
+    }));
+  } catch(e){}
+}
+function loadState(){
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (!raw) return false;
+    var d = JSON.parse(raw);
+    if (!d) return false;
+    ST.title = typeof d.title === 'string' ? d.title : '';
+    ST.sub = typeof d.sub === 'string' ? d.sub : '';
+    ST.note = typeof d.note === 'string' ? d.note : '';
+    ST.cols = d.cols || 3;
+    ST.rows = Array.isArray(d.rows) ? d.rows : [];
+    ST.head = d.head !== false;
+    ST.emph = !!d.emph;
+    return true;
+  } catch(e){ return false; }
+}
+
+/* ══════════════════════════════════════════════════════
+   표 내용 모으기 (빈 줄·빈 열 제외)
+   ══════════════════════════════════════════════════════ */
+function val(id){ var el = $(id); return el ? String(el.value || '').trim() : ''; }
+
+function collect(){
+  var rows = ST.rows.map(function(r){
+    return r.map(function(v){ return String(v == null ? '' : v).trim(); });
+  });
+  var filled = rows.filter(function(r){
+    return r.some(function(v){ return v !== ''; });
+  });
+  var keep = [];
+  for (var c = 0; c < ST.cols; c++){
+    var any = filled.some(function(r){ return (r[c] || '') !== ''; });
+    if (any) keep.push(c);
+  }
+  var table = filled.map(function(r){
+    return keep.map(function(c){ return r[c] || ''; });
+  });
+  return {
+    title: val('fTitle'), sub: val('fSub'), note: val('fNote'),
+    head: !!ST.head, emph: !!ST.emph,
+    rows: table, cols: keep.length
+  };
+}
+
+/* ══════════════════════════════════════════════════════
+   배치 계산
+   ══════════════════════════════════════════════════════ */
+function compute(data){
+  var innerW = D.W - D.PAD * 2;
+  var titleLines = data.title ? wrapText(data.title, 900, D.TITLE, innerW) : [];
+  var subLines = data.sub ? wrapText(data.sub, 500, D.SUB, innerW) : [];
+
+  var rows = data.rows, nCols = data.cols;
+  var hasHead = data.head && rows.length > 0;
+  var colW = [];
+  var lineH = Math.round(D.CELL * 1.5);
+  var headLh = Math.round(D.HEAD * 1.4);
+
+  if (nCols){
+    var natural = [];
+    for (var c = 0; c < nCols; c++){
+      var widest = 0;
+      for (var i = 0; i < rows.length; i++){
+        var isH = hasHead && i === 0;
+        var wt = isH ? 700 : (c === 0 ? 700 : 500);
+        var m = measure(rows[i][c] || '', wt, isH ? D.HEAD : D.CELL);
+        if (m > widest) widest = m;
+      }
+      natural.push(Math.min(widest, 470) + D.CX * 2);
+    }
+    var sum = natural.reduce(function(a, b){ return a + b; }, 0) || 1;
+    if (sum < innerW){
+      var extra = innerW - sum;
+      colW = natural.map(function(n){ return n + extra * (n / sum); });
+    } else {
+      colW = natural.map(function(n){ return Math.max(92, n * innerW / sum); });
+    }
+    var sum2 = colW.reduce(function(a, b){ return a + b; }, 0) || 1;
+    colW = colW.map(function(w){ return w * innerW / sum2; });
+  }
+
+  var prepared = [];
+  rows.forEach(function(row, ri){
+    var isH = hasHead && ri === 0;
+    var cells = [];
+    var hMax = 0;
+    for (var c = 0; c < nCols; c++){
+      var wt = isH ? 700 : (c === 0 ? 700 : 500);
+      var size = isH ? D.HEAD : D.CELL;
+      var txt = row[c] || '';
+      var lines = txt ? wrapText(txt, wt, size, Math.max(36, colW[c] - D.CX * 2)) : [''];
+      if (!lines.length) lines = [''];
+      cells.push({ lines: lines, weight: wt, size: size, color: null });
+      var hh = lines.length * (isH ? headLh : lineH);
+      if (hh > hMax) hMax = hh;
+    }
+    prepared.push({ cells: cells, h: Math.max(isH ? 62 : 58, hMax + D.CY * 2), isH: isH, emph: false });
+  });
+
+  var last = prepared[prepared.length - 1];
+  if (last && data.emph && (!hasHead || prepared.length > 1)) last.emph = true;
+
+  var y = D.PADT;
+  var titleLh = Math.round(D.TITLE * 1.3);
+  y += titleLines.length * titleLh;  var subLh = Math.round(D.SUB * 1.5);
+  if (subLines.length){ y += 12 + subLines.length * subLh; }
+  y += 24;
+  var ruleY = y;
+  y += 5 + 28;
+
+  var tableTop = y;
+  var tableH = prepared.reduce(function(a, r){ return a + r.h; }, 0);
+  var placeholder = !prepared.length;
+  if (placeholder) tableH = 190;
+
+  var noteLh = Math.round(D.NOTE * 1.55);
+  var noteLines = data.note ? wrapText(data.note, 500, D.NOTE, innerW - 24) : [];
+  var noteTop = tableTop + tableH + 26;
+  var H = noteTop + (noteLines.length ? noteLines.length * noteLh : 0) + D.PADB;
+
+  return {
+    innerW: innerW, titleLines: titleLines, titleLh: titleLh,
+    subLines: subLines, subLh: subLh, ruleY: ruleY,
+    tableTop: tableTop, tableH: tableH, colW: colW,
+    prepared: prepared, placeholder: placeholder, noteLines: noteLines, noteTop: noteTop, noteLh: noteLh,
+    H: H
+  };
+}
+
+/* ══════════════════════════════════════════════════════
+   그리기
+   ══════════════════════════════════════════════════════ */
+function draw(){
+  var data = collect();
+  var g = compute(data);
+
+  cv.width = Math.round(D.W * D.SCALE);
+  cv.height = Math.round(g.H * D.SCALE);
+  var c = ctx;
+  c.setTransform(D.SCALE, 0, 0, D.SCALE, 0, 0);
+  c.clearRect(0, 0, D.W, g.H);
+
+  c.fillStyle = D.BG;
+  c.fillRect(0, 0, D.W, g.H);
+
+  c.textBaseline = 'top';
+  c.textAlign = 'left';
+
+  /* 제목 */
+  var y = D.PADT;
+  c.fillStyle = D.INK;
+  c.font = font(900, D.TITLE);
+  g.titleLines.forEach(function(line){
+    c.fillText(line, D.PAD, y);
+    y += g.titleLh;
+  });
+
+  /* 부제목 */
+  if (g.subLines.length){
+    y += 12;
+    c.fillStyle = D.MUTED;
+    c.font = font(500, D.SUB);
+    g.subLines.forEach(function(line){
+      c.fillText(line, D.PAD, y);
+      y += g.subLh;
+    });
+  }
+
+  /* 짧은 초록 선 */
+  c.fillStyle = D.GREEN;
+  c.fillRect(D.PAD, g.ruleY, 56, 5);
+
+  /* 표 */
+  var x0 = D.PAD, tw = g.innerW, top = g.tableTop;
+
+  if (g.placeholder){
+    c.save();
+    c.setLineDash([6, 6]);
+    c.strokeStyle = '#CBD5CC';
+    c.lineWidth = 1.5;
+    roundRect(c, x0, top, tw, g.tableH, 12);
+    c.stroke();
+    c.restore();
+    c.fillStyle = '#9AA79F';
+    c.font = font(500, 21);
+    c.textAlign = 'center';
+    c.fillText('아래 표 칸에 내용을 넣거나 「예시 불러오기」를 누르면', D.W / 2, top + g.tableH / 2 - 34);
+    c.fillText('바로 표 이미지가 만들어집니다', D.W / 2, top + g.tableH / 2 + 2);
+    c.textAlign = 'left';
+  } else {
+    c.save();
+    roundRect(c, x0, top, tw, g.tableH, 14);
+    c.clip();
+
+    var ry = top;
+    g.prepared.forEach(function(row, ri){
+      var fill = null;
+      if (row.isH) fill = D.GREEN;
+      else if (row.emph) fill = D.SOFT;
+      else if (ri % 2 === 0) fill = D.ZEBRA;
+      if (fill){ c.fillStyle = fill; c.fillRect(x0, ry, tw, row.h); }
+
+      var cx = x0;
+      row.cells.forEach(function(cell, ci){
+        var color = row.isH ? '#FFFFFF' : (row.emph ? D.GREEN : (ci === 0 ? D.INK : D.BODY));
+        c.fillStyle = color;
+        c.font = font(row.emph ? 700 : cell.weight, cell.size);
+        var tx = cx + D.CX;
+        var ty = ry + D.CY;
+        var lh = cell.size === D.HEAD ? Math.round(D.HEAD * 1.4) : Math.round(D.CELL * 1.5);
+        cell.lines.forEach(function(line, li){
+          c.fillText(line, tx, ty + li * lh + (row.h - D.CY * 2 - cell.lines.length * lh) / 2);
+        });
+        cx += g.colW[ci];
+      });
+
+      /* 줄 구분선 */
+      if (ri > 0 && !row.emph){
+        c.fillStyle = D.LINE;
+        c.fillRect(x0, ry, tw, 1);
+      }
+      if (row.emph){
+        c.fillStyle = D.GREEN;
+        c.fillRect(x0, ry, tw, 2);
+      }
+      ry += row.h;
+    });
+    c.restore();
+
+    c.strokeStyle = D.LINE;
+    c.lineWidth = 1.5;
+    roundRect(c, x0 + 0.75, top + 0.75, tw - 1.5, g.tableH - 1.5, 14);
+    c.stroke();
+  }
+
+  /* 안내 문구 */
+  if (g.noteLines.length){
+    c.fillStyle = D.GREEN2;
+    c.fillRect(D.PAD + 1, g.noteTop + 8, 6, 6);
+    c.fillStyle = D.MUTED;
+    c.font = font(500, D.NOTE);
+    g.noteLines.forEach(function(line, i){
+      c.fillText(line, D.PAD + 22, g.noteTop + i * g.noteLh);
+    });
+  }
+
+  $('sizeNote').textContent = cv.width + ' × ' + cv.height + ' px';
+}
+
+var rafId = 0;
+function scheduleRender(){
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(function(){ rafId = 0; draw(); });
+}
+
+/* ══════════════════════════════════════════════════════
+   표 그리드 편집기
+   ══════════════════════════════════════════════════════ */
+function renderGrid(){
+  var tb = $('gridEd').querySelector('tbody');
+  tb.textContent = '';
+
+  /* 칸(열) 조절 줄 */
+  var ctl = document.createElement('tr');
+  ctl.className = 'ctl';
+  for (var c = 0; c < ST.cols; c++){
+    (function(c){
+      var td = document.createElement('td');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'x';
+      b.textContent = '✕';
+      b.title = '이 칸(열) 삭제';
+      b.disabled = ST.cols <= MIN_COLS;
+      b.addEventListener('click', function(){ delCol(c); });
+      td.appendChild(b);
+      ctl.appendChild(td);
+    })(c);
+  }
+  var endTd = document.createElement('td');
+  endTd.className = 'rowctl';
+  ctl.appendChild(endTd);
+  tb.appendChild(ctl);
+
+  /* 내용 줄 */
+  ST.rows.forEach(function(row, r){
+    var tr = document.createElement('tr');
+    if (ST.head && r === 0) tr.className = 'head';
+    row.forEach(function(v, c){
+      var td = document.createElement('td');
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.value = v || '';
+      inp.maxLength = 70;
+      inp.setAttribute('aria-label', (r + 1) + '번째 줄 ' + (c + 1) + '번째 칸');
+      inp.addEventListener('input', function(){
+        ST.rows[r][c] = inp.value.replace(/[\r\n\t]+/g, ' ');
+        scheduleRender();
+        saveState();
+      });
+      inp.addEventListener('keydown', function(e){
+        if (e.key === 'Enter'){ e.preventDefault(); inp.blur(); }
+      });
+      inp.addEventListener('paste', function(e){
+        e.preventDefault();
+        var txt = (e.clipboardData || window.clipboardData).getData('text') || '';
+        txt = txt.replace(/[\r\n\t]+/g, ' ').trim();
+        inp.value = txt;
+        ST.rows[r][c] = txt;
+        scheduleRender(); saveState();
+      });
+      td.appendChild(inp);
+      tr.appendChild(td);
+    });
+    var ctlTd = document.createElement('td');
+    ctlTd.className = 'rowctl';
+    var xb = document.createElement('button');
+    xb.type = 'button';
+    xb.className = 'x';
+    xb.textContent = '✕';
+    xb.title = '이 줄 삭제';
+    xb.disabled = ST.rows.length <= MIN_ROWS;
+    xb.addEventListener('click', function(){
+      ST.rows.splice(r, 1);
+      renderGrid(); scheduleRender(); saveState();
+    });
+    ctlTd.appendChild(xb);
+    tr.appendChild(ctlTd);
+    tb.appendChild(tr);
+  });
+}
+
+function delCol(c){
+  if (ST.cols <= MIN_COLS){ toast('칸은 최소 2개가 필요해요'); return; }
+  ST.rows.forEach(function(r){ r.splice(c, 1); });
+  ST.cols -= 1;
+  renderGrid(); scheduleRender(); saveState();
+}
+
+function addRow(){
+  if (ST.rows.length >= MAX_ROWS){ toast('줄은 ' + MAX_ROWS + '개까지 넣을 수 있어요'); return; }
+  ST.rows.push(new Array(ST.cols).fill(''));
+  renderGrid(); scheduleRender(); saveState();
+}
+function delRow(){
+  if (ST.rows.length <= MIN_ROWS){ toast('줄은 최소 2개가 필요해요'); return; }
+  ST.rows.pop();
+  renderGrid(); scheduleRender(); saveState();
+}
+function addCol(){
+  if (ST.cols >= MAX_COLS){ toast('칸은 최대 4개까지 넣을 수 있어요'); return; }
+  ST.rows.forEach(function(r){ r.push(''); });
+  ST.cols += 1;
+  renderGrid(); scheduleRender(); saveState();
+}
+function delColEnd(){
+  if (ST.cols <= MIN_COLS){ toast('칸은 최소 2개가 필요해요'); return; }
+  ST.rows.forEach(function(r){ r.pop(); });
+  ST.cols -= 1;
+  renderGrid(); scheduleRender(); saveState();
+}
+
+/* ══════════════════════════════════════════════════════
+   텍스트 한 번에 채우기
+   ══════════════════════════════════════════════════════ */
+function parseTable(text){
+  var lines = String(text || '').replace(/\r/g, '').split('\n');
+  var rows = [];
+  lines.forEach(function(line){
+    if (!line.trim()) return;
+    var parts;
+    if (line.indexOf('\t') >= 0) parts = line.split('\t');
+    else if (line.indexOf('|') >= 0) parts = line.split('|');
+    else if (line.indexOf(',') >= 0) parts = line.split(',');
+    else parts = [line];
+    parts = parts.map(function(p){ return p.trim(); });
+    while (parts.length && parts[parts.length - 1] === '') parts.pop();
+    if (!parts.length) return;
+    rows.push(parts);
+  });
+  return rows;
+}
+
+function applyBulk(){
+  var rows = parseTable($('bulk').value);
+  if (!rows.length){ toast('붙여넣은 내용이 없어요'); return; }
+  var maxC = rows.reduce(function(m, r){ return Math.max(m, r.length); }, 0);
+  var cols = Math.min(MAX_COLS, Math.max(MIN_COLS, maxC));
+  var nRows = Math.min(MAX_ROWS, Math.max(MIN_ROWS, rows.length));
+  var grid = [];
+  for (var r = 0; r < nRows; r++){
+    var src = rows[r] || [];
+    var row = [];
+    for (var c = 0; c < cols; c++) row.push(String(src[c] || '').slice(0, 70));
+    grid.push(row);
+  }
+  ST.cols = cols;
+  ST.rows = grid;
+  renderGrid(); scheduleRender(); saveState();
+  var msg = cols + '칸 × ' + nRows + '줄로 채웠어요';
+  if (maxC > MAX_COLS) msg += ' (칸이 많은 줄은 앞 4칸만 사용)';
+  if (rows.length > MAX_ROWS) msg += ' (앞 14줄만 사용)';
+  toast(msg);
+}
+
+/* ══════════════════════════════════════════════════════
+   예시 · 비우기
+   ══════════════════════════════════════════════════════ */
+function applySample(){
+  ST.title = SAMPLE.title; ST.sub = SAMPLE.sub; ST.note = SAMPLE.note;
+  ST.head = SAMPLE.head; ST.emph = SAMPLE.emph;
+  ST.cols = SAMPLE.rows[0].length;
+  ST.rows = SAMPLE.rows.map(function(r){ return r.slice(); });
+  $('fTitle').value = ST.title;
+  $('fSub').value = ST.sub;
+  $('fNote').value = ST.note;
+  $('chkHead').checked = ST.head;
+  $('chkEmph').checked = ST.emph;
+  renderGrid(); scheduleRender(); saveState();
+  toast('예시를 불러왔어요');
+}
+
+function clearAll(){
+  ST.title = ''; ST.sub = ''; ST.note = '';
+  ST.cols = 3; ST.rows = blankGrid(4, 3);
+  ST.head = true; ST.emph = false;
+  $('fTitle').value = ''; $('fSub').value = ''; $('fNote').value = '';
+  $('bulk').value = '';
+  $('chkHead').checked = true; $('chkEmph').checked = false;
+  renderGrid(); scheduleRender(); saveState();
+  toast('비웠어요');
+}
+
+/* ══════════════════════════════════════════════════════
+   저장
+   ══════════════════════════════════════════════════════ */
+function stamp(){
+  var d = new Date();
+  function p(n){ return (n < 10 ? '0' : '') + n; }
+  return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes());
+}
+function savePng(oneX){
+  draw();
+  var name = (ST.title ? ST.title.replace(/[\\/:*?"<>|\s]+/g, '').slice(0, 24) : '표') + '_' + stamp() + '.png';
+  var run = function(){
+    if (!cv.toBlob){ toast('이 브라우저에서는 저장이 안 돼요. PC 크롬에서 해 주세요.'); return; }
+    cv.toBlob(function(blob){
+      if (!blob){ toast('저장에 실패했어요. 다시 한 번 눌러 주세요.'); return; }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+      toast('PNG로 저장했어요 · ' + cv.width + ' × ' + cv.height + 'px');
+    }, 'image/png');
+  };
+  if (!oneX) { run(); return; }
+
+  /* 1배(1200px)로 저장 */
+  var full = document.createElement('canvas');
+  full.width = cv.width; full.height = cv.height;
+  full.getContext('2d').drawImage(cv, 0, 0);
+  var small = document.createElement('canvas');
+  small.width = D.W; small.height = Math.round(g_height());
+  small.getContext('2d').drawImage(full, 0, 0, small.width, small.height);
+  small.toBlob(function(blob){
+    if (!blob){ toast('저장에 실패했어요.'); return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    toast('가로 ' + small.width + 'px로 저장했어요');
+  }, 'image/png');
+}
+function g_height(){ return Math.round(cv.height / D.SCALE); }
+
+/* ══════════════════════════════════════════════════════
+   연결
+   ══════════════════════════════════════════════════════ */
+function bind(){
+  ['fTitle', 'fSub', 'fNote'].forEach(function(id){
+    var el = $(id);
+    el.addEventListener('input', function(){
+      if (id === 'fTitle') ST.title = el.value;
+      if (id === 'fSub') ST.sub = el.value;
+      if (id === 'fNote') ST.note = el.value;
+      scheduleRender(); saveState();
+    });
+  });
+
+  $('chkHead').addEventListener('change', function(){
+    ST.head = $('chkHead').checked;
+    renderGrid(); scheduleRender(); saveState();
+  });
+  $('chkEmph').addEventListener('change', function(){
+    ST.emph = $('chkEmph').checked;
+    scheduleRender(); saveState();
+  });
+
+  $('btnAddRow').addEventListener('click', addRow);
+  $('btnDelRow').addEventListener('click', delRow);
+  $('btnAddCol').addEventListener('click', addCol);
+  $('btnDelCol').addEventListener('click', delColEnd);
+
+  $('btnBulkApply').addEventListener('click', applyBulk);
+  $('btnBulkSample').addEventListener('click', function(){
+    $('bulk').value = SAMPLE.rows.map(function(r){ return r.join('\t'); }).join('\n');
+    toast('예시 텍스트를 넣었어요 · 표에 채우기를 누르세요');
+  });
+
+  $('btnSample').addEventListener('click', applySample);
+  $('btnClear').addEventListener('click', clearAll);
+
+  $('btnSave').addEventListener('click', function(){ savePng(false); });
+  $('btnSaveTop').addEventListener('click', function(){ savePng(false); });
+  $('btnSaveM').addEventListener('click', function(){ savePng(false); });
+  $('btnSave1x').addEventListener('click', function(){ savePng(true); });
+}
+
+/* ══════════════════════════════════════════════════════
+   시작
+   ══════════════════════════════════════════════════════ */
+var had = loadState();
+if (!had){
+  ST.title = SAMPLE.title;
+  ST.sub = SAMPLE.sub;
+  ST.note = SAMPLE.note;
+  ST.head = true;
+  ST.emph = false;
+  ST.cols = SAMPLE.rows[0].length;
+  ST.rows = SAMPLE.rows.map(function(r){ return r.slice(); });
+  ST.emph = SAMPLE.emph;
+}
+normalize();
+$('fTitle').value = ST.title;
+$('fSub').value = ST.sub;
+$('fNote').value = ST.note;
+$('chkHead').checked = ST.head;
+$('chkEmph').checked = ST.emph;
+bind();
+renderGrid();
+draw();
+
+/* 한글 폰트가 늦게 와도 정확한 크기로 다시 그린다 */
+if (document.fonts && document.fonts.load){
+  Promise.all([
+    document.fonts.load('900 46px "Noto Sans KR"'),
+    document.fonts.load('700 22px "Noto Sans KR"'),
+    document.fonts.load('500 22px "Noto Sans KR"')
+  ]).then(function(){ scheduleRender(); }).catch(function(){});
+  if (document.fonts.ready) document.fonts.ready.then(function(){ scheduleRender(); }).catch(function(){});
+}
+
+/* 확인용 */
+window.__tableTool = {
+  state: ST, draw: draw, collect: collect, applyBulk: applyBulk, parse: parseTable,
+  sample: applySample
+};
+})();
+</script>
+</body>
+</html>
