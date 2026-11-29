@@ -113,7 +113,7 @@
   #bulk{
     width:100%; min-height:104px; padding:11px 12px; border:1.5px solid var(--line); border-radius:10px;
     font-size:13px; font-weight:600; color:var(--ink); background:#FCFDFC; line-height:1.6; resize:vertical;
-    font-family:"Noto Sans KR",ui-monospace,monospace;
+    font-family:"Pretendard","Malgun Gothic",ui-monospace,monospace;
   }
   #bulk:focus{outline:none; border-color:var(--forest); background:#fff}
   .bulkRow{display:flex; gap:7px; margin-top:9px; flex-wrap:wrap}
@@ -277,7 +277,9 @@ var D = {
   ZEBRA: '#FAFBF9',
   TITLE: 46, SUB: 22, HEAD: 22, CELL: 22, NOTE: 20,
   CX: 26, CY: 20,
-  FONT: '"Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif'
+  /* PC에 설치된 'Noto Sans KR'이 얇은 굵기로 잡혀 제목이 가늘게 나오는 일을 막으려고
+     웹폰트인 Pretendard를 먼저 쓰고, 없으면 Noto Sans KR → 맑은 고딕 순서로 넘어간다 */
+  FONT: '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif'
 };
 
 var $ = function(id){ return document.getElementById(id); };
@@ -963,12 +965,13 @@ bind();
 renderGrid();
 draw();
 
-/* 한글 폰트가 늦게 와도 정확한 크기로 다시 그린다 */
+/* 한글 폰트(웹폰트)가 늦게 와도 정확한 굵기로 다시 그린다 */
 if (document.fonts && document.fonts.load){
   Promise.all([
-    document.fonts.load('900 46px "Noto Sans KR"'),
-    document.fonts.load('700 22px "Noto Sans KR"'),
-    document.fonts.load('500 22px "Noto Sans KR"')
+    document.fonts.load('900 46px "Pretendard"'),
+    document.fonts.load('700 22px "Pretendard"'),
+    document.fonts.load('500 22px "Pretendard"'),
+    document.fonts.load('400 22px "Pretendard"')
   ]).then(function(){ scheduleRender(); }).catch(function(){});
   if (document.fonts.ready) document.fonts.ready.then(function(){ scheduleRender(); }).catch(function(){});
 }
