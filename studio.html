@@ -296,6 +296,11 @@
   var current = null;
   var currentGroup = null;
   var statusTimer = null;
+  var STAMP = Date.now();   /* 도구 화면이 예전 버전으로 남지 않도록 열 때마다 새로 받아옵니다 */
+
+  function srcFor(base){
+    return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'v=' + STAMP;
+  }
 
   function storeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function storeSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
@@ -364,7 +369,7 @@
     f.classList.add('on');
     frames[key] = f;
     wrap.appendChild(f);
-    f.src = tab.dataset.src;
+    f.src = srcFor(tab.dataset.src);
     return f;
   }
 
@@ -456,7 +461,7 @@
 
   document.getElementById('btnNewWindow').addEventListener('click', function(){
     var tab = tabByKey(current) || tabsOf(currentGroup)[0] || tabs[0];
-    window.open(tab.dataset.src, '_blank', 'noopener');
+    window.open(srcFor(tab.dataset.src), '_blank', 'noopener');
   });
 
   document.getElementById('btnReload').addEventListener('click', function(){
@@ -466,7 +471,7 @@
     showStatus('새로 고침');
     f.classList.add('loading');
     delete f.dataset.ready;
-    f.src = f.dataset.baseSrc || f.src;
+    f.src = srcFor(f.dataset.baseSrc || f.src);
   });
 
   /* 다른 도구가 보낸 값 받기 — 그 도구 탭으로 넘어가고 값을 넘겨줍니다 */
