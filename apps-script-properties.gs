@@ -17,8 +17,8 @@
  *  · POST ?action=update&row=123&...          → 기존 줄의 지정한 칸만 수정
  *
  * 안전장치
- *  · 상세지번·건물주성함·건물주연락처 3칸은 내부 장부에만 저장하고
- *    공개 시트(손님용 홈페이지)에는 절대 쓰지 않습니다. (항상 공백)
+ *  · 상세지번·건물주성함·건물주연락처·드라이브폴더 4칸은 내부 장부에만 저장하고
+ *    공개 시트(손님용 홈페이지)에는 절대 쓰지 않습니다. (항상 공백·칸 자체를 넘기지 않음)
  *  · 비공개 매물은 공개 시트에 넣지 않고, 공개→비공개로 바꾸면 공개 시트에서 그 줄을 지웁니다.
  *  · 브라우저 preflight(CORS)가 생기지 않도록 프론트에서는 Content-Type: text/plain 으로 POST 하고,
  *    막히면 같은 내용을 GET 으로 다시 보냅니다.
@@ -31,17 +31,22 @@ var PUBLIC_SHEET_ID = '1OofGenPy_CCWUz4GVNrmUPEOXkEcaCoQxEoAiMLQS5w'; // 공개 
 var SHEET_NAME = 'properties';
 var TZ = 'Asia/Seoul';
 
-/* properties 시트 열 순서 (A~Z, 26칸) — 우리부동산 앱(app.py)의 PROP_COLUMNS 와 같습니다 */
+/* properties 시트 열 순서 (A~AA, 27칸)
+   A~Z 26칸은 우리부동산 앱(app.py)의 PROP_COLUMNS 와 같고,
+   맨 끝 AA '드라이브폴더'는 사장님 작업실에서 추가한 칸입니다. */
 var COLS = [
   '등록일자', '매물번호', '거래구분', '권역', '해당층수', '홈페이지노출',
   '매물제목', '가격설명', '보증금_매매가', '월세', '전용평수', '사무실평수',
   '층고', '전력', '호이스트유무', '호이스트제원', '도로조건', '입주날짜',
   '추천업종', '상세지번', '건물주성함', '건물주연락처', '용도지역',
-  '사용승인일', '핵심특징', '대표사진'
+  '사용승인일', '핵심특징', '대표사진', '드라이브폴더'
 ];
 
 /* 절대 공개 시트에 나가면 안 되는 칸 */
-var SENSITIVE = ['상세지번', '건물주성함', '건물주연락처'];
+var SENSITIVE = ['상세지번', '건물주성함', '건물주연락처', '드라이브폴더'];
+
+/* 공개 시트(손님용)는 A~Z 26칸까지만 있습니다 — 그 뒤 칸은 아예 넘기지 않습니다 */
+var PUBLIC_WIDTH = COLS.indexOf('대표사진') + 1;
 
 /* 프론트에서 넘어온 짧은 이름 → 시트 열 이름 */
 var FIELD_MAP = {
@@ -50,7 +55,8 @@ var FIELD_MAP = {
   area: '전용평수', office: '사무실평수', height: '층고', power: '전력',
   hoist: '호이스트유무', hoistSpec: '호이스트제원', road: '도로조건',
   moveIn: '입주날짜', industry: '추천업종', zone: '용도지역', approve: '사용승인일',
-  jibun: '상세지번', owner: '건물주성함', ownerPhone: '건물주연락처', feature: '핵심특징'
+  jibun: '상세지번', owner: '건물주성함', ownerPhone: '건물주연락처', feature: '핵심특징',
+  drive: '드라이브폴더'
 };
 
 /* ===== 웹 요청 입구 ============================================= */
@@ -120,9 +126,14 @@ function listProperties() {
   checkHeader(sh);
   var last = sh.getLastRow();
   if (last < 2) return [];
-  /* 대표사진(Z열, base64 수만 자)은 빼고 A~Y만 읽어 가볍게 */
-  var width = COLS.length - 1;
-  var values = sh.getRange(2, 1, last - 1, width).getDisplayValues();
+  /* 대표사진(index 25 · Z열, base64 수만 자)은 빼고 가볍게 읽습니다.
+     앞쪽은 A~Y 한 번에, 그 뒤 칸(AA 드라이브폴더)은 따로 읽어 합칩니다. */
+  var photoIdx = COLS.indexOf('대표사진');
+  var headW = photoIdx;                        // A~Y
+  var tailStart = photoIdx + 2;                // AA (1부터 세는 열 번호)
+  var tailW = COLS.length - photoIdx - 1;
+  var values = sh.getRange(2, 1, last - 1, headW).getDisplayValues();
+  var tail = tailW > 0 ? sh.getRange(2, tailStart, last - 1, tailW).getDisplayValues() : [];
   var out = [];
   for (var i = 0; i < values.length; i++) {
     var r = values[i];
@@ -130,8 +141,13 @@ function listProperties() {
     var date = String(r[0] || '').trim();
     if (!no && !date) continue;
     var o = { row: i + 2 };
-    for (var c = 0; c < width; c++) {
+    for (var c = 0; c < headW; c++) {
       o[COLS[c]] = String(r[c] == null ? '' : r[c]).trim();
+    }
+    o['대표사진'] = '';
+    for (var t = 0; t < tailW; t++) {
+      var tv = (tail[i] || [])[t];
+      o[COLS[photoIdx + 1 + t]] = String(tv == null ? '' : tv).trim();
     }
     out.push(o);
   }
@@ -181,6 +197,7 @@ function addProperty(p) {
     set(row, '용도지역', str(p.zone));
     set(row, '사용승인일', str(p.approve));
     set(row, '핵심특징', str(p.feature));
+    set(row, '드라이브폴더', str(p.drive));
     set(row, '대표사진', '');
 
     sh.appendRow(row);
@@ -273,10 +290,12 @@ function publicRowIndex(sh, no) {
 }
 
 function sanitizeForPublic(row) {
-  var out = row.slice();
+  /* 공개 시트는 A~Z 26칸까지만 — 그 뒤 칸(AA 드라이브폴더)은 아예 보내지 않습니다 */
+  var out = row.slice(0, PUBLIC_WIDTH);
+  while (out.length < PUBLIC_WIDTH) out.push('');
   for (var i = 0; i < SENSITIVE.length; i++) {
     var idx = COLS.indexOf(SENSITIVE[i]);
-    if (idx >= 0) out[idx] = '';
+    if (idx >= 0 && idx < PUBLIC_WIDTH) out[idx] = '';
   }
   return out;
 }
@@ -301,14 +320,14 @@ function syncPublic(no, row, changed, wantPublic) {
     } else {
       for (var c = 0; c < changed.length; c++) {
         var i = COLS.indexOf(changed[c]);
-        if (i < 0) continue;
+        if (i < 0 || i >= PUBLIC_WIDTH) continue;
         var v = SENSITIVE.indexOf(changed[c]) >= 0 ? '' : row[i];
         sh.getRange(at, i + 1).setValue(v);
       }
-      /* 민감 3칸은 무슨 일이 있어도 비웁니다 */
+      /* 민감 칸(지번·건물주 성함·연락처·드라이브폴더)은 무슨 일이 있어도 비웁니다 */
       for (var s = 0; s < SENSITIVE.length; s++) {
         var si = COLS.indexOf(SENSITIVE[s]);
-        if (si >= 0) sh.getRange(at, si + 1).setValue('');
+        if (si >= 0 && si < PUBLIC_WIDTH) sh.getRange(at, si + 1).setValue('');
       }
       SpreadsheetApp.flush();
       res.publicUpdated = true;

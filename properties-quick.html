@@ -278,7 +278,7 @@
           <button type="button" data-expose="노출(공개)" aria-pressed="true">노출(공개)</button>
           <button type="button" data-expose="비공개(내부장부용)" aria-pressed="false">비공개</button>
         </div>
-        <div class="hintline" id="exposeHint">공개하면 손님용 홈페이지에 바로 보입니다. 상세지번·건물주 성함·연락처는 공개되지 않습니다.</div>
+        <div class="hintline" id="exposeHint">공개해도 상세지번·소유자 성함·연락처·드라이브 폴더는 홈페이지에 나가지 않습니다(비공개 장부에만 저장).</div>
       </div>
       <div class="fld">
         <label for="fTitle">매물제목</label>
@@ -347,13 +347,22 @@
       </div>
       <div class="grid2">
         <div class="fld">
-          <label for="fOwner">건물주 성함 <span class="lock">비공개</span></label>
+          <label for="fOwner">소유자(건물주) 성함 <span class="lock">비공개</span></label>
           <input type="text" id="fOwner" placeholder="홍길동">
         </div>
         <div class="fld">
           <label for="fOwnerPhone">건물주 연락처 <span class="lock">비공개</span></label>
           <input type="text" id="fOwnerPhone" inputmode="tel" placeholder="010-0000-0000">
         </div>
+      </div>
+      <div class="fld">
+        <label for="fDrive">드라이브 사진 폴더명 <span class="lock">비공개</span></label>
+        <input type="text" id="fDrive" placeholder="가좌동 100평 사진">
+        <div class="hintline">모자이크한 사진을 올려 둔 드라이브 폴더 이름입니다. 폴더 링크를 붙여넣어도 됩니다.</div>
+      </div>
+      <div class="note">
+        🔒 <b>지번 · 소유자(건물주) 성함 · 연락처 · 드라이브 폴더</b>는 <b>비공개 장부(CRM)에만</b> 저장되고,
+        손님용 <b>홈페이지에는 공개되지 않습니다</b>.
       </div>
     </div>
 
@@ -659,7 +668,8 @@
             보증금_매매가: params.dep, 월세: params.rent, 전용평수: params.area, 사무실평수: params.office,
             층고: params.height, 전력: params.power, 호이스트유무: params.hoist, 호이스트제원: params.hoistSpec,
             도로조건: params.road, 입주날짜: params.moveIn, 추천업종: params.industry, 상세지번: params.jibun,
-            건물주성함: params.owner, 건물주연락처: params.ownerPhone, 용도지역: params.zone, 핵심특징: params.feature
+            건물주성함: params.owner, 건물주연락처: params.ownerPhone, 용도지역: params.zone, 핵심특징: params.feature,
+            드라이브폴더: params.drive
           };
           state.props = (state.props || DEMO_ROWS.slice()).concat([p]);
           return resolve({ ok:true, no:p.매물번호, row:p.row,
@@ -670,7 +680,7 @@
           list.forEach(function(x){ if(x.row === Number(params.row)) target = x; });
           var changed = [];
           var map = { title:"매물제목", expose:"홈페이지노출", dep:"보증금_매매가", rent:"월세",
-            power:"전력", road:"도로조건", jibun:"상세지번", ownerPhone:"건물주연락처",
+            power:"전력", road:"도로조건", jibun:"상세지번", ownerPhone:"건물주연락처", drive:"드라이브폴더", owner:"건물주성함",
             feature:"핵심특징", priceDesc:"가격설명" };
           if(target){
             for(var k in map){
@@ -758,7 +768,7 @@
     };
     $("fRegionCustom").value = ""; $("regionCustomWrap").hidden = true;
     $("fFloorCustom").value = ""; $("floorCustomWrap").hidden = true;
-    ["fTitle","fDep","fRent","fArea","fHeight","fPower","fHoistSpec","fRoad","fJibun","fOwner","fOwnerPhone",
+    ["fTitle","fDep","fRent","fArea","fHeight","fPower","fHoistSpec","fRoad","fJibun","fOwner","fOwnerPhone","fDrive",
      "fFeature","fOffice","fMoveIn","fIndustry","fZone"].forEach(function(id){ $(id).value = ""; });
     markChips($("dealChips"), state.add.deal);
     markChips($("regionChips"), state.add.region);
@@ -776,7 +786,7 @@
   function exposeHint(){
     var open = $("exposeSeg").querySelector('[aria-pressed="true"]').dataset.expose === "노출(공개)";
     $("exposeHint").textContent = open
-      ? "공개하면 손님용 홈페이지에 바로 보입니다. 상세지번·건물주 성함·연락처는 공개되지 않습니다."
+      ? "공개해도 상세지번·소유자 성함·연락처·드라이브 폴더는 홈페이지에 나가지 않습니다(비공개 장부에만 저장)."
       : "비공개는 내부 장부에만 저장되고, 홈페이지 공개 시트에는 들어가지 않습니다.";
   }
 
@@ -824,7 +834,7 @@
 
   /* ══════════════ 목록 ══════════════ */
   function propSearchText(p){
-    return [p["매물번호"], p["매물제목"], p["권역"], p["상세지번"], p["핵심특징"], p["가격설명"]]
+    return [p["매물번호"], p["매물제목"], p["권역"], p["상세지번"], p["건물주성함"], p["드라이브폴더"], p["핵심특징"], p["가격설명"]]
       .join(" ").toLowerCase();
   }
 
@@ -952,7 +962,12 @@
 
         '<div class="grid2">' +
           '<div class="fld"><label>상세지번 <span class="lock">비공개</span></label><input type="text" id="eJibun" value="' + esc(p["상세지번"]) + '" placeholder="석남동 123-45"></div>' +
+          '<div class="fld"><label>소유자(건물주) 성함 <span class="lock">비공개</span></label><input type="text" id="eOwner" value="' + esc(p["건물주성함"]) + '" placeholder="홍길동"></div>' +
+        "</div>" +
+
+        '<div class="grid2">' +
           '<div class="fld"><label>건물주 연락처 <span class="lock">비공개</span></label><input type="text" id="eOwnerPhone" value="' + esc(p["건물주연락처"]) + '" placeholder="010-0000-0000"></div>' +
+          '<div class="fld"><label>드라이브 사진 폴더명 <span class="lock">비공개</span></label><input type="text" id="eDrive" value="' + esc(p["드라이브폴더"]) + '" placeholder="가좌동 100평 사진"></div>' +
         "</div>" +
 
         '<div class="fld"><label>핵심특징</label><textarea id="eFeature">' + esc(p["핵심특징"]) + "</textarea></div>" +
@@ -1022,14 +1037,16 @@
       ["road", $("eRoad").value.trim()],
       ["title", $("eTitle").value.trim()],
       ["jibun", $("eJibun").value.trim()],
+      ["owner", $("eOwner").value.trim()],
       ["ownerPhone", $("eOwnerPhone").value.trim()],
+      ["drive", $("eDrive").value.trim()],
       ["feature", $("eFeature").value.trim()]
     ];
     var changed = [];
     pair.forEach(function(kv){
       body[kv[0]] = kv[1];
       var name = { expose:"홈페이지노출", dep:"보증금_매매가", rent:"월세", power:"전력", road:"도로조건",
-        title:"매물제목", jibun:"상세지번", ownerPhone:"건물주연락처", feature:"핵심특징" }[kv[0]];
+        title:"매물제목", jibun:"상세지번", owner:"건물주성함", ownerPhone:"건물주연락처", drive:"드라이브폴더", feature:"핵심특징" }[kv[0]];
       var old = kv[0] === "expose" ? (String(p["홈페이지노출"]).indexOf("비공개") < 0 ? "노출(공개)" : "비공개(내부장부용)")
         : kv[0] === "dep" ? num(p["보증금_매매가"])
         : kv[0] === "rent" ? num(p["월세"])
@@ -1096,6 +1113,7 @@
       road: $("fRoad").value.trim(), moveIn: $("fMoveIn").value.trim(),
       industry: $("fIndustry").value.trim(), zone: $("fZone").value.trim(),
       jibun: $("fJibun").value.trim(), owner: $("fOwner").value.trim(), ownerPhone: $("fOwnerPhone").value.trim(),
+      drive: $("fDrive").value.trim(),
       feature: $("fFeature").value.trim()
     };
     if(!body.dep && !body.rent){ toast("보증금(매매가)이나 월세 중 하나는 넣 주세요", true); return; }
@@ -1217,7 +1235,7 @@
   /* 새 매물 입력 */
   $("fTitle").addEventListener("input", function(){ titleDirty = true; });
   $("btnTitleAuto").addEventListener("click", function(){ titleDirty = false; $("fTitle").value = composeTitle(); toast("제목을 다시 조합했습니다"); });
-  ["fDep","fRent","fArea","fHeight","fPower","fHoistSpec","fRoad","fJibun","fOwner","fOwnerPhone",
+  ["fDep","fRent","fArea","fHeight","fPower","fHoistSpec","fRoad","fJibun","fOwner","fOwnerPhone","fDrive",
    "fFeature","fOffice","fMoveIn","fIndustry","fZone","fRegionCustom","fFloorCustom"].forEach(function(id){
     $(id).addEventListener("input", function(){
       if(state.justAdded){ state.justAdded = false; el.addResult.innerHTML = ""; }
