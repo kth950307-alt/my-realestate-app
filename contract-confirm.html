@@ -1712,7 +1712,8 @@
       "memo=" + encodeURIComponent(p.memo),
       "src=" + encodeURIComponent(p.src)
     ].join("&");
-    window.open("special-terms.html?" + q, "wreal_special_terms");
+    var w = window.open("special-terms.html?" + q, "wreal_special_terms");
+    if (w && w.focus) { try { w.focus(); } catch(e){} }
   }
 
   window.addEventListener("message", function(e){
