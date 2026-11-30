@@ -271,6 +271,19 @@
     return id;
   }
 
+  /* new site: the card component receives the article object as a prop */
+  function finArticle(li) {
+    var rk = Object.keys(li).find(function (k) { return k.indexOf('__react') === 0; });
+    if (!rk) { return null; }
+    var f = li[rk];
+    for (var i = 0; i < 8 && f; i++) {
+      var p = f.memoizedProps;
+      if (p && p.representativeArticleInfo) { return p.representativeArticleInfo; }
+      f = f.return;
+    }
+    return null;
+  }
+
   function getFiberCell(el) {
     var rk = Object.keys(el).find(function (k) { return k.indexOf('__react') === 0; });
     if (!rk) { return null; }
@@ -313,8 +326,14 @@
     var fm = area.match(/\uC5F0\uBA74\uC801\s*([\d.,]+)/);
     if (fm) { floorArea = fm[1]; }
     var tm = price.match(/^(\uB9E4\uB9E4|\uC804\uC138|\uC6D4\uC138|\uB2E8\uAE30)/);
-    var id = articleId(li);
-    return { id: id, url: id ? 'https://fin.land.naver.com/articles/' + id : '', mapUrl: '', lat: '', lng: '', trade: tm ? tm[1] : '', price: price, dong: dong, sub: sub, use: sums[0] || '', built: sums[1] || '', land: land, floorArea: floorArea, floor: sums[3] || '', brokers: bs.join(' / '), owner: owner, kind: kind, day: day, dup: gm ? gm[1] : '', desc: tx(fld(li, 'text-comment')) };
+    var art = finArticle(li);
+    var co = (art && art.address && art.address.coordinates) ? art.address.coordinates : null;
+    var lat = (co && co.yCoordinate != null) ? String(co.yCoordinate) : '';
+    var lng = (co && co.xCoordinate != null) ? String(co.xCoordinate) : '';
+    var label = (dong ? dong + ' ' : '') + (sub || '');
+    var mapUrl = (lat && lng) ? ('https://map.kakao.com/link/map/' + encodeURIComponent(label || '\uACF5\uC7A5') + ',' + lat + ',' + lng) : '';
+    var id = articleId(li) || ((art && art.articleNumber) ? String(art.articleNumber) : '');
+    return { id: id, url: id ? 'https://fin.land.naver.com/articles/' + id : '', mapUrl: mapUrl, lat: lat, lng: lng, trade: tm ? tm[1] : '', price: price, dong: dong, sub: sub, use: sums[0] || '', built: sums[1] || '', land: land, floorArea: floorArea, floor: sums[3] || '', brokers: bs.join(' / '), owner: owner, kind: kind, day: day, dup: gm ? gm[1] : '', desc: tx(fld(li, 'text-comment')) };
   }
 
   /* old site card: new.land.naver.com */
