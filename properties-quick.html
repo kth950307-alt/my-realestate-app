@@ -1234,32 +1234,32 @@
   function parseConnText(text){
     var raw = String(text || "").trim();
     if(!raw) return null;
-    var m = raw.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+(\/exec)?/);
+    /* 주소는 .../exec 까지 들어와야 한 개로 봅니다 (타이핑 중간에 잘린 주소로 넘어가지 않도록) */
+    var m = raw.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/);
     if(!m) return null;
-    var url = m[0].replace(/\/exec$/, "") + "/exec";
     var rest = raw.replace(m[0], " ");
     var pwM = rest.match(/\d{4,12}/);
-    return { url: url, pw: pwM ? pwM[0] : "" };
+    return { url: m[0], pw: pwM ? pwM[0] : "" };
   }
   function tryPasteConnect(){
     var box = $("cfgPaste");
     if(!box) return;
     var p = parseConnText(box.value);
     if(!p || !p.url) return;
-    el.cfgUrl.value = p.url;
-    if(p.pw) el.cfgPw.value = p.pw;
     if(box.value === lastPaste) return;
     lastPaste = box.value;
+    el.cfgUrl.value = p.url;
     if(p.pw){
+      el.cfgPw.value = p.pw;
       toast("주소와 비밀번호를 넣었어요 — 연결을 확인합니다");
       $("btnConnect").click();
     }else{
-      toast("주소는 들어갔어요. 비밀번호 숫자만 넣어 주세요", true);
-      try { el.cfgPw.focus(); } catch(e){}
+      toast("주소는 들어갔어요. 비밀번호 숫자만 넣고 [연결 확인]을 눌러 주세요", true);
     }
   }
-  $("cfgPaste").addEventListener("input", tryPasteConnect);
+  /* 붙여넣기·엔터로 들어온 때만 자동 연결합니다 (타이핑 중에는 건드리지 않음) */
   $("cfgPaste").addEventListener("paste", function(){ setTimeout(tryPasteConnect, 30); });
+  $("cfgPaste").addEventListener("change", tryPasteConnect);
   $("cfgPaste").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); tryPasteConnect(); } });
 
   $("connBar").addEventListener("click", function(){
