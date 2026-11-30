@@ -1717,7 +1717,8 @@
 
   window.addEventListener("message", function(e){
     var d = e.data;
-    if (!d || d.type !== "studio:prefill" || d.key !== "contract" || !d.payload) return;
+    /* studio:prefill = 작업실이 전달한 값 / studio:goto = 특약 생성기를 따로 열었을 때 바로 온 값 */
+    if (!d || (d.type !== "studio:prefill" && d.type !== "studio:goto") || d.key !== "contract" || !d.payload) return;
     var text = d.payload.specTerms;
     if (typeof text !== "string" || !text.trim()) return;
     $("fSpecTerms").value = text;
