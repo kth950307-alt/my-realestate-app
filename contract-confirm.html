@@ -1674,7 +1674,13 @@
     else if (/자동차정비|정비업|세차/.test(text)) ind = "auto";
     else if (/재활용|폐기물/.test(text)) ind = "recycle";
 
-    var memo = [data.noteCommon, data.noteTenant, data.noteLandlord]
+    /* 안내 문구는 자동으로 써진 인사말이라 특약에 넣지 않고,
+       사장님이 직접 고친 안내(특이사항)만 넘깁니다 */
+    var memo = [
+      notesEdited.common ? data.noteCommon : "",
+      notesEdited.tenant ? data.noteTenant : "",
+      notesEdited.landlord ? data.noteLandlord : ""
+    ]
       .map(function(s){ return String(s || "").trim(); })
       .filter(Boolean).join("\n");
 
