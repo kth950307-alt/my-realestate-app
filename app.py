@@ -127,7 +127,12 @@ st.markdown("""
 # ==========================================
 # 1. 상수 및 표준 컬럼 규격 정의 (Agent A)
 # ==========================================
-ADMIN_PW = "563011"
+# 🔒 보안: 비밀번호는 코드에 적지 않습니다. 이 PC에만 있는 .streamlit/secrets.toml 에
+#    admin_pw = "사장님만아는번호"  한 줄을 넣으면 그 번호로 잠깁니다.
+try:
+    ADMIN_PW = str(st.secrets.get("admin_pw", "") or "")
+except Exception:
+    ADMIN_PW = ""
 SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1oTTZ1ok-quer9_NR5v5hEFYpRiOrR8tAwwo7UPnwRco/edit"
 
 PROP_COLUMNS = [
@@ -822,7 +827,7 @@ with st.sidebar:
 
     auth_pw = st.text_input("🔒 관리자 보안 비밀번호", type="password", value=ADMIN_PW)
     if auth_pw != ADMIN_PW:
-        st.error("보안 비밀번호(563011)를 입력해 주세요.")
+        st.error("보안 비밀번호를 입력해 주세요.")
         st.stop()
 
     selected_menu = st.radio(

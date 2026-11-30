@@ -446,7 +446,7 @@
             </a>
             <div class="header-actions">
                 <span id="sheet-sync-badge" class="sync-indicator" onclick="syncFromGoogleSheet()" title="클릭 시 구글 시트 매물 즉시 새로고침">🔄 연동중</span>
-                <button id="btn-admin-mode" class="btn-admin-toggle" onclick="toggleAdminMode()">🔒 관리자모드 OFF</button>
+                <button id="btn-admin-mode" class="btn-admin-toggle" onclick="toggleAdminMode()" style="display:none">🔒 관리자모드 OFF</button>
                 <button id="btn-open-add" class="btn-add-prop" onclick="openAdminModal()">+ 새 매물 등록 / 파일저장</button>
                 <a href="tel:032-582-6200" class="btn-top-call">📞 매매상담 032-582-6200</a>
                 <a href="tel:032-576-2600" class="btn-top-call rent">🔑 임대상담 032-576-2600</a>
@@ -1497,17 +1497,14 @@
         }
 
         // 🔒 관리자 모드 ON/OFF
+        //  ※ 비밀번호 확인은 사장님 작업실(studio.html#property)에서만 합니다.
+        //     공개 홈페이지 코드에는 비밀번호를 두지 않습니다(누구던 코드를 볼 수 있어 진짜 잠금이 안 됩니다).
         function toggleAdminMode() {
             if (!isAdmin) {
-                const pw = prompt("관리자 보안 비밀번호를 입력하세요:");
-                if (pw !== "563011") {
-                    if (pw !== null) alert("비밀번호가 일치하지 않습니다.");
-                    return;
-                }
-                isAdmin = true;
-            } else {
-                isAdmin = false;
+                alert("관리자 모드는 사장님 작업실의 ‘🏭 매물 10초 등록’에서 쓰실 수 있습니다.");
+                return;
             }
+            isAdmin = false;
             const btn = document.getElementById('btn-admin-mode');
             const addBtn = document.getElementById('btn-open-add');
             if (isAdmin) {

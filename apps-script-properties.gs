@@ -25,8 +25,8 @@
  */
 
 /* ===== 설정 ===================================================== */
-var PASSWORD = '563011';   // ★ 사장님만 아는 비밀번호 (손님 리마인드와 같은 번호를 쓰면 편합니다)
-var SPREADSHEET_ID = '1oTTZ1ok-quer9_NR5v5hEFYpRiOrR8tAwwo7UPnwRco';  // 내부 장부(비공개)
+var PASSWORD = '여기에_본인_비밀번호';   // ★ 사장님만 아는 비밀번호를 여기에 넣습니다 (손님 리마인드와 같은 번호를 쓰면 편합니다)
+var SPREADSHEET_ID = '비공개_장부_시트_ID';  // 내부 장부(비공개) — 주소의 /d/ 와 /edit 사이 긴 글자
 var PUBLIC_SHEET_ID = '1OofGenPy_CCWUz4GVNrmUPEOXkEcaCoQxEoAiMLQS5w'; // 공개 매물 시트(손님 홈페이지)
 var SHEET_NAME = 'properties';
 var TZ = 'Asia/Seoul';
