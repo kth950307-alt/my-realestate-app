@@ -444,6 +444,7 @@
 <div class="actionBar">
   <div class="inner">
     <span class="info" id="barInfo"><b>깔끔 문서형</b> · 임차인·임대인 공통 1장</span>
+    <button type="button" class="btn" id="btnTerms">📝 이 조건으로 특약 뽑기</button>
     <button type="button" class="btn" id="btnPng">🖼️ PNG 저장</button>
     <button type="button" class="btn dark" id="btnPngBoth" hidden>📥 임차인·임대인 2종</button>
     <button type="button" class="btn primary" id="btnPrint">🖨️ 인쇄·PDF</button>
@@ -1649,6 +1650,78 @@
 
   $("btnPrint").addEventListener("click", printDocs);
   $("btnPrintTop").addEventListener("click", printDocs);
+
+  /* ══════════════════════════════════════════════════════════
+     8. 특약 생성기로 넘기기 / 돌려받기
+     ══════════════════════════════════════════════════════════ */
+  function termsPayload(){
+    readForm();
+    var text = [data.address, data.landBuilding, data.part, data.clause1, data.clause2, data.clause3, data.clause4,
+                data.noteCommon, data.noteTenant, data.noteLandlord].join(" ");
+
+    var conds = [];
+    if (String(data.powerKw || "").trim() || /전력|승압|증설|kw/i.test(text)) conds.push("power");
+    if (/호이스트|크레인/.test(text)) conds.push("hoist");
+    if (/근저당|채권최고액|선순위/.test(text)) conds.push("mortgage");
+    if (/위반건축|가설건축|이행강제금/.test(text)) conds.push("illegal");
+    if (/냉장|냉동|집진|유수분리|그리스트랩|오폐수/.test(text)) conds.push("equip");
+    if (/선입주|인테리어/.test(text)) conds.push("preoccupy");
+
+    var ind = "mfg";
+    if (/식품|HACCP/i.test(text)) ind = "food";
+    else if (/물류|창고/.test(text)) ind = "logi";
+    else if (/음식점|구내식당|휴게음식/.test(text)) ind = "foodcourt";
+    else if (/자동차정비|정비업|세차/.test(text)) ind = "auto";
+    else if (/재활용|폐기물/.test(text)) ind = "recycle";
+
+    var memo = [data.noteCommon, data.noteTenant, data.noteLandlord]
+      .map(function(s){ return String(s || "").trim(); })
+      .filter(Boolean).join("\n");
+
+    var src = [data.address, data.part].filter(Boolean).join(" ");
+    var money = [];
+    if (data.deposit) money.push("보증금 " + data.deposit + "만");
+    if (data.rent) money.push("월 " + data.rent + "만");
+    if (money.length) src += (src ? " · " : "") + money.join(" / ");
+
+    return { deal: "lease", ind: ind, conds: conds, kw: String(data.powerKw || "").trim(), memo: memo, src: src };
+  }
+
+  function openTerms(){
+    var p = termsPayload();
+    var inStudio = false;
+    try { inStudio = !!(window.parent && window.parent !== window); } catch(e){}
+    if (inStudio) {
+      var target = (location.origin && location.origin !== "null") ? location.origin : "*";
+      window.parent.postMessage({ type: "studio:goto", key: "terms", payload: p }, target);
+      toast("📝 특약 생성기로 넘어갑니다 — 조건은 그대로 채워 둘게요");
+      return;
+    }
+    var q = [
+      "from=contract",
+      "deal=" + encodeURIComponent(p.deal),
+      "ind=" + encodeURIComponent(p.ind),
+      "conds=" + encodeURIComponent(p.conds.join(",")),
+      "kw=" + encodeURIComponent(p.kw),
+      "memo=" + encodeURIComponent(p.memo),
+      "src=" + encodeURIComponent(p.src)
+    ].join("&");
+    window.open("special-terms.html?" + q, "wreal_special_terms");
+  }
+
+  window.addEventListener("message", function(e){
+    var d = e.data;
+    if (!d || d.type !== "studio:prefill" || d.key !== "contract" || !d.payload) return;
+    var text = d.payload.specTerms;
+    if (typeof text !== "string" || !text.trim()) return;
+    $("fSpecTerms").value = text;
+    data.specTerms = text;
+    draw();
+    toast("특약 " + (d.payload.count || "") + "개를 특약 목록에 넣었어요");
+    try { $("fSpecTerms").scrollIntoView({ behavior: "smooth", block: "center" }); } catch(err){}
+  });
+
+  $("btnTerms").addEventListener("click", openTerms);
 
   /* 시작 */
   writeForm();

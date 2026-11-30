@@ -244,7 +244,7 @@
       <span class="em">📊</span><span class="txt">CSV 엑셀 정리</span>
     </button>
     <button type="button" class="tab" role="tab" data-group="factory" data-key="terms" data-src="./special-terms.html">
-      <span class="em">📝</span><span class="txt">계약 특약 생성</span>
+      <span class="em">📝</span><span class="txt">특약 생성기</span>
     </button>
     <button type="button" class="tab" role="tab" data-group="factory" data-key="contract" data-src="./contract-confirm.html">
       <span class="em">📄</span><span class="txt">계약 확인서</span>
@@ -292,6 +292,7 @@
   var loadingNote = document.getElementById('loadingNote');
   var statusEl = document.getElementById('stageStatus');
   var frames = {};              /* key → iframe (한 번 연 도구는 그대로 살려 둠) */
+  var pendingMsgs = {};         /* key → 아직 화면이 준비되기 전에 받은 값 */
   var current = null;
   var currentGroup = null;
   var statusTimer = null;
@@ -324,6 +325,16 @@
     return firstKeyOf(g);
   }
 
+  /* 도구 화면에 값 넘겨주기 (예: 계약 확인서 → 특약 생성기) */
+  function postToFrame(key, msg){
+    var f = frames[key];
+    if (!f || !f.contentWindow) return false;
+    if (f.dataset.ready !== '1') return false;
+    var origin = (location.origin && location.origin !== 'null') ? location.origin : '*';
+    try { f.contentWindow.postMessage(msg, origin); } catch(e){ return false; }
+    return true;
+  }
+
   function showStatus(text){
     statusEl.textContent = text;
     statusEl.classList.add('show');
@@ -340,6 +351,11 @@
     f.className = 'loading';
     f.addEventListener('load', function(){
       f.classList.remove('loading');
+      f.dataset.ready = '1';
+      if (pendingMsgs[key]) {
+        postToFrame(key, pendingMsgs[key]);
+        delete pendingMsgs[key];
+      }
       if (frames[current] === f) {
         loadingNote.style.display = 'none';
         showStatus('준비 완료');
@@ -449,7 +465,21 @@
     loadingNote.style.display = 'none';
     showStatus('새로 고침');
     f.classList.add('loading');
+    delete f.dataset.ready;
     f.src = f.dataset.baseSrc || f.src;
+  });
+
+  /* 다른 도구가 보낸 값 받기 — 그 도구 탭으로 넘어가고 값을 넘겨줍니다 */
+  window.addEventListener('message', function(e){
+    if (location.origin !== 'null' && e.origin !== location.origin) return;
+    var d = e.data;
+    if (!d || d.type !== 'studio:goto' || !d.key) return;
+    var tab = tabByKey(d.key);
+    if (!tab) return;
+    var msg = d.payload ? { type:'studio:prefill', key:d.key, payload:d.payload } : null;
+    if (msg) pendingMsgs[d.key] = msg;
+    setGroup(tab.dataset.group, d.key);
+    if (msg && postToFrame(d.key, msg)) delete pendingMsgs[d.key];
   });
 
   /* 처음 열 때

@@ -211,6 +211,24 @@
     .checks{max-height:none;}
     textarea#clauses{max-height:none;}
   }
+  /* 계약 확인서에서 넘어온 조건 표시줄 */
+  .fromBar{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin:0 0 14px; padding:11px 14px; border-radius:14px;
+    background:#eff6ff; border:1.5px solid #bfdbfe; color:#1e3a8a;
+  }
+  .fromBar[hidden]{display:none;}
+  .fromBar .fbTag{font-size:12.5px; font-weight:900; letter-spacing:-.2px; white-space:nowrap;}
+  .fromBar .fbSrc{font-size:12.5px; font-weight:700; color:#34518c;}
+  .fromBar .fbBtn{
+    margin-left:auto; font-family:inherit; font-size:12.5px; font-weight:900; letter-spacing:-.2px;
+    padding:8px 12px; border-radius:10px; border:1.5px solid #1d4ed8;
+    background:#fff; color:#1d4ed8; cursor:pointer; white-space:nowrap;
+  }
+  .fromBar .fbBtn:hover{background:#1d4ed8; color:#fff;}
+  @media (max-width:560px){
+    .fromBar .fbBtn{width:100%; margin-left:0;}
+  }
 </style>
 </head>
 <body>
@@ -226,6 +244,12 @@
     <h1>우리부동산 계약 특약 10초 자동 생성기</h1>
     <p>업종과 건물 조건만 체크하면 <b>계약서 복붙용 맞춤 특약</b>과 <b>필수 확인사항</b>이 바로 완성됩니다.</p>
   </header>
+
+  <div class="fromBar" id="fromBar" hidden>
+    <span class="fbTag">📄 계약 확인서에서 넘어온 조건</span>
+    <span class="fbSrc" id="fbSrc"></span>
+    <button type="button" class="fbBtn" id="btnBackContract">📄 계약서 특약칸에 넣기</button>
+  </div>
 
   <div class="layout">
     <!-- ── 입력 ───────────────────────────────────────── -->
@@ -588,12 +612,87 @@
   };
 
   /* ───────────── 상태 ───────────── */
-  const state = { deal: "lease", industry: "mfg", conds: new Set(), memo: "" };
+  const state = { deal: "lease", industry: "mfg", conds: new Set(), memo: "", vars: {} };
   const ticked = new Set();     // 확인사항 체크 상태
   let lastGenerated = "";
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  /* ───────────── 계약 확인서에서 넘어온 조건 받기 ───────────── */
+  function inStudio(){
+    try { return !!(window.parent && window.parent !== window); } catch(e){ return false; }
+  }
+  function msgTarget(){
+    try { return (location.origin && location.origin !== "null") ? location.origin : "*"; } catch(e){ return "*"; }
+  }
+
+  function showFrom(p){
+    const bar = $("fromBar");
+    if (!bar) return;
+    const parts = [];
+    if (p.src) parts.push(p.src);
+    const deal = DEALS[state.deal];
+    if (deal) parts.push(deal.label);
+    const ind = INDUSTRIES.find((i) => i.id === state.industry);
+    if (ind) parts.push(ind.label);
+    if (state.conds.size) parts.push("조건 " + state.conds.size + "개");
+    $("fbSrc").textContent = parts.join(" · ");
+    bar.hidden = false;
+  }
+
+  function applyPrefill(p){
+    if (!p) return;
+    if (p.deal === "lease" || p.deal === "sale") state.deal = p.deal;
+    document.querySelectorAll(".deal").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.deal === state.deal)));
+
+    if (p.ind && INDUSTRIES.some((i) => i.id === p.ind)) {
+      state.industry = p.ind;
+      document.querySelectorAll("#industryChips .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ind === state.industry)));
+    }
+
+    (p.conds || []).forEach((id) => { if (CONDS.some((c) => c.id === id)) state.conds.add(id); });
+    document.querySelectorAll('#condList input[type="checkbox"]').forEach((cb) => { cb.checked = state.conds.has(cb.dataset.cond); });
+
+    state.vars.power = String(p.kw || "").trim();
+    if (p.memo) { state.memo = String(p.memo); $("memo").value = state.memo; }
+
+    render();
+    showFrom(p);
+    toast("계약서 조건으로 채웠어요.<br><small>필요 없는 조건은 위에서 풀면 됩니다.</small>");
+  }
+
+  function readPrefillUrl(){
+    let q = null;
+    try { q = new URLSearchParams(location.search); } catch(e){ return null; }
+    if (q.get("from") !== "contract") return null;
+    return {
+      deal: q.get("deal") || "lease",
+      ind: q.get("ind") || "mfg",
+      conds: String(q.get("conds") || "").split(",").filter(Boolean),
+      kw: q.get("kw") || "",
+      memo: q.get("memo") || "",
+      src: q.get("src") || ""
+    };
+  }
+
+  /* 특약을 계약 확인서의 특약 목록 칸으로 돌려보냅니다 */
+  function sendToContract(){
+    const text = ($("clauses").value || "").trim();
+    if (!text) { toast("먼저 조건을 골라 특약을 만들어 주세요.", true); return; }
+    const lines = text.split(/\n{2,}/).map((t) => t.replace(/^\s*\d+[.)]\s*/, "").replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
+    const msg = { type: "studio:goto", key: "contract", payload: { specTerms: lines.join("\n"), count: lines.length } };
+    if (inStudio()) {
+      window.parent.postMessage(msg, msgTarget());
+      toast("특약 " + lines.length + "개를 계약 확인서에 넣었어요.");
+    } else if (window.opener && !window.opener.closed) {
+      window.opener.postMessage(msg, msgTarget());
+      window.opener.focus();
+      toast("특약 " + lines.length + "개를 계약 확인서에 넣었어요.");
+    } else {
+      toast("계약 확인서에서 <b>[📝 이 조건으로 특약 뽑기]</b>로 열면 바로 넣을 수 있어요.", true);
+    }
+  }
 
   /* ───────────── 화면 구성 ───────────── */
   function buildChips(){
@@ -638,6 +737,12 @@
     CONDS.forEach((c) => {
       if (state.conds.has(c.id) && c[state.deal]) list.push(c[state.deal]);
     });
+
+    /* 계약 확인서에서 받은 숫자로 ○ 자리를 미리 채워 줍니다 */
+    const kw = String(state.vars.power || "").replace(/\s*kw$/i, "").trim();
+    if (kw) {
+      for (let i = 0; i < list.length; i++) list[i] = list[i].replace(/○\s*kW/g, kw + "kW");
+    }
 
     const memo = state.memo.trim();
     if (memo) {
@@ -802,10 +907,21 @@
   });
 
   $("btnReset").addEventListener("click", resetAll);
+  $("btnBackContract").addEventListener("click", sendToContract);
 
   buildChips();
   buildConds();
   render();
+
+  const urlPrefill = readPrefillUrl();
+  if (urlPrefill) applyPrefill(urlPrefill);
+
+  window.addEventListener("message", (e) => {
+    const d = e.data;
+    if (!d || d.type !== "studio:prefill" || (d.key && d.key !== "terms") || !d.payload) return;
+    applyPrefill(d.payload);
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch(err){}
+  });
 })();
 </script>
 </body>
