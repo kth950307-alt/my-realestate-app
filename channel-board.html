@@ -326,18 +326,17 @@ function priceNum(r){
 }
 
 function matches(r){
-  const q = state.q.trim().toLowerCase();
+  const q = state.q.trim().toLowerCase().replace(/,/g,'');
   if (state.tab !== 'all' && r[T.TAG] !== state.tab) return false;
   if (!q) return true;
-  const hay = [r[T.DONG], r[T.AREA], r[T.PRICE], r[T.DN], r[T.NVN], r[T.HOME], r[T.KIND]].join(' ').toLowerCase().replace(/,/g,'');
-  if (hay.includes(q.replace(/,/g,''))) return true;
-  // 평수 숫자만 검색 (예: 100 -> 100평 근처 포함)
-  if (/^\d+(\.\d+)?$/.test(q)) {
+  // 숫자만 입력했을 땐 평수로 찾기 (예: 100 -> 100평 근처)
+  if (/^\d{1,5}(\.\d+)?$/.test(q)) {
     const n = parseFloat(q);
     const a = parseFloat(r[T.AREA]);
-    return Math.abs(a - n) <= Math.max(1, n*0.03);
+    return Math.abs(a - n) <= Math.max(1, n * 0.03);
   }
-  return false;
+  const hay = [r[T.DONG], r[T.PRICE], r[T.DN], r[T.NVN], r[T.HOME], r[T.KIND]].join(' ').toLowerCase().replace(/,/g,'');
+  return hay.includes(q);
 }
 
 function sortRows(list){
