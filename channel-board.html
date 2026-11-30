@@ -118,7 +118,7 @@
   .board{background:#fff; border:1px solid var(--line); border-radius:16px; margin-top:12px; overflow:hidden;}
   table{width:100%; border-collapse:collapse; table-layout:fixed;}
   thead th{
-    position:sticky; top:104px; z-index:10;
+    position:sticky; top:var(--thTop, 112px); z-index:10;
     background:#f8fafc; border-bottom:1px solid var(--line);
     font-size:11.5px; font-weight:900; color:var(--ink2); text-align:left;
     padding:10px 10px; letter-spacing:-.2px; white-space:nowrap;
@@ -187,7 +187,6 @@
 
   @media (max-width:900px){
     .summary{grid-template-columns:repeat(2,1fr);}
-    thead th{top:150px;}
   }
   @media (max-width:640px){
     .wrap{padding:12px 11px 0;}
@@ -202,7 +201,6 @@
     .c-num{display:none;}
     .c-tag{width:104px;}
     thead th, tbody td{padding:9px 7px;}
-    thead th{top:186px;}
     .badge{font-size:10.8px; padding:3px 6px;}
   }
 </style>
@@ -463,6 +461,15 @@ $('#btnCsv').addEventListener('click', ()=>{
 });
 
 setTab((location.hash||'').replace('#','') || 'all');
+
+/* 툴바 높이에 맞춰 표 머리글을 바로 아래에 고정 */
+function syncStickyTop(){
+  const tb = document.querySelector('.toolbar');
+  if (tb) document.documentElement.style.setProperty('--thTop', (tb.offsetHeight + 2) + 'px');
+}
+syncStickyTop();
+window.addEventListener('resize', syncStickyTop);
+window.addEventListener('load', syncStickyTop);
 </script>
 </body>
 </html>
