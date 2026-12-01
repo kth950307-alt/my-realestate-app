@@ -124,6 +124,12 @@
     transition:opacity .18s, transform .18s; box-shadow:0 8px 24px rgba(15,23,42,.3); max-width:90vw;}
   .toast.show{opacity:1; transform:translate(-50%,0);}
   #printArea{display:none;}
+  .modal{position:fixed; inset:0; z-index:80; background:rgba(15,23,42,.5); display:none; align-items:center; justify-content:center; padding:16px;}
+  .modal.on{display:flex;}
+  .modalBox{background:#fff; border-radius:16px; max-width:1040px; width:100%; max-height:92vh; overflow:auto; padding:14px;}
+  .modalBox h3{margin:0 0 9px; font-size:15px; font-weight:900; color:var(--navy); display:flex; align-items:center; gap:8px;}
+  .modalBox img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px;}
+  .modalBox .row{display:flex; gap:7px; margin-top:10px;}
 
   @media (max-width:640px){
     .wrap{padding:10px 10px 96px;}
@@ -135,7 +141,7 @@
   @media print{
     @page{ size:A4 landscape; margin:8mm; }
     body{background:#fff;}
-    .top,.layout,.foot,.toast{display:none !important;}
+    .top,.layout,.foot,.toast,.modal{display:none !important;}
     #printArea{display:block !important;}
     #printArea img{display:block; width:100%; height:auto; max-height:190mm; margin:0 auto;}
     .wrap{padding:0; max-width:none;}
@@ -342,6 +348,14 @@
 <div class="foot"><b>검증일 2026-12-01</b> · 상담용 개략도 (인허가·시공 도면이 아닙니다) · 40ft 기준 회전반경 12m · 도크 앞 여유 36m</div>
 <div class="toast" id="toast"></div>
 <div id="printArea"></div>
+<div class="modal" id="modal"><div class="modalBox">
+  <h3>🖼️ 내보낼 이미지 미리보기</h3>
+  <img id="modalImg" alt="배치 개략도 미리보기">
+  <div class="row">
+    <button type="button" class="btn primary sm" id="btnModalSave">⬇️ 이 이미지 저장</button>
+    <button type="button" class="btn sm" id="btnModalClose">닫기</button>
+  </div>
+</div></div>
 
 <script>
 (function(){
@@ -468,6 +482,7 @@
 
   /* ───────── 그리기 ───────── */
   var cv = $('plan'), ctx = cv.getContext('2d');
+  var exportUrl = '';
 
   function fit(){
     var w = $('canvasWrap').clientWidth || 900;
@@ -557,16 +572,23 @@
       var pyeong = rm.area / PY;
       var cxm = x + w / 2, cym = y + h / 2;
       if (w > 52 * scaleF && h > 34 * scaleF) {
+        c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillStyle = '#0f172a';
         c.font = '900 ' + (14 * scaleF) + 'px Pretendard, sans-serif';
-        c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(rm.name + '호', cxm, cym - 17 * scaleF);
+        if (w > 60 * scaleF) c.fillText(rm.name + '호', cxm, cym - 17 * scaleF);
         c.font = '900 ' + (16 * scaleF) + 'px Pretendard, sans-serif';
         c.fillStyle = '#1e3a8a';
-        c.fillText(Math.round(pyeong) + '평', cxm, cym + 1 * scaleF);
+        c.fillText(Math.round(pyeong) + '평', cxm, cym + (w > 60 * scaleF ? 1 : -4) * scaleF);
         c.font = '700 ' + (10.5 * scaleF) + 'px Pretendard, sans-serif';
         c.fillStyle = '#475569';
-        c.fillText(Math.round(rm.area) + '㎡' + (rm.front > 0 ? ' · 전면 ' + rm.front.toFixed(1) + 'm' : ' · 전면 없음'), cxm, cym + 17 * scaleF);
+        var cands = [
+          Math.round(rm.area) + '㎡' + (rm.front > 0 ? ' · 전면 ' + rm.front.toFixed(1) + 'm' : ' · 전면 없음'),
+          Math.round(rm.area) + '㎡' + (rm.front > 0 ? ' ·' + rm.front.toFixed(1) + 'm' : ''),
+          Math.round(rm.area) + '㎡'
+        ];
+        for (var ci = 0; ci < cands.length; ci++) {
+          if (c.measureText(cands[ci]).width <= w - 8) { c.fillText(cands[ci], cxm, cym + 17 * scaleF); break; }
+        }
       } else {
         c.fillStyle = '#0f172a';
         c.font = '900 ' + (12 * scaleF) + 'px Pretendard, sans-serif';
@@ -978,20 +1000,23 @@
   }
 
   $('btnPng').addEventListener('click', function(){
-    try {
-      var c = buildExportCanvas();
-      c.toBlob(function(blob){
-        if (!blob) { toast('이미지를 만들지 못했어요', true); return; }
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = '공장배치_' + (S.name ? S.name.replace(/[\\/:*?"<>|\s]+/g, '_') : '도면') + '.png';
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-        toast('PNG로 저장했어요');
-      }, 'image/png');
-    } catch(e){ toast('이미지를 만들지 못했어요', true); }
+    var c;
+    try { c = buildExportCanvas(); } catch(e){ toast('이미지를 만들지 못했어요', true); return; }
+    exportUrl = c.toDataURL('image/png');
+    $('modalImg').src = exportUrl;
+    $('modal').classList.add('on');
   });
+  function downloadExport(){
+    if (!exportUrl) return;
+    var a = document.createElement('a');
+    a.href = exportUrl;
+    a.download = '공장배치_' + (S.name ? S.name.replace(/[\\/:*?"<>|\s]+/g, '_') : '도면') + '.png';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast('PNG로 저장했어요');
+  }
+  $('btnModalSave').addEventListener('click', downloadExport);
+  $('btnModalClose').addEventListener('click', function(){ $('modal').classList.remove('on'); });
+  $('modal').addEventListener('click', function(e){ if (e.target === this) this.classList.remove('on'); });
 
   $('btnPrint').addEventListener('click', function(){
     try {

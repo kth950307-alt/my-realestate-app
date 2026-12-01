@@ -657,9 +657,9 @@
     });
     $('fComplexName').hidden = (S.loc !== 'complex');
     $('fComplexName').value = S.complexName || '';
-    var d = new Date(S.date + 'T00:00:00');
+    var d = new Date(S.date + 'T00:00:00Z');
     if (!isNaN(d.getTime())) {
-      d.setDate(d.getDate() + 60);
+      d.setUTCDate(d.getUTCDate() + 60);
       $('deadline').textContent = d.toISOString().slice(0, 10);
     }
   }
