@@ -750,7 +750,7 @@
           var changed = [];
           var map = { title:"매물제목", expose:"홈페이지노출", dep:"보증금_매매가", rent:"월세",
             power:"전력", road:"도로조건", jibun:"상세지번", ownerPhone:"건물주연락처", drive:"드라이브폴더", owner:"건물주성함",
-            feature:"핵심특징", priceDesc:"가격설명" };
+            feature:"핵심특징", priceDesc:"가격설명", photo:"대표사진" };
           if(target){
             for(var k in map){
               if(params[k] === undefined) continue;
@@ -1300,11 +1300,11 @@
       changed.push("가격설명");
     }
 
-    if(!changed.length){ toast("바뀐 내용이 없습니다"); return; }
-
-    /* 대표사진: 새로 고른 사진이 있으면 바꾸고, [사진 빼기]를 눌렀으면 지웁니다 */
+    /* 대표사진: 새로 고른 사진이 있으면 바꾸고, [사진 빼기]를 눌렀으면 지웁니다 (바뀐 칸이 없어도 사진만 저장 가능) */
     if(state.editPhoto){ body.photo = state.editPhoto; changed.push("대표사진"); }
     else if(state.editPhotoRemove){ body.photo = ""; changed.push("대표사진"); }
+
+    if(!changed.length){ toast("바뀐 내용이 없습니다"); return; }
 
     var btn = $("btnSaveEdit");
     btn.disabled = true; btn.textContent = "저장 중…";
