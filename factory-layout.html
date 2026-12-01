@@ -571,23 +571,28 @@
 
       var pyeong = rm.area / PY;
       var cxm = x + w / 2, cym = y + h / 2;
-      if (w > 52 * scaleF && h > 34 * scaleF) {
+      if (w > 30 * scaleF && h > 26 * scaleF) {
         c.textAlign = 'center'; c.textBaseline = 'middle';
+        var narrow = w < 60 * scaleF;
+        var fName = (narrow ? 10.5 : 14) * scaleF;
+        var fPyeong = (narrow ? 12.5 : 16) * scaleF;
         c.fillStyle = '#0f172a';
-        c.font = '900 ' + (14 * scaleF) + 'px Pretendard, sans-serif';
-        if (w > 60 * scaleF) c.fillText(rm.name + '호', cxm, cym - 17 * scaleF);
-        c.font = '900 ' + (16 * scaleF) + 'px Pretendard, sans-serif';
+        c.font = '900 ' + fName + 'px Pretendard, sans-serif';
+        c.fillText(rm.name + '호', cxm, cym - (narrow ? 11 : 17) * scaleF);
+        c.font = '900 ' + fPyeong + 'px Pretendard, sans-serif';
         c.fillStyle = '#1e3a8a';
-        c.fillText(Math.round(pyeong) + '평', cxm, cym + (w > 60 * scaleF ? 1 : -4) * scaleF);
-        c.font = '700 ' + (10.5 * scaleF) + 'px Pretendard, sans-serif';
-        c.fillStyle = '#475569';
-        var cands = [
-          Math.round(rm.area) + '㎡' + (rm.front > 0 ? ' · 전면 ' + rm.front.toFixed(1) + 'm' : ' · 전면 없음'),
-          Math.round(rm.area) + '㎡' + (rm.front > 0 ? ' ·' + rm.front.toFixed(1) + 'm' : ''),
-          Math.round(rm.area) + '㎡'
-        ];
-        for (var ci = 0; ci < cands.length; ci++) {
-          if (c.measureText(cands[ci]).width <= w - 8) { c.fillText(cands[ci], cxm, cym + 17 * scaleF); break; }
+        c.fillText(Math.round(pyeong) + '평', cxm, cym + (narrow ? 2 : 1) * scaleF);
+        if (!narrow) {
+          c.font = '700 ' + (10.5 * scaleF) + 'px Pretendard, sans-serif';
+          c.fillStyle = '#475569';
+          var cands = [
+            Math.round(rm.area) + '㎡' + (rm.front > 0 ? ' · 전면 ' + rm.front.toFixed(1) + 'm' : ' · 전면 없음'),
+            Math.round(rm.area) + '㎡' + (rm.front > 0 ? ' ·' + rm.front.toFixed(1) + 'm' : ''),
+            Math.round(rm.area) + '㎡'
+          ];
+          for (var ci = 0; ci < cands.length; ci++) {
+            if (c.measureText(cands[ci]).width <= w - 8) { c.fillText(cands[ci], cxm, cym + 17 * scaleF); break; }
+          }
         }
       } else {
         c.fillStyle = '#0f172a';
@@ -775,7 +780,8 @@
     var tight = g.rooms.filter(function(r){ return r.docks > 0 && r.dockGap < 3.7; });
     if (tight.length) W.push(['w', '📏', tight.map(function(r){ return r.name + '호 도크 간격 ' + r.dockGap.toFixed(1) + 'm'; }).join(' · ') + ' — 기준 3.7m 미달입니다.']);
     if (g.distToBld < 12) W.push(['b', '🔄', '출입구에서 건물까지 ' + g.distToBld.toFixed(1) + 'm — 12m 회전반경이 건물과 겹칩니다. 출입구 위치를 옮기거나 앞 여유를 늘리세요.']);
-    if (S.dir === 'depth' && S.rooms > 1 && !roadVertical()) W.push(['i', '🚪', '세로로 나눈 뒤쪽 호실은 도로에 닿지 않습니다 — 별도 통로나 도크 접근 동선을 따로 그려야 합니다.']);
+    var noFront = g.rooms.filter(function(r){ return r.front === 0; });
+    if (noFront.length && S.rooms > 1) W.push(['i', '🚪', noFront.map(function(r){ return r.name + '호'; }).join('·') + '는 도로 쪽 벽에 닿지 않습니다(전면폭 없음) — 출입·도크 동선을 따로 확인하세요.']);
     if (S.height < 4.5) W.push(['i', '📐', '유효층고 ' + S.height + 'm — 통과높이 4.5m 기준에 못 미칩니다. 지게차·트럭 통과 여유를 확인하세요.']);
     if (!W.length) W.push(['ok', '✅', '주요 기준(건폐율 70% · 용적률 · 36m · 12m · 도크 3.7m)을 모두 만족합니다.']);
     $('warns').innerHTML = W.map(function(w){ return '<div class="wbox ' + w[0] + '"><span>' + w[1] + '</span><span>' + w[2] + '</span></div>'; }).join('');
