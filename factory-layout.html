@@ -497,8 +497,21 @@
     return { w: w, h: h };
   }
 
-  function drawPlan(c, bx, by, bw, bh, opt){
-    opt = opt || {};
+  function chip(c, text, x, y, color, align, scaleF){
+    c.save();
+    c.font = '900 ' + (10 * scaleF) + 'px Pretendard, sans-serif';
+    c.textAlign = align; c.textBaseline = 'middle';
+    var tw = c.measureText(text).width, th = 11 * scaleF;
+    var padX = 4 * scaleF, padY = 2.5 * scaleF;
+    var lx = align === 'center' ? x - tw / 2 : (align === 'right' ? x - tw : x);
+    c.fillStyle = 'rgba(255,255,255,.9)';
+    c.fillRect(lx - padX, y - th / 2 - padY, tw + padX * 2, th + padY * 2);
+    c.fillStyle = color;
+    c.fillText(text, x, y);
+    c.restore();
+  }
+
+  function drawPlan(c, bx, by, bw, bh, opt){    opt = opt || {};
     var g = opt.g || geom();
     var scaleF = opt.scale || 1;              /* 글자·선 굵기 배율 */
     var padX = 46 * scaleF, padY = 40 * scaleF;
@@ -670,7 +683,7 @@
     c.fillStyle = 'rgba(220,38,38,.75)';
     c.font = '800 ' + (9.5 * scaleF) + 'px Pretendard, sans-serif';
     c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-    c.fillText('R12m', X(gt.x) + 6 * scaleF, Y(gt.y) - 6 * scaleF);
+    chip(c, 'R12m', X(gt.x) + 6 * scaleF, Y(gt.y) - 6 * scaleF, 'rgba(220,38,38,.9)', 'left', scaleF);
 
     /* 도크 앞 여유(apron) 치수 */
     if (g.apron > 0.4) {
@@ -694,10 +707,10 @@
       c.fillStyle = '#0e7490';
       c.font = '900 ' + (10 * scaleF) + 'px Pretendard, sans-serif';
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      if (S.road === 'bottom') c.fillText('도크 앞 여유 ' + g.apron.toFixed(1) + 'm', X(g.bx0) + 16, Y((g.by1 + g.siteH) / 2));
-      else if (S.road === 'top') c.fillText('도크 앞 여유 ' + g.apron.toFixed(1) + 'm', X(g.bx0) + 16, Y(g.by0 / 2));
-      else if (S.road === 'left') c.fillText('여유 ' + g.apron.toFixed(1) + 'm', X(g.bx0 / 2), Y(g.by0) + 17);
-      else c.fillText('여유 ' + g.apron.toFixed(1) + 'm', X((g.bx1 + g.siteW) / 2), Y(g.by0) + 17);
+      if (S.road === 'bottom') chip(c, '도크 앞 여유 ' + g.apron.toFixed(1) + 'm', X(g.bx0) + 16, Y((g.by1 + g.siteH) / 2), '#0e7490', 'center', scaleF);
+      else if (S.road === 'top') chip(c, '도크 앞 여유 ' + g.apron.toFixed(1) + 'm', X(g.bx0) + 16, Y(g.by0 / 2), '#0e7490', 'center', scaleF);
+      else if (S.road === 'left') chip(c, '여유 ' + g.apron.toFixed(1) + 'm', X(g.bx0 / 2), Y(g.by0) + 20, '#0e7490', 'center', scaleF);
+      else chip(c, '여유 ' + g.apron.toFixed(1) + 'm', X((g.bx1 + g.siteW) / 2), Y(g.by0) + 20, '#0e7490', 'center', scaleF);
     }
 
     /* 치수선 — 대지 (도로 쪽을 피해 반대편에 그립니다) */
