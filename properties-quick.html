@@ -99,10 +99,30 @@
   .chip:hover{border-color:#b9c6d8; background:#f8fafc;}
   .chip[aria-pressed="true"]{background:var(--blue-soft); border-color:var(--royal); color:var(--royal-dark); box-shadow:0 0 0 2px rgba(37,99,235,.08);}
   .seg{display:inline-flex; border:1.5px solid #dfe4ea; border-radius:10px; overflow:hidden;}
-  .seg button{border:0; background:#fff; font-family:inherit; font-size:12.5px; font-weight:800; color:var(--ink2); padding:9px 16px; cursor:pointer;}
+  .seg button{border:0; background:#fff; font-family:inherit; font-size:12.5px; font-weight:800; color:var(--ink2); padding:9px 16px; cursor:pointer; transition:background .12s, color .12s;}
+  .seg button:hover{background:#f3f7fd;}
   .seg button[aria-pressed="true"]{background:var(--royal); color:#fff;}
+  .seg button[aria-pressed="true"]:hover{background:var(--royal-dark);}
   .hintline{font-size:11px; font-weight:600; color:#94a3b8; margin-top:6px; letter-spacing:-.1px;}
   .inline-add{margin-top:7px;}
+
+  /* 대표사진 */
+  .photoPick{display:flex; align-items:center; gap:11px; width:100%; text-align:left; cursor:pointer;
+    font-family:inherit; background:#fbfdff; border:1.5px dashed #bcd0ee; border-radius:12px; padding:14px;
+    color:var(--ink2); transition:background .12s, border-color .12s;}
+  .photoPick:hover{background:#f3f8ff; border-color:var(--royal);}
+  .photoPick.on{border-color:var(--royal); background:#f3f8ff;}
+  .photoPick .ph-ico{font-size:26px; line-height:1; flex:0 0 auto;}
+  .photoPick .ph-txt{display:flex; flex-direction:column; gap:2px; min-width:0;}
+  .photoPick .ph-txt b{font-size:13.5px; font-weight:900; color:var(--navy); letter-spacing:-.3px;}
+  .photoPick .ph-txt small{font-size:11.5px; font-weight:700; color:var(--muted);}
+  .photoBox{display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap;}
+  .photoBox img{width:190px; height:auto; max-height:150px; object-fit:cover; border-radius:10px;
+    border:1px solid var(--line); background:#f1f5f9; display:block;}
+  .photoSide{display:flex; flex-direction:column; gap:6px; min-width:140px;}
+  .photoMeta{font-size:11.5px; font-weight:800; color:var(--ink2); line-height:1.55;}
+  .photoMeta .ok{color:var(--green);}
+  .photoMeta .warn{color:var(--red);}
 
   /* 결과 · 목록 */
   .result{background:#ecfdf5; border:1.5px solid #a7f3d0; border-radius:14px; padding:14px 16px; margin-bottom:12px;}
@@ -345,8 +365,30 @@
       </div>
     </div>
 
+    <div class="card" id="photoCard">
+      <h3>⑤ 대표사진 <span class="m">1장 · 자동 압축</span></h3>
+      <input type="file" id="fPhoto" accept="image/*" hidden>
+      <div id="photoEmpty">
+        <button type="button" class="photoPick" id="btnPhotoPick">
+          <span class="ph-ico" aria-hidden="true">🖼️</span>
+          <span class="ph-txt"><b>사진 1장 넣기</b><small>눌러서 고르거나, 사진을 여기로 끌어다 놓으세요</small></span>
+        </button>
+        <div class="hintline">장부 한 칸(5만 자)에 들어가도록 <b>자동으로 줄여서</b> 저장합니다. 나중에 [기존 매물 수정]에서 바꿀 수 있어요.</div>
+      </div>
+      <div id="photoHas" hidden>
+        <div class="photoBox">
+          <img id="photoPreview" alt="대표사진 미리보기">
+          <div class="photoSide">
+            <div class="photoMeta" id="photoMeta"></div>
+            <button type="button" class="btn sm" id="btnPhotoChange">↺ 다른 사진</button>
+            <button type="button" class="btn sm" id="btnPhotoClear">✕ 빼기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
-      <h3>⑤ 비공개 정보 <span class="m">🔒 홈페이지에 안 나갑니다</span></h3>
+      <h3>⑥ 비공개 정보 <span class="m">🔒 홈페이지에 안 나갑니다</span></h3>
       <div class="fld">
         <label for="fJibun">상세지번 <span class="lock">비공개</span></label>
         <input type="text" id="fJibun" placeholder="석남동 123-45 (뒤 번지까지)">
@@ -373,7 +415,7 @@
     </div>
 
     <div class="card">
-      <h3>⑥ 특징·추가 <span class="m">선택</span></h3>
+      <h3>⑦ 특징·추가 <span class="m">선택</span></h3>
       <div class="fld">
         <label for="fFeature">핵심특징</label>
         <textarea id="fFeature" placeholder="대로변 코너, 츄레라 진입, 사무실 포함, 즉시 입주 가능"></textarea>
@@ -529,7 +571,7 @@
 
   var DEALS = ["공장임대","공장매매","창고임대","창고매매","신축공장분양","토지매매","지식산업센터"];
   var REGIONS = ["석남동","가좌동","원창동","도화동","송현동","송림동","주안동","청라동","경서동","직접입력"];
-  var FLOORS = ["지상 1층","지상 2층","지상 3층","지상 4층","지상 5층 이상","지하 1층","건물 전체(통임대/통매매)","기타(직접입력)"];
+  var FLOORS = ["지상 1층","지상 2층","지상 3층","지상 4층","지상 5층 이상","지하 1층","단독공장","기타(직접입력)"];
   var POWERS = ["10","20","30","50","100","200","확인문의"];
   var ROADS = ["츄레라(40ft) 진입 가능","5톤 트럭 진입","3톤 진입","1톤~2.5톤 진입","소형차 통행","도로 진입 곤란","확인문의"];
 
@@ -548,6 +590,10 @@
     props: null, loading: false,
     editing: null,        /* 선택한 매물 객체 */
     add: {},              /* 새 매물 입력값 */
+    photo: "",            /* 대표사진 (data:image/jpeg;base64,…) */
+    photoInfo: null,      /* { w, h, kb, chars } */
+    editPhoto: "",        /* 수정 화면에서 새로 고른 사진 */
+    editPhotoRemove: false,
     justAdded: false,     /* 방금 등록 완료 — 실수로 두 번 등록되지 않게 잠금 */
     busy: false
   };
@@ -641,6 +687,13 @@
     });
   }
 
+  /* POST가 막혔을 때 주소(GET)로 다시 보내는 길 — 사진(긴 글자)은 주소에 못 넣으니 빼고 보냅니다 */
+  function withoutPhoto(params){
+    var out = {};
+    for(var k in params) if(k !== "photo") out[k] = params[k];
+    return out;
+  }
+
   function apiWrite(params){
     if(state.url === "demo") return demoApi(params);
     var payload = { pw: state.pw };
@@ -656,11 +709,11 @@
         try { data = JSON.parse(text); } catch(e){}
         if(data && data.ok) return data;
         if(data && data.error && !data.ok) throw new Error(data.error);
-        return apiGet(params);
+        return apiGet(withoutPhoto(params));
       });
     }).catch(function(e){
       if(e && /비밀번호|시트를|열 순서|넣어 주세요|찾지 못했습니다/.test(e.message || "")) throw e;
-      return apiGet(params);
+      return apiGet(withoutPhoto(params));
     });
   }
 
@@ -680,10 +733,10 @@
             층고: params.height, 전력: params.power, 호이스트유무: params.hoist, 호이스트제원: params.hoistSpec,
             도로조건: params.road, 입주날짜: params.moveIn, 추천업종: params.industry, 상세지번: params.jibun,
             건물주성함: params.owner, 건물주연락처: params.ownerPhone, 용도지역: params.zone, 핵심특징: params.feature,
-            드라이브폴더: params.drive
+            드라이브폴더: params.drive, 대표사진: params.photo || ""
           };
           state.props = (state.props || DEMO_ROWS.slice()).concat([p]);
-          return resolve({ ok:true, no:p.매물번호, row:p.row,
+          return resolve({ ok:true, no:p.매물번호, row:p.row, photoSaved: !!params.photo,
             publicAdded: String(params.expose).indexOf("비공개") < 0 });
         }
         if(action === "update"){
@@ -766,9 +819,128 @@
       container.appendChild(b);
     });
   }
+  /* 고른 버튼만 켜지게 — 알약(chip)뿐 아니라 노출·호이스트 같은 두 칸짜리(seg) 버튼도 같이 처리합니다 */
   function markChips(container, val){
-    Array.prototype.forEach.call(container.querySelectorAll(".chip"), function(b){
-      b.setAttribute("aria-pressed", b.dataset.val === val ? "true" : "false");
+    Array.prototype.forEach.call(container.querySelectorAll("button"), function(b){
+      var v = (b.dataset.val !== undefined) ? b.dataset.val
+            : (b.dataset.expose !== undefined) ? b.dataset.expose
+            : (b.dataset.hoist !== undefined) ? b.dataset.hoist
+            : null;
+      if(v === null) return;
+      b.setAttribute("aria-pressed", v === val ? "true" : "false");
+    });
+  }
+
+  /* ══════════════ 대표사진 (1장 · 자동 압축) ══════════════ */
+  /* 장부(구글 시트) 한 칸은 5만 자까지 — 넘지 않게 4만8천 자를 한계로 잡습니다 */
+  var PHOTO_LIMIT = 48000;
+
+  function photoKB(chars){ return Math.round(chars * 0.75 / 1024); }
+
+  function readImageFile(file){
+    return new Promise(function(resolve, reject){
+      var fr = new FileReader();
+      fr.onload = function(){
+        var img = new Image();
+        img.onload = function(){ resolve(img); };
+        img.onerror = function(){ reject(new Error("사진을 읽지 못했습니다 — 다른 사진으로 해 보세요")); };
+        img.src = fr.result;
+      };
+      fr.onerror = function(){ reject(new Error("사진을 읽지 못했습니다 — 다른 사진으로 해 보세요")); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function encodeJpeg(img, maxSide, quality){
+    var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    if(!w || !h) return null;
+    var scale = Math.min(1, maxSide / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+    var cv = document.createElement("canvas");
+    cv.width = cw; cv.height = ch;
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cw, ch);   /* 투명한 PNG도 흰 바탕으로 */
+    ctx.drawImage(img, 0, 0, cw, ch);
+    var data = cv.toDataURL("image/jpeg", quality);
+    return { data: data, w: cw, h: ch };
+  }
+
+  /* 해상도·화질을 조금씩 낮춰서 ‘장부에 들어가는 크기’를 먼저 맞춥니다 */
+  function fitPhoto(img){
+    var sides = [720, 640, 560, 480, 400, 340, 280];
+    var quals = [0.72, 0.66, 0.6, 0.55, 0.5, 0.45];
+    var last = null;
+    for(var s = 0; s < sides.length; s++){
+      for(var q = 0; q < quals.length; q++){
+        var out = encodeJpeg(img, sides[s], quals[q]);
+        if(!out || !out.data) continue;
+        last = out;
+        if(out.data.length <= PHOTO_LIMIT) return out;
+      }
+    }
+    return last;
+  }
+
+  function paintPhoto(){
+    var has = !!state.photo;
+    $("photoEmpty").hidden = has;
+    $("photoHas").hidden = !has;
+    if(!has){ $("photoPreview").removeAttribute("src"); $("photoMeta").innerHTML = ""; return; }
+    $("photoPreview").src = state.photo;
+    var info = state.photoInfo || {};
+    var over = state.photo.length > 50000;
+    $("photoMeta").innerHTML =
+      '<span class="' + (over ? "warn" : "ok") + '">' + (over ? "⚠️ 너무 큽니다" : "✅ 준비됨") + "</span><br>" +
+      (info.w ? info.w + "×" + info.h + " · " : "") + "약 " + photoKB(state.photo.length) + "KB";
+  }
+
+  function clearPhoto(){
+    state.photo = "";
+    state.photoInfo = null;
+    paintPhoto();
+  }
+
+  /* 파일을 받아 줄이기만 합니다 (상태·화면은 부르는 쪽에서) */
+  function preparePhoto(file){
+    return readImageFile(file).then(function(img){
+      var res = fitPhoto(img);
+      if(!res || !res.data) throw new Error("사진을 줄이지 못했습니다 — 다른 사진으로 해 보세요");
+      return { data: res.data, w: res.w, h: res.h, kb: photoKB(res.data.length), chars: res.data.length };
+    });
+  }
+
+  /* 새 매물 화면: 고른 사진을 바로 미리보기로 */
+  function takePhoto(file, done){
+    if(!file) return;
+    if(!/^image\//.test(file.type || "")){
+      toast("사진 파일(JPG·PNG)만 넣을 수 있어요", true);
+      return;
+    }
+    preparePhoto(file).then(function(p){
+      state.photo = p.data;
+      state.photoInfo = p;
+      paintPhoto();
+      if(p.chars > 50000){
+        toast("사진이 너무 큽니다 — 더 작은 사진으로 넣어 주세요", true);
+      }else{
+        toast("사진 준비 완료 — " + p.w + "×" + p.h + " · 약 " + p.kb + "KB");
+      }
+      if(typeof done === "function") done(p);
+    }).catch(function(e){ toast((e && e.message) || "사진을 읽지 못했습니다", true); });
+  }
+
+  /* 사진을 끌어다 놓아도 들어가게 */
+  function wireDrop(zone, done){
+    if(!zone) return;
+    ["dragenter", "dragover"].forEach(function(t){
+      zone.addEventListener(t, function(e){ e.preventDefault(); zone.classList.add("on"); });
+    });
+    ["dragleave", "drop"].forEach(function(t){
+      zone.addEventListener(t, function(e){ e.preventDefault(); zone.classList.remove("on"); });
+    });
+    zone.addEventListener("drop", function(e){
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      takePhoto(f, done);
     });
   }
 
@@ -786,12 +958,15 @@
     markChips($("floorChips"), state.add.floor);
     markChips($("hoistSeg"), state.add.hoist);
     markChips($("exposeSeg"), state.add.expose);
+    $("fHoistSpec").disabled = true;   /* 기본은 호이스트 없음 */
     markChips($("powerChips"), "");
     markChips($("roadChips"), "");
     exposeHint();
     el.addResult.innerHTML = "";
     el.btnReset.hidden = true;
     state.justAdded = false;
+    $("fPhoto").value = "";
+    clearPhoto();
   }
 
   function exposeHint(){
@@ -803,7 +978,12 @@
 
   function floorShort(f){
     if(!f) return "";
-    return String(f).replace("지상 ", "").replace("지하 ", "지하 ").replace("건물 전체(통임대/통매매)", "건물 전체");
+    return String(f)
+      .replace("지상 ", "")
+      .replace("지하 ", "지하 ")
+      /* 예전에 넣은 장부 값도 화면·제목에서는 ‘단독공장’으로 보이게 */
+      .replace("건물 전체(통임대/통매매)", "단독공장")
+      .replace("건물 전체", "단독공장");
   }
 
   function composeTitle(){
@@ -981,6 +1161,20 @@
           '<div class="fld"><label>드라이브 사진 폴더명 <span class="lock">비공개</span></label><input type="text" id="eDrive" value="' + esc(p["드라이브폴더"]) + '" placeholder="가좌동 100평 사진"></div>' +
         "</div>" +
 
+        '<div class="fld"><label>대표사진 <span class="m">눌러서 넣기·바꾸기</span></label>' +
+          '<div class="photoBox">' +
+            '<button type="button" class="photoPick" id="btnEditPhotoPick" style="width:auto;flex:0 0 auto;padding:10px 14px;">' +
+              '<span class="ph-ico" aria-hidden="true">🖼️</span>' +
+              '<span class="ph-txt"><b>사진 넣기·바꾸기</b><small>1장 · 자동 압축</small></span>' +
+            '</button>' +
+            '<div class="photoSide">' +
+              '<div class="photoMeta" id="editPhotoMeta">고른 사진이 없습니다</div>' +
+              '<button type="button" class="btn sm" id="btnEditPhotoRemove" hidden>✕ 사진 빼기</button>' +
+            '</div>' +
+          '</div>' +
+          '<input type="file" id="ePhoto" accept="image/*" hidden>' +
+        '</div>' +
+
         '<div class="fld"><label>핵심특징</label><textarea id="eFeature">' + esc(p["핵심특징"]) + "</textarea></div>" +
 
         '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:2px;">' +
@@ -1018,6 +1212,32 @@
     markChips(rc, p["도로조건"]);
 
     $("btnRevertEdit").addEventListener("click", function(){ openEditor(p); });
+
+    /* 대표사진 넣기·바꾸기 (고른 사진만 저장할 때 같이 넘깁니다) */
+    state.editPhoto = "";
+    state.editPhotoRemove = false;
+    $("btnEditPhotoPick").addEventListener("click", function(){ $("ePhoto").click(); });
+    $("ePhoto").addEventListener("change", function(){
+      var f = this.files && this.files[0];
+      this.value = "";
+      if(!f) return;
+      if(!/^image\//.test(f.type || "")){ toast("사진 파일(JPG·PNG)만 넣을 수 있어요", true); return; }
+      preparePhoto(f).then(function(p){
+        state.editPhoto = p.data;
+        state.editPhotoRemove = false;
+        $("btnEditPhotoRemove").hidden = false;
+        $("editPhotoMeta").innerHTML = '<span class="ok">✅ 새 사진 준비됨</span><br>' +
+          p.w + "×" + p.h + " · 약 " + p.kb + "KB" +
+          '<br><span style="font-weight:700;color:#64748b;">[수정 저장]을 누르면 바뀝니다</span>';
+      }).catch(function(e){ toast((e && e.message) || "사진을 읽지 못했습니다", true); });
+    });
+    $("btnEditPhotoRemove").addEventListener("click", function(){
+      state.editPhoto = "";
+      state.editPhotoRemove = true;
+      this.hidden = true;
+      $("editPhotoMeta").innerHTML = '<span class="warn">✕ 장부의 대표사진을 지움</span><br>' +
+        '<span style="font-weight:700;color:#64748b;">[수정 저장]을 누르면 지워집니다</span>';
+    });
 
     $("btnSaveEdit").addEventListener("click", function(){ saveEdit(p); });
 
@@ -1077,6 +1297,10 @@
 
     if(!changed.length){ toast("바뀐 내용이 없습니다"); return; }
 
+    /* 대표사진: 새로 고른 사진이 있으면 바꾸고, [사진 빼기]를 눌렀으면 지웁니다 */
+    if(state.editPhoto){ body.photo = state.editPhoto; changed.push("대표사진"); }
+    else if(state.editPhotoRemove){ body.photo = ""; changed.push("대표사진"); }
+
     var btn = $("btnSaveEdit");
     btn.disabled = true; btn.textContent = "저장 중…";
     apiWrite(body).then(function(d){
@@ -1085,6 +1309,7 @@
         (d.publicRemoved ? " (홈페이지에서 내림)" : ""));
       return loadProps(true).then(function(){
         el.editCard.hidden = true; el.editCard.innerHTML = ""; state.editing = null;
+        state.editPhoto = ""; state.editPhotoRemove = false;
         syncEditBar();
       });
     }).catch(function(e){
@@ -1127,6 +1352,7 @@
       drive: $("fDrive").value.trim(),
       feature: $("fFeature").value.trim()
     };
+    if(state.photo) body.photo = state.photo;   /* 대표사진 1장 (data:image/jpeg) */
     if(!body.dep && !body.rent){ toast("보증금(매매가)이나 월세 중 하나는 넣 주세요", true); return; }
 
     el.btnGo.disabled = true; el.btnGo.textContent = "저장 중…";
@@ -1139,6 +1365,11 @@
           "<p>" + (String(a.expose).indexOf("공개") >= 0
             ? (d.publicAdded ? "홈페이지 공개 시트에도 넣었습니다 — 바로 노출됩니다." : "⚠️ 공개 시트 반영은 실패했습니다. 잠시 뒤 다시 저장해 주세요.")
             : "비공개로 저장했습니다 — 내부 장부에만 있습니다.") + "</p>" +
+          (state.photo
+            ? (d.photoSaved === true
+                ? "<p>🖼️ 대표사진도 장부에 함께 저장했습니다.</p>"
+                : "<p>⚠️ 대표사진은 아직 장부에 안 들어갔습니다 — 연결해 둔 등록 코드를 한 번 새 버전으로 올려야 사진이 저장됩니다.</p>")
+            : "") +
           '<div class="acts">' +
             '<a class="btn sm" href="' + HOME + '" target="_blank" rel="noopener">↗ 홈페이지 보기</a>' +
             '<button type="button" class="btn sm" id="btnAnother">＋ 한 건 더</button>' +
@@ -1318,6 +1549,17 @@
     $("fHoistSpec").disabled = (b.dataset.hoist === "없음");
     if(b.dataset.hoist === "없음") $("fHoistSpec").value = "";
   });
+
+  /* 대표사진: 눌러서 고르기 · 끌어다 놓기 · 빼기 */
+  $("btnPhotoPick").addEventListener("click", function(){ $("fPhoto").click(); });
+  $("btnPhotoChange").addEventListener("click", function(){ $("fPhoto").click(); });
+  $("btnPhotoClear").addEventListener("click", function(){ $("fPhoto").value = ""; clearPhoto(); toast("사진을 뺐습니다"); });
+  $("fPhoto").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    this.value = "";
+    takePhoto(f);
+  });
+  wireDrop($("photoCard"), null);
 
   el.btnGo.addEventListener("click", function(){
     if(state.mode === "edit"){

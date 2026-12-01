@@ -15,6 +15,8 @@
  *  · GET  ?pw=비번&action=list                → 매물 전체 목록(JSON, 대표사진은 빼고 가볍게)
  *  · POST ?action=add&...                     → properties 탭에 새 줄 추가 (매물번호 자동 W-YYMMDD-HHMM)
  *  · POST ?action=update&row=123&...          → 기존 줄의 지정한 칸만 수정
+ *  · 사진(photo) : data:image/jpeg;base64,… 글자 또는 http(s) 주소 1장을 '대표사진'(Z열)에 넣습니다.
+ *    시트 한 칸이 5만 자까지만 들어가서, 4만9천 자를 넘으면 사진은 버리고 나머지만 저장합니다(등록은 성공).
  *
  * 안전장치
  *  · 상세지번·건물주성함·건물주연락처·드라이브폴더 4칸은 내부 장부에만 저장하고
@@ -56,7 +58,7 @@ var FIELD_MAP = {
   hoist: '호이스트유무', hoistSpec: '호이스트제원', road: '도로조건',
   moveIn: '입주날짜', industry: '추천업종', zone: '용도지역', approve: '사용승인일',
   jibun: '상세지번', owner: '건물주성함', ownerPhone: '건물주연락처', feature: '핵심특징',
-  drive: '드라이브폴더'
+  drive: '드라이브폴더', photo: '대표사진'
 };
 
 /* ===== 웹 요청 입구 ============================================= */
@@ -198,7 +200,8 @@ function addProperty(p) {
     set(row, '사용승인일', str(p.approve));
     set(row, '핵심특징', str(p.feature));
     set(row, '드라이브폴더', str(p.drive));
-    set(row, '대표사진', '');
+    var photo = photoCell(p.photo);
+    set(row, '대표사진', photo.value);
 
     sh.appendRow(row);
     SpreadsheetApp.flush();
@@ -209,7 +212,8 @@ function addProperty(p) {
       try { publicAdded = appendPublic(row); } catch (err) { publicAdded = false; }
     }
 
-    return { ok: true, no: no, row: newRow, expose: expose, publicAdded: publicAdded };
+    return { ok: true, no: no, row: newRow, expose: expose, publicAdded: publicAdded,
+      photoSaved: !!photo.value, photoNote: photo.note };
   } finally {
     lock.releaseLock();
   }
@@ -234,7 +238,10 @@ function updateProperty(p) {
     for (var key in FIELD_MAP) {
       if (p[key] === undefined || p[key] === null) continue;
       var col = FIELD_MAP[key];
-      var val = (col === '홈페이지노출') ? normalizeExpose(p[key]) : str(p[key]);
+      var val;
+      if (col === '홈페이지노출') val = normalizeExpose(p[key]);
+      else if (col === '대표사진') val = photoCell(p[key]).value;   /* 빈 값이면 사진 지우기 */
+      else val = str(p[key]);
       var idx = COLS.indexOf(col);
       if (idx < 0) continue;
       if (String(current[idx] || '').trim() === String(val).trim()) continue;
@@ -342,6 +349,18 @@ function syncPublic(no, row, changed, wantPublic) {
 
 /* ===== 도우미 ================================================== */
 function str(v) { return String(v == null ? '' : v).trim(); }
+
+/* ===== 대표사진 ================================================= */
+/* 시트 한 칸은 5만 자까지 — 넘으면 그 칸 쓰기가 실패하므로 4만9천 자까지만 넣습니다 */
+var PHOTO_LIMIT = 49000;
+
+function photoCell(v) {
+  var s = str(v);
+  if (!s) return { value: '', note: '' };
+  if (!/^(data:image\/|https?:\/\/)/i.test(s)) return { value: '', note: '사진 형식이 아닙니다(data:image/... 또는 http 주소).' };
+  if (s.length > PHOTO_LIMIT) return { value: '', note: '사진이 너무 큽니다 — 장부 한 칸은 5만 자까지라 사진만 빼고 저장했습니다.' };
+  return { value: s, note: '' };
+}
 
 function numStr(v) {
   var s = String(v == null ? '' : v).replace(/[,\s]/g, '');
