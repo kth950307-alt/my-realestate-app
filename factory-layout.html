@@ -445,8 +445,8 @@
       var raw = rooms.map(function(rm){ return rm.front / frontSum * total; });
       var base = raw.map(Math.floor);
       var left = total - base.reduce(function(a,b){ return a + b; }, 0);
-      var order = raw.map(function(v, i){ return { i: i, f: v - Math.floor(v) }; })
-                     .sort(function(a,b){ return b.f - a.f; });
+      var order = raw.map(function(v, i){ return { i: i, f: Math.round((v - Math.floor(v)) * 1e6) / 1e6 }; })
+                     .sort(function(a,b){ return (b.f - a.f) || (a.i - b.i); });
       for (var k = 0; k < left; k++) base[order[k % order.length].i]++;
       rooms.forEach(function(rm, i){
         rm.docks = base[i];
