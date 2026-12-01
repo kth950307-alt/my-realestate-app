@@ -249,6 +249,25 @@
   @media (max-width:920px){
     .grp{scroll-margin-top:8px}
   }
+
+  /* ───────── 모자이크 (사진 속 번호판·간판 가리기) ───────── */
+  .canvasBox{position:relative}
+  .mosOverlay{
+    position:absolute; left:50%; top:10px; transform:translateX(-50%);
+    z-index:5; pointer-events:none; white-space:nowrap;
+    max-width:calc(100% - 24px); overflow:hidden; text-overflow:ellipsis;
+    background:rgba(15,42,85,.93); color:#fff; font-size:12px; font-weight:800;
+    padding:7px 13px; border-radius:999px; letter-spacing:-.2px;
+    box-shadow:0 4px 14px rgba(0,0,0,.28);
+  }
+  @media (max-width:560px){ .mosOverlay{font-size:11px; padding:6px 10px} }
+  canvas.mosOn{touch-action:none; cursor:crosshair}
+  .mosRow{display:flex; gap:6px; margin-top:8px}
+  .mosRow>button{flex:1; padding:11px 6px; font-size:12.5px}
+  .mosRow>button:disabled{opacity:.42; cursor:default}
+  #mosToggle{width:100%}
+  #mosToggle.on{background:#D51C24; color:#fff; box-shadow:0 2px 8px rgba(213,28,36,.30)}
+  .tag.on{color:#fff; background:#D51C24}
 </style>
 </head>
 <body>
@@ -276,6 +295,7 @@
 <main>
   <section class="previewWrap">
     <div class="canvasBox">
+      <div class="mosOverlay" id="mosOverlay" hidden>🔲 모자이크 편집 중 · 가릴 곳을 끌어 칠하세요</div>
       <canvas id="cv" width="1000" height="1000"></canvas>
     </div>
     <div class="previewMeta">
@@ -350,6 +370,24 @@
 
         <p class="hint" id="subPhotoNote" hidden>김해 진영읍형은 <b>대표 사진 한 장</b>만 씁니다. (동그라미 사진 없음)</p>
         <p class="hint">사진의 어느 부분을 보여 줄지는 <b>아래 2 · 크기·스타일</b>의 ‘사진 위치’에서 맞춥니다.</p>
+      </div>
+
+      <div class="card" id="mosaicCard">
+        <div class="cardTitle">🔲 모자이크 <span class="tag gray" id="mosBadge">꺼짐</span></div>
+
+        <button type="button" class="ghost" id="mosToggle">🔲 모자이크 편집 OFF · 눌러서 켜기</button>
+
+        <div class="swSeg" id="mosSizeSeg" style="margin:9px 0 0">
+          <button type="button" data-v="normal" class="on">보통</button>
+          <button type="button" data-v="thick">굵게</button>
+        </div>
+
+        <div class="mosRow">
+          <button type="button" class="ghost" id="mosUndo" disabled>↩️ 되돌리기</button>
+          <button type="button" class="ghost" id="mosClear" disabled>🔄 모자이크 초기화</button>
+        </div>
+
+        <p class="hint" id="mosHint">사진을 올리면 번호판·간판을 손으로 칠해 가릴 수 있어요.</p>
       </div>
 
       <div class="card" id="titleCard">
@@ -893,14 +931,20 @@ function clampText(text, weight, size, maxW, spacing){
   while (s.length > 1 && tw(s + '…', weight, size, spacing) > maxW) s = s.slice(0, -1);
   return s + '…';
 }
-function drawCover(img, x, y, w, h, fx, fy){
+/* 사진을 x,y,w,h 칸에 꽉 채워 넣을 때 실제로 쓰이는 원본 사진 영역 */
+function coverSrcRect(img, x, y, w, h, fx, fy){
   const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-  if (!iw || !ih) return;
+  if (!iw || !ih) return null;
   const ia = iw / ih, ta = w / h;
   let sw, sh, sx, sy;
   if (ia > ta){ sh = ih; sw = sh * ta; sy = 0; sx = (iw - sw) * fx; }
   else { sw = iw; sh = sw / ta; sx = 0; sy = (ih - sh) * fy; }
-  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  return { iw: iw, ih: ih, sx: sx, sy: sy, sw: sw, sh: sh };
+}
+function drawCover(img, x, y, w, h, fx, fy){
+  const r = coverSrcRect(img, x, y, w, h, fx, fy);
+  if (!r) return;
+  ctx.drawImage(img, r.sx, r.sy, r.sw, r.sh, x, y, w, h);
 }
 function clipRR(x, y, w, h, r){
   rr(x, y, w, h, r);
@@ -910,6 +954,132 @@ function clipCircle(cx, cy, r){
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.clip();
+}
+
+/* =========================================================================
+   모자이크 — 원본 사진 자체에 픽셀 모자이크를 박아 넣는다.
+   · 미리보기 위를 드래그한 사각형을 ‘원본 사진 좌표(0~1)’로 기억한다
+   · 그래서 글씨·배지를 고치거나 김해 진영읍형 / A / B / 임팩트형으로
+     모양을 바꿔도 모자이크는 사진의 그 자리에 그대로 남고,
+     PNG·JPG 저장에도 함께 찍혀 나간다 (글씨 레이어보다 아래에 깔린다)
+   ========================================================================= */
+const MOS_LEVEL = { normal: 12, thick: 24 };   /* 1000px 결과물 기준 알갱이 크기 */
+const MOS_MAX_SIDE = 2600;                      /* 모자이크 계산용 원본 최대 크기 */
+const MOS = {
+  on: false,
+  level: 'normal',
+  regions: { main: [], imp: [] },   /* [{u0,v0,u1,v1}] 원본 사진 기준 0~1 */
+  drag: null,                       /* 끌고 있는 중인 사각형(캔버스 좌표) */
+  stamp: 0,
+  cache: { main: { img: null, stamp: -1, level: '', canvas: null },
+           imp:  { img: null, stamp: -1, level: '', canvas: null } }
+};
+
+/* 지금 모양에서 모자이크를 칠하는 사진 — 김해 진영읍형·A·B는 메인 사진, 임팩트형은 배경 사진 */
+function mosKey(){ return S.style === 'I' ? 'imp' : 'main'; }
+function mosImg(key){ return (key || mosKey()) === 'imp' ? S.impImg : S.mainImg; }
+function mosRegions(key){ return MOS.regions[key || mosKey()] || []; }
+function mosTouch(){ MOS.stamp++; }
+
+/* 지금 모양에서 사진이 그려지는 칸 (캔버스 좌표) */
+function photoDestRect(){
+  if (S.style === 'B'){
+    const headerH = 150, contactH = 70, specH = 156;
+    const specTop = H - contactH - specH;
+    return { x: 0, y: headerH, w: W, h: specTop - headerH };
+  }
+  return { x: 0, y: 0, w: W, h: H };   /* 김해 진영읍형 · A · 임팩트형은 화면 전체 */
+}
+function photoFocus(){ return S.style === 'I' ? { x: 0.5, y: 0.5 } : { x: S.focusX, y: S.focusY }; }
+
+/* 캔버스 위 한 점 → 원본 사진 좌표(0~1) */
+function canvasToUV(cx, cy){
+  const img = mosImg();
+  if (!img) return null;
+  const d = photoDestRect(), f = photoFocus();
+  const r = coverSrcRect(img, d.x, d.y, d.w, d.h, f.x, f.y);
+  if (!r) return null;
+  const u = (r.sx + (cx - d.x) / d.w * r.sw) / r.iw;
+  const v = (r.sy + (cy - d.y) / d.h * r.sh) / r.ih;
+  return { u: Math.min(1, Math.max(0, u)), v: Math.min(1, Math.max(0, v)) };
+}
+
+/* 모자이크를 박은 사진 캔버스 — 없으면 null (원본을 그대로 쓰라는 뜻) */
+function mosProcessed(key){
+  key = key || mosKey();
+  const img = mosImg(key), list = mosRegions(key);
+  if (!img || !list.length) return null;
+  const c = MOS.cache[key];
+  if (c.canvas && c.img === img && c.stamp === MOS.stamp && c.level === MOS.level) return c.canvas;
+
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  const k = Math.min(1, MOS_MAX_SIDE / Math.max(iw, ih));
+  const w = Math.max(1, Math.round(iw * k)), h = Math.max(1, Math.round(ih * k));
+
+  const base = document.createElement('canvas');
+  base.width = w; base.height = h;
+  const bc = base.getContext('2d');
+  bc.imageSmoothingQuality = 'high';
+  bc.drawImage(img, 0, 0, w, h);
+
+  /* 알갱이 크기: 1000px 결과물 기준 → 지금 칸에 맞춰 원본 픽셀로 환산 */
+  const d = photoDestRect(), f = photoFocus();
+  const r = coverSrcRect(img, d.x, d.y, d.w, d.h, f.x, f.y);
+  const srcPerOut = r ? (r.sw / d.w) : (iw / W);
+  const block = Math.max(4, Math.round((MOS_LEVEL[MOS.level] || MOS_LEVEL.normal) * srcPerOut * k));
+
+  const sw2 = Math.max(1, Math.round(w / block));
+  const sh2 = Math.max(1, Math.round(h / block));
+  const small = document.createElement('canvas');
+  small.width = sw2; small.height = sh2;
+  const sc2 = small.getContext('2d');
+  sc2.imageSmoothingEnabled = true;
+  sc2.imageSmoothingQuality = 'high';
+  sc2.drawImage(base, 0, 0, w, h, 0, 0, sw2, sh2);
+
+  const pix = document.createElement('canvas');
+  pix.width = w; pix.height = h;
+  const pc = pix.getContext('2d');
+  pc.imageSmoothingEnabled = false;
+  pc.drawImage(small, 0, 0, sw2, sh2, 0, 0, w, h);
+
+  bc.save();
+  bc.beginPath();
+  list.forEach(function(g){
+    /* 알갱이 경계에 맞춰 조금 넉넉히 잡아 반쪽 알갱이가 남지 않게 */
+    const x0 = Math.floor(Math.min(g.u0, g.u1) * w / block) * block;
+    const y0 = Math.floor(Math.min(g.v0, g.v1) * h / block) * block;
+    const x1 = Math.ceil(Math.max(g.u0, g.u1) * w / block) * block;
+    const y1 = Math.ceil(Math.max(g.v0, g.v1) * h / block) * block;
+    bc.rect(x0, y0, Math.max(block, x1 - x0), Math.max(block, y1 - y0));
+  });
+  bc.clip();
+  bc.drawImage(pix, 0, 0);
+  bc.restore();
+
+  c.canvas = base; c.img = img; c.stamp = MOS.stamp; c.level = MOS.level;
+  return base;
+}
+/* 각 양식이 사진을 그릴 때 쓰는 실제 그림 (모자이크가 있으면 모자이크판) */
+function photoImg(key){ return mosProcessed(key) || mosImg(key); }
+
+/* 끌고 있는 사각형을 미리보기 위에 보여 준다 */
+function drawMosDrag(){
+  if (!MOS.drag) return;
+  const d = MOS.drag;
+  const x = Math.min(d.x0, d.x1), y = Math.min(d.y0, d.y1);
+  const w = Math.abs(d.x1 - d.x0), h = Math.abs(d.y1 - d.y0);
+  ctx.save();
+  ctx.setLineDash([10, 7]);
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(255,255,255,.95)';
+  ctx.fillStyle = 'rgba(213,28,36,.22)';
+  ctx.beginPath(); ctx.rect(x, y, w, h); ctx.fill(); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(213,28,36,.95)';
+  ctx.beginPath(); ctx.rect(x, y, w, h); ctx.stroke();
+  ctx.restore();
 }
 
 /* ------------------------------------------------------------------ icons */
@@ -1546,7 +1716,7 @@ function drawK(){
   const FOOT_TOP = H - K_FOOT_H;
   const PHOTO_BOT = BAR_TOP;
 
-  if (S.mainImg) drawCover(S.mainImg, 0, 0, W, H, S.focusX, S.focusY);
+  if (S.mainImg) drawCover(photoImg('main'), 0, 0, W, H, S.focusX, S.focusY);
   else placeholder(0, 0, W, H, '오른쪽에서 사진 선택 · 끌어다 놓기');
 
   /* 위쪽 어둡게 */
@@ -1690,7 +1860,7 @@ function drawK(){
 function drawA(){
   const P = 46;
 
-  if (S.mainImg) drawCover(S.mainImg, 0, 0, W, H, S.focusX, S.focusY);
+  if (S.mainImg) drawCover(photoImg('main'), 0, 0, W, H, S.focusX, S.focusY);
   else placeholder(0, 0, W, H);
 
   /* scrims */
@@ -2022,7 +2192,7 @@ function drawB(){
 
   /* ---- photo ---- */
   const photoTop = headerH, photoBot = specTop;
-  if (S.mainImg) drawCover(S.mainImg, 0, photoTop, W, photoBot - photoTop, S.focusX, S.focusY);
+  if (S.mainImg) drawCover(photoImg('main'), 0, photoTop, W, photoBot - photoTop, S.focusX, S.focusY);
   else placeholder(0, photoTop, W, photoBot - photoTop, '오른쪽에서 사진 선택 · 끌어다 놓기');
 
   /* checkpoint panel */
@@ -2288,7 +2458,7 @@ function drawImpactBg(){
   ctx.fillRect(0, 0, W, H);
 
   if (S.impImg){
-    drawCover(S.impImg, 0, 0, W, H, 0.5, 0.5);
+    drawCover(photoImg('imp'), 0, 0, W, H, 0.5, 0.5);
     const ov = Math.min(95, Math.max(0, parseInt(val('impOverlay'), 10) || 0)) / 100;
     ctx.fillStyle = 'rgba(0,0,0,' + ov + ')';
     ctx.fillRect(0, 0, W, H);
@@ -2461,6 +2631,7 @@ function drawAll(){
   else if (S.style === 'A') drawA();
   else drawK();
   ctx.restore();
+  drawMosDrag();
   syncSizeOut();
   syncImpactSegs();
 }
@@ -2569,11 +2740,13 @@ function loadFile(file, which){
     if (which === 'main'){
       S.mainImg = img;
       S.mainName = file.name || 'main';
+      MOS.regions.main = []; mosTouch();
       $('mainThumb').src = url;
       $('mainDrop').classList.add('has');
       $('focusBox').hidden = (S.style === 'I');
     } else if (which === 'bg'){
       S.impImg = img;
+      MOS.regions.imp = []; mosTouch();
       $('impBgThumb').src = url;
       $('impBgDrop').classList.add('has');
     } else {
@@ -3061,6 +3234,7 @@ function updatePanels(){
   hide('colorCard', !isI);
   /* 사진 위치는 사진을 올렸고 임팩트형이 아닐 때만 */
   hide('focusBox', isI || !S.mainImg);
+  mosSync();
   $('titleSizeNote').textContent = k ? '노란 줄 기준' : '제목 기준';
   $('subLabel').textContent = k ? '사진 위 흰 배지 (비우면 안 나옴)' : '부제 · 한 줄 설명';
   $('sub').placeholder = k ? '적으면 사진 위에 흰 배지가 나옵니다' : '예) 북항 초입 | 40m 대로변';
@@ -3083,7 +3257,125 @@ function setTrade(v){
   });
 }
 
+/* -------------------------------------------------------------- 모자이크 UI */
+const MOS_HINT_ON = '🔲 모자이크 편집 중 · 가릴 곳을 끌어 칠하세요';
+let mosPointer = null;
+let mosSayTimer = 0;
+
+function mosSay(msg){
+  const el = $('mosOverlay');
+  if (!el) return;
+  el.hidden = false;
+  el.textContent = msg;
+  clearTimeout(mosSayTimer);
+  mosSayTimer = setTimeout(function(){
+    if (!MOS.on) el.hidden = true;
+    else el.textContent = MOS_HINT_ON;
+  }, 1900);
+}
+
+function mosHintText(){
+  const where = S.style === 'I' ? '배경 사진' : '사진';
+  if (!mosImg()) return where + '을 먼저 올리면 번호판·간판을 끌어 칠해 가릴 수 있어요.';
+  if (MOS.on) return '지금은 <b>모자이크 편집 중</b>이에요. 미리보기에서 가릴 곳을 <b>손가락(마우스)로 끌어</b> 칠하세요. <b>보통·굵게</b>는 알갱이 크기이고, ↩️ 되돌리기는 마지막 한 곳을 지웁니다.';
+  return '모자이크 편집을 켜고 ' + where + '에서 <b>가릴 곳을 끌어 칠하면</b> 바로 가려져요. 글씨·배지를 바꾸거나 PNG·JPG로 저장해도 그대로 남습니다.';
+}
+
+function mosSync(){
+  const n = mosRegions().length;
+  const badge = $('mosBadge'), btn = $('mosToggle'), ov = $('mosOverlay');
+  if (badge){
+    badge.textContent = (MOS.on ? '켜짐' : '꺼짐') + (n ? ' · ' + n + '곳' : '');
+    badge.classList.toggle('on', MOS.on);
+  }
+  if (btn){
+    btn.classList.toggle('on', MOS.on);
+    btn.textContent = MOS.on ? '🔳 모자이크 편집 ON · 눌러서 끄기' : '🔲 모자이크 편집 OFF · 눌러서 켜기';
+  }
+  if (cv) cv.classList.toggle('mosOn', MOS.on);
+  if (ov) ov.hidden = !MOS.on;
+  Array.prototype.forEach.call(document.querySelectorAll('#mosSizeSeg button'), function(b){
+    b.classList.toggle('on', b.dataset.v === MOS.level);
+  });
+  if ($('mosUndo')) $('mosUndo').disabled = !n;
+  if ($('mosClear')) $('mosClear').disabled = !n;
+  const hint = $('mosHint');
+  if (hint){ const t = mosHintText(); if (hint.innerHTML !== t) hint.innerHTML = t; }
+}
+
+function mosSetOn(on){
+  MOS.on = !!on;
+  if (!MOS.on){ MOS.drag = null; mosPointer = null; }
+  mosSync();
+  renderNow();
+  if (MOS.on && !mosImg()) mosSay('사진을 먼저 올려 주세요');
+}
+
+function mosUndo(){
+  const list = MOS.regions[mosKey()];
+  if (!list || !list.length){ mosSync(); mosSay('되돌릴 모자이크가 없어요'); return; }
+  list.pop();
+  mosTouch(); mosSync(); renderNow();
+  mosSay(list.length ? '한 곳 되돌렸어요 · 남은 ' + list.length + '곳' : '모자이크를 모두 되돌렸어요');
+}
+
+function mosClear(){
+  const key = mosKey(), list = MOS.regions[key];
+  if (!list || !list.length){ mosSync(); mosSay('지울 모자이크가 없어요'); return; }
+  if (!confirm('모자이크 ' + list.length + '곳을 모두 지울까요?')) return;
+  MOS.regions[key] = [];
+  mosTouch(); mosSync(); renderNow();
+  mosSay('모자이크를 모두 지웠어요');
+}
+
+/* 캔버스 위 한 점 (CSS 픽셀 → 1000×1000 캔버스 좌표) */
+function mosPoint(e){
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) / (r.width || 1) * W,
+           y: (e.clientY - r.top) / (r.height || 1) * H };
+}
+function mosDown(e){
+  if (!MOS.on || !mosImg()) return;
+  if (mosPointer !== null) return;
+  if (typeof e.button === 'number' && e.button > 0) return;
+  mosPointer = e.pointerId;
+  const p = mosPoint(e);
+  MOS.drag = { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
+  try { cv.setPointerCapture(e.pointerId); } catch(err){}
+  if (e.cancelable) e.preventDefault();
+  drawAll();
+}
+function mosMove(e){
+  if (!MOS.drag || e.pointerId !== mosPointer) return;
+  const p = mosPoint(e);
+  MOS.drag.x1 = p.x; MOS.drag.y1 = p.y;
+  if (e.cancelable) e.preventDefault();
+  drawAll();
+}
+function mosUp(e){
+  if (!MOS.drag || (e && mosPointer !== null && e.pointerId !== mosPointer)) return;
+  const d = MOS.drag;
+  MOS.drag = null;
+  mosPointer = null;
+  if (e && e.cancelable) e.preventDefault();
+  const dw = Math.abs(d.x1 - d.x0), dh = Math.abs(d.y1 - d.y0);
+  if (dw < 5 || dh < 5){
+    drawAll();
+    mosSay('너무 작아요 · 가릴 곳을 넓게 끌어 주세요');
+    return;
+  }
+  const a = canvasToUV(Math.min(d.x0, d.x1), Math.min(d.y0, d.y1));
+  const b = canvasToUV(Math.max(d.x0, d.x1), Math.max(d.y0, d.y1));
+  if (!a || !b){ drawAll(); return; }
+  MOS.regions[mosKey()].push({ u0: a.u, v0: a.v, u1: b.u, v1: b.v });
+  mosTouch();
+  renderNow(); mosSync();
+  mosSay('모자이크 ' + mosRegions().length + '곳 · ↩️ 되돌리기로 마지막 한 곳을 지울 수 있어요');
+}
+
 function download(type){
+  /* 끌고 있던 사각형이 저장 이미지에 찍히지 않도록 먼저 지운다 */
+  MOS.drag = null; mosPointer = null; drawAll();
   readInputs();
   const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
   const ext = type === 'jpg' ? 'jpg' : 'png';
@@ -3179,6 +3471,7 @@ function init(){
 
   $('clearImg').addEventListener('click', function(){
     S.mainImg = null; S.subImg = null;
+    MOS.regions.main = []; mosTouch();
     $('mainThumb').removeAttribute('src');
     $('subThumb').removeAttribute('src');
     $('mainDrop').classList.remove('has');
@@ -3213,6 +3506,25 @@ function init(){
   };
   if ($('jumpDown')) $('jumpDown').addEventListener('click', function(){ jumpTo('grpStyle'); });
   if ($('jumpUp')) $('jumpUp').addEventListener('click', function(){ jumpTo('grpContent'); });
+
+  /*** 모자이크: 켜기/끄기 · 알갱이 · 되돌리기 · 초기화 · 캔버스 드래그 ***/
+  if ($('mosToggle')) $('mosToggle').addEventListener('click', function(){ mosSetOn(!MOS.on); });
+  Array.prototype.forEach.call(document.querySelectorAll('#mosSizeSeg button'), function(b){
+    b.addEventListener('click', function(){
+      MOS.level = b.dataset.v === 'thick' ? 'thick' : 'normal';
+      mosTouch(); mosSync(); renderNow();
+    });
+  });
+  if ($('mosUndo')) $('mosUndo').addEventListener('click', mosUndo);
+  if ($('mosClear')) $('mosClear').addEventListener('click', mosClear);
+  if (cv){
+    cv.addEventListener('pointerdown', mosDown);
+    cv.addEventListener('pointermove', mosMove);
+    cv.addEventListener('pointerup', mosUp);
+    cv.addEventListener('pointercancel', mosUp);
+    cv.addEventListener('contextmenu', function(e){ if (MOS.on) e.preventDefault(); });
+  }
+  window.addEventListener('blur', function(){ if (MOS.drag) mosUp(null); });
 
   $('btnPng').addEventListener('click', function(){ download('png'); });
   $('btnPng2').addEventListener('click', function(){ download('png'); });
@@ -3263,6 +3575,24 @@ window.__thumb = { render: renderNow, state: S, setStyle: setStyle, setTrade: se
   setSize: function(t, b){ if (t != null) setVal('titleSize', t); if (b != null) setVal('bodySize', b); drawAll(); },
   setBottom: function(p, s){ if (p != null) setVal('sumPriceSize', p); if (s != null) setVal('specSize', s); drawAll(); },
   titlePx: titlePx, bodyPx: bodyPx, barH: function(){ return kBarH(); },
+  mosaic: {
+    on: function(){ mosSetOn(true); },
+    off: function(){ mosSetOn(false); },
+    isOn: function(){ return MOS.on; },
+    level: function(v){ if (v) MOS.level = (v === 'thick' ? 'thick' : 'normal'); mosTouch(); mosSync(); renderNow(); },
+    add: function(u0, v0, u1, v1){
+      MOS.regions[mosKey()].push({ u0: Math.min(u0, u1), v0: Math.min(v0, v1),
+                                   u1: Math.max(u0, u1), v1: Math.max(v0, v1) });
+      mosTouch(); mosSync(); renderNow();
+    },
+    drag: function(x0, y0, x1, y1){
+      mosPointer = 0; MOS.on = true; MOS.drag = { x0: x0, y0: y0, x1: x1, y1: y1 };
+      drawAll(); mosUp();
+    },
+    regions: function(){ return mosRegions().slice(); },
+    undo: mosUndo, clear: function(){ MOS.regions[mosKey()] = []; mosTouch(); mosSync(); renderNow(); },
+    hint: mosHintText
+  },
   ledger: {
     load: loadLedger,
     items: function(){ return LEDGER.all; },
