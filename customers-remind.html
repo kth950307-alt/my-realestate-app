@@ -796,8 +796,9 @@
     if(floor && p.floor && !wide){
       var fp = String(p.floor).trim();
       var floorOk;
-      if(floor.indexOf("건물 전체") >= 0){
-        floorOk = fp.indexOf("건물 전체") >= 0;
+      if(floor.indexOf("건물 전체") >= 0 || floor.indexOf("단독공장") >= 0){
+        /* 사장님이 매물 등록에서 '건물 전체'를 '단독공장'으로 바꿔서, 둘을 같은 뜻으로 봅니다 */
+        floorOk = fp.indexOf("건물 전체") >= 0 || fp.indexOf("단독공장") >= 0;
       } else if(/지하/.test(floor)){
         floorOk = /지하/.test(fp);
       } else if(fp.indexOf("지하") === 0){
