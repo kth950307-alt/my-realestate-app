@@ -387,7 +387,7 @@
   'use strict';
 
   var LS_ROWS = 'woori.csvorg.rows.v2';
-  var LS_GEO  = 'woori.csvorg.geo.v2';
+  var LS_GEO  = 'woori.csvorg.geo.v3';
   var LS_KEY  = 'woori.csvorg.kakaokey.v2';
   var LS_OWN  = 'woori.csvorg.owner.v2';
 
@@ -730,15 +730,15 @@
     a = a || {};
     var city = text(a.city) || text(a.state) || text(a.province) || '';
     var gu = text(a.borough) || text(a.city_district) || text(a.county) || '';
-    var osmDong = text(a.quarter) || text(a.village) || text(a.suburb) || text(a.neighbourhood) || '';
+    var osmDong = text(a.village) || text(a.suburb) || text(a.quarter) || text(a.neighbourhood) || '';
     var dong = osmDong;
     var mismatch = false;
     var csv = text(csvDong);
     if (isDongLike(csv)) {
+      // 네이버가 준 동(법정동)을 우선 쓴다. 무료 지도(OSM)의 동 이름은 동네 단위로 틀리는 곳이 있다.
       if (!osmDong) { dong = csv; }
-      else if (osmDong === csv) { dong = osmDong; }
-      else if (dongStem(osmDong) === dongStem(csv)) { dong = csv; }
-      else { mismatch = true; }   // 동이 다르면 좌표가 말하는 동을 그대로 쓴다 (엉뚱한 이름을 붙이지 않는다)
+      else if (osmDong === csv || dongStem(osmDong) === dongStem(csv)) { dong = csv; }
+      else { dong = csv; mismatch = true; }
     }
     var parts = [];
     if (city) parts.push(city);
@@ -1066,7 +1066,7 @@
   function shortPrice(r){
     var p = priceLabel(r);
     var m = p.match(/^보증금\s*([\d,억만천]+)\s*\/\s*월\s*([\d,억만천]+)/);
-    if (m) { p = '월세 ' + m[1] + '/' + m[2]; }
+    if (m) { p = '월세 ' + m[1].replace(/만$/, '') + '/' + m[2].replace(/만$/, ''); }
     p = p.replace(/\s*~\s*/g, '~');
     if (p.length > 16) { p = p.slice(0, 15) + '…'; }
     return p;
