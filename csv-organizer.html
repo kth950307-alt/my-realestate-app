@@ -1041,10 +1041,10 @@
       var build = function(){
         if (typeof L === 'undefined') { reject(new Error('지도 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.')); return; }
         mapView = L.map('map', { zoomControl: true, scrollWheelZoom: true }).setView([37.5, 126.67], 13);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
-          subdomains: 'abcd',
-          attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+          subdomains: 'abc',
+          attribution: '&copy; OpenStreetMap contributors'
         }).addTo(mapView);
         resolve(mapView);
       };
@@ -1062,6 +1062,16 @@
     return p || tradeLabel(r);
   }
 
+  /* 말풍선용 짧은 가격 (예: 보증금 1,800만 / 월 180만 → 월세 1,800/180) */
+  function shortPrice(r){
+    var p = priceLabel(r);
+    var m = p.match(/^보증금\s*([\d,억만천]+)\s*\/\s*월\s*([\d,억만천]+)/);
+    if (m) { p = '월세 ' + m[1] + '/' + m[2]; }
+    p = p.replace(/\s*~\s*/g, '~');
+    if (p.length > 16) { p = p.slice(0, 15) + '…'; }
+    return p;
+  }
+
   function markerKind(r){
     var k = tradeKind(r);
     if (k === 'sale') return 'sale';
@@ -1072,7 +1082,7 @@
   function bubbleIcon(r){
     return L.divIcon({
       className: 'pm-wrap',
-      html: '<div class="pm pm-' + markerKind(r) + '" data-k="' + escHtml(r.key) + '">' + escHtml(priceLabel(r)) + '</div>',
+      html: '<div class="pm pm-' + markerKind(r) + '" data-k="' + escHtml(r.key) + '">' + escHtml(shortPrice(r)) + '</div>',
       iconSize: [0, 0],
       iconAnchor: [0, 0]
     });
