@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>공장 취득세 계산기 · 우리부동산 사장님 작업실</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#1e3a8a; --royal:#2563eb; --royal-dark:#1e40af;
+    --blue-soft:#eff6ff; --blue-line:#bfdbfe;
+    --ink:#1e293b; --ink2:#475569; --muted:#64748b;
+    --line:#e2e8f0; --bg:#f6f8fc; --card:#ffffff;
+    --ok:#059669; --ok-soft:#ecfdf5; --ok-line:#a7f3d0;
+    --warn:#ea580c; --warn-soft:#fff7ed; --warn-line:#fed7aa;
+    --bad:#dc2626; --bad-soft:#fef2f2; --bad-line:#fecaca;
+    --gold:#f59e0b;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  [hidden]{display:none !important;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%; font-size:14.5px; line-height:1.55;
+  }
+  .wrap{max-width:1420px; margin:0 auto; padding:13px 14px 110px;}
+
+  /* ── 상단 ── */
+  .top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:11px;}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0;}
+  .logo{width:38px; height:38px; border-radius:12px; background:linear-gradient(140deg,#3B82F6,#1D4ED8);
+    display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 4px 12px rgba(37,99,235,.28);}
+  .brand h1{margin:0; font-size:17px; font-weight:900; letter-spacing:-.5px; color:var(--navy); line-height:1.2;}
+  .brand p{margin:2px 0 0; font-size:11.5px; font-weight:600; color:var(--muted);}
+  .topact{display:flex; align-items:center; gap:7px; margin-left:auto;}
+  .btn{display:inline-flex; align-items:center; gap:6px; font-family:inherit; font-size:12.5px; font-weight:800;
+    padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink2); cursor:pointer; white-space:nowrap;}
+  .btn:hover{background:#f8fafc; border-color:#cbd5e1;}
+  .btn:active{transform:translateY(1px);}
+  .btn.primary{background:linear-gradient(140deg,#3B82F6,#1D4ED8); color:#fff; border-color:#1D4ED8; box-shadow:0 4px 12px rgba(37,99,235,.24);}
+  .btn.primary:hover{background:linear-gradient(140deg,#2f74e8,#1a45c2);}
+  .btn.dark{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .btn.sm{padding:7px 10px; font-size:11.5px; border-radius:9px;}
+  .badge{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800;
+    color:#92400e; background:#fef3c7; border:1px solid #fde68a; border-radius:999px; padding:4px 10px;}
+  .badge.blue{color:#1e40af; background:var(--blue-soft); border-color:var(--blue-line);}
+
+  /* ── 본문 그리드 ── */
+  .grid{display:grid; grid-template-columns:minmax(0,1fr) 430px; gap:13px; align-items:start;}
+  @media (max-width:1120px){ .grid{grid-template-columns:1fr;} }
+  .colL{display:flex; flex-direction:column; gap:11px;}
+
+  .card{background:#fff; border:1px solid var(--line); border-radius:15px; padding:13px 14px 14px;}
+  .card > h2{margin:0 0 10px; display:flex; align-items:center; gap:9px; font-size:15px; font-weight:900; color:var(--navy); letter-spacing:-.4px;}
+  .stepNo{flex:0 0 auto; width:23px; height:23px; border-radius:8px; background:var(--blue-soft); color:var(--royal-dark);
+    border:1px solid var(--blue-line); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:900;}
+  .card .q{margin:0 0 4px; font-size:12px; font-weight:700; color:var(--muted);}
+  .hintline{font-size:11.5px; color:var(--muted); font-weight:600; margin:8px 0 0; line-height:1.5;}
+
+  /* ── 큰 선택 버튼 ── */
+  .picks{display:grid; gap:8px;}
+  .picks.c3{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .picks.c4{grid-template-columns:repeat(4,minmax(0,1fr));}
+  @media (max-width:860px){ .picks.c4{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:620px){ .picks.c3,.picks.c4{grid-template-columns:1fr;} }
+  .pick{
+    display:flex; align-items:flex-start; gap:9px; text-align:left; font-family:inherit; cursor:pointer;
+    padding:11px 12px; border-radius:12px; border:1.5px solid #dce4f1; background:#fff; color:#3c4a60;
+    transition:border-color .12s, background .12s, color .12s, box-shadow .12s, transform .1s;
+  }
+  .pick:hover{border-color:#b8cbee; background:#f8fbff;}
+  .pick:active{transform:translateY(1px);}
+  .pick[aria-pressed="true"]{
+    color:#fff; border-color:#1d4ed8; background:linear-gradient(140deg,#3B82F6,#1D4ED8);
+    box-shadow:0 6px 16px rgba(37,99,235,.24);
+  }
+  .pick .pi{flex:0 0 auto; font-size:17px; line-height:1.15;}
+  .pick .pt{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.3px; line-height:1.3;}
+  .pick .ps{display:block; font-size:11px; font-weight:700; color:var(--muted); margin-top:2px; line-height:1.35;}
+  .pick[aria-pressed="true"] .ps{color:rgba(255,255,255,.82);}
+
+  /* ── 체크 ── */
+  .chks{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px;}
+  .chk{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--ink2);
+    background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:8px 11px; cursor:pointer;}
+  .chk input{width:15px; height:15px; accent-color:var(--royal); margin:0;}
+  .chk.on{background:var(--blue-soft); border-color:var(--blue-line); color:var(--royal-dark);}
+
+  /* ── 금액 ── */
+  .moneyRow{display:flex; align-items:flex-end; gap:8px; flex-wrap:wrap;}
+  .moneyBox{display:flex; align-items:center; gap:6px; border:1.5px solid #dce4f1; border-radius:12px; padding:6px 11px; background:#fff;}
+  .moneyBox:focus-within{border-color:var(--royal); box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  .moneyBox input{width:96px; border:0; outline:0; font-family:inherit; font-size:22px; font-weight:900; color:var(--navy);
+    text-align:right; letter-spacing:-.6px; background:transparent;}
+  .moneyBox .u{font-size:13px; font-weight:800; color:var(--muted);}
+  .chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;}
+  .chip{font-family:inherit; font-size:11.5px; font-weight:800; color:var(--ink2); background:#f1f5fb; border:1px solid var(--line);
+    border-radius:999px; padding:5px 11px; cursor:pointer;}
+  .chip:hover{background:var(--blue-soft); border-color:var(--blue-line); color:var(--royal-dark);}
+  .dateRow{display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;}
+  .dateRow label{font-size:11.5px; font-weight:800; color:var(--ink2);}
+  .dateRow input[type=date]{font-family:inherit; font-size:13px; font-weight:700; padding:7px 9px;
+    border:1px solid var(--line); border-radius:9px; color:var(--ink);}
+  .txtline{font-family:inherit; font-size:13px; font-weight:700; padding:8px 10px; border:1px solid var(--line);
+    border-radius:9px; color:var(--ink); width:100%; margin-top:8px;}
+
+  /* ── 결과 카드 ── */
+  #resultCol{position:sticky; top:10px; display:flex; flex-direction:column; gap:11px;}
+  @media (max-width:1120px){ #resultCol{position:static;} }
+  .res{background:#fff; border:1px solid var(--line); border-radius:15px; overflow:hidden;}
+  .resHead{padding:14px 15px 13px; color:#fff; background:linear-gradient(140deg,#1e3a8a,#2563eb);}
+  .resHead .lb{font-size:11.5px; font-weight:800; color:rgba(255,255,255,.8); letter-spacing:0;}
+  .resHead .big{display:flex; align-items:baseline; gap:9px; margin-top:2px; flex-wrap:wrap;}
+  .resHead .pct{font-size:40px; font-weight:900; letter-spacing:-2px; line-height:1.05;}
+  .resHead .amt{font-size:17px; font-weight:900; letter-spacing:-.5px;}
+  .resHead .full{font-size:11.5px; font-weight:700; color:rgba(255,255,255,.78); margin-top:3px;}
+  .resHead.ok{background:linear-gradient(140deg,#047857,#059669);}
+  .resHead.warn{background:linear-gradient(140deg,#c2410c,#ea580c);}
+  .resHead.bad{background:linear-gradient(140deg,#b91c1c,#dc2626);}
+  .resBody{padding:12px 15px 14px;}
+  .brk{display:flex; flex-direction:column; gap:5px; margin-bottom:11px;}
+  .brkRow{display:flex; align-items:baseline; gap:8px; font-size:12.5px; font-weight:700; color:var(--ink2);}
+  .brkRow .nm{color:var(--muted); font-weight:800; min-width:74px;}
+  .brkRow .v{margin-left:auto; font-size:13px; font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums;}
+  .brkRow .p{font-size:11px; font-weight:800; color:var(--muted); min-width:40px; text-align:right;}
+
+  .secT{font-size:11.5px; font-weight:900; color:var(--navy); letter-spacing:-.2px; margin:13px 0 6px;
+    padding-top:11px; border-top:1px dashed var(--line); display:flex; align-items:center; gap:6px;}
+  .why{display:flex; flex-direction:column; gap:5px;}
+  .why li{list-style:none; display:flex; gap:7px; font-size:12px; font-weight:600; color:var(--ink2); line-height:1.45;}
+  .why li b{color:var(--ink); font-weight:900;}
+  .why ul{margin:0; padding:0;}
+  .num1{flex:0 0 auto; width:16px; height:16px; border-radius:5px; background:var(--blue-soft); color:var(--royal-dark);
+    font-size:10.5px; font-weight:900; display:flex; align-items:center; justify-content:center; margin-top:1px;}
+
+  .wbox{border-radius:10px; padding:9px 11px; font-size:11.8px; font-weight:700; line-height:1.5; margin-top:6px;
+    display:flex; gap:7px; align-items:flex-start;}
+  .wbox.i{background:var(--blue-soft); border:1px solid var(--blue-line); color:#1e40af;}
+  .wbox.w{background:var(--warn-soft); border:1px solid var(--warn-line); color:#9a3412;}
+  .wbox.b{background:var(--bad-soft); border:1px solid var(--bad-line); color:#991b1b;}
+  .wbox .ic{flex:0 0 auto; font-size:13px; line-height:1.35;}
+
+  .guide{margin-top:6px;}
+  .guide textarea{width:100%; min-height:126px; resize:vertical; font-family:inherit; font-size:12.2px; line-height:1.6;
+    color:var(--ink); background:#fbfcfe; border:1px solid var(--line); border-radius:10px; padding:10px 11px;}
+  .guide textarea:focus{outline:0; border-color:var(--royal); box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  .guideBar{display:flex; gap:6px; margin-top:7px;}
+
+  table.cmp{width:100%; border-collapse:collapse; font-size:11.8px;}
+  table.cmp th{font-size:10.5px; font-weight:900; color:var(--muted); text-align:right; padding:5px 6px; border-bottom:1px solid var(--line); white-space:nowrap;}
+  table.cmp th:first-child{text-align:left;}
+  table.cmp td{padding:6px; border-bottom:1px solid #f1f5f9; font-weight:800; color:var(--ink2); text-align:right; font-variant-numeric:tabular-nums;}
+  table.cmp td:first-child{text-align:left; color:var(--ink);}
+  table.cmp tr.cur td{background:var(--blue-soft);}
+  table.cmp tr.off td{opacity:.55;}
+  table.cmp .sub{display:block; font-size:10px; font-weight:700; color:var(--muted); margin-top:1px;}
+  table.cmp .save{color:var(--ok);}
+
+  .q3{display:flex; flex-direction:column; gap:6px;}
+  .q3 .row{display:flex; gap:8px; font-size:11.8px; font-weight:700; color:var(--ink2); line-height:1.45;}
+  .q3 .n{flex:0 0 auto; width:17px; height:17px; border-radius:50%; background:#eef2ff; color:var(--royal-dark);
+    font-size:10px; font-weight:900; display:flex; align-items:center; justify-content:center; margin-top:1px;}
+
+  .foot{
+    position:fixed; left:0; right:0; bottom:0; z-index:20;
+    background:rgba(255,255,255,.94); border-top:1px solid var(--line); backdrop-filter:blur(6px);
+    padding:8px 14px; font-size:11px; font-weight:800; color:var(--muted); text-align:center; letter-spacing:-.1px;
+  }
+  .foot b{color:#92400e;}
+  .lawLinks{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
+  .lawLinks a{font-size:11px; font-weight:800; color:var(--royal-dark); background:var(--blue-soft); border:1px solid var(--blue-line);
+    border-radius:999px; padding:4px 9px;}
+  .toast{
+    position:fixed; left:50%; bottom:52px; transform:translate(-50%,14px); z-index:60;
+    background:#0f172a; color:#fff; font-size:12.5px; font-weight:800; padding:10px 16px; border-radius:999px;
+    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; box-shadow:0 8px 24px rgba(15,23,42,.3);
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  @media (max-width:620px){
+    .wrap{padding:10px 10px 104px;}
+    .brand h1{font-size:15px;}
+    .brand p{display:none;}
+    .moneyBox input{width:74px; font-size:19px;}
+    .resHead .pct{font-size:34px;}
+  }
+  @media print{
+    .foot,.topact,.toast{display:none !important;}
+    body{background:#fff;}
+    #resultCol{position:static;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🧮</div>
+      <div>
+        <h1>공장 취득세 중과·감면 시뮬레이터</h1>
+        <p>누가 · 어디에 · 무엇을 사는지 4장만 고르면 세율과 세액이 바로 나옵니다</p>
+      </div>
+    </div>
+    <div class="topact">
+      <span class="badge">검증일 2026-12-01</span>
+      <button type="button" class="btn sm" id="btnReset">↺ 처음으로</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- ─────── 왼쪽: 입력 5장 ─────── -->
+    <div class="colL">
+
+      <!-- 1 -->
+      <section class="card">
+        <h2><span class="stepNo">1</span>누가 사나요?</h2>
+        <div class="picks c3" id="pickBuyer">
+          <button type="button" class="pick" data-v="indiv" aria-pressed="true">
+            <span class="pi">👤</span>
+            <span><span class="pt">개인</span><span class="ps">사업자·법인 아님</span></span>
+          </button>
+          <button type="button" class="pick" data-v="corpNew" aria-pressed="false">
+            <span class="pi">🏢</span>
+            <span><span class="pt">법인 — 설립 5년 이내</span><span class="ps">지점설치·전입 5년 내 포함</span></span>
+          </button>
+          <button type="button" class="pick" data-v="corpOld" aria-pressed="false">
+            <span class="pi">🏢</span>
+            <span><span class="pt">법인 — 5년 경과</span><span class="ps">중과 대상 아님</span></span>
+          </button>
+        </div>
+        <p class="hintline">법인은 <b>계약일이 아니라 잔금일</b> 기준으로 법인성립연월일부터 5년을 봅니다. 휴면법인 인수·최근 5년 내 지점설치·전입이 있으면 그날부터 다시 5년입니다.</p>
+      </section>
+
+      <!-- 2 -->
+      <section class="card">
+        <h2><span class="stepNo">2</span>어디인가요?</h2>
+        <div class="picks c4" id="pickLoc">
+          <button type="button" class="pick" data-v="overcrowded" aria-pressed="true">
+            <span class="pi">🏙️</span>
+            <span><span class="pt">석남·가좌·원창·경서</span><span class="ps">과밀억제권역 (산단·공업지역 밖)</span></span>
+          </button>
+          <button type="button" class="pick" data-v="excluded" aria-pressed="false">
+            <span class="pi">🌿</span>
+            <span><span class="pt">청라·검단·강화·옹진</span><span class="ps">과밀억제권역 제외</span></span>
+          </button>
+          <button type="button" class="pick" data-v="complex" aria-pressed="false">
+            <span class="pi">🏭</span>
+            <span><span class="pt">산업단지 안</span><span class="ps">가좌·경서 산단 등</span></span>
+          </button>
+          <button type="button" class="pick" data-v="zone" aria-pressed="false">
+            <span class="pi">🏗️</span>
+            <span><span class="pt">공업지역 안</span><span class="ps">산단은 아닌 공업지역</span></span>
+          </button>
+        </div>
+        <input type="text" class="txtline" id="fComplexName" placeholder="산단명 (예: 인천서부일반산업단지) — 안내 문구에 들어갑니다" hidden>
+        <p class="hintline">같은 서해구라도 <b>청라(경제자유구역)·검단 8개 동</b>은 과밀억제권역이 아닙니다. 산단·공업지역 여부는 지번으로 확인하세요.
+          <a href="https://www.eum.go.kr/web/am/amMain.jsp" target="_blank" rel="noopener" style="font-weight:900;color:var(--royal-dark)">토지이음에서 지번 확인 ↗</a></p>
+      </section>
+
+      <!-- 3 -->
+      <section class="card">
+        <h2><span class="stepNo">3</span>무엇을 사나요?</h2>
+        <div class="picks c4" id="pickType">
+          <button type="button" class="pick" data-v="existing" aria-pressed="true">
+            <span class="pi">🏭</span>
+            <span><span class="pt">기존 공장·건물 매매</span><span class="ps">승계취득 4.0%</span></span>
+          </button>
+          <button type="button" class="pick" data-v="land" aria-pressed="false">
+            <span class="pi">🟫</span>
+            <span><span class="pt">토지 매매</span><span class="ps">공장 신설 예정</span></span>
+          </button>
+          <button type="button" class="pick" data-v="newbuild" aria-pressed="false">
+            <span class="pi">🧱</span>
+            <span><span class="pt">건물 신축</span><span class="ps">원시취득 2.8%</span></span>
+          </button>
+          <button type="button" class="pick" data-v="extension" aria-pressed="false">
+            <span class="pi">➕</span>
+            <span><span class="pt">증설(증축)</span><span class="ps">증축분은 원시취득</span></span>
+          </button>
+        </div>
+        <div class="chks" id="chkBox">
+          <label class="chk on"><input type="checkbox" id="cOver500" checked> 연면적 500㎡ 이상</label>
+          <label class="chk"><input type="checkbox" id="cUrban"> 도시형공장</label>
+          <label class="chk"><input type="checkbox" id="cBulk"> 생산설비까지 포괄승계</label>
+          <label class="chk"><input type="checkbox" id="cPlan5"> 취득 후 5년 내 공장 신설 계획</label>
+        </div>
+        <p class="hintline">공장 중과는 <b>연면적 500㎡(약 151평) 이상</b>이면서 도시형공장이 아닐 때만 적용됩니다. <b>기존 공장 매수는 신설·증설이 아니라</b> 공장 중과 대상이 아닙니다.</p>
+      </section>
+
+      <!-- 4 -->
+      <section class="card">
+        <h2><span class="stepNo">4</span>얼마인가요?</h2>
+        <div class="moneyRow">
+          <div class="moneyBox">
+            <input type="number" id="fEok" min="0" step="1" value="20" inputmode="numeric">
+            <span class="u">억</span>
+          </div>
+          <div class="moneyBox">
+            <input type="number" id="fMan" min="0" step="100" value="0" inputmode="numeric">
+            <span class="u">만 원</span>
+          </div>
+        </div>
+        <div class="chips" id="chips">
+          <button type="button" class="chip" data-eok="5">5억</button>
+          <button type="button" class="chip" data-eok="8">8억</button>
+          <button type="button" class="chip" data-eok="10">10억</button>
+          <button type="button" class="chip" data-eok="15">15억</button>
+          <button type="button" class="chip" data-eok="20">20억</button>
+          <button type="button" class="chip" data-eok="30">30억</button>
+          <button type="button" class="chip" data-eok="50">50억</button>
+        </div>
+        <div class="dateRow">
+          <label for="fDate">취득일(잔금일)</label>
+          <input type="date" id="fDate" value="2026-12-01">
+          <span class="hintline" style="margin:0">신고·납부 기한 <b id="deadline">2027-01-30</b> (60일)</span>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="card">
+        <h2><span class="stepNo">5</span>감면 있나요?</h2>
+        <div class="picks c4" id="pickDisc">
+          <button type="button" class="pick" data-v="none" aria-pressed="true">
+            <span class="pi">➖</span>
+            <span><span class="pt">없음</span><span class="ps">일반 세율</span></span>
+          </button>
+          <button type="button" class="pick" data-v="complex35" aria-pressed="false">
+            <span class="pi">🏭</span>
+            <span><span class="pt">산업단지 신축·증축 35%</span><span class="ps">수도권 · 2028년까지</span></span>
+          </button>
+          <button type="button" class="pick" data-v="startup75" aria-pressed="false">
+            <span class="pi">🌱</span>
+            <span><span class="pt">창업중소기업 75%</span><span class="ps">과밀억제권역 밖 · 2026년 창업</span></span>
+          </button>
+          <button type="button" class="pick" data-v="venture75" aria-pressed="false">
+            <span class="pi">🚀</span>
+            <span><span class="pt">창업벤처 75%</span><span class="ps">벤처 확인 · 지역 제한 없음</span></span>
+          </button>
+        </div>
+        <p class="hintline"><b>기존 공장 건물을 사는 것은 산단 감면 대상이 아닙니다</b>(신축·증축만). 감면이 둘 이상 겹치면 <b>높은 것 하나만</b> 적용됩니다. 창업중소기업은 감면받을 부동산도 과밀억제권역 밖이어야 하고, 벤처기업 확인을 받으면 지역 제한이 없습니다.</p>
+      </section>
+
+      <section class="card" style="padding:11px 14px">
+        <p class="hintline" style="margin:0 0 2px">근거 법령 (2026-12-01 시행 기준)</p>
+        <div class="lawLinks">
+          <a href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">지방세법 §13 (중과)</a>
+          <a href="https://www.law.go.kr/법령/지방세특례제한법" target="_blank" rel="noopener">지특법 §78 (산단 감면)</a>
+          <a href="https://www.law.go.kr/법령/지방세특례제한법" target="_blank" rel="noopener">지특법 §58의3 (창업 감면)</a>
+          <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ─────── 오른쪽: 결과 ─────── -->
+    <div id="resultCol">
+      <section class="res">
+        <div class="resHead ok" id="resHead">
+          <div class="lb">총 부담 (취득세 + 지방교육세 + 농어촌특별세)</div>
+          <div class="big">
+            <span class="pct" id="rPct">4.6%</span>
+            <span class="amt" id="rAmt">9,200만 원</span>
+          </div>
+          <div class="full" id="rFull">취득가액 20억 원 기준 · 92,000,000원</div>
+        </div>
+        <div class="resBody">
+          <div class="brk" id="rBreak"></div>
+
+          <div class="secT">🧾 왜 이 세율인가요?</div>
+          <ul class="why" id="rWhy"></ul>
+
+          <div class="secT">⚠️ 사장님 체크</div>
+          <div id="rWarn"></div>
+
+          <div class="secT">💬 손님 안내 문구</div>
+          <div class="guide">
+            <textarea id="rGuide" spellcheck="false"></textarea>
+            <div class="guideBar">
+              <button type="button" class="btn primary sm" id="btnCopyGuide">📋 1초 복사</button>
+              <button type="button" class="btn sm" id="btnCopyNum">🔢 숫자만 복사</button>
+            </div>
+          </div>
+
+          <div class="secT">📊 감면 비교 (같은 조건에서)</div>
+          <div id="rCmp"></div>
+
+          <div class="secT">📋 계약 전 3문항</div>
+          <div class="q3">
+            <div class="row"><span class="n">1</span><span>법인등기부 <b>법인성립연월일</b> — 잔금일 기준 5년 이내인가? (휴면법인·지점설치·전입 이력 포함)</span></div>
+            <div class="row"><span class="n">2</span><span>지번의 <b>용도지역</b> — 공업지역 / 산업단지 / 경제자유구역(청라·IHP) / 그 외 (토지이음)</span></div>
+            <div class="row"><span class="n">3</span><span><b>산업단지 관리기관 확인</b> — 산단 안이면 공장 중과는 빠지고 감면을 따로 봅니다</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="foot"><b>검증일 2026-12-01</b> · 참고용 · 최종 세액은 위택스/세무사 확인</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var K = 'woori.taxsim.v1';
+
+  var S = {
+    buyer: 'indiv',
+    loc: 'overcrowded',
+    complexName: '',
+    type: 'existing',
+    over500: true,
+    urban: false,
+    bulk: false,
+    plan5: false,
+    eok: 20,
+    man: 0,
+    date: '2026-12-01',
+    disc: 'none'
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ───────── 저장 ───────── */
+  function save(){
+    try { localStorage.setItem(K, JSON.stringify(S)); } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(K);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return;
+      Object.keys(S).forEach(function(k){ if (o[k] !== undefined) S[k] = o[k]; });
+    } catch(e){}
+  }
+
+  /* ───────── 금액·퍼센트 ───────── */
+  function amount(){ return (Number(S.eok) || 0) * 1e8 + (Number(S.man) || 0) * 1e4; }
+  function pct(r){
+    var v = parseFloat((r * 100).toFixed(2));
+    return (v % 1 === 0 ? v.toFixed(1) : String(v)) + '%';
+  }
+  function money(n){
+    n = Math.round(n);
+    if (!n) return '0원';
+    var eok = Math.floor(n / 1e8), man = Math.round((n % 1e8) / 1e4);
+    if (eok && man) return eok + '억 ' + man.toLocaleString('ko-KR') + '만 원';
+    if (eok) return eok + '억 원';
+    if (man) return man.toLocaleString('ko-KR') + '만 원';
+    return n.toLocaleString('ko-KR') + '원';
+  }
+  function won(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
+
+  /* ───────── 세율 계산 (research 3부 로직 그대로) ───────── */
+  function calc(discount){
+    var base = (S.type === 'newbuild' || S.type === 'extension') ? 0.028 : 0.040;
+    var inOver = (S.loc === 'overcrowded');
+    var inZone = (S.loc === 'zone');
+    var inComplex = (S.loc === 'complex');
+    var metroA = (inOver || inZone);          /* 과밀억제권역 − 산단 (공업지역은 포함) */
+
+    var A = (S.buyer === 'corpNew') && metroA;
+    var isNew = (S.type === 'land' || S.type === 'newbuild' || S.type === 'extension');
+    var B = isNew && inOver && S.over500 && !S.urban;
+
+    var rate, edu, farm, kind;
+    if (A && B)     { rate = base * 3;          edu = (base - 0.02) * 0.2 * 3; farm = 0.006; kind = 'D'; }
+    else if (A)     { rate = base * 3 - 0.04;   edu = (base - 0.02) * 0.2 * 3; farm = 0.002; kind = 'A'; }
+    else if (B)     { rate = base + 0.04;       edu = (base - 0.02) * 0.2;     farm = 0.006; kind = 'B'; }
+    else            { rate = base;              edu = (base - 0.02) * 0.2;     farm = 0.002; kind = 'none'; }
+
+    if (discount === 'complex35') {
+      var cut = rate * 0.35;
+      rate -= cut; edu -= edu * 0.35; farm = 0.002 + cut * 0.2;
+    } else if (discount === 'startup75' || discount === 'venture75') {
+      rate *= 0.25; edu *= 0.25; farm = 0;
+    }
+    var total = rate + edu + farm;
+    return { base: base, rate: rate, edu: edu, farm: farm, total: total, kind: kind, A: A, B: B, inComplex: inComplex };
+  }
+
+  /* 감면 요건 */
+  function discEligible(d){
+    if (d === 'none') return { ok: true, why: '' };
+    if (d === 'complex35') {
+      if (S.loc !== 'complex') return { ok: false, why: '산업단지 안에서만 받을 수 있습니다. 지금은 산단 안이 아닙니다.' };
+      if (S.type === 'existing') return { ok: false, why: '기존 공장 건물을 사는 것(승계취득)은 감면 대상이 아닙니다. 신축·증축만 됩니다.' };
+      return { ok: true, why: '' };
+    }
+    if (d === 'startup75') {
+      if (S.loc !== 'excluded') return { ok: false, why: '창업중소기업 감면은 감면받을 부동산도 과밀억제권역 밖이어야 합니다(청라·검단·강화·옹진). 서해구 안이면 받을 수 없습니다.' };
+      return { ok: true, why: '' };
+    }
+    return { ok: true, why: '' };
+  }
+
+  /* ───────── 결과 그리기 ───────── */
+  function render(){
+    var amt = amount();
+    var discOK = discEligible(S.disc);
+    var applied = discOK.ok ? S.disc : 'none';
+    var r = calc(applied);
+
+    /* 큰 숫자 */
+    var head = $('resHead');
+    head.className = 'resHead ' + (r.total <= 0.047 ? 'ok' : (r.total < 0.093 ? 'warn' : 'bad'));
+    $('rPct').textContent = pct(r.total);
+    $('rAmt').textContent = money(amt * r.total);
+    $('rFull').textContent = '취득가액 ' + money(amt) + ' 기준 · ' + won(amt * r.total);
+
+    /* 분해 */
+    var rows = [
+      ['취득세', r.rate, '지방세법 §11'],
+      ['지방교육세', r.edu, '(취득세율−2%)×20%'],
+      ['농어촌특별세', r.farm, r.farm === 0 ? '창업 감면은 비과세' : '표준세율 2% 기준']
+    ];
+    $('rBreak').innerHTML = rows.map(function(x){
+      return '<div class="brkRow"><span class="nm">' + x[0] + '</span>'
+        + '<span class="p">' + pct(x[1]) + '</span>'
+        + '<span class="v">' + money(amt * x[1]) + '</span></div>';
+    }).join('');
+
+    /* 왜 */
+    var why = [];
+    if (S.type === 'newbuild' || S.type === 'extension') {
+      why.push('취득 형태가 <b>원시취득(신축·증축)</b>이라 기본 취득세가 2.8%입니다. 사는 것(4.0%)보다 원래 낮습니다.');
+    } else if (S.type === 'land') {
+      why.push('토지를 <b>매매로 취득</b>해 기본 취득세 4.0%에서 출발합니다. 여기에 지방교육세·농특세가 붙습니다.');
+    } else {
+      why.push('기존 공장·건물을 <b>매매(승계취득)</b>로 사서 기본 취득세 4.0% + 지방교육세 0.4% + 농특세 0.2% = 4.6%가 기본입니다.');
+    }
+    if (r.kind === 'A') {
+      why.push('법인 <b>설립(지점설치·전입) 5년 이내</b> + 과밀억제권역(산단 아님) → <b>§13②1</b>로 취득세 8% 중과. 공업지역도 대도시에 포함됩니다.');
+    } else if (r.kind === 'B') {
+      why.push('과밀억제권역의 <b>공업지역·산단 밖</b>에서 공장을 <b>신설·증설</b>(500㎡ 이상, 도시형공장 아님) → <b>§13①</b>로 취득세 8% 중과.');
+    } else if (r.kind === 'D') {
+      why.push('법인 5년 내(A)와 공장 신설(B)이 <b>동시에</b> 해당 → <b>§13⑥</b>로 표준세율의 3배. 실무에서 드물고 세무사 확인이 필요한 구간입니다.');
+    } else {
+      if (S.buyer === 'corpNew' && S.loc === 'complex') why.push('법인 5년 내지만 <b>산업단지 안</b>은 대도시에서 빠져 중과가 없습니다(4.6%).');
+      else if (S.loc === 'complex' || S.loc === 'zone') why.push('산업단지·공업지역 안이라 <b>공장 신·증설 중과가 빠집니다</b>.');
+      else if (S.loc === 'excluded') why.push('청라·검단 등 <b>과밀억제권역 밖</b>이라 법인 중과·공장 중과가 모두 없습니다.');
+      else why.push('중과 요건(법인 5년 내 / 공장 신·증설)에 해당하지 않아 <b>기본 4.6%</b>로 계산됩니다.');
+    }
+    if (applied !== 'none') {
+      var dn = applied === 'complex35' ? '산업단지 신축·증축 35%' : (applied === 'startup75' ? '창업중소기업 75%' : '창업벤처 75%');
+      why.push('감면 <b>' + dn + '</b>을 적용했습니다. 감면은 중과로 산출된 세액에 곱해서 계산합니다.');
+    } else {
+      why.push('감면은 <b>적용하지 않았습니다</b>. 산단 감면은 신축·증축만, 창업 감면은 요건(창업 2026.12.31까지·4년 내 취득·권역 밖)을 따져야 합니다.');
+    }
+    $('rWhy').innerHTML = why.slice(0, 3).map(function(t, i){
+      return '<li><span class="num1">' + (i + 1) + '</span><span>' + t + '</span></li>';
+    }).join('');
+
+    /* 경고 */
+    var W = [];
+    if (discOK.ok === false) W.push(['b', '⛔', '선택한 감면 요건 미충족 — 감면 없이 계산했습니다. ' + discOK.why]);
+    if (S.plan5) W.push(['b', '⏳', '취득 후 5년 안에 공장을 신설·증설하면 지금 4.6%로 사도 나중에 9.0%로 <b>추징</b>됩니다(§16①). 나대지 매수 전 반드시 확인하세요.']);
+    if (S.type === 'land' && r.kind === 'none' && S.loc === 'overcrowded') W.push(['w', '⚠️', '과밀억제권역 나대지입니다. 5년 내 공장을 지으면 9.0%와의 차액을 추징당합니다. 계약서에 신설 시점을 확인하세요.']);
+    if (r.kind === 'B' || r.kind === 'D') W.push(['w', '🏗️', '공장 중과 대상이면 <b>재산세도 5년간 0.25%p 중과</b>(연 1.25%)됩니다. 보유세까지 상담에 넣으세요.']);
+    if (S.buyer === 'corpNew') W.push(['w', '📅', '법인 <b>설립일</b>과 최근 5년 내 <b>지점·전입</b> 이력을 등기부로 확인하세요. 부동산임대업은 중과 제외 업종이 아닙니다.']);
+    if (S.bulk) W.push(['i', '📦', '생산설비까지 <b>포괄승계</b>하면 중과 제외를 주장할 여지가 있습니다(시행규칙 §7②2). 단정하지 말고 세무사 확인으로 넘기세요.']);
+    if (S.urban) W.push(['i', '🏭', '도시형공장은 공장 중과 대상이 아닙니다(시행규칙 §7①).']);
+    if (!S.over500) W.push(['i', '📐', '연면적 500㎡ 미만은 공장 중과 대상이 아닙니다(500㎡ = 약 151평).']);
+    if (applied === 'complex35') W.push(['i', '🗓️', '산단 감면은 <b>2028.12.31 일몰</b>. 인천시 조례 추가 감면(최대 25%)이 있으면 더 낮아집니다. 3년 내 미사용·2년 미만 사용 후 매각은 추징.']);
+    if (applied === 'startup75' || applied === 'venture75') W.push(['i', '🌱', '창업은 <b>2026.12.31까지</b>여야 하고, 창업일부터 4년(청년 5년) 내 취득해야 합니다. 3년 내 미사용·2년 미만 사용 후 매각은 감면세액 추징(§58의3⑦).']);
+    if (S.type !== 'land' && S.type !== 'newbuild') W.push(['i', '🧾', '건물분 <b>부가세 10%</b>는 취득세와 별개입니다. 계약서에 VAT 별도/포함을 명시하세요(토지는 면세).']);
+    if (!W.length) W.push(['i', '✅', '특이 경고 없음. 그래도 최종 세액은 위택스·세무사 확인으로 마무리하세요.']);
+    $('rWarn').innerHTML = W.map(function(w){
+      return '<div class="wbox ' + w[0] + '"><span class="ic">' + w[1] + '</span><span>' + w[2] + '</span></div>';
+    }).join('');
+
+    /* 안내 문구 */
+    $('rGuide').value = guide(r, amt, applied);
+
+    /* 감면 비교 */
+    var cands = [
+      ['none', '없음'],
+      ['complex35', '산단 35%'],
+      ['startup75', '창업중소 75%'],
+      ['venture75', '창업벤처 75%']
+    ];
+    var baseTotal = calc('none').total;
+    var html = '<table class="cmp"><thead><tr><th>감면</th><th>부담률</th><th>총액</th><th>절감</th></tr></thead><tbody>';
+    cands.forEach(function(c){
+      var ok = discEligible(c[0]).ok;
+      var rr = calc(ok ? c[0] : 'none').total;
+      var cur = (applied === c[0]);
+      html += '<tr class="' + (cur ? 'cur' : '') + (ok ? '' : ' off') + '">'
+        + '<td>' + c[1] + (ok ? '' : '<span class="sub">요건 미충족</span>') + '</td>'
+        + '<td>' + pct(rr) + '</td>'
+        + '<td>' + money(amt * rr) + '</td>'
+        + '<td class="save">' + (baseTotal - rr > 0 ? '−' + money(amt * (baseTotal - rr)) : '—') + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    $('rCmp').innerHTML = html;
+
+    syncUI();
+    save();
+  }
+
+  /* ───────── 손님 안내 문구 ───────── */
+  function guide(r, amt, applied){
+    var what = S.type === 'existing' ? '기존 공장·건물' : (S.type === 'land' ? '공장 부지(토지)' : (S.type === 'newbuild' ? '신축 공장' : '증축 공장'));
+    var out = [];
+    out.push('이 ' + what + '의 취득세는 취득가액 ' + money(amt) + ' 기준 총 ' + pct(r.total)
+      + '(' + money(amt * r.total) + ')입니다.');
+    if (r.kind === 'A') {
+      out.push('법인 설립(또는 지점설치·전입) 5년 안에 과밀억제권역 부동산을 사면 취득세가 8%로 중과되고 지방교육세까지 붙어 총 9.4%입니다. 개인(4.6%)일 때 ' + money(amt * 0.046)
+        + '보다 ' + money(amt * (r.total - 0.046)) + ' 많습니다. 설립일이 5년을 넘었는지부터 확인하겠습니다.');
+    } else if (r.kind === 'B') {
+      out.push('공업지역·산업단지 밖에서 공장을 새로 짓거나 늘리면 취득세가 8%(' + (S.type === 'land' ? '토지 기준 총 9.0%' : '건물 총 7.56%') + ')로 중과됩니다. 공업지역 안이면 중과가 없습니다. 나대지를 먼저 사고 5년 안에 지어도 추징됩니다.');
+    } else if (r.kind === 'D') {
+      out.push('법인 5년 내 취득이면서 공장을 새로 짓는 경우라 표준세율의 3배가 적용됩니다. 이 경우는 세무사 확인이 꼭 필요합니다.');
+    } else if (S.loc === 'complex') {
+      out.push('산업단지 안이라 공장 중과는 빠지고 기본 세율로 계산됩니다.' + (S.complexName ? ' (' + S.complexName + ')' : ''));
+    } else if (S.loc === 'excluded') {
+      out.push('청라·검단은 과밀억제권역이 아니라 법인 중과·공장 중과가 모두 없습니다.');
+    } else {
+      out.push('중과 요건에 해당하지 않아 기본 세율(4.6%)로 계산됩니다.');
+    }
+    if (applied === 'complex35') {
+      out.push('산업단지 안에서 신축·증축하면 수도권 취득세 35% 감면(2028년까지)이고, 인천시 조례 추가 감면이 있으면 더 줄어듭니다. 기존 공장을 사는 것은 감면 대상이 아닙니다.');
+    } else if (applied === 'startup75' || applied === 'venture75') {
+      out.push((applied === 'startup75'
+        ? '과밀억제권역 밖(예: 청라)에서 창업한 중소기업이 4년 안에 공장을 사면 취득세 75% 감면입니다. 창업은 2026년 12월 31일까지여야 합니다.'
+        : '벤처기업 확인을 받으면 지역 제한 없이 취득세 75% 감면이 가능합니다. 확인일부터 4년 안에 취득해야 합니다.'));
+    }
+    if (!S.bulk && S.type !== 'land' && S.type !== 'newbuild') {
+      out.push('건물분 부가세 10%는 별도라 계약서에 표시해 두겠습니다.');
+    }
+    out.push('잔금일(' + (S.date || '-') + ')부터 60일 안에 신고·납부합니다. 최종 세액은 위택스·세무사 확인으로 확정합니다.');
+    return out.join(' ');
+  }
+
+  /* ───────── 화면 동기화 ───────── */
+  function syncUI(){
+    [['pickBuyer', 'buyer'], ['pickLoc', 'loc'], ['pickType', 'type'], ['pickDisc', 'disc']].forEach(function(pair){
+      var box = $(pair[0]);
+      Array.prototype.forEach.call(box.querySelectorAll('.pick'), function(b){
+        b.setAttribute('aria-pressed', b.dataset.v === S[pair[1]] ? 'true' : 'false');
+      });
+    });
+    $('fEok').value = S.eok;
+    $('fMan').value = S.man;
+    $('fDate').value = S.date;
+    $('cOver500').checked = !!S.over500;
+    $('cUrban').checked = !!S.urban;
+    $('cBulk').checked = !!S.bulk;
+    $('cPlan5').checked = !!S.plan5;
+    Array.prototype.forEach.call(document.querySelectorAll('#chkBox .chk'), function(l){
+      l.classList.toggle('on', l.querySelector('input').checked);
+    });
+    $('fComplexName').hidden = (S.loc !== 'complex');
+    $('fComplexName').value = S.complexName || '';
+    var d = new Date(S.date + 'T00:00:00');
+    if (!isNaN(d.getTime())) {
+      d.setDate(d.getDate() + 60);
+      $('deadline').textContent = d.toISOString().slice(0, 10);
+    }
+  }
+
+  /* ───────── 이벤트 ───────── */
+  function bindPick(id, key){
+    $(id).addEventListener('click', function(e){
+      var b = e.target.closest('.pick');
+      if (!b) return;
+      S[key] = b.dataset.v;
+      render();
+    });
+  }
+  bindPick('pickBuyer', 'buyer');
+  bindPick('pickLoc', 'loc');
+  bindPick('pickType', 'type');
+  bindPick('pickDisc', 'disc');
+
+  $('fComplexName').addEventListener('input', function(){ S.complexName = this.value; render(); });
+  $('fEok').addEventListener('input', function(){ S.eok = Math.max(0, Number(this.value) || 0); render(); });
+  $('fMan').addEventListener('input', function(){ S.man = Math.max(0, Number(this.value) || 0); render(); });
+  $('fDate').addEventListener('change', function(){ S.date = this.value || '2026-12-01'; render(); });
+  $('cOver500').addEventListener('change', function(){ S.over500 = this.checked; render(); });
+  $('cUrban').addEventListener('change', function(){ S.urban = this.checked; render(); });
+  $('cBulk').addEventListener('change', function(){ S.bulk = this.checked; render(); });
+  $('cPlan5').addEventListener('change', function(){ S.plan5 = this.checked; render(); });
+
+  $('chips').addEventListener('click', function(e){
+    var c = e.target.closest('.chip');
+    if (!c) return;
+    S.eok = Number(c.dataset.eok); S.man = 0; render();
+  });
+
+  $('btnReset').addEventListener('click', function(){
+    if (!confirm('입력한 내용을 모두 지우고 처음 상태로 돌아갈까요?')) return;
+    S.buyer = 'indiv'; S.loc = 'overcrowded'; S.type = 'existing'; S.disc = 'none';
+    S.over500 = true; S.urban = false; S.bulk = false; S.plan5 = false;
+    S.eok = 20; S.man = 0; S.date = '2026-12-01'; S.complexName = '';
+    render();
+    toast('처음 상태로 돌아갔어요');
+  });
+
+  /* ───────── 복사 ───────── */
+  function copyText(t, msg){
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch(e){ ok = false; }
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast(msg || '복사했어요'); }, function(){ toast('복사가 안 됐어요 — 글을 눌러 직접 선택해 주세요', true); });
+      return;
+    }
+    toast(ok ? (msg || '복사했어요') : '복사가 안 됐어요 — 글을 눌러 직접 선택해 주세요', !ok);
+  }
+  $('btnCopyGuide').addEventListener('click', function(){
+    copyText($('rGuide').value, '손님 안내 문구를 복사했어요');
+  });
+  $('btnCopyNum').addEventListener('click', function(){
+    var r = calc(discEligible(S.disc).ok ? S.disc : 'none');
+    var amt = amount();
+    copyText(pct(r.total) + ' / ' + money(amt * r.total) + ' / ' + won(amt * r.total), '숫자만 복사했어요');
+  });
+
+  var toastTimer = null;
+  function toast(msg, bad){
+    var el = $('toast');
+    el.textContent = msg;
+    el.style.background = bad ? '#b91c1c' : '#0f172a';
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2000);
+  }
+
+  /* 시작 */
+  load();
+  render();
+})();
+</script>
+</body>
+</html>

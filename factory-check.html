@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>공장 분양·도면 체크리스트 · 우리부동산 사장님 작업실</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#1e3a8a; --royal:#2563eb; --royal-dark:#1e40af;
+    --blue-soft:#eff6ff; --blue-line:#bfdbfe;
+    --ink:#1e293b; --ink2:#475569; --muted:#64748b;
+    --line:#e2e8f0; --bg:#f6f8fc; --card:#ffffff;
+    --ok:#059669; --ok-soft:#ecfdf5; --ok-line:#a7f3d0;
+    --warn:#ea580c; --warn-soft:#fff7ed; --warn-line:#fed7aa;
+    --bad:#dc2626; --bad-soft:#fef2f2; --bad-line:#fecaca;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  [hidden]{display:none !important;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%; font-size:14.5px; line-height:1.55;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:13px 14px 120px;}
+
+  .top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:11px;}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0;}
+  .logo{width:38px; height:38px; border-radius:12px; background:linear-gradient(140deg,#3B82F6,#1D4ED8);
+    display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 4px 12px rgba(37,99,235,.28);}
+  .brand h1{margin:0; font-size:17px; font-weight:900; letter-spacing:-.5px; color:var(--navy); line-height:1.2;}
+  .brand p{margin:2px 0 0; font-size:11.5px; font-weight:600; color:var(--muted);}
+  .topact{display:flex; align-items:center; gap:7px; margin-left:auto;}
+  .btn{display:inline-flex; align-items:center; gap:6px; font-family:inherit; font-size:12.5px; font-weight:800;
+    padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink2); cursor:pointer; white-space:nowrap;}
+  .btn:hover{background:#f8fafc; border-color:#cbd5e1;}
+  .btn:active{transform:translateY(1px);}
+  .btn.primary{background:linear-gradient(140deg,#3B82F6,#1D4ED8); color:#fff; border-color:#1D4ED8; box-shadow:0 4px 12px rgba(37,99,235,.24);}
+  .btn.primary:hover{background:linear-gradient(140deg,#2f74e8,#1a45c2);}
+  .btn.dark{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .btn.sm{padding:7px 10px; font-size:11.5px; border-radius:9px;}
+  .badge{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800;
+    color:#92400e; background:#fef3c7; border:1px solid #fde68a; border-radius:999px; padding:4px 10px;}
+
+  /* 진행 카드 */
+  .prog{position:sticky; top:0; z-index:12; background:#fff; border:1px solid var(--line); border-radius:15px;
+    padding:12px 14px; box-shadow:0 6px 20px rgba(30,58,138,.06); margin-bottom:11px;}
+  .progTop{display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
+  .progTop .f{display:flex; align-items:center; gap:6px;}
+  .progTop label{font-size:11.5px; font-weight:900; color:var(--ink2); white-space:nowrap;}
+  .progTop input{font-family:inherit; font-size:13.5px; font-weight:800; color:var(--navy);
+    border:1.5px solid #dce4f1; border-radius:10px; padding:7px 10px; width:230px; background:#fff;}
+  .progTop input:focus{outline:0; border-color:var(--royal); box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  .progTop input.wide{width:300px;}
+  .progTop .acts{display:flex; gap:6px; margin-left:auto; flex-wrap:wrap;}
+  .barWrap{display:flex; align-items:center; gap:10px; margin-top:9px;}
+  .bar{flex:1 1 auto; height:12px; border-radius:999px; background:#eef2f7; overflow:hidden;}
+  .bar > i{display:block; height:100%; width:0%; border-radius:999px;
+    background:linear-gradient(90deg,#3B82F6,#1D4ED8); transition:width .22s;}
+  .barTxt{flex:0 0 auto; font-size:12px; font-weight:900; color:var(--navy); font-variant-numeric:tabular-nums;}
+
+  /* 아코디언 */
+  .card{background:#fff; border:1px solid var(--line); border-radius:15px; margin-bottom:11px; overflow:hidden;}
+  .card > summary{
+    list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px;
+    padding:13px 15px; font-size:15px; font-weight:900; color:var(--navy); letter-spacing:-.4px; background:#fff;
+  }
+  .card > summary::-webkit-details-marker{display:none;}
+  .card > summary .stepNo{flex:0 0 auto; width:26px; height:26px; border-radius:9px; background:var(--blue-soft);
+    color:var(--royal-dark); border:1px solid var(--blue-line); display:flex; align-items:center; justify-content:center; font-size:13px;}
+  .card > summary .cnt{margin-left:auto; font-size:11.5px; font-weight:900; color:var(--muted); background:#f1f5fb;
+    border-radius:999px; padding:3px 9px;}
+  .card > summary .cnt.done{color:#047857; background:var(--ok-soft); border:1px solid var(--ok-line);}
+  .card > summary .arw{flex:0 0 auto; font-size:11px; color:#94a3b8; transition:transform .15s;}
+  .card[open] > summary{border-bottom:1px solid var(--line);}
+  .card[open] > summary .arw{transform:rotate(180deg);}
+  .cardBody{padding:6px 12px 12px;}
+
+  .item{border:1px solid #eef2f7; border-radius:12px; padding:10px 11px; margin-top:8px; background:#fff;
+    transition:background .12s, border-color .12s;}
+  .item.on{background:var(--ok-soft); border-color:var(--ok-line);}
+  .itemHead{display:flex; align-items:flex-start; gap:9px; cursor:pointer;}
+  .itemHead input{width:19px; height:19px; margin:1px 0 0; accent-color:var(--ok); flex:0 0 auto; cursor:pointer;}
+  .itemHead .tt{flex:1 1 auto; min-width:0;}
+  .itemHead .no{font-size:11px; font-weight:900; color:#94a3b8; margin-right:5px; font-variant-numeric:tabular-nums;}
+  .itemHead .nm{font-size:13.8px; font-weight:900; color:var(--ink); letter-spacing:-.3px;}
+  .item.on .itemHead .nm{color:#065f46;}
+  .itemHead .tag{font-size:10px; font-weight:900; color:#b45309; background:#fef3c7; border-radius:5px;
+    padding:1px 5px; margin-left:5px; vertical-align:2px;}
+  .itemHead .caret{flex:0 0 auto; font-size:10px; color:#94a3b8; margin-top:5px;}
+  .itemBody{margin:7px 0 0 28px; display:none;}
+  .item.open .itemBody{display:block;}
+  .kv{display:flex; gap:7px; font-size:12.2px; font-weight:600; color:var(--ink2); line-height:1.55; margin-top:4px;}
+  .kv .k{flex:0 0 auto; font-size:10.5px; font-weight:900; color:var(--royal-dark); background:var(--blue-soft);
+    border:1px solid var(--blue-line); border-radius:6px; padding:1px 6px; height:19px; line-height:16px; margin-top:1px;}
+  .kv .k.why{color:#9a3412; background:var(--warn-soft); border-color:var(--warn-line);}
+
+  /* 치트시트 */
+  .sheetCard{background:#fff; border:1px solid var(--line); border-radius:15px; padding:14px; margin-bottom:11px;}
+  .sheetCard h2{margin:0 0 4px; font-size:16px; font-weight:900; color:var(--navy); letter-spacing:-.4px; display:flex; align-items:center; gap:8px;}
+  .sheetCard .desc{margin:0 0 11px; font-size:12px; font-weight:600; color:var(--muted);}
+  .nums{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
+  @media (max-width:860px){ .nums{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  .num{background:linear-gradient(160deg,#f8fbff,#fff); border:1px solid var(--blue-line); border-radius:12px; padding:10px 11px;}
+  .num .t{font-size:11px; font-weight:900; color:var(--royal-dark); letter-spacing:-.1px;}
+  .num .v{font-size:20px; font-weight:900; color:var(--navy); letter-spacing:-1px; margin-top:2px; line-height:1.15;}
+  .num .s{font-size:10.5px; font-weight:700; color:var(--muted); margin-top:3px; line-height:1.4;}
+  .num.warn{background:linear-gradient(160deg,#fff7ed,#fff); border-color:var(--warn-line);}
+  .num.warn .t{color:#c2410c;} .num.warn .v{color:#9a3412;}
+
+  table.t{width:100%; border-collapse:collapse; font-size:12.2px;}
+  table.t th{background:#f4f7fc; font-size:11px; font-weight:900; color:var(--navy); text-align:left;
+    padding:8px 9px; border-bottom:1px solid var(--line); white-space:nowrap;}
+  table.t td{padding:8px 9px; border-bottom:1px solid #f1f5f9; font-weight:600; color:var(--ink2); vertical-align:top; line-height:1.5;}
+  table.t td b{color:var(--ink); font-weight:900;}
+  table.t tr:last-child td{border-bottom:0;}
+  .tblWrap{overflow-x:auto;}
+
+  .qa{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
+  @media (max-width:860px){ .qa{grid-template-columns:1fr;} }
+  .q{background:#fbfcfe; border:1px solid var(--line); border-radius:11px; padding:10px 11px;}
+  .q .qq{font-size:12.5px; font-weight:900; color:var(--navy); letter-spacing:-.2px;}
+  .q .aa{font-size:12px; font-weight:600; color:var(--ink2); margin-top:4px; line-height:1.55;}
+
+  .foot{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(255,255,255,.94);
+    border-top:1px solid var(--line); backdrop-filter:blur(6px); padding:8px 14px;
+    font-size:11px; font-weight:800; color:var(--muted); text-align:center;}
+  .foot b{color:#92400e;}
+  .toast{position:fixed; left:50%; bottom:52px; transform:translate(-50%,14px); z-index:60; background:#0f172a;
+    color:#fff; font-size:12.5px; font-weight:800; padding:10px 16px; border-radius:999px; opacity:0;
+    pointer-events:none; transition:opacity .18s, transform .18s; box-shadow:0 8px 24px rgba(15,23,42,.3); max-width:90vw;}
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  .modal{position:fixed; inset:0; z-index:80; background:rgba(15,23,42,.45); display:none; align-items:center; justify-content:center; padding:16px;}
+  .modal.on{display:flex;}
+  .modalBox{background:#fff; border-radius:16px; max-width:720px; width:100%; max-height:82vh; overflow:auto; padding:16px;}
+  .modalBox h3{margin:0 0 8px; font-size:15px; font-weight:900; color:var(--navy);}
+  .modalBox pre{margin:0; white-space:pre-wrap; font-family:inherit; font-size:12.5px; line-height:1.7; color:var(--ink);
+    background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:11px;}
+  .modalBox .row{display:flex; gap:7px; margin-top:10px;}
+
+  @media (max-width:640px){
+    .wrap{padding:10px 10px 112px;}
+    .brand h1{font-size:15px;}
+    .brand p{display:none;}
+    .progTop input, .progTop input.wide{width:100%;}
+    .progTop .f{flex:1 1 100%;}
+    .progTop .acts{margin-left:0; width:100%;}
+    .nums{grid-template-columns:1fr 1fr;}
+    .num .v{font-size:17px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .topact,.foot,.progTop .acts,.modal,.toast{display:none !important;}
+    .prog{position:static; box-shadow:none;}
+    .card{break-inside:avoid;}
+    .itemBody{display:block !important;}
+    .item{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">📋</div>
+      <div>
+        <h1>공장 분양·도면 체크리스트</h1>
+        <p>서류·도면·세금·인허가 24항목 — 손님께 물어볼 것만 골라 복사</p>
+      </div>
+    </div>
+    <div class="topact">
+      <span class="badge">검증일 2026-12-01</span>
+    </div>
+  </div>
+
+  <!-- 진행 -->
+  <div class="prog">
+    <div class="progTop">
+      <div class="f">
+        <label for="fSite">현장</label>
+        <input type="text" id="fSite" placeholder="예: 서해구 석남동 123-4 (공장 250평)">
+      </div>
+      <div class="f">
+        <label for="fClient">손님</label>
+        <input type="text" id="fClient" class="wide" placeholder="예: 261201 김○○ · 제조" style="width:220px">
+      </div>
+      <div class="acts">
+        <button type="button" class="btn primary sm" id="btnCopyUnchecked">📋 미체크만 1초 복사</button>
+        <button type="button" class="btn sm" id="btnPrint">🖨️ 인쇄</button>
+        <button type="button" class="btn sm" id="btnOpenAll">전체 펼치기</button>
+        <button type="button" class="btn sm" id="btnClear">↺ 체크 지우기</button>
+      </div>
+    </div>
+    <div class="barWrap">
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="barTxt" id="barTxt">0 / 24</div>
+    </div>
+  </div>
+
+  <!-- ① 서류 -->
+  <details class="card" open data-g="s1">
+    <summary><span class="stepNo">①</span>서류 6 — 계약 전에 원본으로<span class="cnt" data-cnt="s1">0/6</span><span class="arw">▼</span></summary>
+    <div class="cardBody" data-body="s1"></div>
+  </details>
+
+  <!-- ② 도면·구조 -->
+  <details class="card" open data-g="s2">
+    <summary><span class="stepNo">②</span>도면·구조 6 — 도면은 5분, 현장은 30분<span class="cnt" data-cnt="s2">0/6</span><span class="arw">▼</span></summary>
+    <div class="cardBody" data-body="s2"></div>
+  </details>
+
+  <!-- ③ 세금 -->
+  <details class="card" open data-g="s3">
+    <summary><span class="stepNo">③</span>세금 6 — 4.6%인지 9.4%인지<span class="cnt" data-cnt="s3">0/6</span><span class="arw">▼</span></summary>
+    <div class="cardBody" data-body="s3"></div>
+  </details>
+
+  <!-- ④ 인허가·업종 -->
+  <details class="card" open data-g="s4">
+    <summary><span class="stepNo">④</span>인허가·업종 6 — 못 받으면 영업 못 함<span class="cnt" data-cnt="s4">0/6</span><span class="arw">▼</span></summary>
+    <div class="cardBody" data-body="s4"></div>
+  </details>
+
+  <!-- 치트시트 -->
+  <section class="sheetCard">
+    <h2>📐 분양 필수 수치 치트시트</h2>
+    <p class="desc">상담 자리에서 숫자 하나로 신뢰를 만드는 항목입니다. 조례·현장 조건에 따라 달라질 수 있으니 "법정 기준"으로 말하세요.</p>
+    <div class="nums">
+      <div class="num"><div class="t">공업지역 건폐율</div><div class="v">70%</div><div class="s">용적률 전용 300 · 일반 350 · 준공업 400 (조례가 더 낮을 수 있음)</div></div>
+      <div class="num"><div class="t">500㎡ = 평</div><div class="v">151평</div><div class="s">공장설립승인·지방세 중과 기준선 (1평 = 3.305785㎡)</div></div>
+      <div class="num"><div class="t">40ft 최소회전반경</div><div class="v">12m</div><div class="s">자동차 성능기준 §9 — 도면에 반경 12m 원을 그려 확인</div></div>
+      <div class="num"><div class="t">도크 앞 여유(apron)</div><div class="v">36m</div><div class="s">40ft 컨테이너 리그 120ft 기준 · 실무 35~40m</div></div>
+      <div class="num warn"><div class="t">도크 간격</div><div class="v">3.7m↑</div><div class="s">개방형 4.0m · 도크 높이 1.1~1.3m</div></div>
+      <div class="num"><div class="t">구내차도 폭</div><div class="v">6.5m↑</div><div class="s">일방통행 3.5m · 물류터미널 기준</div></div>
+      <div class="num"><div class="t">통과 높이</div><div class="v">4.5m</div><div class="s">지게차·트럭 통과 · 경사 10% 이내</div></div>
+      <div class="num"><div class="t">바닥하중</div><div class="v">0.6 / 1.2t</div><div class="s">경공업 6kN/㎡ · 중공업 12kN/㎡ (설계 활하중)</div></div>
+    </div>
+    <div class="tblWrap" style="margin-top:11px">
+      <table class="t">
+        <thead><tr><th>취득세 한눈에</th><th>기존 공장·건물 매매</th><th>토지(공장 신설)</th><th>건물 신축</th></tr></thead>
+        <tbody>
+          <tr><td><b>일반 (개인·법인 5년 경과)</b></td><td>4.6%</td><td>4.6%</td><td>3.16%</td></tr>
+          <tr><td><b>법인 설립 5년 이내 (산단 밖)</b></td><td>9.4%</td><td>9.4%</td><td>5.08%</td></tr>
+          <tr><td><b>공장 신·증설 (공업지역·산단 밖)</b></td><td>해당 없음</td><td>9.0%</td><td>7.56%</td></tr>
+          <tr><td><b>산단 안 신축·증축 감면 35%</b></td><td>해당 없음</td><td>3.34%</td><td>약 2.32%</td></tr>
+          <tr><td><b>창업중소·벤처 75% 감면</b></td><td>1.1%</td><td>1.1%</td><td>약 0.76%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sheetCard">
+    <h2>🏭 업종별 인허가 치트시트</h2>
+    <p class="desc">공장을 인수해도 업종이 바뀌면 인허가를 처음부터 다시 받아야 합니다. 손님이 무슨 제품을 만드는지 먼저 물으세요.</p>
+    <div class="tblWrap">
+      <table class="t">
+        <thead><tr><th>업종</th><th>꼭 필요한 인허가</th><th>시설 포인트</th><th>상담에서 짚을 것</th></tr></thead>
+        <tbody>
+          <tr><td><b>금속가공</b></td><td>공장설립승인 · 대기배출시설 신고 · 위험물(도료·유류)</td><td>바닥하중 1.2t/㎡↑, 크레인, 3상 380V</td><td>소음·분진 민원, 폐수 처리</td></tr>
+          <tr><td><b>식품제조</b></td><td>식품제조가공업 영업허가(구청 위생과) · 폐수</td><td>바닥 배수·방수, 냉장 전력, 천장 마감</td><td>시설기준 미달이면 인수 후에도 영업 불가</td></tr>
+          <tr><td><b>화학·도료</b></td><td>위험물 저장·취급 허가(소방서) · 대기·수질 배출시설</td><td>지정수량, 방유턱, 환기, 내화구조</td><td>2~3개월 걸리는 인허가, 주민 설명회</td></tr>
+          <tr><td><b>플라스틱·사출</b></td><td>대기배출시설 신고 · 전력 증설</td><td>계약전력 100~300kW, 냉각수, 층고</td><td>전력 증설비용(한전) 누가 부담인지</td></tr>
+          <tr><td><b>전자·조립</b></td><td>공장설립승인 · 소방(스프링클러)</td><td>항온항습, 정전기 바닥, 클린룸 가능성</td><td>층고·바닥 진동, 무정전 전원</td></tr>
+          <tr><td><b>의류·봉제</b></td><td>공장설립승인 · 소방(방화)</td><td>바닥하중 낮음, 채광, 환기</td><td>인력 확보(외국인 근로자 숙소)</td></tr>
+          <tr><td><b>목재·가구</b></td><td>대기배출시설 · 위험물(접착제) · 소방</td><td>분진 집진, 방화구획, 층고</td><td>화재보험 가입 조건</td></tr>
+          <tr><td><b>인쇄·코팅</b></td><td>대기배출시설 신고 · 위험물(잉크·솔벤트)</td><td>환기 설비, 배기 덕트 관통</td><td>용제 사용량에 따라 허가/신고 갈림</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sheetCard">
+    <h2>💬 분양 상담 10문 10답</h2>
+    <p class="desc">손님이 실제로 묻는 말과 바로 답하는 문장입니다.</p>
+    <div class="qa">
+      <div class="q"><div class="qq">Q1. 평수는 어떻게 계산하나요?</div><div class="aa">가로×세로(㎡) ÷ 3.305785 = 평입니다. 500㎡가 151평이고, 이 선을 넘으면 공장설립승인·지방세 판정이 달라집니다.</div></div>
+      <div class="q"><div class="qq">Q2. 층고가 7m라는데 실제로는?</div><div class="aa">도면 층고는 바닥부터 슬래브까지입니다. 실제 쓸 수 있는 건 보·트러스·배관 하단까지의 <b>유효층고</b>라서 1m 이상 차이 나는 현장이 많습니다. 레이저로 실측해 드립니다.</div></div>
+      <div class="q"><div class="qq">Q3. 40ft 트레일러 들어오나요?</div><div class="aa">회전반경 12m, 도크 앞 여유 36m, 통과높이 4.5m 세 가지로 봅니다. 도면에 12m 원을 그려 진입·회차가 되는지 확인하고, 부족하면 "대형차 진입 제한"을 명시합니다.</div></div>
+      <div class="q"><div class="qq">Q4. 바닥하중 3t 된다던데요?</div><div class="aa">시장에서 말하는 숫자는 체감값입니다. 법정 최소는 경공업 0.6t/㎡, 중공업 1.2t/㎡이고, 정확한 값은 구조계산서의 설계 활하중으로만 확인됩니다.</div></div>
+      <div class="q"><div class="qq">Q5. 취득세 얼마나 나오나요?</div><div class="aa">개인이면 4.6%가 기본입니다. 법인 설립 5년 이내면 9.4%, 공업지역·산단 밖에서 공장을 새로 지으면 9.0%로 올라갑니다. 20억이면 9,200만 원과 1억 8,800만 원 차이입니다.</div></div>
+      <div class="q"><div class="qq">Q6. 청라인데 서구라서 9.4% 아닌가요?</div><div class="aa">청라는 인천경제자유구역이라 과밀억제권역에서 빠집니다. 같은 서해구라도 지번 하나로 4.6%와 9.4%가 갈리니 지번으로 확인해야 합니다.</div></div>
+      <div class="q"><div class="qq">Q7. 나대지를 사고 나중에 지으면요?</div><div class="aa">5년 안에 공장을 신설·증설하면 4.6%로 산 세금과 9.0%의 차액을 추징당합니다. 계약 전에 신설 시점을 꼭 확인합니다.</div></div>
+      <div class="q"><div class="qq">Q8. 건물에 부가세 붙나요?</div><div class="aa">공장 건물은 과세(10%), 토지는 면세입니다. 계약서에 VAT 별도/포함을 명시해야 하고, 생산설비까지 통째로 인수하는 포괄양수도면 부가세는 없습니다. 다만 취득세는 그대로 과세됩니다.</div></div>
+      <div class="q"><div class="qq">Q9. 지금 쓰는 업종 그대로 쓸 수 있나요?</div><div class="aa">기존 공장의 업종 변경은 공장 중과 제외 사유입니다. 다만 배출시설·위험물·식품 영업허가는 업종별로 새로 받아야 하니, 무슨 제품을 만드는지 먼저 확인합니다.</div></div>
+      <div class="q"><div class="qq">Q10. 임대만 할 건데 세금이 다른가요?</div><div class="aa">네. 부동산임대업은 법인 중과 제외 업종이 아니라서, 법인 설립 5년 내 사면 임대 목적이어도 9.4%입니다. 가장 많이 오해하는 부분입니다.</div></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="foot"><b>검증일 2026-12-01</b> · 참고용 · 법령·조례·현장 조건에 따라 달라질 수 있습니다</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modalBox">
+  <h3 id="modalTitle">미체크 항목</h3>
+  <pre id="modalText"></pre>
+  <div class="row">
+    <button type="button" class="btn primary sm" id="btnModalCopy">📋 복사</button>
+    <button type="button" class="btn sm" id="btnModalClose">닫기</button>
+  </div>
+</div></div>
+
+<script>
+(function(){
+  "use strict";
+  var K = 'woori.factorycheck.v1';
+
+  /* ───────── 24항목 ───────── */
+  var GROUPS = [
+    { id:'s1', title:'서류 6', items:[
+      { k:'건축물대장', tag:'원본',
+        how:'정부24에서 열람·발급. 용도(공장), 연면적, 층별 면적, 사용승인일, 위반건축물 표기를 봅니다.',
+        why:'연면적 500㎡ 기준과 용도(공장) 판정이 여기서 갈립니다. 위반건축물 표기가 있으면 이행강제금·양성화 비용이 붙습니다.' },
+      { k:'등기부등본', tag:'원본',
+        how:'말소사항 포함 발급. 소유자, 근저당, 가압류, 신탁등기, 경매개시결정을 확인합니다.',
+        why:'신탁등기가 있으면 신탁회사 동의 없이 계약이 안 됩니다. 가압류·경매는 잔금 리스크입니다.' },
+      { k:'토지대장·지적도',
+        how:'지목(공장용지·대), 면적, 도로 접면, 맹지 여부를 봅니다.',
+        why:'건폐율·증축 여지와 진입로 확보 여부가 여기서 결정됩니다.' },
+      { k:'토지이용계획확인서', tag:'세금',
+        how:'토지이음(eum.go.kr)에서 지번으로 조회. 용도지역·지구·산단 여부·과밀억제권역을 확인합니다.',
+        why:'취득세 4.6%와 9.4%가 지번 하나로 갈립니다. 증축 한도(건폐율·용적률)도 여기서 나옵니다.' },
+      { k:'구조계산서',
+        how:'매도인·건축주에게 요청. 설계 활하중, 층고, 기둥 스팬을 봅니다.',
+        why:'바닥하중·랙 적재·크레인 설치 가능성을 판단하는 유일한 근거입니다.' },
+      { k:'공장등록증 (해당 시)',
+        how:'등록공장 여부, 등록 업종, 등록 면적을 확인합니다.',
+        why:'공장설립승인·감면·재산세 판정에 필요합니다. 미등록이면 승인부터 다시 받아야 할 수 있습니다.' }
+    ]},
+    { id:'s2', title:'도면·구조 6', items:[
+      { k:'유효층고 실측', tag:'현장',
+        how:'보·트러스·배관 하단까지 레이저로 실측합니다. 도면 층고와 비교합니다.',
+        why:'도면 층고 ≠ 천장고 ≠ 유효높이. 랙·크레인·지게차 높이가 여기서 결정됩니다.' },
+      { k:'바닥하중',
+        how:'구조계산서의 설계 활하중을 확인합니다. 법정 최소는 경공업 6kN/㎡(0.6t), 중공업 12kN/㎡(1.2t)입니다.',
+        why:'시장 표기 "1.5~3t"는 구조계산서 없이는 확인되지 않습니다. 과적은 사고 시 책임 문제입니다.' },
+      { k:'기둥 스팬',
+        how:'도면 grid를 보고 기둥 간격을 잽니다. 일반 10~20m입니다.',
+        why:'랙 배치 효율과 자유 공간이 달라져 같은 평수라도 임차 수요가 갈립니다.' },
+      { k:'도크 수·높이·간격',
+        how:'도크 개수, 높이 1.1~1.3m, 중심 간격 3.7m 이상(개방형 4.0m)인지 확인합니다.',
+        why:'40ft 하역이 가능한지, 호실별로 도크를 나눌 수 있는지 판단합니다.' },
+      { k:'40ft 회전반경 12m · 도크 앞 36m', tag:'핵심',
+        how:'도면에 반경 12m 원을 그리고, 도크 앞 여유(apron)와 통과높이 4.5m, 경사 10%를 확인합니다.',
+        why:'대형차 진입 가능 여부가 물류·제조 임차인의 첫 번째 조건입니다. 부족하면 그 사실을 명시해야 합니다.' },
+      { k:'전력·급배수·소방',
+        how:'한전 계약전력(kW), 수전 방식(3상 380V), 급배수 용량, 스프링클러·옥내소화전 유무를 확인합니다.',
+        why:'업종 인허가와 증설 비용이 여기서 나옵니다. 전력 증설은 수천만 원이 들 수 있습니다.' }
+    ]},
+    { id:'s3', title:'세금 6', items:[
+      { k:'취득자 개인/법인 · 설립 5년 여부', tag:'세금',
+        how:'법인등기부의 법인성립연월일을 봅니다. 최근 5년 내 지점설치·타지역 전입·휴면법인 인수 이력도 확인합니다.',
+        why:'법인 5년 이내 + 과밀억제권역(산단 밖)이면 취득세가 8%로 중과돼 총 9.4%가 됩니다. 잔금일 기준입니다.' },
+      { k:'지번 과밀억제권역 여부',
+        how:'석남·가좌·원창·경서는 과밀억제권역, 청라(경제자유구역)·검단 8개 동·강화·옹진은 제외입니다.',
+        why:'"서구니까 9.4%"는 틀립니다. 청라는 서구여도 중과가 아닙니다.' },
+      { k:'공업지역 / 산업단지 여부',
+        how:'토지이음에서 용도지역을, 산단은 산업단지공단·지자체 관리기관에 지번으로 확인합니다.',
+        why:'산단·공업지역 안이면 공장 신·증설 중과가 빠지고, 산단이면 신축·증축 감면까지 검토됩니다.' },
+      { k:'공장 500㎡ · 도시형공장 여부',
+        how:'건축물대장 연면적으로 500㎡(151평) 이상인지, 도시형공장인지 확인합니다.',
+        why:'공장 중과는 500㎡ 이상이면서 도시형공장이 아닐 때만 적용됩니다.' },
+      { k:'감면 (산단 35% / 창업 75%)',
+        how:'산단 안 신축·증축이면 35%(수도권·2028년까지), 과밀억제권역 밖 창업 중소기업이면 75%(2026년 창업).',
+        why:'기존 공장 매수는 산단 감면 대상이 아닙니다. 벤처 확인을 받으면 지역 제한 없이 75%가 가능합니다.' },
+      { k:'부가세 10% · 포괄양수도 · 재산세', tag:'세금',
+        how:'계약서에 VAT 별도/포함을 명시하고, 생산설비까지 인수하는 포괄양수도인지 확인합니다.',
+        why:'건물분 부가세 10%는 취득세와 별개입니다. 공장 신·증설 건축물은 재산세도 5년간 1.25%로 중과됩니다.' }
+    ]},
+    { id:'s4', title:'인허가·업종 6', items:[
+      { k:'공장설립승인',
+        how:'500㎡ 이상이거나 공업지역 밖이면 승인이 필요합니다. 공장설립온라인지원시스템에서 진행합니다.',
+        why:'미승인 상태로 가동하면 이행강제금·과태료 대상입니다. 인수 전에 승인 가능성부터 봅니다.' },
+      { k:'배출시설(대기·수질) 신고/허가',
+        how:'관할 환경청·구청에 업종·연료·용량으로 상담합니다.',
+        why:'업종에 따라 1~3개월 걸립니다. 허가가 안 나오면 공장 인수 자체가 무의미해집니다.' },
+      { k:'위험물 저장·취급 허가',
+        how:'소방서에 지정수량·품명으로 확인합니다. 유류·도료·용제 사용 업종은 필수입니다.',
+        why:'미허가 보관은 형사처벌 대상입니다. 방유턱·환기 등 시설공사 비용도 함께 봅니다.' },
+      { k:'업종별 영업허가 (식품 등)',
+        how:'식품제조가공업은 구청 위생과에서 시설기준을 사전 상담합니다.',
+        why:'냉장·배수·천장 마감 등 시설기준 미달이면 인수해도 영업을 못 합니다.' },
+      { k:'소방시설',
+        how:'스프링클러·옥내소화전·비상구·소방완비증명을 확인합니다.',
+        why:'용도변경·증축·입주 시 소방 완비가 안 되면 사용승인이 안 납니다.' },
+      { k:'근로자·4대보험·산업안전',
+        how:'크레인·리프트 등 위험기계 정기검사 이력, 근로자 수, 숙소 유무를 확인합니다.',
+        why:'설비를 옮겨 설치하면 검사를 다시 받아야 하고, 인력·숙소가 없으면 가동이 늦어집니다.' }
+    ]}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { site:'', client:'', done:{}, open:{} };
+
+  function save(){ try { localStorage.setItem(K, JSON.stringify(state)); } catch(e){} }
+  function load(){
+    try {
+      var raw = localStorage.getItem(K);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return;
+      state.site = o.site || '';
+      state.client = o.client || '';
+      state.done = o.done || {};
+      state.open = o.open || {};
+    } catch(e){}
+  }
+
+  var total = 0;
+  GROUPS.forEach(function(g){ total += g.items.length; });
+
+  /* 항목 렌더 */
+  var keyOf = function(gi, ii){ return GROUPS[gi].id + '-' + ii; };
+
+  GROUPS.forEach(function(g, gi){
+    var box = document.querySelector('[data-body="' + g.id + '"]');
+    g.items.forEach(function(it, ii){
+      var id = keyOf(gi, ii);
+      var el = document.createElement('div');
+      el.className = 'item';
+      el.dataset.id = id;
+      el.innerHTML =
+        '<div class="itemHead">' +
+          '<input type="checkbox" id="c-' + id + '">' +
+          '<div class="tt"><span class="no">' + (gi === 0 ? 0 : 0) + '</span>' +
+            '<span class="nm">' + it.k + '</span>' + (it.tag ? '<span class="tag">' + it.tag + '</span>' : '') + '</div>' +
+          '<span class="caret">▼</span>' +
+        '</div>' +
+        '<div class="itemBody">' +
+          '<div class="kv"><span class="k">확인</span><span>' + it.how + '</span></div>' +
+          '<div class="kv"><span class="k why">왜</span><span>' + it.why + '</span></div>' +
+        '</div>';
+      box.appendChild(el);
+    });
+  });
+
+  /* 번호 매기기 */
+  var n = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('.item'), function(el){
+    n++;
+    el.querySelector('.no').textContent = n + '.';
+  });
+
+  function refresh(){
+    var doneCount = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.item'), function(el){
+      var id = el.dataset.id;
+      var on = !!state.done[id];
+      el.classList.toggle('on', on);
+      el.querySelector('input').checked = on;
+      if (on) doneCount++;
+    });
+    var pctv = total ? Math.round(doneCount / total * 100) : 0;
+    $('barFill').style.width = pctv + '%';
+    $('barTxt').textContent = doneCount + ' / ' + total + ' (' + pctv + '%)';
+
+    GROUPS.forEach(function(g){
+      var c = 0;
+      g.items.forEach(function(_, ii){ if (state.done[g.id + '-' + ii]) c++; });
+      var label = document.querySelector('[data-cnt="' + g.id + '"]');
+      label.textContent = c + '/' + g.items.length;
+      label.classList.toggle('done', c === g.items.length);
+    });
+  }
+
+  /* 체크·펼치기 */
+  document.addEventListener('click', function(e){
+    var head = e.target.closest('.itemHead');
+    if (head && !e.target.matches('input')) {
+      var item = head.parentElement;
+      item.classList.toggle('open');
+      return;
+    }
+  });
+  document.addEventListener('change', function(e){
+    if (e.target.matches('.itemHead input')) {
+      var item = e.target.closest('.item');
+      state.done[item.dataset.id] = e.target.checked;
+      refresh(); save();
+    }
+  });
+
+  $('fSite').addEventListener('input', function(){ state.site = this.value; save(); });
+  $('fClient').addEventListener('input', function(){ state.client = this.value; save(); });
+
+  $('btnOpenAll').addEventListener('click', function(){
+    var anyClosed = Array.prototype.some.call(document.querySelectorAll('details.card'), function(d){ return !d.open; });
+    Array.prototype.forEach.call(document.querySelectorAll('details.card'), function(d){ d.open = anyClosed; });
+    Array.prototype.forEach.call(document.querySelectorAll('.item'), function(it){ it.classList.toggle('open', anyClosed); });
+    this.textContent = anyClosed ? '전체 접기' : '전체 펼치기';
+  });
+
+  $('btnClear').addEventListener('click', function(){
+    if (!confirm('체크한 항목을 모두 지울까요? (현장명은 남습니다)')) return;
+    state.done = {};
+    refresh(); save();
+    toast('체크를 모두 지웠어요');
+  });
+
+  $('btnPrint').addEventListener('click', function(){
+    Array.prototype.forEach.call(document.querySelectorAll('details.card'), function(d){ d.open = true; });
+    Array.prototype.forEach.call(document.querySelectorAll('.item'), function(it){ it.classList.add('open'); });
+    setTimeout(function(){ window.print(); }, 80);
+  });
+
+  /* 미체크 복사 */
+  function uncheckedText(){
+    var lines = [];
+    var head = '📋 ' + (state.site || '(현장명 미입력)') + (state.client ? ' · ' + state.client : '') + ' — 손님께 확인 요청할 것';
+    lines.push(head);
+    var n2 = 0;
+    GROUPS.forEach(function(g, gi){
+      var rest = [];
+      g.items.forEach(function(it, ii){ if (!state.done[g.id + '-' + ii]) rest.push(it.k); });
+      if (rest.length) {
+        lines.push('');
+        lines.push('[' + g.title + ']');
+        rest.forEach(function(t){ n2++; lines.push('☐ ' + n2 + '. ' + t); });
+      }
+    });
+    if (!n2) lines.push('', '✅ 24항목 모두 확인 완료');
+    else lines.push('', '총 ' + n2 + '개 남음 — 확인되는 대로 체크하겠습니다.');
+    return lines.join('\n');
+  }
+
+  function openModal(title, text){
+    $('modalTitle').textContent = title;
+    $('modalText').textContent = text;
+    $('modal').classList.add('on');
+  }
+  $('btnModalClose').addEventListener('click', function(){ $('modal').classList.remove('on'); });
+  $('modal').addEventListener('click', function(e){ if (e.target === this) this.classList.remove('on'); });
+  $('btnModalCopy').addEventListener('click', function(){ copyText($('modalText').textContent, '복사했어요'); });
+
+  $('btnCopyUnchecked').addEventListener('click', function(){
+    var t = uncheckedText();
+    openModal('손님께 확인 요청할 것 (미체크 ' + (total - Object.keys(state.done).filter(function(k){ return state.done[k]; }).length) + '개)', t);
+    copyText(t, '미체크 항목을 복사했어요');
+  });
+
+  /* 복사 */
+  function copyText(t, msg){
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch(e){ ok = false; }
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast(msg || '복사했어요'); }, function(){ toast('복사가 안 됐어요 — 글을 눌러 직접 선택해 주세요', true); });
+      return;
+    }
+    toast(ok ? (msg || '복사했어요') : '복사가 안 됐어요 — 글을 눌러 직접 선택해 주세요', !ok);
+  }
+
+  var tTimer = null;
+  function toast(msg, bad){
+    var el = $('toast');
+    el.textContent = msg;
+    el.style.background = bad ? '#b91c1c' : '#0f172a';
+    el.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function(){ el.classList.remove('show'); }, 2000);
+  }
+
+  /* 시작 */
+  load();
+  $('fSite').value = state.site;
+  $('fClient').value = state.client;
+  refresh();
+})();
+</script>
+</body>
+</html>
