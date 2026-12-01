@@ -254,13 +254,19 @@
   .canvasBox{position:relative}
   .mosOverlay{
     position:absolute; left:50%; top:10px; transform:translateX(-50%);
-    z-index:5; pointer-events:none; white-space:nowrap;
-    max-width:calc(100% - 24px); overflow:hidden; text-overflow:ellipsis;
+    z-index:5; pointer-events:none;
+    max-width:calc(100% - 20px); display:flex; align-items:center; gap:8px;
     background:rgba(15,42,85,.93); color:#fff; font-size:12px; font-weight:800;
-    padding:7px 13px; border-radius:999px; letter-spacing:-.2px;
+    padding:6px 6px 6px 13px; border-radius:999px; letter-spacing:-.2px;
     box-shadow:0 4px 14px rgba(0,0,0,.28);
   }
-  @media (max-width:560px){ .mosOverlay{font-size:11px; padding:6px 10px} }
+  .mosOverlay span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .mosOverlay .mosOff{
+    pointer-events:auto; flex:none; background:rgba(255,255,255,.16); color:#fff;
+    font-size:11.5px; font-weight:800; padding:6px 11px; border-radius:999px;
+  }
+  .mosOverlay .mosOff:active{background:rgba(255,255,255,.28)}
+  @media (max-width:560px){ .mosOverlay{font-size:11px; padding:5px 5px 5px 10px} .mosOverlay .mosOff{font-size:11px; padding:5px 9px} }
   canvas.mosOn{touch-action:none; cursor:crosshair}
   .mosRow{display:flex; gap:6px; margin-top:8px}
   .mosRow>button{flex:1; padding:11px 6px; font-size:12.5px}
@@ -295,7 +301,7 @@
 <main>
   <section class="previewWrap">
     <div class="canvasBox">
-      <div class="mosOverlay" id="mosOverlay" hidden>🔲 모자이크 편집 중 · 가릴 곳을 끌어 칠하세요</div>
+      <div class="mosOverlay" id="mosOverlay" hidden><span id="mosOverlayText">🔲 모자이크 편집 중 · 가릴 곳을 끌어 칠하세요</span><button type="button" class="mosOff" id="mosOverlayOff">편집 끄기</button></div>
       <canvas id="cv" width="1000" height="1000"></canvas>
     </div>
     <div class="previewMeta">
@@ -3263,14 +3269,14 @@ let mosPointer = null;
 let mosSayTimer = 0;
 
 function mosSay(msg){
-  const el = $('mosOverlay');
-  if (!el) return;
+  const el = $('mosOverlay'), tx = $('mosOverlayText');
+  if (!el || !tx) return;
   el.hidden = false;
-  el.textContent = msg;
+  tx.textContent = msg;
   clearTimeout(mosSayTimer);
   mosSayTimer = setTimeout(function(){
     if (!MOS.on) el.hidden = true;
-    else el.textContent = MOS_HINT_ON;
+    else tx.textContent = MOS_HINT_ON;
   }, 1900);
 }
 
@@ -3294,6 +3300,7 @@ function mosSync(){
   }
   if (cv) cv.classList.toggle('mosOn', MOS.on);
   if (ov) ov.hidden = !MOS.on;
+  if (ov && MOS.on){ const tx = $('mosOverlayText'); if (tx) tx.textContent = MOS_HINT_ON; }
   Array.prototype.forEach.call(document.querySelectorAll('#mosSizeSeg button'), function(b){
     b.classList.toggle('on', b.dataset.v === MOS.level);
   });
@@ -3517,6 +3524,7 @@ function init(){
   });
   if ($('mosUndo')) $('mosUndo').addEventListener('click', mosUndo);
   if ($('mosClear')) $('mosClear').addEventListener('click', mosClear);
+  if ($('mosOverlayOff')) $('mosOverlayOff').addEventListener('click', function(){ mosSetOn(false); });
   if (cv){
     cv.addEventListener('pointerdown', mosDown);
     cv.addEventListener('pointermove', mosMove);
