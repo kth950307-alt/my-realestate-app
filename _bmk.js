@@ -69,17 +69,73 @@
     return id;
   }
 
-  /* new site: the card component receives the article object as a prop */
-  function finArticle(li) {
-    var rk = Object.keys(li).find(function (k) { return k.indexOf('__react') === 0; });
-    if (!rk) { return null; }
-    var f = li[rk];
-    for (var i = 0; i < 8 && f; i++) {
+  /* ── 신버전(fin.land.naver.com) 카드의 속살 읽기 ── */
+  function fiberOf(el) {
+    var ks = Object.keys(el), i;
+    for (i = 0; i < ks.length; i++) { if (ks[i].indexOf('__reactFiber$') === 0) { return el[ks[i]]; } }
+    for (i = 0; i < ks.length; i++) { if (ks[i].indexOf('__reactInternalInstance$') === 0) { return el[ks[i]]; } }
+    return null;
+  }
+
+  /* 카드 위쪽 컴포넌트들이 들고 있는 매물 정보를 전부 모은다
+     (대표 매물 · 같은 자리 중복등록 목록 · 화면 목록 원본) */
+  function finParts(li) {
+    var f = fiberOf(li), rep = null, dup = null, list = null;
+    for (var i = 0; i < 14 && f; i++) {
       var p = f.memoizedProps;
-      if (p && p.representativeArticleInfo) { return p.representativeArticleInfo; }
+      if (p && typeof p === 'object') {
+        if (!rep && p.representativeArticleInfo && p.representativeArticleInfo.articleNumber) { rep = p.representativeArticleInfo; }
+        if (!rep && p.articleInfo && p.articleInfo.articleNumber) { rep = p.articleInfo; }
+        if (!dup && p.duplicatedArticleInfo) { dup = p.duplicatedArticleInfo; }
+        if (!list && Object.prototype.toString.call(p.list) === '[object Array]') { list = p.list; }
+      }
       f = f.return;
     }
+    return { rep: rep, dup: dup, list: list };
+  }
+
+  /* 네이버가 준 주소 안의 좌표만 꺼낸다 (없으면 null) */
+  function coordOf(a) {
+    if (!a || !a.address || !a.address.coordinates) { return null; }
+    var c = a.address.coordinates;
+    var y = (c.yCoordinate != null) ? c.yCoordinate : c.latitude;
+    var x = (c.xCoordinate != null) ? c.xCoordinate : c.longitude;
+    if (y == null || x == null) { return null; }
+    if (!isFinite(Number(y)) || !isFinite(Number(x))) { return null; }
+    if (!Number(y) || !Number(x)) { return null; }
+    return { lat: String(y), lng: String(x) };
+  }
+
+  /* 좌표 찾기: 대표 매물 → 같은 자리 중복등록 → 화면 목록 원본 순서로 확인 */
+  function finCoord(parts, id) {
+    var c = coordOf(parts.rep), i, j;
+    if (c) { return c; }
+    if (parts.dup && parts.dup.articleInfoList) {
+      for (i = 0; i < parts.dup.articleInfoList.length; i++) { c = coordOf(parts.dup.articleInfoList[i]); if (c) { return c; } }
+    }
+    if (parts.list && id) {
+      for (i = 0; i < parts.list.length; i++) {
+        var e = parts.list[i];
+        if (!e) { continue; }
+        var cand = [];
+        if (e.representativeArticleInfo) { cand.push(e.representativeArticleInfo); }
+        if (e.articleNumber) { cand.push(e); }
+        if (e.duplicatedArticleInfo && e.duplicatedArticleInfo.articleInfoList) { cand = cand.concat(e.duplicatedArticleInfo.articleInfoList); }
+        for (j = 0; j < cand.length; j++) {
+          if (String(cand[j].articleNumber) === String(id)) { c = coordOf(cand[j]); if (c) { return c; } }
+        }
+      }
+    }
     return null;
+  }
+
+  /* 동 이름인지 확인 — '냉장,냉동' · '602,렌트프리' · '근거리' 같은 설명 말은 걸러낸다 */
+  function isDongName(s) {
+    s = String(s || '').trim();
+    if (!s || s.length > 10) { return false; }
+    if (/[,\d]/.test(s)) { return false; }
+    if (!/^[가-힣]+$/.test(s)) { return false; }
+    return /[동읍면가리]$/.test(s);
   }
 
   function getFiberCell(el) {
@@ -116,22 +172,34 @@
     });
     var bs = flds(li, 'item-source').concat(flds(li, 'button-link')).map(tx).filter(function (v, i, arr) { return v && arr.indexOf(v) === i; });
     var gm = tx(fld(li, 'text-more')).match(/\uC911\uAC1C\uC0AC\s*(\d+)\s*\uACF3/);
-    var dong = '', sub = name, dm = name.match(/^(\S+(?:\uB3D9|\uAC00|\uC74D|\uBA74|\uB9AC))\s+(.+)$/);
-    if (dm) { dong = dm[1]; sub = dm[2]; }
+    var parts = finParts(li);
+    var art = parts.rep || null;
+    var addr = (art && art.address) ? art.address : null;
+    var city = addr && addr.city ? String(addr.city).trim() : '';
+    var div = addr && addr.division ? String(addr.division).trim() : '';
+    var dong = (addr && addr.sector) ? String(addr.sector).trim() : '';
+    if (!isDongName(dong)) { dong = ''; }
+    var sub = name;
+    if (dong && name.indexOf(dong) === 0) { sub = name.slice(dong.length).trim(); }
+    if (!dong) {
+      var dm = name.match(/^([\uAC00-\uD7A3]{2,6}(?:\uB3D9|\uC74D|\uBA74|\uAC00))\s+(.+)$/);
+      if (dm) { dong = dm[1]; sub = dm[2]; }
+    }
+    if (!sub) { sub = name; }
+    var addrText = [city, div, dong].filter(Boolean).join(' ');
     var area = sums[2] || '', land = '', floorArea = '';
     var am = area.match(/\uB300\uC9C0\s*([\d.,]+)\s*\u33A1/);
     if (am) { land = am[1]; }
     var fm = area.match(/\uC5F0\uBA74\uC801\s*([\d.,]+)/);
     if (fm) { floorArea = fm[1]; }
     var tm = price.match(/^(\uB9E4\uB9E4|\uC804\uC138|\uC6D4\uC138|\uB2E8\uAE30)/);
-    var art = finArticle(li);
-    var co = (art && art.address && art.address.coordinates) ? art.address.coordinates : null;
-    var lat = (co && co.yCoordinate != null) ? String(co.yCoordinate) : '';
-    var lng = (co && co.xCoordinate != null) ? String(co.xCoordinate) : '';
-    var label = (dong ? dong + ' ' : '') + (sub || '');
-    var mapUrl = (lat && lng) ? ('https://map.kakao.com/link/map/' + encodeURIComponent(label || '\uACF5\uC7A5') + ',' + lat + ',' + lng) : '';
     var id = articleId(li) || ((art && art.articleNumber) ? String(art.articleNumber) : '');
-    return { id: id, url: id ? 'https://fin.land.naver.com/articles/' + id : '', mapUrl: mapUrl, lat: lat, lng: lng, trade: tm ? tm[1] : '', price: price, dong: dong, sub: sub, use: sums[0] || '', built: sums[1] || '', land: land, floorArea: floorArea, floor: sums[3] || '', brokers: bs.join(' / '), owner: owner, kind: kind, day: day, dup: gm ? gm[1] : '', desc: tx(fld(li, 'text-comment')) };
+    var co = finCoord(parts, id);
+    var lat = co ? co.lat : '';
+    var lng = co ? co.lng : '';
+    var label = addrText || ((dong ? dong + ' ' : '') + (sub || ''));
+    var mapUrl = (lat && lng) ? ('https://map.kakao.com/link/map/' + encodeURIComponent(label || '\uACF5\uC7A5') + ',' + lat + ',' + lng) : '';
+    return { id: id, url: id ? 'https://fin.land.naver.com/articles/' + id : '', mapUrl: mapUrl, lat: lat, lng: lng, trade: tm ? tm[1] : '', price: price, dong: dong, addr: addrText, sub: sub, use: sums[0] || '', built: sums[1] || '', land: land, floorArea: floorArea, floor: sums[3] || '', brokers: bs.join(' / '), owner: owner, kind: kind, day: day, dup: gm ? gm[1] : '', desc: tx(fld(li, 'text-comment')) };
   }
 
   /* old site card: new.land.naver.com */
@@ -185,22 +253,58 @@
     var dup = (c && c.sameAddrCnt && c.sameAddrCnt > 1) ? String(c.sameAddrCnt) : '';
     if (!dup) { var gm = tx(el).match(/\uC911\uAC1C\uC0AC\s*(\d+)\s*\uACF3/); if (gm) { dup = gm[1]; } }
     var dong = '';
-    var dm = desc.match(/(\S+(?:\uB3D9|\uAC00|\uC74D|\uBA74|\uB9AC))/);
-    if (dm) { dong = dm[1]; }
-    return { id: id, url: artUrl, mapUrl: mapUrl, lat: lat, lng: lng, trade: trade, price: price, dong: dong, sub: sub, use: use, built: built, land: land, floorArea: floorArea, floor: floor, brokers: bs.join(' / '), owner: owner, kind: kind, day: day, dup: dup, desc: desc };
+    var dm = desc.match(/([\uAC00-\uD7A3]{2,6}(?:\uB3D9|\uC74D|\uBA74|\uAC00))(?:[\s,]|$)/);
+    if (dm && isDongName(dm[1])) { dong = dm[1]; }
+    return { id: id, url: artUrl, mapUrl: mapUrl, lat: lat, lng: lng, trade: trade, price: price, dong: dong, addr: '', sub: sub, use: use, built: built, land: land, floorArea: floorArea, floor: floor, brokers: bs.join(' / '), owner: owner, kind: kind, day: day, dup: dup, desc: desc };
   }
 
   function parse(li) { return li.tagName === 'LI' ? parseFin(li) : parseNew(li); }
 
-  var seen = {}, order = [];
+  var seen = {}, order = [], seenDup = {}, dupMerged = 0, mergedIds = {};
+
+  /* 같은 자리 · 같은 물건인지 판단하는 열쇄 (중개사만 다르게 여러 번 올린 매물) */
+  function dedupeKeyOf(d) {
+    var tail = '|' + d.trade + '|' + d.price + '|' + d.land + '|' + d.floorArea + '|' + d.floor;
+    if (d.lat && d.lng) {
+      return 'C|' + Number(d.lat).toFixed(5) + ',' + Number(d.lng).toFixed(5) + tail;
+    }
+    if (d.dong && d.sub) { return 'T|' + d.dong + '|' + d.sub + tail; }
+    return '';
+  }
+
+  function addBrokers(rep, brokers) {
+    if (!brokers) { return; }
+    var have = rep.brokers ? rep.brokers.split(' / ') : [];
+    brokers.split(' / ').forEach(function (b) {
+      if (b && have.indexOf(b) < 0) { have.push(b); }
+    });
+    rep.brokers = have.join(' / ');
+  }
+
   function harvest() {
     var added = 0;
     cards().forEach(function (li) {
       var d = parse(li);
       if (!d) { return; }
       var k = d.id || (d.dong + '|' + d.sub + '|' + d.price + '|' + d.land + '|' + d.floorArea + '|' + d.floor + '|' + d.brokers + '|' + d.desc);
-      if (!seen[k]) { seen[k] = d; order.push(k); added++; }
-      else if (d.brokers && d.brokers.length > seen[k].brokers.length) { seen[k].brokers = d.brokers; }
+      if (seen[k]) {
+        if (d.brokers && d.brokers.length > seen[k].brokers.length) { seen[k].brokers = d.brokers; }
+        return;
+      }
+      var dk = dedupeKeyOf(d);
+      if (dk && seenDup[dk] && seen[seenDup[dk]]) {
+        var rep = seen[seenDup[dk]];
+        addBrokers(rep, d.brokers);
+        if (!rep.desc && d.desc) { rep.desc = d.desc; }
+        if (!rep.owner && d.owner) { rep.owner = d.owner; }
+        if (!rep.addr && d.addr) { rep.addr = d.addr; }
+        if (k && !mergedIds[k]) { mergedIds[k] = 1; dupMerged++; }
+        return;
+      }
+      seen[k] = d;
+      order.push(k);
+      if (dk) { seenDup[dk] = k; }
+      added++;
     });
     return added;
   }
@@ -216,10 +320,10 @@
     return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes());
   }
   function save(list) {
-    var head = ['\uB9E4\uBB3C\uBC88\uD638', '\uAC70\uB798\uAD6C\uBD84', '\uAC00\uACA9', '\uB3D9', '\uB9E4\uBB3C\uBA85', '\uC6A9\uB3C4', '\uC0AC\uC6A9\uC2B9\uC778(\uC5F0\uCC28)', '\uB300\uC9C0\uBA74\uC801(\u33A1)', '\uC5F0\uBA74\uC801(\u33A1)', '\uCE35', '\uC911\uAC1C\uC0AC', '\uAD6C\uBD84', '\uD655\uC778\uC77C', '\uC911\uBCF5\uB4F1\uB85D', '\uC18C\uC720\uC790', '\uC124\uBA85', '\uC704\uB3C4', '\uACBD\uB3C4', '\uC9C0\uB3C4\uB9C1\uD06C', '\uB9E4\uBB3CURL'];
+    var head = ['\uB9E4\uBB3C\uBC88\uD638', '\uAC70\uB798\uAD6C\uBD84', '\uAC00\uACA9', '\uB3D9', '\uC8FC\uC18C', '\uB9E4\uBB3C\uBA85', '\uC6A9\uB3C4', '\uC0AC\uC6A9\uC2B9\uC778(\uC5F0\uCC28)', '\uB300\uC9C0\uBA74\uC801(\u33A1)', '\uC5F0\uBA74\uC801(\u33A1)', '\uCE35', '\uC911\uAC1C\uC0AC', '\uAD6C\uBD84', '\uD655\uC778\uC77C', '\uC911\uBCF5\uB4F1\uB85D', '\uC18C\uC720\uC790', '\uC124\uBA85', '\uC704\uB3C4', '\uACBD\uB3C4', '\uC9C0\uB3C4\uB9C1\uD06C', '\uB9E4\uBB3CURL'];
     var rows = [head.join(',')];
     list.forEach(function (d) {
-      rows.push([d.id, d.trade, d.price, d.dong, d.sub, d.use, d.built, d.land, d.floorArea, d.floor, d.brokers, d.kind, d.day, d.dup ? d.dup + '\uACF3' : '', d.owner, d.desc, d.lat, d.lng, d.mapUrl, d.url].map(cell).join(','));
+      rows.push([d.id, d.trade, d.price, d.dong, d.addr || '', d.sub, d.use, d.built, d.land, d.floorArea, d.floor, d.brokers, d.kind, d.day, d.dup ? d.dup + '\uACF3' : '', d.owner, d.desc, d.lat, d.lng, d.mapUrl, d.url].map(cell).join(','));
     });
     var blob = new Blob(['\ufeff' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
     var name = 'naver_listings_' + stamp() + '.csv';
@@ -295,8 +399,12 @@
       }
       var list = order.map(function (k) { return seen[k]; });
       var fname = save(list);
-      window.__nbgResult = { count: list.length, file: fname, rows: list };
-      finish('\uC644\uB8CC! \uB9E4\uBB3C ' + list.length + '\uAC74\uC744 \uD30C\uC77C\uB85C \uC800\uC7A5\uD588\uC5B4\uC694 (' + fname + ')', 12000);
+      var noPos = list.filter(function (d) { return !d.lat; }).length;
+      window.__nbgResult = { count: list.length, file: fname, rows: list, dupMerged: dupMerged, noPos: noPos };
+      var extra = '';
+      if (dupMerged) { extra += ' · \uC911\uBCF5 ' + dupMerged + '\uAC74 \uD569\uCE68'; }
+      if (noPos) { extra += ' · \uC704\uCE58\uC815\uBCF4 \uC5C6\uB294 \uB9E4\uBB3C ' + noPos + '\uAC74'; }
+      finish('\uC644\uB8CC! \uB9E4\uBB3C ' + list.length + '\uAC74\uC744 \uD30C\uC77C\uB85C \uC800\uC7A5\uD588\uC5B4\uC694 (' + fname + ')' + extra, 14000);
     } catch (e) {
       window.__nbgRun = 0;
       finish('\uBB38\uC81C\uAC00 \uC0DD\uACBC\uC5B4\uC694: ' + (e && e.message ? e.message : e), 15000);
