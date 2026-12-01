@@ -1196,6 +1196,17 @@
     return wrap;
   }
 
+  function updateMapNote(){
+    var pos = 0, noPos = 0;
+    state.rows.forEach(function(r){
+      var la = Number(r.lat), lo = Number(r.lng);
+      if (isFinite(la) && isFinite(lo) && la && lo) { pos++; } else { noPos++; }
+    });
+    $('mapNote').textContent = (pos ? ('지도에 ' + pos + '건') : '지도에 뜰 매물이 없습니다')
+      + (noPos ? (' · 위치정보 없음 ' + noPos + '건') : '')
+      + (pos ? ' · 파란색 임대 / 주황색 매매' : '');
+  }
+
   function renderMap(){
     if (!mapView) return;
     mapMarkers.forEach(function(m){ mapView.removeLayer(m); });
@@ -1216,9 +1227,7 @@
     if (pts.length) {
       try { mapView.fitBounds(L.latLngBounds(pts).pad(0.08)); } catch(e){}
     }
-    $('mapNote').textContent = (mapMarkers.length ? ('지도 ' + mapMarkers.length + '건') : '지도에 뜰 매물이 없습니다')
-      + (noPos ? (' · 위치정보 없음 ' + noPos + '건') : '')
-      + (mapMarkers.length ? ' · 파란색 임대 / 주황색 매매' : '');
+    updateMapNote();
   }
 
   function renderSideList(){
@@ -1505,7 +1514,7 @@
     renderTable();
     updateStats();
     renderSideList();
-    if (mapView && viewMode !== 'table') renderMap();
+    if (mapView && viewMode !== 'table') { renderMap(); } else { updateMapNote(); }
     var noteEl = $('geoModeNote');
     if (kakaoKey()) {
       noteEl.textContent = '✅ 정확 지번 모드 (카카오 키 사용 중)';
