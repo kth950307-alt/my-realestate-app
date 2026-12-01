@@ -624,6 +624,11 @@
     v = String(v || "").trim();
     return !v || v.indexOf("확인") >= 0 || v === "-";
   }
+  /* 노출 여부 — "비공개(내부장부용)"에 '공개'가 들어 있어서 반드시 함께 봐야 합니다 */
+  function isOpen(v){
+    v = String(v || "");
+    return v.indexOf("공개") >= 0 && v.indexOf("비공개") < 0;
+  }
 
   /* ══════════════ 연결 ══════════════ */
   function loadConfig(){
@@ -1019,7 +1024,7 @@
     }
     el.barInfo.innerHTML = state.add.deal
       ? "<b>" + esc(state.add.deal) + "</b> · " + esc(state.add.region === "직접입력" ? ($("fRegionCustom").value || "권역 미정") : state.add.region) +
-        (String(state.add.expose).indexOf("공개") >= 0 ? " · 🌐 공개" : " · 🔒 비공개")
+        (isOpen(state.add.expose) ? " · 🌐 공개" : " · 🔒 비공개")
       : "";
   }
 
@@ -1362,7 +1367,7 @@
         '<div class="result">' +
           "<h3>✅ 장부에 등록했습니다</h3>" +
           '<div class="no">' + esc(d.no) + "</div>" +
-          "<p>" + (String(a.expose).indexOf("공개") >= 0
+          "<p>" + (isOpen(a.expose)
             ? (d.publicAdded ? "홈페이지 공개 시트에도 넣었습니다 — 바로 노출됩니다." : "⚠️ 공개 시트 반영은 실패했습니다. 잠시 뒤 다시 저장해 주세요.")
             : "비공개로 저장했습니다 — 내부 장부에만 있습니다.") + "</p>" +
           (state.photo
