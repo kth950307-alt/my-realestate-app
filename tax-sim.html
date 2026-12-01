@@ -605,7 +605,7 @@
 
   /* ───────── 손님 안내 문구 ───────── */
   function guide(r, amt, applied){
-    var what = S.type === 'existing' ? '기존 공장·건물' : (S.type === 'land' ? '공장 부지(토지)' : (S.type === 'newbuild' ? '신축 공장' : '증축 공장'));
+    var what = S.type === 'existing' ? '공장·건물' : (S.type === 'land' ? '공장 부지(토지)' : (S.type === 'newbuild' ? '신축 공장' : '증축 공장'));
     var out = [];
     out.push('이 ' + what + '의 취득세는 취득가액 ' + money(amt) + ' 기준 총 ' + pct(r.total)
       + '(' + money(amt * r.total) + ')입니다.');
