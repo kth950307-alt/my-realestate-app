@@ -465,7 +465,7 @@
 
   function parse(li) { return li.tagName === 'LI' ? parseFin(li) : parseNew(li); }
 
-  var seen = {}, order = [], seenDup = {}, dupMerged = 0;
+  var seen = {}, order = [], seenDup = {}, dupMerged = 0, mergedIds = {};
 
   /* 같은 자리 · 같은 물건인지 판단하는 열쇄 (중개사만 다르게 여러 번 올린 매물) */
   function dedupeKeyOf(d) {
@@ -503,7 +503,7 @@
         if (!rep.desc && d.desc) { rep.desc = d.desc; }
         if (!rep.owner && d.owner) { rep.owner = d.owner; }
         if (!rep.addr && d.addr) { rep.addr = d.addr; }
-        dupMerged++;
+        if (k && !mergedIds[k]) { mergedIds[k] = 1; dupMerged++; }
         return;
       }
       seen[k] = d;
