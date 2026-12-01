@@ -724,7 +724,7 @@
     c.textBaseline = 'alphabetic';
     c.fillText('대지 ' + g.siteW + 'm', X(g.siteW / 2), yDim - 5 * scaleF);
 
-    var xDim = (S.road === 'left') ? (bx + bw - 12 * scaleF) : (bx + 12 * scaleF);
+    var xDim = (S.road === 'left') ? (X(g.siteW) + 26 * scaleF) : (X(0) - 26 * scaleF);
     c.save();
     c.translate(xDim, Y(g.siteH / 2));
     c.rotate(-Math.PI / 2);
