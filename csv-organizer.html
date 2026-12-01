@@ -175,6 +175,7 @@
   .seg .segbtn{border:0; border-radius:0; background:transparent; font-weight:800; font-size:13px; padding:9px 12px;}
   .seg .segbtn.on{background:var(--blue); color:#fff;}
   .mapwrap{display:flex; gap:12px; height:70vh; min-height:440px; margin-top:12px;}
+  #mapCard.compact .mapwrap, #mapCard.compact .lead{display:none;}
   .mapbox{flex:1 1 auto; min-width:0; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#e9eef4; z-index:0;}
   .mapside{flex:0 0 310px; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff;}
   .mapside-head{display:flex; justify-content:space-between; align-items:center; padding:9px 12px; font-size:12.5px; font-weight:800; color:var(--ink2); border-bottom:1px solid var(--line); background:#f8fafc;}
@@ -1284,7 +1285,8 @@
     viewMode = (mode === 'map' || mode === 'table') ? mode : 'split';
     try { localStorage.setItem('woori.csvorg.view', viewMode); } catch(e){}
     var mapCard = $('mapCard'), tableCard = $('tableCard'), side = $('mapside');
-    mapCard.style.display = (viewMode === 'table') ? 'none' : '';
+    mapCard.style.display = '';
+    mapCard.classList.toggle('compact', viewMode === 'table');   // 표만 볼 때도 보기 버튼은 남긴다
     tableCard.style.display = (viewMode === 'map') ? 'none' : '';
     side.style.display = (viewMode === 'map') ? 'none' : '';
     var pairs = { btnViewSplit: 'split', btnViewMap: 'map', btnViewTable: 'table' };
