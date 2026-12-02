@@ -398,11 +398,11 @@
 
       <div class="card" id="titleCard">
         <div class="cardTitle">③ 제목 글씨</div>
-        <label class="f"><span>지역 · 앞부분 (흰 글씨)</span>
-          <input type="text" id="t1" maxlength="18" placeholder="예) 원창동">
+        <label class="f"><span>지역 · 동 층 평수 (흰 글씨)</span>
+          <input type="text" id="t1" maxlength="18" placeholder="예) 가좌동 5층 160평">
         </label>
-        <label class="f"><span>강조 · 뒷부분 (노란 글씨)</span>
-          <input type="text" id="t2" maxlength="18" placeholder="예) 대형창고 임대">
+        <label class="f"><span>강조 · 특징 (노란 글씨)</span>
+          <input type="text" id="t2" maxlength="18" placeholder="예) 카리프트">
         </label>
         <label class="f" style="margin-bottom:0"><span id="subLabel">흰 배지 · 핵심 스펙</span>
           <input type="text" id="sub" maxlength="44" placeholder="예) 대지 300평 · 층고 12.9m">
@@ -434,7 +434,7 @@
           <input type="text" id="badge" maxlength="14" placeholder="공장 매매">
         </label>
 
-        <div class="cardTitle" style="margin:14px 0 8px">체크리스트 (최대 5줄)</div>
+        <div class="cardTitle" style="margin:14px 0 8px">체크리스트 (최대 5줄 · 직접 적기)</div>
 
         <label class="f"><span>체크 1</span><input type="text" id="chk0" maxlength="34"></label>
         <label class="f"><span>체크 2</span><input type="text" id="chk1" maxlength="34"></label>
@@ -744,31 +744,33 @@ function setVal(id, v){ const el = $(id); if (el) el.value = v; }
 /* ------------------------------------------------------------------ state */
 const DEFAULTS = {
   badge: '공장 임대',
-  t1: '원창동',
-  t2: '대형창고 임대',
-  sub: '1층 882평 · 층고 7~9m',
-  areaLabel: '대지',
-  areaValue: '882평',
+  /* 12-02 기본 세팅 — 1줄은 '동 층 평수', 2줄(노란 강조)은 매물 특징 */
+  t1: '가좌동 5층 160평',
+  t2: '카리프트',
+  sub: '',
+  areaLabel: '건물면적',
+  areaValue: '160평',
   priceLabel: '임대가',
-  price: '보증금 5억 / 월 4,500만',
+  price: '보증금 3,000만 / 월 350만',
   phone: '032-576-2600',
   address: '인천 서구 건지로 167 (석남동)',
-  kSpecL0: '건물면적', kSpecV0: '882평',
-  kSpecL1: '층고',     kSpecV1: '7~9m',
+  kSpecL0: '건물면적', kSpecV0: '160평',
+  kSpecL1: '층고',     kSpecV1: '',
   kSpecL2: '',       kSpecV2: '',
   kSpecL3: '',       kSpecV3: '',
-  chk0: '북항 초입 · 40m 대로변',
-  chk1: '1층 882평 + 사무동 153평',
-  chk2: '층고 7~9m · 동력 20kW',
-  chk3: '40ft 츄레라 도크 완비',
-  chk4: '보증금 5억 / 월 4,500만',
-  listingNo: 'W-261117-0958',
+  /* 체크리스트는 기본 빈칸 — 필요할 때 직접 적는다 */
+  chk0: '',
+  chk1: '',
+  chk2: '',
+  chk3: '',
+  chk4: '',
+  listingNo: '',
   checkTitle: '이런 업종에 추천',
-  specL0: '층수 · 평수', specV0: '1층 882평',
-  specL1: '사무동',     specV1: '1~3층 153평',
-  specL2: '층고',       specV2: '7~9m',
-  specL3: '차량 진입',   specV3: '40ft 츄레라',
-  specL4: '임대 조건',   specV4: '보증금 5억 / 월 4,500만',
+  specL0: '층수 · 평수', specV0: '5층 160평',
+  specL1: '사무실',     specV1: '',
+  specL2: '층고',       specV2: '',
+  specL3: '차량 진입',   specV3: '카리프트',
+  specL4: '임대 조건',   specV4: '보증금 3,000만 / 월 350만',
   contactLine: '우리부동산 공인중개사사무소  |  대표 김태형  |  등록번호 28260-2023-00082  |  032-576-2600 / 010-2660-8276',
   subMode: 'rect',
   focusX: '50',
@@ -822,14 +824,14 @@ const S = {
 };
 
 const TPL = {
-  rent: { badge: '공장 임대', priceLabel: '임대가', price: '보증금 5억 / 월 4,500만', phone: '032-576-2600' },
-  sale: { badge: '공장 매매', priceLabel: '매매가', price: '매매 7억원',           phone: '032-582-6200' }
+  rent: { badge: '공장 임대', priceLabel: '임대가', price: '보증금 3,000만 / 월 350만', phone: '032-576-2600' },
+  sale: { badge: '공장 매매', priceLabel: '매매가', price: '매매 12억원',           phone: '032-582-6200' }
 };
 
 const LS_KEY = 'woori_thumb_v2';
 const LS_OLD = 'woori_thumb_v1';
-/* 저장 형식 버전 — 4: 하단 2단(가격 한 줄 64px + 면적·층고 바 38px) 기본값 */
-const LS_VER = 4;
+/* 저장 형식 버전 — 5: 제목 1줄 '동 층 평수' · 2줄 '특징' · 체크리스트 기본 빈칸 */
+const LS_VER = 5;
 
 /* ------------------------------------------------------------- tiny utils */
 function setFont(weight, size, spacing){
@@ -2689,6 +2691,8 @@ function loadState(){
       setVal('sumPriceSize', DEFAULTS.sumPriceSize);
       setVal('specSize', DEFAULTS.specSize);
       setVal('sub', '');
+      /* v5(12-02): 제목 1줄 = 동·층·평수, 2줄 = 특징, 체크리스트는 빈칸 — 예전 저장값을 버리고 새 기본값으로 */
+      ['t1','t2','chk0','chk1','chk2','chk3','chk4'].forEach(function(id){ setVal(id, DEFAULTS[id] || ''); });
       S.subManual = false;
     }
     setStyle(data.style === 'A' || data.style === 'B' || data.style === 'I' ? data.style : 'K');
@@ -2851,6 +2855,30 @@ function roadOf(v){
   return s;
 }
 
+/* 제목 1줄 — '동 층 평수' (예: 가좌동 5층 160평). 12-02 기본 규칙 */
+function placeTitleOf(dong, floor, area){
+  const parts = [];
+  if (dong) parts.push(dong);
+  if (floor && floor !== '건물 전체') parts.push(floor);
+  if (area > 0) parts.push(pyeongText(area));
+  return clip(parts.join(' '), 18);
+}
+
+/* 강조 2줄 — 매물 특징 키워드 (예: 카리프트). 12-02 기본 규칙 */
+const FEATURE_WORDS = ['카리프트','차량리프트','엘리베이터','리프트','호이스트','츄레라','도크','컨베이어','에폭시','캐노피','신축','리모델링','코너','대로변','주차','마당','독립','단독'];
+function featureWordOf(feature, title){
+  /* 띄어쓰기를 지우고 비교한다 — '카 리프트'도 '카리프트'로 잡기 위해 */
+  const flat = (String(feature || '') + ' ' + String(title || '')).replace(/\s+/g, '');
+  for (let i = 0; i < FEATURE_WORDS.length; i++){
+    const w = FEATURE_WORDS[i].replace(/\s+/g, '');
+    if (flat.indexOf(w) >= 0) return FEATURE_WORDS[i];
+  }
+  /* 특징 문구가 짧으면 그대로 (예: '북항 초입') */
+  const seg = String(feature || '').split(/[\n,·]/).map(function(s){ return s.trim(); }).filter(Boolean)[0];
+  if (seg && seg.length <= 10) return seg;
+  return '';
+}
+
 /* 강조 제목 — 제목을 18자 안으로 다듬고, 길면 '층 · 평수 · 종류 · 임대/매매'로 만든다 */
 function keyTitleOf(rawTitle, dong, dealWord, floor, area){
   let t = String(rawTitle || '').replace(/\s+/g, ' ').trim();
@@ -2992,9 +3020,10 @@ function buildLedgerItem(r){
 
   return {
     id: id, date: date, seq: isFinite(tail) ? tail : 0,
-    deal: deal, dealWord: dealWord, dong: dong, title: title, floor: floor,
+    deal: deal, dealWord: dealWord, dong: dong, title: title, floor: floor, area: area,
     priceRaw: rawPrice, price: priceCard, priceLine: priceLine,
     t2: keyTitleOf(title, dong, dealWord, floor, area),
+    keyword: featureWordOf(feature, title),
     sub: sub,
     checks: checks.slice(0, 5),
     cards: cards.slice(0, 4),
@@ -3081,13 +3110,15 @@ function fillFromLedger(it){
   setVal('price', it.price);
   setVal('phone', tpl.phone);
 
-  setVal('t1', it.dong);
-  setVal('t2', it.t2);
+  /* 1줄 = 동·층·평수 / 2줄(노란 강조) = 특징 — 12-02 기본 규칙 */
+  setVal('t1', placeTitleOf(it.dong, it.floor, it.area));
+  setVal('t2', clip(it.keyword || it.t2, 18));
   /* 김해 진영읍형은 면적·층고를 하단 바가 맡으므로 사진 위 배지는 비운다 */
   setVal('sub', S.style === 'K' ? '' : it.sub);
   S.subManual = false;
 
-  for (let i = 0; i < 5; i++) setVal('chk' + i, it.checks[i] || '');
+  /* 체크리스트는 불러와도 빈칸 — 필요한 줄만 직접 적는다 (12-02 지시) */
+  for (let i = 0; i < 5; i++) setVal('chk' + i, '');
   for (let i = 0; i < 4; i++){
     setVal('kSpecL' + i, it.cards[i] ? it.cards[i].l : '');
     setVal('kSpecV' + i, it.cards[i] ? it.cards[i].v : '');
