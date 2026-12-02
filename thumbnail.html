@@ -813,6 +813,11 @@ const TEXT_IDS = ['badge','t1','t2','sub','areaLabel','areaValue','priceLabel','
   'impBox1L','impBox1V','impBox2L','impBox2V','impBox3L','impBox3V','impBoxHi',
   'impBg','impOverlay'];
 
+/* 내용 칸(글씨 크기·임팩트형 색 제외) — 저장값 버전이 바뀜 때 새 기본값으로 맞출 대상 */
+const CONTENT_IDS = TEXT_IDS.filter(function(id){
+  return !/^(titleSize|bodySize|sumPriceSize|specSize)$/.test(id) && id.indexOf('imp') !== 0;
+});
+
 const S = {
   style: 'K',
   lastStyle: 'K',
@@ -2687,12 +2692,18 @@ function loadState(){
     if (data.v === LS_VER){
       S.subManual = !!data.subManual;
     } else {
-      /* 예전 하단 2칸 시절 저장값 → 새 2단 기본 크기로 맞추고 사진 위 배지 문구는 비운다 */
+      /* v5(12-02): 새 기본 세팅 — 1줄 '동 층 평수', 2줄 '특징', 체크리스트 빈칸
+         예전 저장값은 버리고 내용 칸을 한 번 새 기본값으로 맞춘다 (글씨 크기 슬라이더는 그대로) */
+      CONTENT_IDS.forEach(function(id){ setVal(id, DEFAULTS[id] || ''); });
       setVal('sumPriceSize', DEFAULTS.sumPriceSize);
       setVal('specSize', DEFAULTS.specSize);
       setVal('sub', '');
-      /* v5(12-02): 제목 1줄 = 동·층·평수, 2줄 = 특징, 체크리스트는 빈칸 — 예전 저장값을 버리고 새 기본값으로 */
-      ['t1','t2','chk0','chk1','chk2','chk3','chk4'].forEach(function(id){ setVal(id, DEFAULTS[id] || ''); });
+      /* 저장된 거래구분(임대/매매)에 맞는 배지·가격·전화로 */
+      const tt = TPL[data.trade === 'sale' ? 'sale' : 'rent'];
+      setVal('badge', tt.badge);
+      setVal('priceLabel', tt.priceLabel);
+      setVal('price', tt.price);
+      setVal('phone', tt.phone);
       S.subManual = false;
     }
     setStyle(data.style === 'A' || data.style === 'B' || data.style === 'I' ? data.style : 'K');
