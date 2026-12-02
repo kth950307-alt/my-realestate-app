@@ -239,6 +239,8 @@
     font-family:inherit; font-size:12.5px; color:var(--ink); background:#fff;}
   .vin:focus{outline:none; border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.10);}
   textarea.vin{min-height:46px; resize:vertical; line-height:1.45;}
+  .vprice{display:flex; gap:6px; margin-bottom:6px;}
+  .vprice input{margin-bottom:0; flex:1 1 0; min-width:0;}
   .sendBtn{display:flex; width:100%; justify-content:center; align-items:center; gap:6px;
     margin-top:2px; padding:9px 10px; border-radius:9px; border:1px solid #075e34; cursor:pointer;
     background:linear-gradient(140deg,#0e8a4d,#075e34); color:#fff; font-family:inherit; font-size:12.5px; font-weight:900;}
@@ -519,6 +521,8 @@
       road: text(r.road),
       ownerName: text(r.ownerName),
       ownerPhone: text(r.ownerPhone),   /* 집주인(건물주) 연락처 — 현장에서 적는 값 */
+      fixDep: text(r.fixDep),           /* 현장에서 확정한 보증금(매매가) — 비우면 네이버 값 그대로 */
+      fixRent: text(r.fixRent),         /* 현장에서 확정한 월세 */
       visit: text(r.visit),             /* 현장 상태: 미확인 / 임대가능 / 거래완료 / 보류 */
       memo: text(r.memo),               /* 한 줄 현장 메모 */
       geo: text(r.geo),
@@ -1214,6 +1218,26 @@
     ph.addEventListener('click', function(ev){ ev.stopPropagation(); });
     box.appendChild(ph);
 
+    /* 현장에서 확정한 금액 — 적으면 장부로 넘길 때 이 값을 씁니다 */
+    var pr = document.createElement('div');
+    pr.className = 'vprice';
+    function moneyInput(key, hint){
+      var i = document.createElement('input');
+      i.type = 'number';
+      i.inputMode = 'numeric';
+      i.className = 'vin';
+      i.value = text(r[key]);
+      i.placeholder = hint;
+      i.title = '현장에서 확인한 금액(만원). 비우면 네이버에 적힌 금액을 그대로 씁니다.';
+      i.addEventListener('input', function(){ r[key] = i.value; saveState(); });
+      i.addEventListener('change', function(){ saveStateNow(); });
+      i.addEventListener('click', function(ev){ ev.stopPropagation(); });
+      return i;
+    }
+    pr.appendChild(moneyInput('fixDep', '확정 보증금(매매가)'));
+    pr.appendChild(moneyInput('fixRent', '확정 월세'));
+    box.appendChild(pr);
+
     var mm = document.createElement('textarea');
     mm.className = 'vin';
     mm.rows = 2;
@@ -1347,6 +1371,9 @@
   /* 장부에 넣을 한 벌로 정리 */
   function buildDraft(r){
     var pp = priceParts(r);
+    var fixD = num(r.fixDep), fixR = num(r.fixRent);
+    if (fixD) pp.dep = fixD;
+    if (fixR) pp.rent = fixR;
     var fc = floorChip(r.floor);
     var rg = regionOf(r);
     var area = pyeongOf(r.floorArea) || pyeongOf(r.land);
@@ -1376,6 +1403,7 @@
       memo: memo,
       feature: memo || text(r.desc),
       visit: visitOf(r),
+      priceFixed: !!(text(r.fixDep) || text(r.fixRent)),
       title: titleBits.filter(Boolean).join(' ')
     };
   }

@@ -1445,6 +1445,7 @@
     if (!box) return;
     var extra = [];
     if (p.visit && p.visit !== "미확인") extra.push(p.visit);
+    if (p.priceFixed) extra.push("현장 확정 금액 반영");
     if (p.ownerPhone) extra.push("☎ " + p.ownerPhone);
     if (p.memo) extra.push(p.memo);
     box.innerHTML =
