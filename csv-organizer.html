@@ -200,6 +200,56 @@
   .pm-sale{border-color:#ea580c; color:#9a3412;}
   .pm-sale:before{border-top-color:#ea580c;}
   .pm.pmon{border-color:#12294d; box-shadow:0 3px 12px rgba(15,30,60,.42); transform:translate(-50%,-100%) scale(1.08);}
+  .pm-dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; margin-bottom:1px; background:#cbd5e1;}
+  .pm-dot.v-ok{background:#059669;}
+  .pm-dot.v-done{background:#94a3b8;}
+  .pm-dot.v-hold{background:#f59e0b;}
+  .pm-dot.v-none{background:#e2e8f0;}
+
+  /* 현장 메모 · 10초 매물등록 보내기 */
+  .mcard{display:block; padding:9px 11px;}
+  .mline{display:flex; gap:8px; align-items:center;}
+  .msend{flex:0 0 auto; border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46; font-size:14px; line-height:1;
+    padding:6px 8px; border-radius:9px; cursor:pointer; font-family:inherit;}
+  .msend:hover{background:#dcfce7; border-color:#6ee7b7;}
+  .msubl{display:flex; gap:5px; align-items:center; margin-top:5px; flex-wrap:wrap;}
+  .mstat{font-size:10.5px; font-weight:900; border-radius:999px; padding:2px 8px; border:1px solid #dbe3ee;
+    background:#f8fafc; color:#64748b; cursor:pointer; font-family:inherit; white-space:nowrap;}
+  .mstat.v-ok{background:#ecfdf5; border-color:#a7f3d0; color:#047857;}
+  .mstat.v-done{background:#f1f5f9; border-color:#cbd5e1; color:#475569;}
+  .mstat.v-hold{background:#fffbeb; border-color:#fde68a; color:#92400e;}
+  .mstat.v-none{background:#fff; color:#94a3b8;}
+  .memosum{font-size:11px; font-weight:700; color:#475569; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;}
+  .mphone{font-size:11px; font-weight:800; color:#0f766e;}
+  .memoBtn{margin-top:3px; border:0; background:transparent; color:#1d4ed8; font-family:inherit; font-size:11.5px;
+    font-weight:800; cursor:pointer; padding:2px 0;}
+  .medit{margin-top:6px; border-top:1px dashed #dbe3ee; padding-top:7px;}
+
+  /* 팝업 안 현장 확인 */
+  .visitbox{margin-top:9px; border-top:1px dashed #dbe3ee; padding-top:9px;}
+  .visitbox .vt{font-size:11.5px; font-weight:900; color:#0f766e; margin-bottom:6px; letter-spacing:-.2px;}
+  .vchips{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:7px;}
+  .vchip{border:1.2px solid #cfd9e6; background:#fff; border-radius:999px; padding:4px 9px;
+    font-family:inherit; font-size:11.5px; font-weight:800; color:#475569; cursor:pointer;}
+  .vchip[aria-pressed="true"]{background:#ecfdf5; border-color:#0e8a4d; color:#065f46; box-shadow:0 0 0 2px rgba(14,138,77,.10);}
+  .vchip.v-hold[aria-pressed="true"]{background:#fffbeb; border-color:#f59e0b; color:#92400e;}
+  .vchip.v-done[aria-pressed="true"]{background:#f1f5f9; border-color:#94a3b8; color:#334155;}
+  .vchip.v-none[aria-pressed="true"]{background:#f8fafc; border-color:#cbd5e1; color:#64748b;}
+  .vin{display:block; width:100%; margin:0 0 6px; border:1px solid #cfd8e3; border-radius:8px; padding:6px 8px;
+    font-family:inherit; font-size:12.5px; color:var(--ink); background:#fff;}
+  .vin:focus{outline:none; border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.10);}
+  textarea.vin{min-height:46px; resize:vertical; line-height:1.45;}
+  .sendBtn{display:flex; width:100%; justify-content:center; align-items:center; gap:6px;
+    margin-top:2px; padding:9px 10px; border-radius:9px; border:1px solid #075e34; cursor:pointer;
+    background:linear-gradient(140deg,#0e8a4d,#075e34); color:#fff; font-family:inherit; font-size:12.5px; font-weight:900;}
+  .sendBtn:hover{background:linear-gradient(140deg,#0d7f47,#064f2c);}
+
+  /* 표 안 현장 상태 표시 */
+  .vtag{display:inline-block; margin-right:5px; font-size:10px; font-weight:900; border-radius:5px; padding:1px 5px;
+    background:#f1f5f9; color:#64748b; vertical-align:middle;}
+  .vtag.v-ok{background:#ecfdf5; color:#047857;}
+  .vtag.v-hold{background:#fffbeb; color:#92400e;}
+  .vtag.v-done{background:#f1f5f9; color:#475569;}
 
   /* 팝업 카드 */
   .leaflet-popup-content{margin:12px 14px;}
@@ -468,6 +518,9 @@
       jibun: text(r.jibun),
       road: text(r.road),
       ownerName: text(r.ownerName),
+      ownerPhone: text(r.ownerPhone),   /* 집주인(건물주) 연락처 — 현장에서 적는 값 */
+      visit: text(r.visit),             /* 현장 상태: 미확인 / 임대가능 / 거래완료 / 보류 */
+      memo: text(r.memo),               /* 한 줄 현장 메모 */
       geo: text(r.geo),
       ownerRow: !!r.ownerRow,
       addedAt: Number(r.addedAt) || Date.now()
@@ -1081,9 +1134,10 @@
   }
 
   function bubbleIcon(r){
+    var dot = '<i class="pm-dot ' + visitClass(visitOf(r)) + '"></i>';
     return L.divIcon({
       className: 'pm-wrap',
-      html: '<div class="pm pm-' + markerKind(r) + '" data-k="' + escHtml(r.key) + '">' + escHtml(shortPrice(r)) + '</div>',
+      html: '<div class="pm pm-' + markerKind(r) + '" data-k="' + escHtml(r.key) + '">' + dot + escHtml(shortPrice(r)) + '</div>',
       iconSize: [0, 0],
       iconAnchor: [0, 0]
     });
@@ -1098,6 +1152,251 @@
 
   function labelOf(r){
     return text(r.addr) || [text(r.dong), text(r.name)].filter(Boolean).join(' ') || '공장';
+  }
+
+  /* ───────── 현장 메모 · 10초 매물등록 보내기 ───────── */
+  var VISITS = ['미확인', '임대가능', '거래완료', '보류'];
+  var LS_DRAFT = 'woori.property.draftFromCsv';   /* 작업실 #property로 넘기는 쪽지 */
+  var CSV_REGIONS = ['석남동','가좌동','원창동','도화동','송현동','송림동','주안동','청라동','경서동'];
+
+  function visitOf(r){
+    var v = text(r.visit);
+    return VISITS.indexOf(v) >= 0 ? v : '미확인';
+  }
+  function visitClass(v){
+    return v === '임대가능' ? 'v-ok' : v === '거래완료' ? 'v-done' : v === '보류' ? 'v-hold' : 'v-none';
+  }
+  function memoSum(r){
+    var m = text(r.memo);
+    return m.length > 24 ? m.slice(0, 23) + '…' : m;
+  }
+
+  /* 임장 지도에서 적은 현장 메모 입력칸 — 말풍선·목록에서 같이 씁니다 */
+  function visitEditor(r, opts){
+    opts = opts || {};
+    var box = document.createElement('div');
+    box.className = 'visitbox';
+    if (!opts.headless) {
+      var t = document.createElement('div');
+      t.className = 'vt';
+      t.textContent = '🕵️ 현장 확인 — 적으면 바로 저장됩니다';
+      box.appendChild(t);
+    }
+
+    var chips = document.createElement('div');
+    chips.className = 'vchips';
+    VISITS.forEach(function(v){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'vchip ' + visitClass(v);
+      b.textContent = v;
+      b.setAttribute('aria-pressed', visitOf(r) === v ? 'true' : 'false');
+      b.addEventListener('click', function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        r.visit = v;
+        Array.prototype.forEach.call(chips.querySelectorAll('.vchip'), function(x){
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        saveStateNow();
+        reflectRow(r);
+      });
+      chips.appendChild(b);
+    });
+    box.appendChild(chips);
+
+    var ph = document.createElement('input');
+    ph.type = 'tel';
+    ph.className = 'vin';
+    ph.value = text(r.ownerPhone);
+    ph.placeholder = '집주인 연락처 (예: 010-1234-5678)';
+    ph.addEventListener('input', function(){ r.ownerPhone = ph.value; saveState(); reflectRow(r); });
+    ph.addEventListener('change', function(){ saveStateNow(); });
+    ph.addEventListener('click', function(ev){ ev.stopPropagation(); });
+    box.appendChild(ph);
+
+    var mm = document.createElement('textarea');
+    mm.className = 'vin';
+    mm.rows = 2;
+    mm.value = text(r.memo);
+    mm.placeholder = '한 줄 현장 메모 (예: 주인 통화됨 · 1층 화장실 있음 · 즉시 입주 가능)';
+    mm.addEventListener('input', function(){ r.memo = mm.value; saveState(); reflectRow(r); });
+    mm.addEventListener('change', function(){ saveStateNow(); });
+    mm.addEventListener('click', function(ev){ ev.stopPropagation(); });
+    box.appendChild(mm);
+
+    if (!opts.noSend) {
+      var sb = document.createElement('button');
+      sb.type = 'button';
+      sb.className = 'sendBtn';
+      sb.textContent = '🚀 10초 매물등록으로 보내기';
+      sb.title = '이 매물의 지번·금액·면적·층·집주인·메모를 매물 10초 등록 화면에 채워 넣습니다';
+      sb.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); sendToProperty(r); });
+      box.appendChild(sb);
+    }
+    return box;
+  }
+
+  /* 화면(목록 카드·표)만 다시 칠한다 — 입력 중인 칸이 사라지지 않게 */
+  function reflectRow(r){
+    var v = visitOf(r);
+    var cards = document.querySelectorAll('#mapcards .mcard');
+    Array.prototype.forEach.call(cards, function(el){
+      if (el.dataset.key !== r.key) return;
+      var st = el.querySelector('.mstat');
+      if (st) { st.className = 'mstat ' + visitClass(v); st.textContent = v; }
+      var ms = el.querySelector('.memosum');
+      if (ms) ms.textContent = memoSum(r);
+      var cp = el.querySelector('.mphone');
+      if (cp) cp.textContent = text(r.ownerPhone) ? ('☎ ' + text(r.ownerPhone)) : '';
+    });
+    var trs = document.querySelectorAll('#tbody tr[data-key]');
+    Array.prototype.forEach.call(trs, function(tr){
+      if (tr.dataset.key !== r.key) return;
+      var tag = tr.querySelector('.vtag');
+      if (tag) { tag.className = 'vtag ' + visitClass(v); tag.textContent = v; }
+    });
+    var mk = markerByKey[r.key];
+    if (mk && typeof L !== 'undefined') { try { mk.setIcon(bubbleIcon(r)); } catch(e){} }
+  }
+
+  /* ── 가격 글자를 장부 숫자(만원)로 ── */
+  function wonToMan(v){
+    var s = text(v).replace(/원/g, '').replace(/\s/g, '');
+    if (!s) return '';
+    var eok = s.match(/([\d.,]+)억/);
+    var man = s.match(/([\d.,]+)만/);
+    if (eok || man) {
+      var total = 0;
+      if (eok) total += parseFloat(eok[1].replace(/,/g, '')) * 10000;
+      if (man) total += parseFloat(man[1].replace(/,/g, ''));
+      if (eok && !man) {   /* "3억 5,000" 처럼 만 을 빼고 쓴 경우 */
+        var rest = s.split('억')[1] || '';
+        var m2 = rest.match(/([\d.,]+)/);
+        var rv = m2 ? parseFloat(m2[1].replace(/,/g, '')) : 0;
+        if (rv && rv < 10000) total += rv;
+      }
+      return isFinite(total) ? String(Math.round(total)) : '';
+    }
+    var n = s.match(/([\d.,]+)/);
+    return n ? String(Math.round(parseFloat(n[1].replace(/,/g, '')))) : '';
+  }
+
+  function priceParts(r){
+    var p = text(r.price).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+    var k = tradeKind(r);
+    if (k === 'sale') {
+      var sp = p.split(/[\/·]/)[0].replace(/^(매매가|매매|가격|금액)\s*:?\s*/, '');
+      return { dep: wonToMan(sp), rent: '' };
+    }
+    var m1 = p.match(/보증금\s*([^\/]+?)\s*\/\s*(?:월세|월|월임대)\s*([^\/]+)/);
+    if (m1) return { dep: wonToMan(m1[1]), rent: wonToMan(m1[2]) };
+    var m2 = p.replace(/^(월세|임대)\s*/, '').match(/^([\d.,억만천]+)\s*\/\s*([\d.,억만천]+)/);
+    if (m2) return { dep: wonToMan(m2[1]), rent: wonToMan(m2[2]) };
+    var only = wonToMan(p.replace(/^(보증금|월세|전세|임대)\s*:?/, ''));
+    return { dep: only, rent: '' };
+  }
+
+  function dealOf(r){
+    var k = tradeKind(r);
+    var nm = text(r.name) + ' ' + text(r.use);
+    if (k === 'sale') {
+      if (/창고/.test(nm)) return '창고매매';
+      if (/지식산업/.test(nm)) return '지식산업센터';
+      if (/토지|대지|나대지|임야/.test(nm)) return '토지매매';
+      return '공장매매';
+    }
+    if (/창고/.test(nm)) return '창고임대';
+    if (/지식산업/.test(nm)) return '지식산업센터';
+    return '공장임대';
+  }
+
+  function floorChip(f){
+    var s = text(f);
+    if (!s) return { chip: '', text: '' };
+    if (/단독|건물\s*전체|전체/.test(s)) return { chip: '단독공장', text: '' };
+    if (/지하|^b/i.test(s)) return { chip: '지하 1층', text: '' };
+    var m = s.match(/(\d+)/);
+    if (m) {
+      var n = Number(m[1]);
+      if (n >= 5) return { chip: '지상 5층 이상', text: '' };
+      if (n >= 1) return { chip: '지상 ' + n + '층', text: '' };
+    }
+    return { chip: '기타(직접입력)', text: s };
+  }
+
+  function regionOf(r){
+    var d = text(r.dong);
+    if (!d) {
+      var jb = text(r.jibun) || text(r.addr);
+      var m = jb.match(/([가-힣]+\d*동)/);
+      if (m) d = m[1];
+    }
+    d = d.replace(/\(.*?\)/g, '').replace(/\d+\s*동$/, '동').replace(/\s/g, '').trim();
+    if (!d) return { name: '', custom: '' };
+    if (CSV_REGIONS.indexOf(d) >= 0) return { name: d, custom: '' };
+    return { name: '직접입력', custom: d };
+  }
+
+  function pyeongOf(v){
+    var n = Number(String(v || '').replace(/[^\d.]/g, ''));
+    if (!isFinite(n) || !n) return '';
+    var p = n / 3.3058;
+    return String(p >= 100 ? Math.round(p) : Math.round(p * 10) / 10);
+  }
+
+  /* 장부에 넣을 한 벌로 정리 */
+  function buildDraft(r){
+    var pp = priceParts(r);
+    var fc = floorChip(r.floor);
+    var rg = regionOf(r);
+    var area = pyeongOf(r.floorArea) || pyeongOf(r.land);
+    var memo = text(r.memo);
+    var jibun = text(r.jibun) || text(r.addr) || [text(r.dong), text(r.name)].filter(Boolean).join(' ');
+    var deal = dealOf(r);
+    var titleBits = [rg.name === '직접입력' ? rg.custom : rg.name];
+    if (fc.chip === '기타(직접입력)') { if (fc.text) titleBits.push(fc.text); }
+    else if (fc.chip) titleBits.push(fc.chip.replace('지상 ', ''));
+    if (area) titleBits.push(area + '평');
+    titleBits.push(deal);
+    return {
+      from: 'csv',
+      at: Date.now(),
+      ref: text(r.id) || text(r.price),
+      jibun: jibun,
+      deal: deal,
+      dep: pp.dep,
+      rent: pp.rent,
+      area: area,
+      floorChip: fc.chip,
+      floorText: fc.text,
+      region: rg.name,
+      regionCustom: rg.custom,
+      owner: text(r.ownerName),
+      ownerPhone: text(r.ownerPhone),
+      memo: memo,
+      feature: memo || text(r.desc),
+      visit: visitOf(r),
+      title: titleBits.filter(Boolean).join(' ')
+    };
+  }
+
+  function sendToProperty(r){
+    var p = buildDraft(r);
+    saveStateNow();
+    var inStudio = false;
+    try { inStudio = !!(window.parent && window.parent !== window); } catch(e){}
+    if (inStudio) {
+      var target = (location.origin && location.origin !== 'null') ? location.origin : '*';
+      try {
+        window.parent.postMessage({ type: 'studio:goto', key: 'property', payload: p }, target);
+        toast('🚀 10초 매물등록으로 보냅니다 — 지번·금액·현장 메모를 채워 둘게요');
+        return;
+      } catch(e){ /* 창이 막히면 아래 저장 경로로 */ }
+    }
+    try { localStorage.setItem(LS_DRAFT, JSON.stringify(p)); }
+    catch(e){ toast('브라우저 저장 공간이 부족해 넘기지 못했습니다'); return; }
+    toast('🚀 10초 매물등록 화면으로 넘깁니다');
+    setTimeout(function(){ location.href = 'studio.html#property'; }, 350);
   }
 
   function copyText(t){
@@ -1177,6 +1476,9 @@
       wrap.appendChild(d);
     }
 
+    /* 현장 확인 — 상태 · 집주인 연락처 · 한 줄 메모 · 10초 매물등록 보내기 */
+    wrap.appendChild(visitEditor(r));
+
     var lnks = document.createElement('div');
     lnks.className = 'lnks';
     var la = Number(r.lat), lo = Number(r.lng);
@@ -1241,6 +1543,9 @@
       var el = document.createElement('div');
       el.className = 'mcard' + (hasPos ? '' : ' nopos');
       el.dataset.key = r.key;
+
+      var line = document.createElement('div');
+      line.className = 'mline';
       var b = document.createElement('span');
       b.className = 'badge ' + badgeClass(r);
       b.textContent = tradeLabel(r);
@@ -1255,8 +1560,61 @@
       p2.title = p2.textContent;
       t.appendChild(p1);
       t.appendChild(p2);
-      el.appendChild(b);
-      el.appendChild(t);
+      var send = document.createElement('button');
+      send.type = 'button';
+      send.className = 'msend';
+      send.textContent = '🚀';
+      send.title = '10초 매물등록으로 보내기';
+      send.addEventListener('click', function(ev){ ev.stopPropagation(); sendToProperty(r); });
+      line.appendChild(b);
+      line.appendChild(t);
+      line.appendChild(send);
+      el.appendChild(line);
+
+      var sub = document.createElement('div');
+      sub.className = 'msubl';
+      var st = document.createElement('button');
+      st.type = 'button';
+      st.className = 'mstat ' + visitClass(visitOf(r));
+      st.textContent = visitOf(r);
+      st.title = '누를 때마다 현장 상태가 바뀝니다 (미확인 → 임대가능 → 거래완료 → 보류) · 바로 저장';
+      st.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var i = VISITS.indexOf(visitOf(r));
+        r.visit = VISITS[(i + 1) % VISITS.length];
+        saveStateNow();
+        reflectRow(r);
+        toast('현장 상태: ' + r.visit);
+      });
+      var ms = document.createElement('span');
+      ms.className = 'memosum';
+      ms.textContent = memoSum(r);
+      var cp = document.createElement('span');
+      cp.className = 'mphone';
+      cp.textContent = text(r.ownerPhone) ? ('☎ ' + text(r.ownerPhone)) : '';
+      sub.appendChild(st);
+      sub.appendChild(ms);
+      sub.appendChild(cp);
+      el.appendChild(sub);
+
+      var memoBtn = document.createElement('button');
+      memoBtn.type = 'button';
+      memoBtn.className = 'memoBtn';
+      memoBtn.textContent = '📝 현장 메모 입력';
+      el.appendChild(memoBtn);
+
+      var editor = document.createElement('div');
+      editor.className = 'medit';
+      editor.hidden = true;
+      editor.appendChild(visitEditor(r, { headless: true, noSend: true }));
+      editor.addEventListener('click', function(ev){ ev.stopPropagation(); });
+      el.appendChild(editor);
+      memoBtn.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        editor.hidden = !editor.hidden;
+        memoBtn.textContent = editor.hidden ? '📝 현장 메모 입력' : '▴ 접기';
+      });
+
       el.addEventListener('click', function(){ focusRow(r); });
       box.appendChild(el);
     });
@@ -1373,6 +1731,9 @@
 
     var tdName = document.createElement('td');
     tdName.className = 'tname';
+    var vt = document.createElement('span');
+    vt.className = 'vtag ' + visitClass(visitOf(r));
+    vt.textContent = visitOf(r);
     var nm = document.createElement('span');
     nm.className = 'nm';
     nm.textContent = r.name || '(이름 없음)';
@@ -1388,6 +1749,7 @@
     if (floorTxt) smParts.push(floorTxt);
     if (r.geo === '좌표없음') smParts.push('위치정보 없음');
     sm.textContent = smParts.join(' · ');
+    tdName.appendChild(vt);
     tdName.appendChild(nm);
     tdName.appendChild(sm);
     tdName.style.cursor = 'pointer';
@@ -1430,6 +1792,14 @@
       a2.textContent = '🏠';
       links.appendChild(a2);
     }
+    var snd = document.createElement('button');
+    snd.type = 'button';
+    snd.className = 'lnk';
+    snd.style.cursor = 'pointer';
+    snd.title = '10초 매물등록으로 보내기';
+    snd.textContent = '🚀';
+    snd.addEventListener('click', function(ev){ ev.stopPropagation(); sendToProperty(r); });
+    links.appendChild(snd);
     if (!links.childNodes.length) links.textContent = '-';
     tdLinks.appendChild(links);
     tr.appendChild(tdLinks);
