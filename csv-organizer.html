@@ -1283,6 +1283,8 @@
     if (mk && typeof L !== 'undefined') { try { mk.setIcon(bubbleIcon(r)); } catch(e){} }
   }
 
+  function numOnly(v){ return String(v == null ? '' : v).replace(/[^\d.]/g, ''); }
+
   /* ── 가격 글자를 장부 숫자(만원)로 ── */
   function wonToMan(v){
     var s = text(v).replace(/원/g, '').replace(/\s/g, '');
@@ -1371,7 +1373,7 @@
   /* 장부에 넣을 한 벌로 정리 */
   function buildDraft(r){
     var pp = priceParts(r);
-    var fixD = num(r.fixDep), fixR = num(r.fixRent);
+    var fixD = numOnly(r.fixDep), fixR = numOnly(r.fixRent);
     if (fixD) pp.dep = fixD;
     if (fixR) pp.rent = fixR;
     var fc = floorChip(r.floor);
@@ -1409,7 +1411,9 @@
   }
 
   function sendToProperty(r){
-    var p = buildDraft(r);
+    var p;
+    try { p = buildDraft(r); }
+    catch(e){ toast('매물 정보를 정리하지 못했습니다 — 지번과 금액을 확인해 주세요'); return; }
     saveStateNow();
     var inStudio = false;
     try { inStudio = !!(window.parent && window.parent !== window); } catch(e){}
