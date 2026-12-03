@@ -297,6 +297,8 @@
     float:right; font-size:11px; font-weight:800; color:var(--navy2); background:#E9F0FB;
     border-radius:7px; padding:2px 7px; font-variant-numeric:tabular-nums;
   }
+  /* 매거진형: 모자이크 칸은 맨 뒤로 (사진·키워드·카피를 먼저 보게) */
+  #grpContent.magMode #mosaicCard{order:9}
 </style>
 </head>
 <body>
@@ -2863,7 +2865,7 @@ function drawMagazine(){
   const word = String(val('magWord') || '').trim();
   if (word){
     const op = Math.min(100, Math.max(25, magNum('magWordOpacity', 88))) / 100;
-    const maxW = W - PAD * 2;
+    const maxW = (W - PAD * 2) * 0.96;
     const fs = fitSize(word, '900', maxW, 330, 84, 0);
     const cy = H * Math.min(62, Math.max(6, magNum('magWordY', 22))) / 100;
     ctx.save();
@@ -2895,7 +2897,7 @@ function drawMagazine(){
   ctx.fillRect(0, gy, W, H - gy);
   ctx.restore();
 
-  /* ⑤ 2줄 카피 — 첫 줄 질문, 둘째 줄 핵심 포인트 */
+  /* ⑤ 2줄 카피 — 첫 줄 질문, 둘째 줄 핵심 포인트. 글자 실제 높이를 재서 배치 */
   const l1 = String(val('magL1') || '').trim();
   const l2 = String(val('magL2') || '').trim();
   const sc = Math.min(140, Math.max(70, magNum('magScale', 100))) / 100;
@@ -2904,20 +2906,27 @@ function drawMagazine(){
   const c2 = MAG_COLOR[val('magL2Color')] || MAG_COLOR.white;
   const f1 = l1 ? fitSize(l1, '900', maxTW, 86 * sc, 30, -0.8) : 0;
   const f2 = l2 ? fitSize(l2, '900', maxTW, 100 * sc, 34, -1.0) : 0;
-  const wmSpace = wmOn ? 88 : 30;
-  const y2 = H - wmSpace - (f2 ? f2 * 0.56 : 0);
-  const y1 = y2 - (f1 ? f1 * 0.5 : 0) - (f2 ? f2 * 0.5 : 0) - 22;
+  const wmSpace = wmOn ? 92 : 72;
+  const bottomLimit = H - wmSpace;
+
+  /* 글꼴마다 글자 높이가 달라도 잘리지 않도록 em 기준으로 줄을 쌓는다 */
+  let base2 = 0, base1 = 0;
+  if (f2) base2 = bottomLimit - Math.round(f2 * 0.24);
+  if (f1){
+    const ref = f2 ? (f1 + f2) / 2 : f1;
+    base1 = (f2 ? base2 : bottomLimit) - Math.round(ref * 1.2);
+  }
 
   ctx.save();
   ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  ctx.textBaseline = 'alphabetic';
   if (f1){
     ctx.shadowColor = 'rgba(0,0,0,.7)';
     ctx.shadowBlur = f1 * 0.42;
     ctx.shadowOffsetY = f1 * 0.06;
     setFont('900', f1, -0.8);
     ctx.fillStyle = c1;
-    ctx.fillText(l1, W / 2, y1);
+    ctx.fillText(l1, W / 2, base1);
   }
   if (f2){
     ctx.shadowColor = 'rgba(0,0,0,.72)';
@@ -2925,7 +2934,7 @@ function drawMagazine(){
     ctx.shadowOffsetY = f2 * 0.06;
     setFont('900', f2, -1.0);
     ctx.fillStyle = c2;
-    ctx.fillText(l2, W / 2, y2);
+    ctx.fillText(l2, W / 2, base2);
   }
   ctx.restore();
 
@@ -3661,6 +3670,7 @@ function updatePanels(){
     const el = $(id);
     if (el) el.hidden = !isM;
   });
+  if ($('grpContent')) $('grpContent').classList.toggle('magMode', isM);
   syncImpactSegs();
   syncMagSegs();
 }
