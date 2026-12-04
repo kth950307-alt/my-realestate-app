@@ -228,6 +228,10 @@
     .chip.small{font-size:12px; padding:7px 9px; min-height:34px;}
     .areainput{min-height:38px; padding:0 9px;}
     .areainput input{width:54px; font-size:16px;}
+    #areaPresets, #kwChips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;
+      -webkit-overflow-scrolling:touch; padding-bottom:2px;}
+    #areaPresets::-webkit-scrollbar, #kwChips::-webkit-scrollbar{display:none;}
+    #areaPresets .chip, #kwChips .chip{flex:0 0 auto;}
     .ctitle{font-size:14.5px;}
     .price{font-size:15px;}
     .card{padding:9px 10px 10px; border-radius:13px;}
@@ -550,15 +554,15 @@
     s = String(s == null ? "" : s);
     s = s.replace(/0\d{1,2}[-\s.]?\d{3,4}[-\s.]?\d{4}/g, " ");
     s = s.replace(/\b\d{2,4}[-\s]\d{3,4}[-\s]\d{4}\b/g, " ");
-    s = s.replace(/([가-힣]{1,6}동)\s*\d{1,4}(?:-\d{1,4})?/g, "$1");
-    s = s.replace(/([가-힣]{1,6}리)\s*\d{1,4}(?:-\d{1,4})?/g, "$1");
-    s = s.replace(/(상세\s*)?지번\s*[:：]?[^\n]*/g, " ");
+    s = s.replace(/([가-힣]{1,6}(?:동|리))\s*\d{1,4}(?:-\d{1,4})?\s*번지/g, "$1");
+    s = s.replace(/([가-힣]{1,6}(?:동|리))\s*\d{1,4}(?:-\d{1,4})?(?!\d)(?!\s*[~\-–]\s*\d)(?!\s*(?:층|평|호|개|대|명|분|년|월|일|m|㎡|%|원|만|억|번지|동|리))/g, "$1");
+    s = s.replace(/(상세\s*)?지번\s*[:：]?/g, " ");
     s = s.replace(/건물주\s*\S*/g, " ");
     s = s.replace(/[ \t]{2,}/g, " ").replace(/\s+([,·.])/g, "$1");
     return s.trim();
   }
   function featureExcerpt(p, max){
-    max = max || 110;
+    max = max || 92;
     var s = scrub(p.핵심특징);
     s = s.split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean).join(" / ");
     s = s.replace(/\s{2,}/g, " ").replace(/^[\s·,/\-]+|[\s·,/\-]+$/g, "");
@@ -962,6 +966,7 @@
     var res = compute();
     lastRes = res;
 
+    el.hintbar.hidden = !(state.floor === "all" && !state.area && state.deal === "전체" && state.region === "전체" && !state.kw);
     /* 사라진 선택은 정리 */
     var alive = {};
     res.exact.concat(res.sim).forEach(function(it){ alive[it.p.row] = 1; });
@@ -1000,6 +1005,18 @@
     document.querySelector(".wrap").style.paddingBottom = n ? "130px" : "110px";
   }
 
+  /* 모바일에서 층·평수를 누르면 결과가 바로 보이게(필터가 화면을 다 덮을 때만) */
+  function maybeScroll(){
+    if(window.innerWidth > 720) return;
+    setTimeout(function(){
+      var r = el.results.getBoundingClientRect();
+      if(r.top > window.innerHeight - 90){
+        var top = r.top + (window.pageYOffset || document.documentElement.scrollTop) - 54;
+        try { window.scrollTo({ top: top, behavior: "smooth" }); } catch(e){ window.scrollTo(0, top); }
+      }
+    }, 30);
+  }
+
   /* ══════════ 이벤트 ══════════ */
   function bindChips(){
     el.dealChips.addEventListener("click", function(e){
@@ -1012,7 +1029,7 @@
       var b = e.target.closest("[data-floor]"); if(!b) return;
       state.floor = b.getAttribute("data-floor");
       state.limitExact = 40; state.limitSim = 40;
-      syncChips(); render();
+      syncChips(); render(); maybeScroll();
     });
     el.regionChips.addEventListener("click", function(e){
       var b = e.target.closest("[data-region]"); if(!b) return;
@@ -1026,7 +1043,7 @@
       if(v === "200+"){ state.area = 200; state.areaPlus = true; }
       else { state.area = Number(v); state.areaPlus = false; }
       state.limitExact = 40; state.limitSim = 40;
-      syncChips(); render();
+      syncChips(); render(); maybeScroll();
     });
     el.tolChips.addEventListener("click", function(e){
       var b = e.target.closest("[data-tol]"); if(!b) return;
@@ -1047,7 +1064,7 @@
           else { state.area = n; state.areaPlus = false; }
         }
         state.limitExact = 40; state.limitSim = 40;
-        buildChips(); render();
+        buildChips(); render(); maybeScroll();
       }, 220);
     });
     var kwT = null;
