@@ -93,6 +93,7 @@
   .chip .n{font-size:10.5px; font-weight:800; color:#94a3b8; letter-spacing:0;}
   .chip.on .n{color:rgba(255,255,255,.82);}
   .chip.small{font-size:12.5px; padding:7px 10px; min-height:36px; border-radius:10px;}
+  .chip.dim{opacity:.42;}
   .arealine{display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
   .areainput{display:inline-flex; align-items:center; gap:4px; border:1.5px solid #cbd5e1; border-radius:11px;
     padding:0 11px; background:#fff; min-height:40px; transition:border-color .12s,box-shadow .12s;}
@@ -747,7 +748,8 @@
     }).join("");
     el.tolChips.innerHTML = TOLS.map(function(t){
       var on = (t.v === "pct30") ? (state.tolMode === "pct") : (state.tolMode === "flat" && state.tol === t.v);
-      return '<button type="button" class="chip small' + (on ? " on" : "") + '" aria-pressed="' + (on?"true":"false") + '" data-tol="' + t.v + '">' + t.t + "</button>";
+      var dim = state.areaPlus ? " dim" : "";
+      return '<button type="button" class="chip small' + (on ? " on" : "") + dim + '" aria-pressed="' + (on?"true":"false") + '" data-tol="' + t.v + '"' + (state.areaPlus ? ' title="200평+ 는 오차 없이 그 이상"' : "") + '>' + t.t + "</button>";
     }).join("");
     el.kwChips.innerHTML = KWQ.map(function(k){
       return '<button type="button" class="chip small' + (state.kw === k ? " on" : "") + '" aria-pressed="' + (state.kw === k ? "true":"false") + '" data-kw="' + esc(k) + '">' + esc(k) + "</button>";
