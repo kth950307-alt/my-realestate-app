@@ -288,7 +288,7 @@
 
   <div class="stats">
     <div class="stat"><div class="k">진행 중 계약</div><div class="v" id="stActive">0<small>건</small></div></div>
-    <div class="stat warn"><div class="k">7일 안 잔금</div><div class="v" id="stSoon">0<small>건</small></div></div>
+    <div class="stat warn"><div class="k">7일 안 일정</div><div class="v" id="stSoon">0<small>건</small></div></div>
     <div class="stat alert"><div class="k">기한 지남</div><div class="v" id="stOver">0<small>건</small></div></div>
     <div class="stat ok"><div class="k">체크 완료</div><div class="v" id="stDone">0<small>/0</small></div></div>
   </div>
@@ -600,6 +600,14 @@
     if (b === null) return a;
     return Math.min(a, b);   /* 둘 중 급한 날 */
   }
+  /* 아직 안 지난 일정 중 가장 가까운 날 (잔금·다른 잔금·전자계약) */
+  function nextDeadline(c){
+    const ds = [daysFromToday(c.due),
+                c.dueAlt ? daysFromToday(c.dueAlt) : null,
+                c.econtract ? daysFromToday(c.econtract) : null]
+      .filter(function(x){ return x !== null && x >= 0; });
+    return ds.length ? Math.min.apply(null, ds) : null;
+  }
   function isDone(c){
     return CHECK_KEYS.every(function(k){ return c.checks[k]; });
   }
@@ -783,7 +791,7 @@
     const done = isDone(c);
     if (f === 'done') return done;
     if (done && f !== 'all') return false;
-    if (f === 'soon') return d !== null && d <= 7 && d >= 0;
+    if (f === 'soon'){ const n = nextDeadline(c); return n !== null && n <= 7; }
     if (f === 'over') return d !== null && d < 0;
     if (f === 'month'){
       const due = parseDay(c.due), alt = c.dueAlt ? parseDay(c.dueAlt) : null;
@@ -804,11 +812,11 @@
 
     const active = DATA.filter(function(c){ return !isDone(c); });
     const over = DATA.filter(function(c){ const d = mainDue(c); return !isDone(c) && d !== null && d < 0; });
-    const soon = DATA.filter(function(c){ const d = mainDue(c); return !isDone(c) && d !== null && d >= 0 && d <= 7; });
+    const soon = DATA.filter(function(c){ const d = nextDeadline(c); return !isDone(c) && d !== null && d <= 7; });
     const doneN = DATA.filter(isDone).length;
 
     document.getElementById('todaySum').textContent =
-      '진행 중 ' + active.length + '건 · 7일 안 잔금 ' + soon.length + '건 · 기한 지남 ' + over.length + '건';
+      '진행 중 ' + active.length + '건 · 7일 안 일정 ' + soon.length + '건 · 기한 지남 ' + over.length + '건';
 
     document.getElementById('stActive').innerHTML = active.length + '<small>건</small>';
     document.getElementById('stSoon').innerHTML = soon.length + '<small>건</small>';
@@ -828,6 +836,8 @@
       if (d === 7) focus.push({ rank: 3, html: '<span class="em">🟡</span><span><b>' + esc(shortAddr(c)) + '</b> — 오늘이 D-7입니다. 잔금 준비·특약 이행 상태를 미리 확인하세요.</span>' });
       const ec = c.econtract ? daysFromToday(c.econtract) : null;
       if (ec !== null && ec >= 0 && ec <= 7) focus.push({ rank: 2, html: '<span class="em">📝</span><span><b>' + esc(shortAddr(c)) + '</b> — 전자계약 마감이 ' + (ec === 0 ? '오늘' : ec + '일 뒤') + '입니다 (' + esc(fmtDay(c.econtract)) + ').</span>' });
+      const al = c.dueAlt ? daysFromToday(c.dueAlt) : null;
+      if (al !== null && al >= 0 && al <= 7) focus.push({ rank: 2, html: '<span class="em">📄</span><span><b>' + esc(shortAddr(c)) + '</b> — 다른 잔금일(' + esc(fmtDay(c.dueAlt)) + ')이 ' + (al === 0 ? '오늘' : al + '일 뒤') + '입니다. 계약서와 확인서 중 어느 날짜로 잔금하는지 정해야 합니다.</span>' });
       if (!String(c.tenant || '').trim()) focus.push({ rank: 4, html: '<span class="em">👤</span><span><b>' + esc(shortAddr(c)) + '</b> — 임차인이 공란입니다. 임차인 상호·연락처를 확인해야 안내문을 보낼 수 있습니다.</span>' });
     });
     focus.sort(function(a, b){ return a.rank - b.rank; });
