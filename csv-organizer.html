@@ -1196,12 +1196,15 @@
   /* ───────── 지번별 현장 수첩 (목록을 비워도 남는 메모) ───────── */
   var NOTE_FIELDS = ['visit', 'ownerName', 'ownerPhone', 'fixDep', 'fixRent', 'memo'];
 
-  /* 수첩 열쇠 — 번지가 있으면 지번으로, 번지가 없으면 지번·도로명 글자로 */
+  /* 수첩 열쇠 — 번지가 있으면 지번으로, 없으면 도로명, 그것도 없으면 좌표로 */
   function noteKeyOf(r){
     var jk = jibunKeyOf(r);
     if (jk) return jk;
-    var a = (text(r.jibun) || text(r.road) || '').replace(/\s+/g, ' ').trim();
-    return a ? ('@' + a) : '';
+    var road = text(r.road).replace(/\s+/g, ' ').trim();
+    if (/\d/.test(road)) return '@' + road;
+    var ck = cacheKeyOf(r);
+    if (ck) return '@' + ck;      // 동까지만 있는 지번으로 묶으면 동네 전체가 한 수첩이 되므로 좌표를 쓴다
+    return '';
   }
 
   function saveFieldNote(r){
@@ -1697,6 +1700,7 @@
         saveStateNow();
         saveFieldNote(r);
         reflectRow(r);
+        if (filterMode === 'unknown') afterVisitFilterChange();
       });
       chips.appendChild(b);
     });
@@ -1752,6 +1756,13 @@
       box.appendChild(sb);
     }
     return box;
+  }
+
+  /* '미확인만'으로 보고 있을 때 상태를 바꾸면 목록·지도에서 바로 빠지도록 */
+  function afterVisitFilterChange(){
+    renderSideList();
+    // 팝업을 열어 둔 채로 상태를 바꿨으면 팝업은 그대로 두고, 닫혀 있을 때만 지도를 다시 그린다
+    if (mapView && viewMode !== 'table' && !document.querySelector('.leaflet-popup')) { renderMap(); }
   }
 
   /* 화면(목록 카드·표)만 다시 칠한다 — 입력 중인 칸이 사라지지 않게 */
@@ -2329,6 +2340,7 @@
       saveFieldNote(r);
       reflectRow(r);
       updateFilterUI();
+      if (filterMode === 'unknown') afterVisitFilterChange();
       toast('현장 상태: ' + r.visit);
     });
     l3.appendChild(st);
