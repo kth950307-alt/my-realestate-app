@@ -297,6 +297,26 @@
     float:right; font-size:11px; font-weight:800; color:var(--navy2); background:#E9F0FB;
     border-radius:7px; padding:2px 7px; font-variant-numeric:tabular-nums;
   }
+  /* ───────── 매거진형: 주제별 배경 프리셋 12종 ───────── */
+  .preset{margin:10px 0 2px; padding-top:10px; border-top:1px dashed var(--line)}
+  .presetTop{display:flex; align-items:center; gap:7px; margin-bottom:7px}
+  .presetTop b{font-size:12.5px; font-weight:900; color:#1C2B41; letter-spacing:-.2px}
+  .presetTop .sub{font-size:10.5px; font-weight:700; color:var(--muted)}
+  .presetTop .cur{margin-left:auto; font-size:10.5px; font-weight:800; color:var(--navy2);
+    background:#E8F0FB; border-radius:999px; padding:2px 8px; max-width:48%;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .presetGrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+  .pCard{padding:0; border:2px solid transparent; border-radius:9px; background:#EDF1F7;
+    overflow:hidden; line-height:0; text-align:center; transition:border-color .12s, box-shadow .12s}
+  .pCard img{display:block; width:100%; aspect-ratio:16/9; height:auto; object-fit:cover; background:#DCE5F1}
+  .pCard .pLb{display:block; font-size:10px; font-weight:700; color:#41505F; background:#fff;
+    padding:3px 2px 4px; line-height:1.25; letter-spacing:-.2px; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis}
+  .pCard:hover{box-shadow:0 3px 10px rgba(18,58,112,.14)}
+  .pCard.on{border-color:var(--navy2); box-shadow:0 0 0 3px rgba(18,58,112,.13)}
+  .pCard.on .pLb{color:var(--navy2); font-weight:900}
+  @media (max-width:420px){ .presetGrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
   /* 매거진형: 모자이크 칸은 맨 뒤로 (사진·키워드·카피를 먼저 보게) */
   #grpContent.magMode #mosaicCard{order:9}
 </style>
@@ -588,6 +608,15 @@
           <img id="magThumb" class="thumb" alt="">
         </div>
 
+        <div class="preset">
+          <div class="presetTop">
+            <b>주제별 배경 12종</b>
+            <span class="sub">누르면 바로 적용</span>
+            <span class="cur" id="magPresetCur" hidden></span>
+          </div>
+          <div class="presetGrid" id="magPresetGrid" role="group" aria-label="주제별 배경 프리셋 12종"></div>
+        </div>
+
         <div class="fontCtl" style="border-top:0; padding-top:4px; margin-top:6px">
           <div class="fcTop">
             <span class="fcName">사진 당기기 (줌)</span>
@@ -609,7 +638,7 @@
         <div class="row">
           <button type="button" class="ghost" id="magClear">배경 사진 지우기</button>
         </div>
-        <p class="hint">사진을 <b>정사각에 꽉 채워</b> 넣고, 당기기·위치로 보여 줄 곳을 맞춥니다. 사진이 없으면 <b>짙은 하늘색 배경</b>으로 나옵니다.</p>
+        <p class="hint">위 <b>12종 배경</b>을 그냥 누르면 바로 깔리고, 내 사진을 올려도 됩니다. 사진을 <b>정사각에 꽉 채워</b> 넣고, 당기기·위치로 보여 줄 곳을 맞춥니다. 사진이 없으면 <b>짙은 하늘색 배경</b>으로 나옵니다.</p>
       </div>
 
       <div class="card" id="magWordCard" hidden>
@@ -1002,7 +1031,7 @@ const S = {
   style: 'K',
   lastStyle: 'K',
   trade: 'rent',
-  mainImg: null, subImg: null, impImg: null, magImg: null,
+  mainImg: null, subImg: null, impImg: null, magImg: null, magPreset: '',
   mainName: '', subName: '',
   /* 사진 위 흰 배지를 사용자가 직접 적었는지 (김해 진영읍형에서 기본은 숨김) */
   subManual: false
@@ -2826,6 +2855,104 @@ function drawImpact(){
    배경 사진 + 상단~중앙의 큰 키워드 + 하단 그라데이션 위 2줄 카피 + 워터마크. */
 const MAG_COLOR = { white:'#FFFFFF', gold:'#F7D266', red:'#FF7B7B', mint:'#7DF0C8' };
 
+/* 주제별 배경 12종 — 클릭 한 번으로 배경 교체 (assets/magazine-bg, 텍스트·워터마크 없음) */
+const MAG_BG_DIR = './assets/magazine-bg/';
+const MAG_PRESETS = [
+  { f:'01-apt-day',          lb:'신축 아파트' },
+  { f:'02-apt-night',        lb:'아파트 야경' },
+  { f:'03-subway-gtx',       lb:'지하철·GTX' },
+  { f:'04-modelhouse',       lb:'모델하우스' },
+  { f:'05-finance-rate',     lb:'금리·금융가' },
+  { f:'06-tax-policy',       lb:'세금·계약서' },
+  { f:'07-factory-complex',  lb:'산단·공장' },
+  { f:'08-warehouse',        lb:'물류창고' },
+  { f:'09-food-bbq',         lb:'숯불고기' },
+  { f:'10-cafe-dessert',     lb:'카페·디저트' },
+  { f:'11-shopping-mart',    lb:'창고형 마트' },
+  { f:'12-incheon-cheongna', lb:'인천 청라' }
+];
+const MAG_PRESET_CACHE = {};
+
+function presetInfo(f){
+  for (let i = 0; i < MAG_PRESETS.length; i++) if (MAG_PRESETS[i].f === f) return MAG_PRESETS[i];
+  return null;
+}
+function presetUrl(f, thumb){
+  return MAG_BG_DIR + (thumb ? 'thumbs/' : '') + f + '.jpg';
+}
+
+/* 프리셋 그리드 한 번 그리기 */
+function buildPresetGrid(){
+  const box = $('magPresetGrid');
+  if (!box) return;
+  box.innerHTML = MAG_PRESETS.map(function(p){
+    return '<button type="button" class="pCard" data-preset="' + p.f + '" aria-pressed="false"' +
+      ' title="' + p.lb + ' 배경으로 바꾸기">' +
+      '<img src="' + presetUrl(p.f, true) + '" alt="' + p.lb + ' 배경 미리보기" loading="lazy" decoding="async">' +
+      '<span class="pLb">' + p.lb + '</span></button>';
+  }).join('');
+}
+
+/* 지금 고른 배경 표시 */
+function markPreset(f){
+  const box = $('magPresetGrid');
+  if (box){
+    Array.prototype.forEach.call(box.querySelectorAll('.pCard'), function(b){
+      const on = !!f && b.dataset.preset === f;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  const cur = $('magPresetCur');
+  if (cur){
+    const p = f ? presetInfo(f) : null;
+    if (p){ cur.textContent = p.lb; cur.hidden = false; }
+    else if (S.magImg){ cur.textContent = '내 사진'; cur.hidden = false; }
+    else { cur.textContent = ''; cur.hidden = true; }
+  }
+}
+
+/* 배경 프리셋 적용 — 사진을 받아 캔버스 배경으로 바로 깐다 */
+function applyMagPreset(f, silent){
+  const p = presetInfo(f);
+  if (!p) return;
+  const fill = function(img){
+    S.magImg = img;
+    S.magPreset = f;
+    MOS.regions.mag = []; mosTouch();
+    const th = $('magThumb');
+    if (th) th.src = presetUrl(f, false);
+    const drop = $('magDrop');
+    if (drop) drop.classList.add('has');
+    /* 배경을 새로 골랐으니 보여 주는 자리를 가운데·원본 크기로 */
+    if ($('magPosX')) $('magPosX').value = 50;
+    if ($('magPosY')) $('magPosY').value = 50;
+    if ($('magZoom')) $('magZoom').value = 100;
+    markPreset(f);
+    render();
+    saveState();
+    if (!silent) showPresetNote(p.lb);
+  };
+  const cached = MAG_PRESET_CACHE[f];
+  if (cached && cached.complete && cached.naturalWidth){ fill(cached); return; }
+  const img = new Image();
+  img.onload = function(){ MAG_PRESET_CACHE[f] = img; fill(img); };
+  img.onerror = function(){
+    alert('배경 사진을 불러오지 못했습니다.\n인터넷 연결을 확인한 뒤 다시 눌러 주세요.');
+  };
+  img.src = presetUrl(f, false);
+}
+
+let presetNoteTimer = null;
+function showPresetNote(label){
+  const cur = $('magPresetCur');
+  if (!cur) return;
+  cur.textContent = label + ' 적용됨';
+  cur.hidden = false;
+  clearTimeout(presetNoteTimer);
+  presetNoteTimer = setTimeout(function(){ markPreset(S.magPreset); }, 1500);
+}
+
 function magNum(id, def){
   const n = parseInt(val(id), 10);
   return isFinite(n) ? n : def;
@@ -2996,6 +3123,7 @@ function saveState(){
   try {
     const data = { v: LS_VER, style: S.style, trade: S.trade, subMode: $('subMode').value, subManual: !!S.subManual };
     if ($('magWmOn')) data.magWmOn = !!$('magWmOn').checked;
+    if (S.magPreset) data.magPreset = S.magPreset;
     TEXT_IDS.forEach(function(id){ data[id] = val(id); });
     localStorage.setItem(LS_KEY, JSON.stringify(data));
   } catch(e){}
@@ -3027,6 +3155,7 @@ function loadState(){
       else if (DEFAULTS[id] !== undefined) setVal(id, DEFAULTS[id]);
     });
     if (data.subMode) $('subMode').value = data.subMode;
+    if (data.magPreset && presetInfo(data.magPreset)) S.magPreset = data.magPreset;
     if ($('magWmOn') && typeof data.magWmOn === 'boolean') $('magWmOn').checked = data.magWmOn;
     if (data.v === LS_VER){
       S.subManual = !!data.subManual;
@@ -3111,9 +3240,12 @@ function loadFile(file, which){
       $('impBgDrop').classList.add('has');
     } else if (which === 'mag'){
       S.magImg = img;
+      S.magPreset = '';
       MOS.regions.mag = []; mosTouch();
       $('magThumb').src = url;
       $('magDrop').classList.add('has');
+      markPreset('');
+      saveState();
     } else {
       S.subImg = img;
       S.subName = file.name || 'sub';
@@ -3828,6 +3960,8 @@ function download(type){
 /* ------------------------------------------------------------------ init */
 function init(){
   if (!loadState()) fillDefaults();
+  buildPresetGrid();
+  if (S.magPreset) applyMagPreset(S.magPreset, true);
 
   Array.prototype.forEach.call(document.querySelectorAll('#styleSeg button'), function(b){
     b.addEventListener('click', function(){ setStyle(b.dataset.style); render(); saveState(); });
@@ -3911,12 +4045,23 @@ function init(){
 
   const clearMagBg = function(){
     S.magImg = null;
+    S.magPreset = '';
     MOS.regions.mag = []; mosTouch();
     $('magThumb').removeAttribute('src');
     $('magDrop').classList.remove('has');
     $('magFile').value = '';
-    render();
+    markPreset('');
+    render(); saveState();
   };
+
+  /* 주제별 배경 프리셋 — 누르면 바로 깔린다 */
+  if ($('magPresetGrid')){
+    $('magPresetGrid').addEventListener('click', function(e){
+      const b = e.target.closest('.pCard');
+      if (!b) return;
+      applyMagPreset(b.dataset.preset, false);
+    });
+  }
   if ($('magClear')) $('magClear').addEventListener('click', clearMagBg);
 
   const clearImpBg = function(){
@@ -4051,6 +4196,8 @@ window.__thumb = { render: renderNow, state: S, setStyle: setStyle, setTrade: se
     drawAll();
   },
   magHasImg: function(){ return !!S.magImg; },
+  presets: function(){ return MAG_PRESETS.map(function(p){ return p.f; }); },
+  setPreset: function(f){ applyMagPreset(f, true); return S.magPreset; },
   setSize: function(t, b){ if (t != null) setVal('titleSize', t); if (b != null) setVal('bodySize', b); drawAll(); },
   setBottom: function(p, s){ if (p != null) setVal('sumPriceSize', p); if (s != null) setVal('specSize', s); drawAll(); },
   titlePx: titlePx, bodyPx: bodyPx, barH: function(){ return kBarH(); },
