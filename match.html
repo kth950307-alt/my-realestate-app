@@ -539,8 +539,6 @@
   function jibunOf(p){
     var j = String(p.상세지번 == null ? "" : p.상세지번).trim();
     if(j && !isNeed(j) && !/없음/.test(j)) return { text:j, from:"장부" };
-    var m = String((p.매물제목||"") + " " + (p.핵심특징||"")).match(/([가-힣]{1,6}(?:동|리|읍|면))\s+(\d{1,4}(?:-\d{1,4})?)/);
-    if(m) return { text:m[1] + " " + m[2], from:"본문" };
     return null;
   }
   function phoneOf(p){
@@ -900,8 +898,7 @@
     }
 
     var ownerBits = [];
-    if(jb) ownerBits.push('<span class="orow"><span class="k">지번</span><b>' + esc(jb.text) + "</b>" +
-      (jb.from === "본문" ? ' <span class="from">본문 표기</span>' : "") + "</span>");
+    if(jb) ownerBits.push('<span class="orow"><span class="k">지번</span><b>' + esc(jb.text) + "</b></span>");
     else ownerBits.push('<span class="orow"><span class="k">지번</span><span class="nil">장부에 없음</span></span>');
     ownerBits.push('<span class="orow"><span class="k">건물주</span>' +
       (nm ? "<b>" + esc(nm) + "</b>" : '<span class="nil">미등록</span>') + "</span>");
