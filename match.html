@@ -123,6 +123,10 @@
   .condtext .mut{color:#94a3b8; font-weight:800;}
   .condcount{flex:0 0 auto; font-size:12px; font-weight:900; color:#1d4ed8; background:#fff;
     border:1px solid #dbeafe; border-radius:999px; padding:4px 10px; white-space:nowrap;}
+  .condreset{flex:0 0 auto; width:30px; height:30px; border-radius:999px; border:1px solid var(--line);
+    background:#fff; color:#475569; font-family:inherit; font-size:14px; font-weight:900; line-height:1;
+    cursor:pointer; display:inline-flex; align-items:center; justify-content:center;}
+  .condreset:hover{background:#f1f5f9;}
 
   /* ───── 구역 머리 ───── */
   .sech{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:15px 0 7px;}
@@ -338,6 +342,7 @@
   <div class="condbar" id="condbar">
     <div class="condtext" id="condText">장부를 불러오는 중…</div>
     <div class="condcount" id="condCount"></div>
+    <button type="button" class="condreset" id="btnReset" title="조건 처음으로" aria-label="조건 초기화">↺</button>
   </div>
 
   <div id="results"></div>
@@ -377,7 +382,7 @@
     kwbar:$("kwbar"), kwInput:$("kwInput"), kwClear:$("kwClear"), kwChips:$("kwChips"),
     condText:$("condText"), condCount:$("condCount"), results:$("results"),
     bulk:$("bulk"), bulkN:$("bulkN"), btnBulkCopy:$("btnBulkCopy"), btnBulkClear:$("btnBulkClear"),
-    toast:$("toast"), hintbar:$("hintbar")
+    toast:$("toast"), hintbar:$("hintbar"), btnReset:$("btnReset")
   };
 
   var state = {
@@ -1200,6 +1205,7 @@
     else closeSetup();
   });
   el.btnReload.addEventListener("click", function(){ load(true); });
+  el.btnReset.addEventListener("click", function(){ resetAll(); toast("조건을 처음으로 돌렸습니다"); });
   el.btnGoReg.addEventListener("click", function(){
     try {
       if(window.parent && window.parent !== window){
