@@ -1443,6 +1443,21 @@
   function showCsvNote(p){
     var box = $("csvNote");
     if (!box) return;
+    /* 서류 요약기(건축물대장·등기부)에서 넘어온 경우 */
+    if (p.source === "doc"){
+      box.innerHTML =
+        '<div class="csvNote">' +
+          '<span class="ci" aria-hidden="true">🏗️</span>' +
+          '<div class="cb"><b>건축물대장·등기부 요약에서 불러온 값입니다</b>' +
+            '지번 <span class="jj">' + esc(p.jibun || "미확인") + "</span>" +
+            (p.feature ? "<br>" + esc(p.feature) : "") +
+            "<br>면적·층·용도·사용승인일을 아래에 채워 두었습니다. <b>보증금·월세</b>만 넣고 [장부에 등록하기]를 누르면 됩니다." +
+          "</div>" +
+          '<button type="button" class="x" id="csvNoteClose">닫기</button>' +
+        "</div>";
+      $("csvNoteClose").addEventListener("click", function(){ box.innerHTML = ""; });
+      return;
+    }
     var extra = [];
     if (p.visit && p.visit !== "미확인") extra.push(p.visit);
     if (p.priceFixed) extra.push("현장 확정 금액 반영");
@@ -1517,6 +1532,17 @@
     setInput("fOwnerPhone", p.ownerPhone);
     setInput("fFeature", p.feature || p.memo);
 
+    /* 서류 요약기에서 온 값 — 도로·용도지역·추천업종·입주·층고·전력 */
+    if (p.source === "doc"){
+      if (p.road) { $("fRoad").value = p.road; markChips($("roadChips"), String(p.road).trim()); }
+      setInput("fZone", p.zone);
+      setInput("fIndustry", p.industry);
+      setInput("fMoveIn", p.moveIn);
+      setInput("fHeight", p.height);
+      if (p.power) { setInput("fPower", p.power); markChips($("powerChips"), String(p.power).trim()); }
+      markChips($("roadChips"), $("fRoad").value.trim());
+    }
+
     /* 공개로 시작 — 사장님이 바꿀 수 있습니다 */
     state.add.expose = "노출(공개)";
     markChips($("exposeSeg"), "노출(공개)");
@@ -1525,7 +1551,9 @@
     syncAdd(true);
     showCsvNote(p);
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch(e){}
-    toast("🗺️ 임장 지도 매물을 채웠습니다 — 확인 후 등록하세요");
+    toast(p.source === "doc"
+      ? "🏗️ 서류 요약 값을 채웠습니다 — 보증금·월세만 넣고 등록하세요"
+      : "🗺️ 임장 지도 매물을 채웠습니다 — 확인 후 등록하세요");
     return true;
   }
 

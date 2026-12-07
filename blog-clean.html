@@ -125,6 +125,40 @@
   .tag-note{font-size:11.5px; color:var(--ink-3); font-weight:600; margin-top:8px; line-height:1.5;}
   @media (min-width:880px){ .check-grid{grid-template-columns:1fr 1fr;} }
 
+  /* ── ④ 검색 유입 Q&A 3선 ── */
+  .qa{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px;}
+  .qa-head{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+  .qa-title{font-size:16px; font-weight:800; letter-spacing:-.3px;}
+  .qa-badge{display:inline-block; background:#e8f8ef; color:var(--green-dark); font-size:11.5px; font-weight:800; padding:3px 8px; border-radius:999px; margin-left:6px; vertical-align:2px;}
+  .qa-sub{font-size:12.8px; color:var(--ink-3); font-weight:500; line-height:1.5;}
+  .qa-types{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 8px;}
+  .qa-types button{font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.2px; padding:7px 11px;
+    border-radius:999px; border:1.5px solid #e2e8f0; background:#fff; color:var(--ink-2); cursor:pointer;}
+  .qa-types button:hover{border-color:#c7d2e0; background:#f8fafc;}
+  .qa-types button[aria-pressed="true"]{background:#e8f8ef; border-color:var(--green); color:var(--green-dark);}
+  .qa-why{font-size:12px; color:var(--ink-3); font-weight:600; margin-bottom:6px; min-height:16px; line-height:1.5;}
+  .qa-list{display:flex; flex-direction:column; gap:9px;}
+  .qa-empty{font-size:12.8px; color:var(--ink-3); font-weight:600; background:#fbfcfd; border:1px dashed #dfe4ea;
+    border-radius:12px; padding:14px; text-align:center; line-height:1.6;}
+  .qa-item{background:#fbfcfd; border:1px solid var(--line); border-radius:12px; padding:10px 11px;}
+  .qa-row{display:flex; align-items:flex-start; gap:8px;}
+  .qa-row + .qa-row{margin-top:7px;}
+  .qa-mark{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:var(--green); color:#fff;
+    font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:4px;}
+  .qa-mark.a{background:#1f2937;}
+  .qa-input{flex:1 1 auto; width:100%; min-width:0; font-family:inherit; font-size:14px; font-weight:800;
+    color:var(--ink); background:#fff; border:1.5px solid #dfe4ea; border-radius:9px; padding:8px 10px; letter-spacing:-.2px;}
+  .qa-input:focus{outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(3,199,90,.10);}
+  .qa-answer{flex:1 1 auto; width:100%; min-width:0; font-family:inherit; font-size:13px; font-weight:500;
+    color:var(--ink-2); background:#fff; border:1.5px solid #dfe4ea; border-radius:9px; padding:8px 10px;
+    line-height:1.6; resize:vertical; min-height:58px;}
+  .qa-answer:focus{outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(3,199,90,.10);}
+  .qa-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:11px;}
+  .qa-actions .mini{padding:9px 12px; font-size:12.5px;}
+  .qa-actions .insert{background:var(--green); color:#fff; font-weight:800;}
+  .qa-actions .insert:active{background:var(--green-dark);}
+  .qa-note{font-size:11.5px; color:var(--ink-3); font-weight:600; margin-top:9px; line-height:1.55;}
+
   .btn-main{flex:1; border:0; border-radius:16px; background:var(--green); color:#fff;
     font-family:inherit; font-size:16.5px; font-weight:800; letter-spacing:-.3px; padding:17px 14px;
     cursor:pointer; box-shadow:0 6px 16px rgba(3,199,90,.25); transition:transform .08s, background .12s;}
@@ -268,6 +302,33 @@
     </div>
   </section>
 
+  <section class="qa" aria-label="검색 유입 Q&A 3선">
+    <div class="qa-head">
+      <div>
+        <div class="qa-title">④ 검색 유입용 핵심 Q&A 3선 <span class="qa-badge">김소장 총평 바로 위</span></div>
+        <div class="qa-sub">원고를 읽고 독자가 네이버 검색창에 실제로 치는 질문 3개와 2줄 답변을 만듭니다. 만들고 나서 고친 뒤 [본문에 넣기]만 누르면 됩니다.</div>
+      </div>
+      <button type="button" class="mini" id="btnQaMake">🔎 Q&A 3선 만들기</button>
+    </div>
+    <div class="qa-types" id="qaTypes" role="group" aria-label="글 유형">
+      <button type="button" data-qa-type="auto" aria-pressed="true">자동 추천</button>
+      <button type="button" data-qa-type="cheongyak" aria-pressed="false">청약·공공임대</button>
+      <button type="button" data-qa-type="food" aria-pressed="false">맛집·체험단</button>
+      <button type="button" data-qa-type="policy" aria-pressed="false">부동산 정책·대출</button>
+      <button type="button" data-qa-type="factory" aria-pressed="false">공장 매물</button>
+    </div>
+    <div class="qa-why" id="qaWhy"></div>
+    <div class="qa-list" id="qaList">
+      <div class="qa-empty">원고를 붙여넣고 [🔎 Q&A 3선 만들기]를 누르면, 본문에 나온 조건(주차·브레이크타임·보증금·전력·대출 한도 등)을 반영한 질문 3개가 나옵니다.</div>
+    </div>
+    <div class="qa-actions">
+      <button type="button" class="mini" id="btnQaInsert">⬇️ 김소장 총평 바로 위에 넣기</button>
+      <button type="button" class="mini" id="btnQaCopy">📋 Q&A만 복사</button>
+      <button type="button" class="mini" id="btnQaAgain">🔄 다른 질문으로</button>
+    </div>
+    <div class="qa-note">· 질문·답변은 넣기 전에 여기서 고칠 수 있고, 넣은 뒤에는 원문 칸에서 고치면 됩니다.<br>· 별표(**) 없이 <b>Q1. / A.</b> 형태로 들어가 네이버에 그대로 붙여넣어도 깔끔합니다.</div>
+  </section>
+
   <div class="actionbar">
     <button class="btn-main" id="btnMain" type="button">📋 네이버 블로그 서식 복사 (표 포함)</button>
     <button class="btn-ghost" id="btnText" type="button">📄 텍스트만 복사</button>
@@ -278,7 +339,7 @@
     · 원고에 <b>표</b>(항목·내용이 줄줄이 묶인 표)가 있으면 자동으로 표 서식이 살아나고, 표가 없는 맛집·일상 원고는 <b>문단만</b> 깔끔하게 복사됩니다.<br>
     · 아래 <b>③ 올리기 전 점검</b>에 제목과 필수 키워드를 넣으면, 네이버 검색에 실제로 보이는 <b>첫 2줄</b>과 <b>키워드 횟수</b>를 바로 확인할 수 있습니다.<br>
     · <b>해시태그</b>는 원고 맨 아래 #태그를 자동으로 분리해 [해시태그만 복사] 버튼으로 따로 챙길 수 있습니다.<br>
-    · <b>서식 복사</b>는 네이버에 <b>그냥 붙여넣기(Ctrl+V)</b> — 폰은 입력창을 길게 눌러 [붙여넣기]. 표 테두리와 문단이 그대로 들어갑니다.<br>
+    · <b>서식 복사</b>는 네이버에 <b>그냥 붙여넣기(Ctrl+V)</b> — 폰은 입력창을 길게 눌러 [붙여넣기]. 표 테두리와 문단, <b>소제목 굵은 글씨</b>가 그대로 들어갑니다.<br>
     · <b>텍스트만 복사</b>는 글자만 담기니, 서식 없이 넣을 때는 <b>Ctrl+Shift+V</b>로 붙여넣으세요.<br>
     · 붙여넣으면 자동으로 정리되고 원문은 그대로 남습니다. 휴대폰은 브라우저 메뉴의 <b>[홈 화면에 추가]</b>를 해두면 앱처럼 바로 열립니다.
   </p>
@@ -306,6 +367,11 @@
   var TBL = "\u0002";                          /* 표 자리 표시자 */
   var TBL_TOKEN = /^\u0002T(\d+)\u0002$/;
   var HEAD_MARK = /^\s{0,3}#{1,6}(?:\s+|$)/;
+  var BOLD = "\u0003";                          /* **굵게** 시작 표시 */
+  var BOLD_END = "\u0004";                      /* **굵게** 끝 표시 */
+  function stripMarks(s){
+    return String(s == null ? "" : s).replace(/[\u0003\u0004]/g, "");
+  }
 
   function isTblLine(s){
     var t = String(s || "");
@@ -453,16 +519,26 @@
       else { s = s.replace(/^\s*[•·●○■□▶▷▪◦◆◇]\s*/, "• "); }
       s = s.replace(/^(\d{1,3})\)\s*/, "$1. ");
 
-      /* 한 줄 전체가 굵은 글씨(**소제목**) → 소제목으로 */
-      var mbold = s.match(/^\s*(?:\*\*|__)\s*([^*_]{1,80}?)\s*(?:\*\*|__)\s*$/);
+      /* 한 줄 전체가 굵은 글씨(**소제목**) → 소제목(굵게)으로 */
+      var mbold = s.match(/^\s*(?:\*\*|__)\s*([^*_]{1,80}?)\s*(?:\*\*|__)\s*[:：]?\s*$/);
       if(mbold && mbold[1].trim()){ s = ATOMIC + mbold[1].trim(); }
+      else {
+        /* 문장 속 **굵게** 는 굵은 글씨 표시로 살린다 */
+        s = s.replace(/(\*\*|__)(?=\S)([^*_]{1,200}?\S)\1/g, function(_, m, inner){
+          return BOLD + inner + BOLD_END;
+        });
+      }
 
-      /* 마크다운 강조 기호 제거 */
+      /* 남은 마크다운 강조 기호 제거 */
       s = s.replace(/\*{2,}/g, "").replace(/_{2,}/g, "").replace(/~~/g, "");
       s = s.replace(/`+/g, "");
       /* 문장 중간의 홑별표·홑밑줄(강조용)만 제거 */
       s = s.replace(/(^|\s)\*(\S)/g, "$1$2").replace(/(\S)\*(\s|$)/g, "$1$2");
       s = s.replace(/(^|\s)_(\S)/g, "$1$2").replace(/(\S)_(\s|$)/g, "$1$2");
+
+      /* 굵은 글씨만 남은 줄도 소제목으로 */
+      var mfull = s.match(/^\u0003([^\u0004]{1,60})\u0004\s*[:：]?$/);
+      if(mfull && mfull[1].trim()){ s = ATOMIC + mfull[1].trim(); }
 
       /* 링크 [글자](주소) → 글자 (주소) */
       s = s.replace(/\[([^\]\n]{1,80})\]\(([^)\s]{1,300})\)/g, "$1 ($2)");
@@ -606,7 +682,7 @@
 
   function lineText(s){
     var atom = s.charAt(0) === ATOMIC;
-    return atom ? s.slice(1) : s;
+    return stripMarks(atom ? s.slice(1) : s);
   }
 
   /* 표 → 글자만 (텍스트 복사용) */
@@ -686,14 +762,17 @@
     h += "</tbody></table>";
     return h;
   }
+  function boldify(escaped){
+    return String(escaped).replace(/\u0003/g, "<b>").replace(/\u0004/g, "</b>");
+  }
   function buildHtml(res){
     var mobile = res.mode === "mobile";
-    var align = mobile ? "center" : "left";
+    var center = mobile ? ' style="text-align:center;"' : "";
     var html = [];
     var buf = [];
     function flush(){
       if(!buf.length) return;
-      html.push('<p style="margin:0 0 14px;line-height:1.85;text-align:' + align + ';">' + buf.join("<br>") + "</p>");
+      html.push("<p" + center + ">" + buf.join("<br>") + "</p>");
       buf = [];
     }
     for(var i=0;i<res.lines.length;i++){
@@ -708,18 +787,19 @@
         if(tb) html.push(tableHtml(tb));
         continue;
       }
-      var esc = escLine(s);
       var head = atom || isHeading(s);
       if(mobile && !atom) head = false;   /* 모바일은 소제목 표시(atom)만 굵게 — 18자로 끊긴 본문 줄이 소제목으로 오인되지 않도록 */
       if(head){
         flush();
-        html.push('<p style="margin:24px 0 10px;line-height:1.7;text-align:' + align + ';">' +
-                  '<strong style="font-weight:800;font-size:1.06em;">' + esc + "</strong></p>");
-      } else if(mobile){
+        html.push("<p" + center + "><b>" + escLine(stripMarks(s)) + "</b></p>");
+        continue;
+      }
+      var esc = boldify(escLine(s));
+      if(mobile){
         buf.push(esc);
       } else {
         flush();
-        html.push('<p style="margin:0 0 14px;line-height:1.85;text-align:left;">' + esc + "</p>");
+        html.push("<p>" + esc + "</p>");
       }
     }
     flush();
@@ -1181,13 +1261,322 @@
     });
   });
 
+  /* ============================================================
+     ④ 검색 유입용 핵심 Q&A 3선
+     ============================================================ */
+  var qaType = "auto";
+  var qaOffset = 0;
+  var qaResult = [];
+  var qaTypesEl = document.getElementById("qaTypes");
+  var qaWhyEl = document.getElementById("qaWhy");
+  var qaListEl = document.getElementById("qaList");
+
+  var QA_LABEL = { cheongyak: "청약·공공임대", food: "맛집·체험단", policy: "부동산 정책·대출", factory: "공장 매물" };
+  var QA_WORDS = {
+    cheongyak: ["청약","공고","모집","접수","행복주택","LH","SH","GH","분양","입주자","특별공급","청약통장","경쟁률","무순위","줍줍","당첨","임대주택","국민임대","영구임대","전세임대","신혼희망타운"],
+    food: ["맛집","후기","메뉴","시식","브레이크타임","웨이팅","주차","예약","체험단","리뷰","식당","카페","존맛","회전율","포장"],
+    policy: ["대출","금리","한도","규제","정책","취득세","양도세","LTV","DSR","DTI","전세자금","집값","공급","세제","청약제도"],
+    factory: ["공장","창고","임대","매매","츄레라","호이스트","전력","작업장","공장 내부","산업단지","지게차","층고","반월","시화","남동","석남","가좌","kW","전용","보증금","월세"]
+  };
+
+  function qaEscRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  function qaDetect(body, title){
+    var src = String(title || "") + "\n" + String(body || "");
+    var best = "factory", bestScore = 0, reasons = [];
+    Object.keys(QA_WORDS).forEach(function(k){
+      var sc = 0, hit = [];
+      QA_WORDS[k].forEach(function(w){
+        var re = new RegExp(qaEscRe(w), "gi"), m, n = 0;
+        while((m = re.exec(src)) !== null){ n++; if(n >= 3) break; re.lastIndex++; }
+        if(n){ sc += n; hit.push(w); }
+      });
+      if(sc > bestScore){ bestScore = sc; best = k; reasons = hit; }
+    });
+    return { type: best, score: bestScore, reasons: reasons };
+  }
+
+  function qaSentences(body){
+    var t = String(body || "")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+      .replace(/\[([^\]]{1,60})\]\([^)]*\)/g, "$1")
+      .replace(/[#*>`]/g, " ")
+      .replace(/\|/g, " ");
+    var arr = t.split(/\n+|[.!?。](?:\s+|$)/);
+    var out = [];
+    for(var i = 0; i < arr.length; i++){
+      var s = arr[i].replace(/\s{2,}/g, " ").replace(/^[\s•·\-]+/, "").replace(/\s+$/, "");
+      if(s.length >= 10 && s.length <= 160 && /(다|요|죠|까|네|음|함)$/.test(s) && s.indexOf("김소장") < 0 && s.indexOf("총평") < 0) out.push(s);
+    }
+    return out;
+  }
+
+  function qaFind(sents, words, maxLen){
+    maxLen = maxLen || 115;
+    var best = "", score = 0;
+    for(var i = 0; i < sents.length; i++){
+      var s = sents[i];
+      if(s.length > maxLen) continue;
+      var sc = 0;
+      for(var j = 0; j < words.length; j++) if(s.indexOf(words[j]) >= 0) sc++;
+      if(sc > score){ score = sc; best = s; }
+    }
+    return best;
+  }
+
+  function qaTwo(a, b){
+    a = String(a || "").replace(/\s+$/, "");
+    if(a && !/[.!?。]$/.test(a)) a += ".";
+    return b ? (a ? a + " " + String(b).trim() : String(b).trim()) : a;
+  }
+
+  function qaKw(title, kws){
+    if(kws && kws.length && kws[0].length >= 2) return kws[0];
+    var t = String(title || "").replace(/[\[\]{}()<>#*_]/g, " ").trim();
+    var junk = /^(후기|리뷰|정보|정리|총정리|추천|방문기|다녀왔습니다|가성비|완벽|오늘|이번|솔직|신청|방법)$/;
+    var tokens = t.split(/\s+/).filter(function(w){ return w.length >= 2 && !junk.test(w); });
+    var useful = /(동|읍|면|리|구|역|공장|창고|임대|매매|아파트|단지|분양|청약|대출|맛집|카페|식당|호텔|마을)/;
+    var picked = tokens.filter(function(w){ return useful.test(w) && !/^\d/.test(w); });
+    if(picked.length) return picked.slice(0, 2).join(" ");
+    var fallback = tokens.filter(function(w){ return !/^\d/.test(w) && !/(층|평|만원|원)$/.test(w); });
+    return fallback.length ? fallback[0] : "이곳";
+  }
+
+  function qaCandFood(c){
+    var s = c.sents, kw = c.kw, out = [];
+    var park = qaFind(s, ["주차"], 105);
+    if(park) out.push({ q: kw + " 주차 되나요?", a: qaTwo(park, "방문 전에 매장에 한 번 확인하시면 자리까지 미리 잡을 수 있습니다.") });
+    var brk = qaFind(s, ["브레이크타임", "브레이크 타임"], 105) || qaFind(s, ["영업시간", "라스트오더", "오픈"], 105);
+    if(brk) out.push({ q: kw + " 영업시간과 브레이크타임은 어떻게 되나요?", a: qaTwo(brk, "시간은 바뀔 수 있으니 방문 전 매장 안내를 확인하세요.") });
+    var price = qaFind(s, ["원", "가격", "1인"], 105);
+    if(price) out.push({ q: kw + " 가격대는 어느 정도인가요?", a: qaTwo(price, "여럿이 가면 나눠 먹는 메뉴가 가성비가 좋습니다.") });
+    var resv = qaFind(s, ["예약", "웨이팅", "대기"], 105);
+    if(resv) out.push({ q: "예약 없이 방문해도 되나요?", a: qaTwo(resv, "주말·저녁에는 대기가 길어질 수 있으니 조금 일찍 도착하는 게 좋습니다.") });
+    var loc = qaFind(s, ["주소", "위치", "지하철", "역"], 105);
+    if(loc) out.push({ q: kw + " 어디에 있나요?", a: qaTwo(loc, "주차와 대중교통 동선은 본문 위쪽 지도에서 확인하실 수 있습니다.") });
+    out.push({ q: "방문 전에 무엇을 먼저 확인하면 좋나요?", a: qaTwo("영업시간·브레이크타임·주차를 먼저 확인하면 헛걸음이 없습니다.", "주말에는 대기가 길어질 수 있어 예약 가능 여부도 함께 보세요.") });
+    return out;
+  }
+
+  function qaCandCheongyak(c){
+    var s = c.sents, kw = c.kw, out = [];
+    var el = qaFind(s, ["무주택", "소득", "자산", "자격", "대상"], 115);
+    out.push({ q: kw + " 신청 자격은 어떻게 되나요?", a: qaTwo(el || "무주택·소득·자산 기준을 모두 봅니다.", "세대 구성(1인 가구·신혼·청년)에 따라 조건이 달라지니 공고문 자격표를 먼저 확인하세요.") });
+    var pe = qaFind(s, ["접수", "신청 기간", "마감", "까지"], 115);
+    out.push({ q: "접수는 언제까지인가요?", a: qaTwo(pe || "접수 기간은 공고문에 날짜로 표시됩니다.", "마감일에는 접수가 몰리니 하루 전에 미리 넣어 두세요.") });
+    var dp = qaFind(s, ["보증금", "월세", "임대료"], 115);
+    if(dp) out.push({ q: "보증금과 월세는 얼마인가요?", a: qaTwo(dp, "소득·자녀 수에 따라 임대조건이 달라질 수 있습니다.") });
+    var cp = qaFind(s, ["경쟁률"], 115);
+    if(cp) out.push({ q: "경쟁률은 어느 정도였나요?", a: qaTwo(cp, "경쟁률이 높아도 무순위·추가 모집이 나오는 경우가 있습니다.") });
+    var mv = qaFind(s, ["입주"], 115);
+    if(mv) out.push({ q: "입주는 언제 가능한가요?", a: qaTwo(mv, "잔금·입주 지정 기간을 놓치면 당첨이 취소될 수 있습니다.") });
+    if(out.length < 3) out.push({ q: "청약통장이 없어도 신청할 수 있나요?", a: qaTwo("행복주택 등 공공임대는 청약통장 없이 신청 가능한 경우가 많습니다.", "다만 공고문의 신청 자격을 꼭 확인하세요.") });
+    return out;
+  }
+
+  function qaCandPolicy(c){
+    var s = c.sents, kw = c.kw, out = [];
+    var li = qaFind(s, ["한도", "최대", "억"], 115);
+    out.push({ q: kw + " 대출 한도는 얼마까지인가요?", a: qaTwo(li || "한도는 소득·담보·지역에 따라 달라집니다.", "은행별로 계산이 다르니 2~3곳은 비교해 보세요.") });
+    var rt = qaFind(s, ["금리", "%"], 115);
+    out.push({ q: "금리는 어떻게 되나요?", a: qaTwo(rt || "기준금리와 가산금리에 따라 달라집니다.", "변동·고정 금리 조건을 함께 비교해야 총이자가 낮습니다.") });
+    var el = qaFind(s, ["무주택", "소득", "자격", "대상"], 115);
+    if(el) out.push({ q: "무주택자만 받을 수 있나요?", a: qaTwo(el, "세대 기준과 기존 대출 유무까지 함께 봅니다.") });
+    var ap = qaFind(s, ["신청", "접수", "은행", "홈페이지"], 115);
+    if(ap) out.push({ q: "어디서 신청하나요?", a: qaTwo(ap, "온라인 접수 후 서류 제출 기한을 꼭 지키세요.") });
+    var ex = qaFind(s, ["기존 대출", "DSR", "총부채"], 115);
+    if(ex) out.push({ q: "기존 대출이 있어도 가능한가요?", a: qaTwo(ex, "총부채원리금상환비율(DSR)로 한도가 줄 수 있습니다.") });
+    if(out.length < 3) out.push({ q: "대출·정책 조건은 어디서 확인하나요?", a: qaTwo("정부24·청약홈·은행 앱에서 최신 공고를 확인할 수 있습니다.", "발표 시점에 따라 조건이 바뀌니 신청 전에 한 번 더 보세요.") });
+    return out;
+  }
+
+  function qaCandFactory(c){
+    var s = c.sents, kw = c.kw, body = c.body, out = [];
+    var kwm = body.match(/(\d{1,4}(?:\.\d)?)\s*kW/i);
+    var powS = qaFind(s, ["kW", "전력"], 105);
+    out.push({ q: kw + " 전력은 몇 kW까지 쓸 수 있나요?", a: qaTwo(powS || (kwm ? "계약전력 " + kwm[1] + "kW까지 사용할 수 있습니다." : "전력 용량은 본문 표에 정리해 두었습니다."), "증설이 필요하면 한국전력 신청과 비용 부담을 임차인과 미리 정하세요.") });
+    var hS = qaFind(s, ["호이스트", "츄레라", "5톤", "트럭", "진입"], 105);
+    if(hS && !/전력|kW/i.test(hS)) out.push({ q: "호이스트나 대형차 진입은 가능한가요?", a: qaTwo(hS, "차량 통행 시간과 회차 공간은 현장에서 한 번 확인하세요.") });
+    var pS = qaFind(s, ["보증금", "월세", "임대료"], 105);
+    if(pS) out.push({ q: kw + " 보증금·월세 조정이 가능한가요?", a: qaTwo(pS, "조정 폭은 임대인과 협의로 정해지니 조건을 미리 정리해 두면 좋습니다.") });
+    var inS = qaFind(s, ["입주", "즉시"], 105);
+    if(inS) out.push({ q: "즉시 입주가 가능한가요?", a: qaTwo(inS, "잔금·원상복구 일정에 맞춰 입주일을 정하면 됩니다.") });
+    var am = body.match(/(\d[\d,.]*)\s*(?:㎡|m2|m²)/i);
+    var ap = body.match(/(\d[\d,.]*)\s*평/);
+    if(am || ap){
+      var areaTxt = am
+        ? "전용 " + am[1] + "㎡" + (ap ? "(" + ap[1] + "평)" : "") + "입니다."
+        : "전용 " + ap[1] + "평입니다.";
+      out.push({ q: kw + " 실평수는 몇 평인가요?", a: qaTwo(areaTxt, "계약 전 실측과 도면을 함께 확인하세요.") });
+    }
+    var pkS = qaFind(s, ["주차"], 105);
+    if(pkS) out.push({ q: "주차는 몇 대까지 가능한가요?", a: qaTwo(pkS, "상하차 차량 동선은 현장에서 확인하는 게 정확합니다.") });
+    var hgt = qaFind(s, ["층고", "높이"], 105);
+    if(hgt) out.push({ q: "층고는 얼마나 되나요?", a: qaTwo(hgt, "설비·랙 높이에 맞는지 도면으로 확인하세요.") });
+    out.push({ q: "계약 전에 무엇을 확인해야 하나요?", a: qaTwo("등기부등본과 건축물대장으로 권리관계·위반건축물을 먼저 확인합니다.", "전력·급배수·층고는 현장에서 실측해 보세요.") });
+    return out;
+  }
+
+  function qaCandidates(type, c){
+    if(type === "food") return qaCandFood(c);
+    if(type === "cheongyak") return qaCandCheongyak(c);
+    if(type === "policy") return qaCandPolicy(c);
+    return qaCandFactory(c);
+  }
+
+  function qaRenderList(){
+    if(!qaResult.length){
+      qaListEl.innerHTML = '<div class="qa-empty">원고를 붙여넣고 [🔎 Q&A 3선 만들기]를 누르면, 본문에 나온 조건(주차·브레이크타임·보증금·전력·대출 한도 등)을 반영한 질문 3개가 나옵니다.</div>';
+      return;
+    }
+    var html = [];
+    for(var i = 0; i < qaResult.length; i++){
+      html.push('<div class="qa-item">' +
+        '<div class="qa-row"><span class="qa-mark">Q' + (i + 1) + '</span>' +
+          '<input class="qa-input" data-i="' + i + '" value="' + escHtml(qaResult[i].q) + '"></div>' +
+        '<div class="qa-row"><span class="qa-mark a">A</span>' +
+          '<textarea class="qa-answer" data-i="' + i + '" rows="2">' + escHtml(qaResult[i].a) + '</textarea></div>' +
+      '</div>');
+    }
+    qaListEl.innerHTML = html.join("");
+    Array.prototype.forEach.call(qaListEl.querySelectorAll(".qa-input"), function(el){
+      el.addEventListener("input", function(){ qaResult[Number(el.dataset.i)].q = el.value; });
+    });
+    Array.prototype.forEach.call(qaListEl.querySelectorAll(".qa-answer"), function(el){
+      el.addEventListener("input", function(){ qaResult[Number(el.dataset.i)].a = el.value; });
+    });
+  }
+
+  function qaRun(){
+    var raw = inputEl.value;
+    if(!raw.replace(/\s/g, "")){
+      showToast("원고가 없습니다", "①번 칸에 글을 붙여넣고 다시 눌러 주세요.", true);
+      return;
+    }
+    var body = splitTrailingTags(raw).body;
+    var title = (titleEl.value || "").trim();
+    var kws = parseKeywords();
+    var det = qaDetect(body, title);
+    var type = (qaType === "auto") ? det.type : qaType;
+    var ctx = { body: body, sents: qaSentences(body), kw: qaKw(title, kws) };
+    var cands = qaCandidates(type, ctx);
+    var seen = {}, seenA = {}, list = [];
+    for(var i = 0; i < cands.length; i++){
+      var c = cands[i];
+      if(!c || !c.q || !c.a) continue;
+      var key = c.q + "|" + c.a;
+      var ak = c.a.slice(0, 28);
+      if(seen[key] || seenA[ak]) continue;
+      seen[key] = 1; seenA[ak] = 1;
+      list.push(c);
+    }
+    if(!list.length){
+      showToast("Q&A를 만들지 못했습니다", "원고를 조금 더 넣거나 위에서 유형을 직접 골라 주세요.", true);
+      return;
+    }
+    var n = list.length;
+    var start = ((qaOffset % n) + n) % n;
+    var picked = [];
+    for(var k = 0; k < n && picked.length < 3; k++) picked.push(list[(start + k) % n]);
+    qaResult = picked;
+    qaWhyEl.textContent = (qaType === "auto" ? "자동 추천: " + QA_LABEL[type] : "선택한 유형: " + QA_LABEL[type]) +
+      (det.reasons && det.reasons.length ? " · 본문 단서: " + det.reasons.slice(0, 5).join(", ") : "");
+    qaRenderList();
+    try { qaListEl.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e){}
+    showToast("Q&A 3선을 만들었습니다", "질문·답변을 고친 뒤 [김소장 총평 바로 위에 넣기]를 누르세요.");
+  }
+
+  function qaBlockText(){
+    var out = [];
+    for(var i = 0; i < qaResult.length; i++){
+      out.push("Q" + (i + 1) + ". " + qaResult[i].q + "\nA. " + qaResult[i].a);
+    }
+    return out.join("\n\n");
+  }
+
+  function qaInsert(){
+    if(!qaResult.length){
+      showToast("먼저 Q&A 3선을 만들어 주세요", "[🔎 Q&A 3선 만들기]를 먼저 눌러 주세요.", true);
+      return;
+    }
+    var txt = inputEl.value;
+    if(!txt.replace(/\s/g, "")){
+      showToast("원고가 없습니다", "①번 칸에 글을 붙여넣어 주세요.", true);
+      return;
+    }
+    var block = qaBlockText();
+    var lines = txt.split("\n");
+    var idx = -1;
+    for(var i = 0; i < lines.length; i++){
+      if(/김소장\s*총평/.test(lines[i])){ idx = i; break; }
+    }
+    var where = "총평";
+    if(idx < 0){
+      for(var j = lines.length - 1; j >= 0; j--){
+        var t = lines[j].trim();
+        if(!t) continue;
+        if(/^#[^\s#]+(?:\s+#[^\s#]+)*$/.test(t)){ idx = j; where = "tag"; continue; }
+        break;
+      }
+    }
+    var newTxt;
+    if(idx < 0){
+      newTxt = txt.replace(/\s+$/, "") + "\n\n" + block + "\n";
+      showToast("본문 맨 끝에 넣었습니다", "김소장 총평이 없어 글 맨 끝에 넣었습니다.");
+    } else {
+      var before = lines.slice(0, idx).join("\n").replace(/\s+$/, "");
+      var after = lines.slice(idx).join("\n");
+      newTxt = (before ? before + "\n\n" : "") + block + "\n\n" + after;
+      showToast(where === "tag" ? "✅ 해시태그 바로 위에 넣었습니다" : "✅ 김소장 총평 바로 위에 넣었습니다",
+        "원문 칸에서 고칠 수 있고, ②번 미리보기로 확인하세요.");
+    }
+    inputEl.value = newTxt;
+    try { localStorage.setItem("blogCleanInput", newTxt); } catch(e){}
+    render();
+    try { inputEl.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e){}
+  }
+
+  Array.prototype.forEach.call(qaTypesEl.querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      qaType = b.dataset.qaType;
+      qaOffset = 0;
+      Array.prototype.forEach.call(qaTypesEl.querySelectorAll("button"), function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      if(inputEl.value.replace(/\s/g, "")) qaRun();
+      else qaWhyEl.textContent = "";
+    });
+  });
+
+  document.getElementById("btnQaMake").addEventListener("click", function(){ qaOffset = 0; qaRun(); });
+  document.getElementById("btnQaAgain").addEventListener("click", function(){ qaOffset++; qaRun(); });
+  document.getElementById("btnQaInsert").addEventListener("click", qaInsert);
+  document.getElementById("btnQaCopy").addEventListener("click", function(){
+    if(!qaResult.length){ showToast("먼저 Q&A 3선을 만들어 주세요", "", true); return; }
+    copyText(qaBlockText(), function(ok){
+      if(ok) showToast("✅ Q&A 3선만 복사했습니다", "원하는 위치에 직접 붙여넣으세요.");
+      else showToast("자동 복사가 막혔습니다", "Q&A 칸을 길게 눌러 직접 복사해 주세요.", true);
+    });
+  });
+
   render();
 
   /* 자가 점검용 */
   window.cleanText = cleanText;
   window.blogClean = {
     cleanAll: cleanAll, toPlainText: toPlainText, buildHtml: buildHtml,
-    getResult: function(){ return {text: lastResult, html: lastHtml}; }
+    render: render,
+    getResult: function(){ return {text: lastResult, html: lastHtml}; },
+    qa: {
+      detect: function(t, ti){ return qaDetect(t, ti); },
+      candidates: function(type, body, title){
+        var ctx = { body: body, sents: qaSentences(body), kw: qaKw(title, parseKeywords()) };
+        return qaCandidates(type, ctx);
+      },
+      run: qaRun,
+      insert: qaInsert,
+      result: function(){ return qaResult; }
+    }
   };
 })();
 </script>

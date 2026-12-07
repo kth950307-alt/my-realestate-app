@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="정부24 건축물대장·대법원 등기부등본 PDF를 끌어다 놓으면 소재지·용도·면적·사용승인일·위반건축물·근저당을 10초 만에 표로 정리하고, 카톡 브리핑·매물 등록·계약 확인서로 바로 넘기는 우리부동산 작업실 도구">
+<title>건축물대장·등기부 10초 요약 · 우리부동산 사장님 작업실</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8F%97%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#1e3a8a; --royal:#2563eb; --royal-dark:#1e40af;
+    --blue-soft:#eff6ff; --blue-line:#bfdbfe;
+    --gold:#f59e0b; --gold-soft:#fef3c7;
+    --ink:#1e293b; --ink2:#475569; --muted:#64748b;
+    --line:#e2e8f0; --bg:#f6f8fc; --card:#ffffff;
+    --ok:#059669; --ok-soft:#ecfdf5; --ok-line:#a7f3d0;
+    --warn:#b45309; --warn-soft:#fffbeb; --warn-line:#fde68a;
+    --danger:#b91c1c; --danger-soft:#fef2f2; --danger-line:#fecaca;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1000px; margin:0 auto; padding:22px 16px 56px;}
+
+  header.hero{padding:4px 2px 16px;}
+  .hero .tag{display:inline-block; background:var(--blue-soft); color:var(--royal-dark);
+    font-weight:800; font-size:12px; padding:4px 10px; border-radius:999px; margin-bottom:10px; letter-spacing:-.2px;}
+  .hero h1{font-size:24px; line-height:1.3; margin:0 0 8px; letter-spacing:-.6px; font-weight:900; color:var(--navy);}
+  .hero p{margin:0; color:var(--ink2); font-size:14.5px; line-height:1.6;}
+  .hero p b{color:var(--ink);}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:16px; margin-bottom:14px; box-shadow:0 2px 10px rgba(30,64,175,.04);}
+  .card h2{margin:0 0 12px; font-size:15.5px; letter-spacing:-.3px; display:flex; align-items:center; gap:8px;}
+  .card h2 .n{flex:0 0 auto; width:22px; height:22px; border-radius:50%; background:var(--royal); color:#fff;
+    font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:center;}
+
+  /* 입력 방식 전환 */
+  .seg{display:flex; gap:8px; margin-bottom:12px;}
+  .seg button{flex:1 1 0; min-width:0; font-family:inherit; font-size:13.5px; font-weight:800; letter-spacing:-.3px;
+    padding:11px 10px; border-radius:12px; border:1.5px solid #dce4f1; background:#fff; color:#4b5b73; cursor:pointer;
+    transition:background .12s, border-color .12s, color .12s;}
+  .seg button:hover{border-color:#c3d3ee; background:#f8fbff;}
+  .seg button[aria-pressed="true"]{color:#fff; border-color:var(--royal-dark);
+    background:linear-gradient(140deg,#3B82F6,#1D4ED8); box-shadow:0 4px 12px rgba(37,99,235,.22);}
+
+  /* PDF 드롭존 */
+  .drop{border:2px dashed #c7d7f0; border-radius:16px; background:#fbfcff; padding:26px 16px; text-align:center;
+    cursor:pointer; transition:background .12s, border-color .12s;}
+  .drop:hover, .drop.on{border-color:var(--royal); background:#f0f6ff;}
+  .drop .di{font-size:30px; line-height:1;}
+  .drop .dt{font-size:14.5px; font-weight:800; margin-top:8px; letter-spacing:-.3px;}
+  .drop .ds{font-size:12px; color:var(--muted); font-weight:600; margin-top:5px; line-height:1.5;}
+  .fileinfo{margin-top:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    background:var(--blue-soft); border:1px solid var(--blue-line); border-radius:12px; padding:10px 12px;
+    font-size:13px; font-weight:700; color:var(--royal-dark);}
+  .fileinfo .x{margin-left:auto; border:0; background:#fff; color:#64748b; font-family:inherit; font-weight:800;
+    font-size:12px; padding:4px 9px; border-radius:8px; border:1px solid var(--blue-line); cursor:pointer;}
+
+  textarea#pasteText{width:100%; min-height:190px; resize:vertical; border:1.5px solid #dfe4ea; border-radius:12px;
+    padding:13px; font-family:inherit; font-size:13.5px; line-height:1.7; color:var(--ink); background:#fff;}
+  textarea#pasteText:focus{outline:none; border-color:var(--royal); box-shadow:0 0 0 3px rgba(37,99,235,.10);}
+
+  .ctl{display:flex; flex-direction:column; gap:10px; margin-top:14px;}
+  .ctlRow{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .ctlLabel{font-size:12.5px; font-weight:800; color:var(--ink2); min-width:92px;}
+  .chips{display:flex; gap:6px; flex-wrap:wrap;}
+  .chips button{font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.2px;
+    padding:8px 12px; border-radius:10px; border:1.5px solid #dce4f1; background:#fff; color:#4b5b73; cursor:pointer;}
+  .chips button:hover{border-color:#c3d3ee; background:#f8fbff;}
+  .chips button[aria-pressed="true"]{background:var(--blue-soft); border-color:var(--royal); color:var(--royal-dark);}
+
+  .btnGo{width:100%; margin-top:14px; border:0; border-radius:14px; cursor:pointer;
+    background:linear-gradient(140deg,#3B82F6,#1D4ED8); color:#fff; font-family:inherit;
+    font-size:16px; font-weight:900; letter-spacing:-.3px; padding:15px; box-shadow:0 6px 16px rgba(37,99,235,.26);}
+  .btnGo:active{transform:translateY(1px);}
+  .btnGo:disabled{opacity:.6; cursor:default; box-shadow:none;}
+
+  .hint{font-size:12.5px; color:var(--muted); font-weight:600; margin:10px 2px 0; line-height:1.6;}
+
+  /* 결과 */
+  .resHead{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--line);}
+  .resTag{display:inline-block; background:var(--navy); color:#fff; font-size:11.5px; font-weight:800;
+    padding:3px 9px; border-radius:999px; margin-bottom:6px;}
+  .resAddr{font-size:16px; font-weight:900; letter-spacing:-.4px;}
+  .resDate{font-size:12px; color:var(--muted); font-weight:700;}
+
+  .docBlock{margin-bottom:16px;}
+  .docBlock:last-child{margin-bottom:0;}
+  .blockHead{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:900; letter-spacing:-.3px;
+    color:var(--navy); background:var(--blue-soft); border-radius:10px; padding:8px 12px; margin-bottom:8px;}
+
+  table.sum{width:100%; border-collapse:collapse; font-size:13.5px;}
+  table.sum th{width:118px; text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line);
+    font-weight:800; color:var(--ink2); background:#fbfcfd; letter-spacing:-.2px;}
+  table.sum td{padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
+  table.sum tr:last-child th, table.sum tr:last-child td{border-bottom:0;}
+  table.sum input, table.sum select{width:100%; font-family:inherit; font-size:13.5px; font-weight:700; color:var(--ink);
+    border:1px solid transparent; background:transparent; border-radius:8px; padding:5px 6px;}
+  table.sum input:hover, table.sum select:hover{border-color:#dbe3ee; background:#fff;}
+  table.sum input:focus, table.sum select:focus{outline:none; border-color:var(--royal); background:#fff;
+    box-shadow:0 0 0 3px rgba(37,99,235,.10);}
+  .py{color:var(--royal-dark); font-weight:800;}
+  .sub{font-size:11.5px; color:var(--muted); font-weight:600;}
+
+  .badge{display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap;}
+  .badge.ok{background:var(--ok-soft); color:var(--ok); border:1px solid var(--ok-line);}
+  .badge.warn{background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-line);}
+  .badge.danger{background:var(--danger-soft); color:var(--danger); border:1px solid var(--danger-line);}
+
+  .alert{border-radius:12px; padding:11px 13px; font-size:13px; font-weight:700; line-height:1.55; margin-bottom:10px;
+    display:flex; gap:9px; align-items:flex-start;}
+  .alert .ai{flex:0 0 auto; font-size:15px; line-height:1.3;}
+  .alert.danger{background:var(--danger-soft); border:1px solid var(--danger-line); color:#991b1b;}
+  .alert.warn{background:var(--warn-soft); border:1px solid var(--warn-line); color:#92400e;}
+  .alert.ok{background:var(--ok-soft); border:1px solid var(--ok-line); color:#065f46;}
+  .alert.info{background:var(--blue-soft); border:1px solid var(--blue-line); color:var(--royal-dark);}
+
+  .mDetail{margin-top:6px; font-size:12px; color:var(--ink2); font-weight:600; line-height:1.5;}
+  .mDetail .mLine{display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding:3px 0;}
+
+  .acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);}
+  .act{flex:1 1 210px; min-width:0; font-family:inherit; font-size:13.5px; font-weight:800; letter-spacing:-.3px;
+    padding:13px 12px; border-radius:12px; cursor:pointer; border:1.5px solid var(--line); background:#fff; color:var(--ink2);}
+  .act:hover{background:#f8fafc;}
+  .act:active{transform:translateY(1px);}
+  .act.copy{background:linear-gradient(140deg,#10b981,#059669); border-color:#059669; color:#fff;
+    box-shadow:0 4px 12px rgba(5,150,105,.22);}
+  .act.prop{background:linear-gradient(140deg,#3B82F6,#1D4ED8); border-color:#1D4ED8; color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.22);}
+  .act.contract{border-color:var(--blue-line); color:var(--royal-dark); background:var(--blue-soft);}
+  .actNote{font-size:11.8px; color:var(--muted); font-weight:600; margin-top:9px; line-height:1.55;}
+
+  .tips{margin-top:2px;}
+  .tips ul{margin:0; padding-left:18px; font-size:13px; color:var(--ink2); line-height:1.75; font-weight:600;}
+  .tips li{margin-bottom:3px;}
+  .tips li b{color:var(--ink);}
+
+  .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,14px); opacity:0; pointer-events:none;
+    transition:opacity .18s, transform .18s; z-index:60; background:#191f28; color:#fff;
+    font-size:14px; font-weight:700; line-height:1.5; padding:14px 18px; border-radius:14px;
+    max-width:min(92vw,460px); text-align:center; box-shadow:0 10px 26px rgba(0,0,0,.22);}
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  .toast.warn{background:#b3261e;}
+  .toast small{display:block; font-weight:500; font-size:12.5px; color:#d5dbe2; margin-top:5px;}
+
+  footer{margin-top:22px; padding-top:16px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted); display:flex; gap:12px; flex-wrap:wrap; justify-content:space-between;}
+  footer a{color:var(--muted); text-decoration:none; border-bottom:1px dotted #c8ced4;}
+
+  @media (min-width:900px){
+    .wrap{padding:30px 24px 70px;}
+    .hero h1{font-size:29px;}
+    .hero p{font-size:15.5px;}
+    .card{padding:20px;}
+  }
+  @media (max-width:560px){
+    .hero h1{font-size:21px;}
+    .ctlLabel{min-width:0; flex:1 1 100%;}
+    table.sum th{width:96px; padding:8px 6px; font-size:12.5px;}
+    table.sum td{padding:5px 4px;}
+    .act{flex:1 1 100%;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="tag">건축물대장 · 등기부등본 → 핵심 10초 요약</div>
+    <h1>🏗️ 건축물대장·등기부 요약기</h1>
+    <p>정부24 <b>건축물대장</b>·대법원 <b>등기부등본</b> PDF를 끌어다 놓으면 소재지·용도·면적·사용승인일·<b>위반건축물</b>·<b>근저당</b>까지 표 한 장으로 정리합니다. 요약은 <b>손님 카톡 브리핑</b>으로 복사하거나 <b>매물 10초 등록·계약 확인서</b>로 그대로 넘길 수 있어요.</p>
+  </header>
+
+  <!-- ① 서류 넣기 -->
+  <section class="card">
+    <h2><span class="n">1</span> 서류 넣기</h2>
+
+    <div class="seg" id="srcSeg" role="group" aria-label="서류 넣는 방법">
+      <button type="button" data-src="pdf" aria-pressed="true">📎 PDF 올리기</button>
+      <button type="button" data-src="text" aria-pressed="false">⌨️ 텍스트 붙여넣기</button>
+    </div>
+
+    <div id="panePdf">
+      <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="PDF 파일 고르기">
+        <div class="di" aria-hidden="true">📄</div>
+        <div class="dt">건축물대장·등기부등본 PDF를 여기로 끌어다 놓으세요</div>
+        <div class="ds">또는 눌러서 파일 고르기 · PDF는 이 브라우저 안에서만 읽습니다 (서버로 보내지 않아요)</div>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+      </div>
+      <div class="fileinfo" id="fileInfo" hidden></div>
+    </div>
+
+    <div id="paneText" hidden>
+      <textarea id="pasteText" spellcheck="false" placeholder="건축물대장 또는 등기부등본 내용을 그대로 붙여넣으세요.&#10;두 서류를 한 번에 붙여넣어도 각각 표로 나눠 정리합니다."></textarea>
+    </div>
+
+    <div class="ctl">
+      <div class="ctlRow">
+        <span class="ctlLabel">서류 종류</span>
+        <div class="chips" id="typeSeg" role="group" aria-label="서류 종류">
+          <button type="button" data-type="auto" aria-pressed="true">자동 판별</button>
+          <button type="button" data-type="build" aria-pressed="false">건축물대장</button>
+          <button type="button" data-type="register" aria-pressed="false">등기부등본</button>
+        </div>
+      </div>
+      <div class="ctlRow">
+        <span class="ctlLabel">샘플로 먼저</span>
+        <div class="chips">
+          <button type="button" id="btnSampleBuild">🏭 건축물대장 샘플</button>
+          <button type="button" id="btnSampleReg">🏠 등기부 샘플</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btnGo" id="btnRun">⚡ 10초 요약하기</button>
+    <p class="hint">PDF는 <b>글자가 들어 있는 정부24·대법원 발급본</b>이 잘 읽힙니다. 스캔한 사진 PDF는 글자를 못 읽으니 [텍스트 붙여넣기]로 옮겨 주세요.</p>
+  </section>
+
+  <!-- ② 요약 결과 -->
+  <section class="card" id="resultCard" hidden>
+    <h2><span class="n">2</span> 요약 결과 <span class="sub" style="font-weight:600">— 칸을 눌러 값을 고칠 수 있어요</span></h2>
+    <div class="resHead">
+      <div>
+        <div class="resTag" id="resType">서류</div>
+        <div class="resAddr" id="resAddr">-</div>
+      </div>
+      <div class="resDate" id="resDate"></div>
+    </div>
+    <div id="alertBox"></div>
+    <div id="sumWrap"></div>
+
+    <div class="acts">
+      <button type="button" class="act copy" id="btnKakao">① 손님 카톡 브리핑 5줄 복사</button>
+      <button type="button" class="act prop" id="btnToProperty">② 매물 10초 등록으로 →</button>
+      <button type="button" class="act contract" id="btnToContract">③ 계약 확인서로 →</button>
+    </div>
+    <div class="actNote">
+      ②는 소재지·면적(평)·층·용도·사용승인일을 매물 등록 칸에 채워 둡니다. ③은 계약 확인서의 소재지·토지건물·임대부분과 <b>근저당·위반건축물 참고 특약</b>을 채워 둡니다.
+    </div>
+  </section>
+
+  <!-- 사용 팁 -->
+  <section class="card tips">
+    <h2 style="margin-bottom:8px;">📌 이렇게 쓰면 됩니다</h2>
+    <ul>
+      <li>정부24에서 <b>건축물대장</b>(일반건축물)을 PDF로 저장 → 여기에 끌어다 놓기 → <b>요약하기</b>.</li>
+      <li>대법원 인터넷등기소에서 <b>등기사항전부증명서</b>(말소사항 포함) PDF 저장 → 같은 방법으로.</li>
+      <li><b>빨간 배지</b>는 꼭 확인하세요 — 위반건축물 등재, 압류·가압류·경매개시결정·신탁.</li>
+      <li>근저당은 <b>말소된 건을 빼고</b> 합계를 냅니다. 회색 설명에 건별 금액이 나오니 원본과 한 번만 대조하세요.</li>
+      <li>값이 비어 있으면 <b>확인 필요</b>입니다 — PDF 글자 인식이 안 된 칸은 직접 눌러 채우면 그 값으로 넘어갑니다.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>우리부동산 · 김태형 대표 · 서류 요약 도구</span>
+    <a href="./index.html">우리부동산 홈페이지</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ══════════════════════════════════════════════════════════
+     0. 공통
+     ══════════════════════════════════════════════════════════ */
+  var $ = function(id){ return document.getElementById(id); };
+  var toastEl = $("toast");
+  function showToast(msg, sub, warn){
+    toastEl.innerHTML = "";
+    toastEl.appendChild(document.createTextNode(msg));
+    if(sub){ var s = document.createElement("small"); s.textContent = sub; toastEl.appendChild(s); }
+    toastEl.classList.toggle("warn", !!warn);
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ toastEl.classList.remove("show"); }, 3800);
+  }
+  function escHtml(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function today(){
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+  }
+  function num(v){ var n = Number(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
+  function comma(n){ return Number(n || 0).toLocaleString("ko-KR"); }
+  function pyeong(m2){ var v = num(m2) / 3.305785; return v > 0 ? (Math.round(v * 10) / 10) : 0; }
+  function pyeongText(m2){
+    var p = pyeong(m2);
+    if(!p) return "";
+    return (Math.round(p) === p ? String(p) : p.toFixed(1)) + "평";
+  }
+  function wonKR(n){
+    n = Math.round(num(n));
+    if(!n) return "0원";
+    var eok = Math.floor(n / 100000000);
+    var man = Math.floor((n % 100000000) / 10000);
+    var won = n % 10000;
+    var parts = [];
+    if(eok) parts.push(eok + "억");
+    if(man) parts.push(comma(man) + "만");
+    if(!eok && !man && won) parts.push(comma(won));
+    return parts.join(" ") + "원";
+  }
+
+  function copyPlain(text, done){
+    function legacy(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:-2000px;left:0;opacity:0;";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, legacy);
+    } else { legacy(); }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     1. 입력 방식 (PDF / 텍스트)
+     ══════════════════════════════════════════════════════════ */
+  var srcMode = "pdf";
+  var docType = "auto";
+  var pdfText = "";
+  var pdfName = "";
+
+  Array.prototype.forEach.call($("srcSeg").querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      srcMode = b.dataset.src;
+      Array.prototype.forEach.call($("srcSeg").querySelectorAll("button"), function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      $("panePdf").hidden = srcMode !== "pdf";
+      $("paneText").hidden = srcMode !== "text";
+    });
+  });
+
+  Array.prototype.forEach.call($("typeSeg").querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      docType = b.dataset.type;
+      Array.prototype.forEach.call($("typeSeg").querySelectorAll("button"), function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+    });
+  });
+
+  /* PDF.js — 처음 한 번만 CDN에서 받아 옵니다 */
+  var PDFJS_BASE = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/";
+  function loadPdfJs(){
+    if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if(loadPdfJs._p) return loadPdfJs._p;
+    loadPdfJs._p = new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = PDFJS_BASE + "pdf.min.js";
+      s.onload = function(){
+        if(!window.pdfjsLib){ reject(new Error("PDF 도구를 불러오지 못했습니다")); return; }
+        try {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + "pdf.worker.min.js";
+        } catch(e){}
+        resolve(window.pdfjsLib);
+      };
+      s.onerror = function(){ reject(new Error("인터넷 연결을 확인해 주세요 (PDF 도구를 받지 못했습니다)")); };
+      document.head.appendChild(s);
+    });
+    return loadPdfJs._p;
+  }
+
+  /* PDF → 글자 (줄 단위로 묶어서) */
+  function extractPdf(file){
+    return loadPdfJs().then(function(lib){
+      return file.arrayBuffer().then(function(buf){
+        return lib.getDocument({ data: new Uint8Array(buf) }).promise;
+      });
+    }).then(function(pdf){
+      var pages = [];
+      var chain = Promise.resolve();
+      for(var p = 1; p <= pdf.numPages; p++){
+        (function(idx){
+          chain = chain.then(function(){
+            return pdf.getPage(idx).then(function(page){
+              return page.getTextContent().then(function(tc){
+                var lines = [], cur = null;
+                for(var i = 0; i < tc.items.length; i++){
+                  var it = tc.items[i];
+                  if(!it || typeof it.str !== "string" || it.str === "") continue;
+                  var y = it.transform ? it.transform[5] : 0;
+                  if(cur && Math.abs(cur.y - y) < 2.6){
+                    cur.s += it.str;
+                  } else {
+                    cur = { y: y, s: it.str };
+                    lines.push(cur);
+                  }
+                }
+                pages.push(lines.map(function(l){ return l.s; }).join("\n"));
+              });
+            });
+          });
+        })(p);
+      }
+      return chain.then(function(){
+        return { text: pages.join("\n"), pages: pdf.numPages };
+      });
+    });
+  }
+
+  /* PDF 파일 받기 */
+  function takePdf(file){
+    if(!file) return;
+    if(!/pdf$/i.test(file.name || "") && file.type !== "application/pdf"){
+      showToast("PDF 파일만 올릴 수 있어요", "정부24·인터넷등기소에서 받은 PDF를 골라 주세요.", true);
+      return;
+    }
+    pdfName = file.name || "서류.pdf";
+    pdfText = "";
+    var fi = $("fileInfo");
+    fi.hidden = false;
+    fi.innerHTML = '<span>📄 ' + escHtml(pdfName) + '</span><span class="sub">글자를 읽는 중…</span>';
+    extractPdf(file).then(function(res){
+      pdfText = res.text || "";
+      var chars = pdfText.replace(/\s/g, "").length;
+      fi.innerHTML = '<span>📄 ' + escHtml(pdfName) + '</span><span class="sub">' +
+        res.pages + '쪽 · 글자 ' + comma(chars) + '자</span>' +
+        '<button type="button" class="x" id="fileClear">빼기</button>';
+      $("fileClear").addEventListener("click", function(){
+        pdfText = ""; pdfName = ""; $("fileInput").value = "";
+        fi.hidden = true; fi.innerHTML = "";
+      });
+      if(chars < 40){
+        showToast("PDF에서 글자를 거의 못 읽었습니다", "스캔한 사진 PDF일 수 있어요 — [텍스트 붙여넣기]로 옮겨 주세요.", true);
+      } else {
+        showToast("PDF를 읽었습니다 — [⚡ 10초 요약하기]를 눌러 주세요", res.pages + "쪽 · 글자 " + comma(chars) + "자");
+      }
+    }).catch(function(e){
+      fi.hidden = true; fi.innerHTML = "";
+      showToast("PDF를 읽지 못했습니다", (e && e.message) || "다른 PDF로 해 보시거나 텍스트 붙여넣기를 이용해 주세요.", true);
+    });
+  }
+
+  var drop = $("dropZone");
+  $("fileInput").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    this.value = "";
+    takePdf(f);
+  });
+  drop.addEventListener("click", function(){ $("fileInput").click(); });
+  drop.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); $("fileInput").click(); }
+  });
+  ["dragenter", "dragover"].forEach(function(t){
+    drop.addEventListener(t, function(e){ e.preventDefault(); drop.classList.add("on"); });
+  });
+  ["dragleave", "drop"].forEach(function(t){
+    drop.addEventListener(t, function(e){ e.preventDefault(); drop.classList.remove("on"); });
+  });
+  drop.addEventListener("drop", function(e){
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    takePdf(f);
+  });
+
+  /* ══════════════════════════════════════════════════════════
+     2. 글자 읽기 도우미
+     ══════════════════════════════════════════════════════════ */
+  function normText(t){
+    return String(t || "")
+      .replace(/\r\n?/g, "\n")
+      .replace(/\u00a0/g, " ")
+      .replace(/\u200b/g, "")
+      .replace(/[ \t]{2,}/g, " ")
+      .replace(/\n[ \t]+/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .replace(/^\s+|\s+$/g, "");
+  }
+  function flatOf(t){
+    return normText(t).replace(/\n+/g, " ").replace(/ {2,}/g, " ");
+  }
+
+  /* 라벨 다음에 오는 값을, 다른 라벨이 나오기 전까지 잘라서 가져온다 */
+  var STOP_LABELS = ["고유번호","소재지","대지위치","지번","건물명","주용도","주구조","연면적","건축면적",
+    "용적률","건폐율","층수","지상층수","지하층수","사용승인일","사용승인","허가일","착공일","주차대수",
+    "총주차대수","승강기수","승강기","위반건축물","내진설계","에너지효율등급","세대수","가구수","호수",
+    "전용면적","공용면적","부속건축물","구조","면적","높이","지붕","기타","소유자","근저당권","채권최고액",
+    "채무자","접수","등기원인","부동산의 표시","갑구","을구","표시번호","순위번호","권리자"];
+  var STOP_RE = new RegExp("\\s(?:" + STOP_LABELS.join("|") + ")(?:\\s|[:：])");
+  function afterLabel(flat, labels, maxLen){
+    maxLen = maxLen || 60;
+    for(var i = 0; i < labels.length; i++){
+      var lb = labels[i];
+      var at = flat.indexOf(lb);
+      if(at < 0) continue;
+      var rest = flat.slice(at + lb.length).replace(/^[\s:：\-–•·]+/, "");
+      var m = rest.match(STOP_RE);
+      var val = (m && m.index > 0) ? rest.slice(0, m.index) : rest;
+      val = val.replace(/\s+$/g, "").trim();
+      if(val.length > maxLen) val = val.slice(0, maxLen).trim();
+      if(val) return val;
+    }
+    return "";
+  }
+
+  var USE_WORDS = ["공장","창고","제1종근린생활시설","제2종근린생활시설","근린생활시설","판매시설","업무시설",
+    "지식산업센터","위험물저장및처리시설","숙박시설","교육연구시설","자동차관련시설","운수시설","공동주택",
+    "단독주택","노유자시설","문화및집회시설","종교시설","의료시설","방송통신시설","발전시설","묘지관련시설","관광휴게시설","야영장시설"];
+  var STRUCT_WORDS = ["철근콘크리트구조","철골철근콘크리트구조","철골구조","경량철골구조","일반철골구조",
+    "샌드위치패널구조","조적구조","목구조","블록구조","석구조","기타구조","철근콘크리트조","철골조"];
+
+  var ADDR_RE = /((?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)[가-힣]*\s+(?:[가-힣]+\s+){0,3}[가-힣0-9]+(?:동|읍|면|리|가)\s*\d+(?:-\d+)?)/;
+  function addrRegex(f){
+    var m = String(f || "").match(ADDR_RE);
+    return m ? m[1].trim() : "";
+  }
+
+  function guessWord(text, words){
+    for(var i = 0; i < words.length; i++){
+      if(text.indexOf(words[i]) >= 0) return words[i];
+    }
+    return "";
+  }
+  function numAfterArea(flat, label){
+    var at = flat.indexOf(label);
+    if(at < 0) return 0;
+    var seg = flat.slice(at, at + 80);
+    var m = seg.match(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:㎡|m2|m²|제곱미터)/i);
+    return m ? num(m[1]) : 0;
+  }
+  function dateStr(s){
+    var m = String(s || "").match(/(\d{4})\s*[.\-년\/]\s*(\d{1,2})\s*[.\-월\/]\s*(\d{1,2})/);
+    if(!m) return "";
+    var mm = Number(m[2]), dd = Number(m[3]);
+    if(mm < 1 || mm > 12 || dd < 1 || dd > 31) return "";
+    return m[1] + "-" + (mm < 10 ? "0" : "") + mm + "-" + (dd < 10 ? "0" : "") + dd;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     3. 건축물대장 파싱
+     ══════════════════════════════════════════════════════════ */
+  function looksLikeBuild(t){
+    var f = flatOf(t);
+    var score = 0;
+    if(f.indexOf("건축물대장") >= 0) score += 3;
+    if(f.indexOf("주용도") >= 0) score += 2;
+    if(f.indexOf("연면적") >= 0) score += 2;
+    if(f.indexOf("사용승인") >= 0) score += 1;
+    if(f.indexOf("위반건축물") >= 0) score += 1;
+    return score >= 2;
+  }
+
+  function parseBuild(text){
+    var f = flatOf(text);
+    var lines = normText(text).split("\n");
+
+    var addr = afterLabel(f, ["소재지", "대지위치", "건물소재지"], 70) || addrRegex(f);
+
+    var use = afterLabel(f, ["주용도", "용도"], 24);
+    if(!use || use.length > 24) use = guessWord(f, USE_WORDS);
+    if(!use) use = "";
+    if(use && USE_WORDS.indexOf(use) < 0){ var uw = guessWord(use, USE_WORDS); if(uw) use = uw; }
+
+    var struct = afterLabel(f, ["주구조", "구조"], 26);
+    var sw = guessWord(struct || "", STRUCT_WORDS);
+    if(!sw) sw = guessWord(f, STRUCT_WORDS);
+    struct = sw || struct || "";
+
+    var areaM2 = numAfterArea(f, "연면적");
+    if(!areaM2){
+      var mAll = f.match(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:㎡|m2|m²|제곱미터)/i);
+      areaM2 = mAll ? num(mAll[1]) : 0;
+    }
+
+    /* 층수 */
+    var floors = [];
+    var mS = f.match(/지상\s*(\d+)\s*층/);
+    var mB = f.match(/지하\s*(\d+)\s*층/);
+    if(mS) floors.push("지상 " + mS[1] + "층");
+    if(mB && mB[1] !== "0") floors.push("지하 " + mB[1] + "층");
+    if(!floors.length){
+      var mF = f.match(/(\d+)\s*층/);
+      if(mF) floors.push("지상 " + mF[1] + "층");
+    }
+    var floorsText = floors.join(" / ");
+
+    /* 사용승인일 */
+    var approve = "";
+    var at = f.indexOf("사용승인일");
+    if(at < 0) at = f.indexOf("사용승인");
+    if(at >= 0) approve = dateStr(f.slice(at, at + 40));
+
+    /* 위반건축물 */
+    var violation = "unknown";
+    var vi = f.indexOf("위반건축물");
+    if(vi >= 0){
+      var seg = f.slice(vi, vi + 40);
+      if(/해당\s*없음|미해당|없음/.test(seg)) violation = "no";
+      else if(/등재|있음|해당\s*있/.test(seg)) violation = "yes";
+      else if(/(?:^|[\s:：])N(?:\s|$)/.test(seg)) violation = "no";
+      else if(/(?:^|[\s:：])Y(?:\s|$)/.test(seg)) violation = "yes";
+    }
+
+    /* 주차·승강기 */
+    var parking = "";
+    var mp = f.match(/(?:총주차대수|주차대수|주차장)\s*[:：]?\s*(\d+)\s*대?/);
+    if(mp) parking = mp[1];
+    if(!parking){ mp = f.match(/주차\s*(\d+)\s*대/); if(mp) parking = mp[1]; }
+    var elevator = "";
+    var me = f.match(/승강기(?:수)?\s*[:：]?\s*(\d+)\s*대?/);
+    if(me) elevator = me[1];
+
+    /* 층별 면적 — "3층 231.4㎡" 같은 값 */
+    var floorAreas = [];
+    var reFA = /(?:(지상|지하)\s*)?(\d{1,2})\s*층[^\d]{0,8}([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:㎡|m2|m²)/g;
+    var mfa;
+    while((mfa = reFA.exec(f)) !== null){
+      floorAreas.push({ label: (mfa[1] ? mfa[1] + " " : "지상 ") + mfa[2] + "층", m2: num(mfa[3]) });
+    }
+
+    var missing = [];
+    if(!addr) missing.push("소재지");
+    if(!use) missing.push("주용도");
+    if(!areaM2) missing.push("연면적");
+    if(!approve) missing.push("사용승인일");
+    if(violation === "unknown") missing.push("위반건축물");
+
+    return {
+      addr: addr,
+      use: use,
+      struct: struct,
+      areaM2: areaM2 || "",
+      floorAreaM2: "",
+      floorAreaLabel: floorAreas.length ? floorAreas[0].label : "",
+      floorAreas: floorAreas,
+      floors: floorsText,
+      approve: approve,
+      violation: violation,
+      parking: parking,
+      elevator: elevator,
+      missing: missing
+    };
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     4. 등기부등본 파싱
+     ══════════════════════════════════════════════════════════ */
+  function looksLikeReg(t){
+    var f = flatOf(t);
+    var score = 0;
+    if(f.indexOf("등기사항전부증명서") >= 0 || f.indexOf("등기부등본") >= 0) score += 3;
+    if(f.indexOf("부동산의 표시") >= 0 || f.indexOf("부동산 표시") >= 0) score += 2;
+    if(f.indexOf("갑구") >= 0) score += 1;
+    if(f.indexOf("을구") >= 0) score += 1;
+    if(f.indexOf("근저당") >= 0) score += 2;
+    if(f.indexOf("채권최고액") >= 0) score += 1;
+    return score >= 2;
+  }
+
+  function parseReg(text){
+    var f = flatOf(text);
+
+    var addr = afterLabel(f, ["소재지", "지번", "주소"], 70) || addrRegex(f);
+
+    var ho = "";
+    var regLines = normText(text).split("\n");
+    for(var hli = 0; hli < regLines.length; hli++){
+      var hl = regLines[hli].trim();
+      if(/접수|말소|제\s*\d+\s*호\s*$/.test(hl) && !/층/.test(hl)) continue;
+      var mh = hl.match(/(\d+)\s*층\s*제?\s*(\d+)\s*호/);
+      if(mh){ ho = mh[1] + "층 " + mh[2] + "호"; break; }
+    }
+    if(!ho){
+      for(var hlj = 0; hlj < regLines.length; hlj++){
+        var h2 = regLines[hlj].trim();
+        if(/접수|말소/.test(h2)) continue;
+        var mm = h2.match(/(?:호수)\s*[:：]?\s*제?\s*(\d+)\s*호/);
+        if(mm){ ho = mm[1] + "호"; break; }
+      }
+    }
+
+    /* 소유자 (갑구) — 줄 단위로 찾아 '주식회사 ○○산업'까지 통째로 */
+    var owner = "";
+    var allLines = normText(text).split("\n");
+    for(var li = 0; li < allLines.length; li++){
+      var ln = allLines[li].trim();
+      if(/^소유자/.test(ln)){
+        var ov = ln.replace(/^소유자\s*[:：]?\s*/, "").trim();
+        if(ov){ owner = ov; break; }
+      }
+    }
+    if(!owner){
+      for(var lj = 0; lj < allLines.length; lj++){
+        var m2 = allLines[lj].match(/((?:주식회사|\(주\)|유한회사|법인)\s*[가-힣A-Za-z0-9]{2,20})/);
+        if(m2){ owner = m2[1].trim(); break; }
+      }
+    }
+    var ownerType = /주식회사|\(주\)|유한회사|법인|농업회사법인/.test(owner) ? "법인" : (owner ? "개인" : "");
+
+    /* 근저당 — '근저당권설정' 한 건씩 끊어서 채권최고액과 말소 여부를 본다 */
+    var rows = cancelRows(f);
+    var idxs = [], at = -1;
+    while((at = f.indexOf("근저당권설정", at + 1)) >= 0) idxs.push(at);
+    var entries = [];
+    for(var k = 0; k < idxs.length; k++){
+      var start = idxs[k];
+      var end = (k + 1 < idxs.length) ? idxs[k + 1] : Math.min(f.length, start + 600);
+      var seg = f.slice(start, end);
+      var am = seg.match(/채권최고액[^0-9]{0,14}([0-9][0-9,]*)\s*원/);
+      var amount = am ? num(am[1]) : 0;
+      if(amount <= 0) continue;
+      var cancelled = isCancelRow(start, end, "근저당권설정", rows);
+      if(entries.length && entries[entries.length - 1].amount === amount && cancelled === entries[entries.length - 1].cancelled) continue;
+      entries.push({ amount: amount, cancelled: cancelled });
+    }
+    var active = entries.filter(function(e){ return !e.cancelled; });
+    var mortgageSum = active.reduce(function(s, e){ return s + e.amount; }, 0);
+
+    /* 위험 권리 */
+    var RISK = [
+      { key: "압류", word: "압류", re: /(?:^|[^가])압류/g },
+      { key: "가압류", word: "가압류", re: /가압류/g },
+      { key: "경매", word: "경매", re: /경매개시결정|임의경매|강제경매/g },
+      { key: "신탁", word: "신탁", re: /신탁(?:등기|재산)/g },
+      { key: "가처분", word: "가처분", re: /가처분/g },
+      { key: "임차권등기", word: "임차권등기", re: /임차권등기/g },
+      { key: "전세권", word: "전세권", re: /전세권/g }
+    ];
+    var risks = [];
+    RISK.forEach(function(r){
+      var re = new RegExp(r.re.source, "g");
+      var occ = [], m;
+      while((m = re.exec(f)) !== null){
+        var off = m[0].indexOf(r.word);
+        occ.push(m.index + (off < 0 ? 0 : off));
+        re.lastIndex = m.index + 1;
+      }
+      for(var i = 0; i < occ.length; i++){
+        var before = f.slice(Math.max(0, occ[i] - 6), occ[i]);
+        var after = f.slice(occ[i], occ[i] + 70);
+        var canc = /말소/.test(after) || /말소/.test(before);   /* 바로 뒤(또는 앞)에 말소 표시가 있으면 취소된 권리 */
+        if(!canc){ risks.push(r.key); break; }
+      }
+    });
+
+    /* 열람·발급일 */
+    var issued = "";
+    var mt = f.match(/(?:열람일시|발급일자|발급일|열람일)\s*[:：]?\s*(\d{4})\s*[.\-년\/]\s*(\d{1,2})\s*[.\-월\/]\s*(\d{1,2})/);
+    if(mt) issued = dateStr(mt[0].replace(/^[^0-9]*/, ""));
+
+    var missing = [];
+    if(!addr) missing.push("소재지");
+    if(!owner) missing.push("소유자");
+    if(!entries.length) missing.push("근저당");
+
+    return {
+      addr: addr,
+      ho: ho,
+      owner: owner,
+      ownerType: ownerType,
+      mortgageCount: active.length,
+      mortgageSum: mortgageSum,
+      entries: entries,
+      risks: risks,
+      issued: issued,
+      missing: missing
+    };
+  }
+
+  function cancelRows(f){
+    var out = [], i = -1;
+    while((i = f.indexOf("말소", i + 1)) >= 0){
+      if(f.slice(i, i + 4) === "말소사항") continue;
+      var seg = f.slice(i, i + 90);
+      var m = seg.match(/([가-힣]{2,12})말소/);
+      out.push({ index: i, type: m ? m[1] : "" });
+    }
+    return out;
+  }
+  function isCancelRow(start, end, key, rows){
+    for(var i = 0; i < rows.length; i++){
+      var r = rows[i];
+      if(r.index <= start || r.index >= end) continue;
+      if(r.type && (r.type === key || r.type.indexOf(key) === 0)) return true;
+    }
+    return false;
+  }
+
+  function safetyOf(reg){
+    if(!reg) return null;
+    if(reg.risks && reg.risks.length){
+      return { level: "danger", text: "위험 — " + reg.risks.join("·") + " 권리가 살아 있습니다. 계약 전 해지·말소 확인 필수" };
+    }
+    if(num(reg.mortgageSum) > 0){
+      return { level: "warn", text: "주의 — 근저당 " + reg.mortgageCount + "건 / 채권최고액 " + wonKR(reg.mortgageSum) + ". 계약 전 말소(상환) 약속을 특약으로 남기세요" };
+    }
+    return { level: "ok", text: "안전 — 근저당·압류 등 위험 권리가 없습니다" };
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     5. 요약 실행
+     ══════════════════════════════════════════════════════════ */
+  var S = { build: null, reg: null };
+
+  function runSummary(){
+    var text = "";
+    if(srcMode === "pdf"){
+      text = pdfText;
+      if(!text){
+        showToast("PDF를 먼저 올려 주세요", "또는 [텍스트 붙여넣기]로 내용을 붙여넣으세요.", true);
+        return;
+      }
+    } else {
+      text = $("pasteText").value || "";
+      if(!text.replace(/\s/g, "")){
+        showToast("붙여넣은 내용이 없습니다", "건축물대장·등기부등본 내용을 붙여넣어 주세요.", true);
+        return;
+      }
+    }
+
+    var isBuild = looksLikeBuild(text);
+    var isReg = looksLikeReg(text);
+    if(docType === "build"){ isReg = false; isBuild = true; }
+    if(docType === "register"){ isBuild = false; isReg = true; }
+
+    if(!isBuild && !isReg){
+      showToast("어떤 서류인지 알아보지 못했습니다", "건축물대장·등기부등본 원문인지 확인해 주세요. 위에서 종류를 직접 골라도 됩니다.", true);
+      return;
+    }
+
+    S.build = isBuild ? parseBuild(text) : null;
+    S.reg = isReg ? parseReg(text) : null;
+
+    if(S.build && !S.build.addr && S.build.missing.length >= 3){
+      showToast("건축물대장 글자를 거의 읽지 못했습니다", "스캔 PDF라면 텍스트로 붙여넣어 주세요.", true);
+    }
+
+    renderResult();
+    var rc = $("resultCard");
+    rc.hidden = false;
+    try { rc.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
+    showToast("요약 완료 — 칸을 눌러 고친 뒤 넘기세요");
+  }
+
+  function renderResult(){
+    var hasB = !!S.build, hasR = !!S.reg;
+    $("resType").textContent = hasB && hasR ? "건축물대장 + 등기부등본" : (hasB ? "건축물대장" : "등기부등본");
+    var addr = (S.build && S.build.addr) || (S.reg && S.reg.addr) || "소재지를 찾지 못했습니다";
+    $("resAddr").textContent = addr + (S.reg && S.reg.ho ? " " + S.reg.ho : "");
+    $("resDate").textContent = "확인일 " + today();
+
+    var html = [];
+    if(hasB) html.push(buildBlockHtml(S.build));
+    if(hasR) html.push(regBlockHtml(S.reg));
+    $("sumWrap").innerHTML = html.join("");
+    bindSumInputs();
+    renderAlerts();
+  }
+
+  function renderAlerts(){
+    var box = $("alertBox");
+    var out = [];
+
+    if(S.build){
+      if(S.build.violation === "yes"){
+        out.push({ cls: "danger", ico: "🚨", text: "건축물대장에 <b>위반건축물 등재</b>가 있습니다 — 임대·업종 인허가 전에 시정 여부를 반드시 확인하세요." });
+      } else if(S.build.violation === "no"){
+        out.push({ cls: "ok", ico: "✅", text: "위반건축물 <b>없음</b>으로 확인됐습니다." });
+      } else {
+        out.push({ cls: "warn", ico: "⚠️", text: "위반건축물 표시를 찾지 못했습니다 — 대장 원본의 <b>위반건축물 란</b>을 직접 확인하세요." });
+      }
+      if(S.build.missing && S.build.missing.length){
+        out.push({ cls: "info", ico: "✏️", text: "못 찾은 항목: <b>" + S.build.missing.join(" · ") + "</b> — 표의 빈칸을 직접 채워 주세요." });
+      }
+    }
+
+    if(S.reg){
+      var sf = safetyOf(S.reg);
+      if(sf && sf.level === "danger"){
+        out.push({ cls: "danger", ico: "🚨", text: sf.text });
+      } else if(sf && sf.level === "warn"){
+        out.push({ cls: "warn", ico: "⚠️", text: sf.text });
+      } else if(sf){
+        out.push({ cls: "ok", ico: "✅", text: sf.text });
+      }
+      if(S.reg.missing && S.reg.missing.length){
+        out.push({ cls: "info", ico: "✏️", text: "못 찾은 항목: <b>" + S.reg.missing.join(" · ") + "</b> — 표의 빈칸을 직접 채워 주세요." });
+      }
+    }
+
+    if(!S.reg && S.build){
+      out.push({ cls: "info", ico: "🏠", text: "등기부등본(말소사항 포함)도 함께 넣으면 근저당·압류까지 한 번에 정리됩니다." });
+    }
+
+    box.innerHTML = out.map(function(a){
+      return '<div class="alert ' + a.cls + '"><span class="ai">' + a.ico + '</span><div>' + a.text + "</div></div>";
+    }).join("");
+  }
+
+  /* ── 건축물대장 표 ── */
+  function buildBlockHtml(b){
+    var rows = [];
+    rows.push(rowInput("소재지", "build.addr", b.addr, "인천 서구 석남동 123-45"));
+    rows.push(rowInput("주용도", "build.use", b.use, "공장 / 창고 / 제2종근린생활시설"));
+    rows.push(rowInput("주구조", "build.struct", b.struct, "철근콘크리트구조"));
+    rows.push(
+      '<tr><th>연면적</th><td>' +
+        '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+          '<input data-k="build.areaM2" value="' + escHtml(b.areaM2) + '" inputmode="decimal" placeholder="1257.65" style="max-width:150px;">' +
+          '<span class="sub">㎡</span>' +
+          '<span class="py" id="pyArea">' + (b.areaM2 ? pyeongText(b.areaM2) : "—") + "</span>" +
+        "</div></td></tr>"
+    );
+    rows.push(
+      '<tr><th>해당층 면적</th><td>' +
+        '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+          '<input data-k="build.floorAreaM2" value="' + escHtml(b.floorAreaM2) + '" inputmode="decimal" placeholder="231.4" style="max-width:130px;">' +
+          '<span class="sub">㎡</span>' +
+          '<span class="py" id="pyFloor">' + (b.floorAreaM2 ? pyeongText(b.floorAreaM2) : "—") + "</span>" +
+          '<input data-k="build.floorAreaLabel" value="' + escHtml(b.floorAreaLabel) + '" placeholder="3층" style="max-width:96px;">' +
+        "</div>" +
+        '<div class="sub">임대할 층의 면적을 넣으면 매물 등록 평수로 넘어갑니다.</div>' +
+        "</td></tr>"
+    );
+    rows.push(rowInput("층수", "build.floors", b.floors, "지상 3층 / 지하 1층"));
+    rows.push(
+      '<tr><th>사용승인일</th><td><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+        '<input data-k="build.approve" value="' + escHtml(b.approve) + '" placeholder="1998-05-20" style="max-width:150px;">' +
+        (b.approve ? '<span class="sub">' + yearsSince(b.approve) + "</span>" : "") +
+      "</div></td></tr>"
+    );
+    rows.push(
+      '<tr><th>위반건축물</th><td><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+        '<select data-k="build.violation" style="max-width:150px;">' +
+          '<option value="no"' + (b.violation === "no" ? " selected" : "") + ">없음</option>" +
+          '<option value="yes"' + (b.violation === "yes" ? " selected" : "") + ">있음 (등재)</option>" +
+          '<option value="unknown"' + (b.violation === "unknown" ? " selected" : "") + ">확인 필요</option>" +
+        "</select>" +
+        '<span id="violBadge">' + violBadge(b.violation) + "</span>" +
+      "</div></td></tr>"
+    );
+    rows.push(rowInput("주차대수", "build.parking", b.parking, "8", "대"));
+    rows.push(rowInput("승강기", "build.elevator", b.elevator, "1", "대"));
+
+    return '<div class="docBlock"><div class="blockHead">🏗️ 건축물대장</div><table class="sum"><tbody>' +
+      rows.join("") + "</tbody></table></div>";
+  }
+  function rowInput(label, key, value, ph, unit){
+    return "<tr><th>" + label + "</th><td>" +
+      '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+        '<input data-k="' + key + '" value="' + escHtml(value) + '" placeholder="' + escHtml(ph || "") + '"' +
+          (unit ? ' style="max-width:120px;"' : "") + ">" +
+        (unit ? '<span class="sub">' + unit + "</span>" : "") +
+      "</div></td></tr>";
+  }
+  function violBadge(v){
+    if(v === "yes") return '<span class="badge danger">등재 — 확인 필수</span>';
+    if(v === "no") return '<span class="badge ok">없음</span>';
+    return '<span class="badge warn">확인 필요</span>';
+  }
+  function yearsSince(d){
+    var m = String(d).match(/(\d{4})/);
+    if(!m) return "";
+    var y = new Date().getFullYear() - Number(m[1]);
+    return y >= 0 ? "사용 " + y + "년" : "";
+  }
+
+  /* ── 등기부 표 ── */
+  function regBlockHtml(r){
+    var rows = [];
+    rows.push(rowInput("소재지", "reg.addr", r.addr, "인천 서구 가좌동 289-18"));
+    rows.push(rowInput("호수", "reg.ho", r.ho, "3층 301호"));
+    rows.push(
+      '<tr><th>소유자</th><td><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+        '<input data-k="reg.owner" value="' + escHtml(r.owner) + '" placeholder="주식회사 ○○산업">' +
+        '<span class="badge ' + (r.ownerType === "법인" ? "warn" : "ok") + '">' + (r.ownerType || "확인 필요") + "</span>" +
+      "</div></td></tr>"
+    );
+    rows.push(
+      '<tr><th>근저당</th><td><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+        '<input data-k="reg.mortgageCount" value="' + escHtml(r.mortgageCount) + '" inputmode="numeric" style="max-width:86px;">' +
+        '<span class="sub">건 · 채권최고액 합계</span>' +
+        '<input data-k="reg.mortgageSum" value="' + escHtml(r.mortgageSum) + '" inputmode="numeric" style="max-width:170px;">' +
+        '<span class="sub">원</span>' +
+      "</div>" +
+      '<div class="sub" id="mortSumKR">' + wonKR(r.mortgageSum) + "</div>" +
+      mortDetailHtml(r) +
+      "</td></tr>"
+    );
+    rows.push(
+      '<tr><th>위험 권리</th><td><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+        '<input data-k="reg.risks" value="' + escHtml((r.risks || []).join(", ")) + '" placeholder="없으면 비워 두세요">' +
+      "</div>" +
+      '<div class="sub">압류·가압류·경매개시결정·신탁·가처분·임차권등기·전세권 (말소된 건은 뺐습니다)</div>' +
+      "</td></tr>"
+    );
+    var sf = safetyOf(r);
+    rows.push(
+      '<tr><th>임대차 안전도</th><td><span class="badge ' + (sf.level === "danger" ? "danger" : sf.level === "warn" ? "warn" : "ok") + '">' +
+        (sf.level === "danger" ? "위험" : sf.level === "warn" ? "주의" : "안전") + "</span>" +
+        '<div class="sub" style="margin-top:6px; font-size:12.5px; color:var(--ink2);">' + escHtml(sf.text) + "</div></td></tr>"
+    );
+    if(r.issued) rows.push('<tr><th>열람·발급일</th><td><div class="sub" style="font-size:13.5px; font-weight:700; color:var(--ink);">' + escHtml(r.issued) + "</div></td></tr>");
+
+    return '<div class="docBlock"><div class="blockHead">🏠 등기부등본</div><table class="sum"><tbody>' +
+      rows.join("") + "</tbody></table></div>";
+  }
+  function mortDetailHtml(r){
+    if(!r.entries || !r.entries.length) return "";
+    var lines = r.entries.map(function(e, i){
+      return '<div class="mLine"><span class="badge ' + (e.cancelled ? "ok" : "warn") + '">' + (e.cancelled ? "말소" : "유효") + "</span>" +
+        "<span>" + (i + 1) + "번째 · 채권최고액 " + wonKR(e.amount) + "</span></div>";
+    }).join("");
+    return '<div class="mDetail">' + lines +
+      '<div class="sub">말소된 건은 합계에서 뺐습니다. 등기부 원본과 한 번 대조해 주세요.</div></div>';
+  }
+
+  function bindSumInputs(){
+    Array.prototype.forEach.call($("sumWrap").querySelectorAll("[data-k]"), function(el){
+      var key = el.dataset.k;
+      var ev = el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(ev, function(){
+        setPath(key, el.value);
+        if(key === "build.areaM2"){ var py = $("pyArea"); if(py) py.textContent = num(el.value) ? pyeongText(num(el.value)) : "—"; }
+        if(key === "build.floorAreaM2"){ var pf = $("pyFloor"); if(pf) pf.textContent = num(el.value) ? pyeongText(num(el.value)) : "—"; }
+        if(key === "reg.mortgageSum"){ var ms = $("mortSumKR"); if(ms) ms.textContent = wonKR(num(el.value)); }
+        if(key === "build.violation"){
+          var vb = $("violBadge"); if(vb) vb.innerHTML = violBadge(el.value);
+          renderAlerts();
+        }
+        if(key === "reg.risks"){ renderAlerts(); }
+      });
+    });
+  }
+  function setPath(path, value){
+    var p = path.split(".");
+    if(!S[p[0]]) S[p[0]] = {};
+    if(p[1] === "risks"){
+      S.reg.risks = String(value || "").split(/[,、]/).map(function(s){ return s.trim(); }).filter(Boolean);
+      return;
+    }
+    if(p[1] === "mortgageCount" || p[1] === "mortgageSum" || p[1] === "areaM2" || p[1] === "floorAreaM2"){
+      S[p[0]][p[1]] = num(value);
+      if(p[1] === "mortgageSum") S.reg.mortgageSum = num(value);
+      return;
+    }
+    S[p[0]][p[1]] = value;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     6. 넘기기 — 카톡 / 매물 등록 / 계약 확인서
+     ══════════════════════════════════════════════════════════ */
+  function shortJibun(addr){
+    var s = String(addr || "");
+    var m = s.match(/([가-힣0-9]+(?:동|읍|면|리|가)\s*\d+(?:-\d+)?)/);
+    if(m) return m[1];
+    return s;
+  }
+  function areaForProperty(){
+    var b = S.build;
+    if(!b) return 0;
+    if(num(b.floorAreaM2)) return num(b.floorAreaM2);
+    return num(b.areaM2);
+  }
+
+  function kakaoBrief(){
+    var out = [];
+    var addr = (S.build && S.build.addr) || (S.reg && S.reg.addr) || "";
+    var jj = shortJibun(addr);
+    if(S.build){
+      var b = S.build;
+      out.push("[건축물대장 요약] " + (jj || "소재지 확인 필요") + " (" + today() + ")");
+      out.push("1) 소재지: " + (b.addr || "확인 필요"));
+      out.push("2) 용도·구조: " + [b.use || "용도 확인 필요", b.struct || ""].filter(Boolean).join(" / "));
+      var areaLine = "연면적 " + (num(b.areaM2) ? comma(b.areaM2) + "㎡(" + pyeongText(b.areaM2) + ")" : "확인 필요");
+      if(num(b.floorAreaM2)) areaLine += " · 해당층 " + comma(b.floorAreaM2) + "㎡(" + pyeongText(b.floorAreaM2) + ")";
+      out.push("3) 면적: " + areaLine);
+      out.push("4) 사용승인 " + (b.approve || "확인 필요") + (b.floors ? " · " + b.floors : ""));
+      var v = b.violation === "yes" ? "위반건축물 있음(확인 필수)" : b.violation === "no" ? "위반건축물 없음" : "위반건축물 확인 필요";
+      var etc = [b.parking ? "주차 " + b.parking + "대" : "", b.elevator ? "승강기 " + b.elevator + "대" : ""].filter(Boolean).join(" · ");
+      out.push("5) " + v + (etc ? " · " + etc : ""));
+      if(S.reg){
+        var r = S.reg;
+        var sf = safetyOf(r);
+        out.push("6) 등기: 근저당 " + r.mortgageCount + "건 " + wonKR(r.mortgageSum) +
+          (r.risks && r.risks.length ? " · 위험권리 " + r.risks.join("·") : " · 위험권리 없음") +
+          " → " + (sf.level === "ok" ? "안전" : sf.level === "warn" ? "주의" : "위험"));
+      }
+    } else if(S.reg){
+      var r2 = S.reg;
+      var sf2 = safetyOf(r2);
+      out.push("[등기부 요약] " + (jj || "소재지 확인 필요") + (r2.ho ? " " + r2.ho : "") + " (" + today() + ")");
+      out.push("1) 소재지: " + (r2.addr || "확인 필요") + (r2.ho ? " " + r2.ho : ""));
+      out.push("2) 소유자: " + (r2.owner || "확인 필요") + (r2.ownerType ? " (" + r2.ownerType + ")" : ""));
+      out.push("3) 근저당: " + r2.mortgageCount + "건 / 채권최고액 " + wonKR(r2.mortgageSum));
+      out.push("4) 위험 권리: " + ((r2.risks && r2.risks.length) ? r2.risks.join(" · ") : "없음"));
+      out.push("5) 임대차 안전도: " + (sf2.level === "danger" ? "위험" : sf2.level === "warn" ? "주의" : "안전") + " — " + sf2.text);
+    }
+    return out.join("\n");
+  }
+
+  /* 매물 10초 등록으로 넘길 값 */
+  var REGIONS = ["석남동","가좌동","원창동","도화동","송현동","송림동","주안동","청라동","경서동"];
+  var FLOORS = ["지상 1층","지상 2층","지상 3층","지상 4층","지상 5층 이상","지하 1층","단독공장"];
+  function propertyPayload(){
+    var b = S.build || {};
+    var addr = b.addr || (S.reg && S.reg.addr) || "";
+    var region = "", regionCustom = "";
+    for(var i = 0; i < REGIONS.length; i++){
+      if(addr.indexOf(REGIONS[i]) >= 0){ region = REGIONS[i]; break; }
+    }
+    if(!region){
+      var m = addr.match(/([가-힣0-9]+(?:동|읍|면|리))/);
+      regionCustom = m ? m[1] : "";
+      region = "직접입력";
+    }
+
+    var floorChip = "", floorText = "";
+    var fl = String(b.floors || "");
+    var mf = fl.match(/지상\s*(\d+)\s*층/);
+    var mfb = fl.match(/지하\s*(\d+)\s*층/);
+    if(mf){
+      var n = Number(mf[1]);
+      floorText = "지상 " + n + "층";
+      floorChip = (n >= 5) ? "지상 5층 이상" : "지상 " + n + "층";
+      if(mfb && Number(mfb[1]) > 0) floorText += " (지하 " + mfb[1] + "층)";
+    } else if(mfb){
+      floorText = "지하 " + mfb[1] + "층";
+      floorChip = "지하 1층";
+    }
+
+    var m2 = areaForProperty();
+    var py = m2 ? (Math.round(pyeong(m2) * 10) / 10) : "";
+    var feat = [];
+    if(b.use) feat.push("주용도 " + b.use);
+    if(b.struct) feat.push(b.struct);
+    if(b.approve) feat.push("사용승인 " + b.approve);
+    if(b.violation === "yes") feat.push("⚠️ 위반건축물 등재 확인");
+    else if(b.violation === "no") feat.push("위반건축물 없음");
+    if(b.parking) feat.push("주차 " + b.parking + "대");
+    if(b.elevator) feat.push("승강기 " + b.elevator + "대");
+    if(S.reg && num(S.reg.mortgageSum) > 0) feat.push("근저당 " + wonKR(S.reg.mortgageSum));
+
+    return {
+      source: "doc",
+      deal: "",
+      region: region,
+      regionCustom: regionCustom,
+      floorChip: floorChip,
+      floorText: floorText,
+      area: py ? String(py) : "",
+      jibun: shortJibun(addr),
+      feature: feat.join(" · "),
+      memo: "건축물대장·등기부 요약기에서 넘어온 값 (" + today() + " 확인)"
+    };
+  }
+
+  function contractPayload(){
+    var b = S.build || {};
+    var r = S.reg || {};
+    var addr = b.addr || r.addr || "";
+    var lb = [];
+    if(b.use) lb.push(b.use);
+    if(b.struct) lb.push(b.struct);
+    if(num(b.areaM2)) lb.push("연면적 " + comma(b.areaM2) + "㎡(" + pyeongText(b.areaM2) + ")");
+    var part = "";
+    if(num(b.floorAreaM2)){
+      part = (b.floorAreaLabel ? b.floorAreaLabel :
+        (String(b.floors || "").match(/지상\s*\d+층/) ? String(b.floors).match(/지상\s*\d+층/)[0] : "")) +
+        " " + comma(b.floorAreaM2) + "㎡(" + pyeongText(b.floorAreaM2) + ")";
+      part = part.trim();
+    }
+
+    var terms = [];
+    terms.push("[서류 확인 참고 · " + today() + "]");
+    if(b.use || b.struct || num(b.areaM2)){
+      terms.push("- 건축물대장: " + [b.use ? "주용도 " + b.use : "", b.struct || ""].filter(Boolean).join(" / ") +
+        (num(b.areaM2) ? " / 연면적 " + comma(b.areaM2) + "㎡(" + pyeongText(b.areaM2) + ")" : ""));
+    }
+    if(b.violation === "yes") terms.push("- 위반건축물 등재: 시정·해소 전 임대·사용 제한 사실을 임차인에게 고지");
+    else if(b.violation === "no") terms.push("- 위반건축물: 해당 없음 (건축물대장 확인)");
+    else terms.push("- 위반건축물: 대장 원본 확인 후 기재");
+    if(r.mortgageCount !== undefined && r.mortgageCount !== null && (num(r.mortgageSum) > 0 || r.owner)){
+      terms.push("- 등기부: 근저당 " + r.mortgageCount + "건 · 채권최고액 합계 " + wonKR(r.mortgageSum) + (r.mortgageCount ? " → 계약 전 말소 예정 및 말소 확인" : ""));
+    }
+    if(r.risks && r.risks.length){
+      terms.push("- ⚠️ 권리 제한: " + r.risks.join("·") + " → 해소 확인 전 계약금 지급 보류");
+    }
+
+    return {
+      docInfo: true,
+      address: addr + (r.ho ? " " + r.ho : ""),
+      landBuilding: lb.join(" / "),
+      part: part,
+      specTerms: terms.join("\n")
+    };
+  }
+
+  function inStudio(){
+    try { return !!(window.parent && window.parent !== window); } catch(e){ return false; }
+  }
+  function gotoStudio(key, payload){
+    var target = (location.origin && location.origin !== "null") ? location.origin : "*";
+    window.parent.postMessage({ type: "studio:goto", key: key, payload: payload }, target);
+  }
+
+  $("btnKakao").addEventListener("click", function(){
+    if(!S.build && !S.reg){ showToast("먼저 서류를 요약해 주세요", "", true); return; }
+    var text = kakaoBrief();
+    copyPlain(text, function(ok){
+      if(ok) showToast("✅ 카톡 브리핑 5줄을 복사했습니다", "손님께 그대로 붙여넣으세요. 금액은 넘기기 전에 한 번 확인해 주세요.");
+      else showToast("자동 복사가 막혔습니다", "브리핑 내용을 길게 눌러 직접 복사해 주세요.", true);
+    });
+  });
+
+  $("btnToProperty").addEventListener("click", function(){
+    if(!S.build && !S.reg){ showToast("먼저 서류를 요약해 주세요", "", true); return; }
+    var p = propertyPayload();
+    if(inStudio()){
+      gotoStudio("property", p);
+      showToast("🏭 매물 10초 등록으로 넘겼습니다", "소재지·면적·층·용도가 채워졌는지 확인하고 등록하세요.");
+      return;
+    }
+    try { localStorage.setItem("woori.property.draftFromCsv", JSON.stringify(p)); } catch(e){}
+    window.open("properties-quick.html", "_blank", "noopener");
+    showToast("새 창에서 매물 등록을 엽니다", "값이 자동으로 채워집니다.");
+  });
+
+  $("btnToContract").addEventListener("click", function(){
+    if(!S.build && !S.reg){ showToast("먼저 서류를 요약해 주세요", "", true); return; }
+    var p = contractPayload();
+    if(inStudio()){
+      gotoStudio("contract", p);
+      showToast("📄 계약 확인서로 넘겼습니다", "소재지·토지건물과 참고 특약이 들어갔습니다.");
+      return;
+    }
+    try { localStorage.setItem("woori.contract.docPrefill", JSON.stringify(p)); } catch(e){}
+    window.open("contract-confirm.html", "_blank", "noopener");
+    showToast("새 창에서 계약 확인서를 엽니다", "값이 자동으로 채워집니다.");
+  });
+
+  /* ══════════════════════════════════════════════════════════
+     7. 샘플
+     ══════════════════════════════════════════════════════════ */
+  var SAMPLE_BUILD = [
+    "건축물대장(일반건축물)",
+    "고유번호 36251-1234567",
+    "1. 건축물 현황",
+    "소재지 인천광역시 서구 석남동 123-45",
+    "건물명 석남동 ○○공장",
+    "주용도 공장",
+    "주구조 철근콘크리트구조",
+    "연면적 1,257.65 ㎡",
+    "건축면적 420.5 ㎡",
+    "층수 지상 3층 / 지하 1층",
+    "사용승인일 1998-05-20",
+    "위반건축물 해당없음",
+    "총주차대수 8대",
+    "승강기 1대",
+    "2. 층별 개요",
+    "지상 1층 419.2 ㎡",
+    "지상 2층 419.2 ㎡",
+    "지상 3층 419.25 ㎡",
+    "지하 1층 180.0 ㎡"
+  ].join("\n");
+
+  var SAMPLE_REG = [
+    "등기사항전부증명서 (말소사항 포함)",
+    "[부동산의 표시]",
+    "인천광역시 서구 가좌동 289-18",
+    "제3층 제301호",
+    "공장용지 920.7㎡ / 철근콘크리트조 공장 1,257.65㎡",
+    "[갑구]",
+    "1. 소유권이전등기",
+    "접수 2020.03.11 제12345호",
+    "등기원인 2020.02.28 매매",
+    "소유자 주식회사 태성산업",
+    "[을구]",
+    "1. 근저당권설정",
+    "접수 2021.04.02 제23456호",
+    "채권최고액 금 600,000,000원",
+    "채무자 주식회사 태성산업",
+    "근저당권자 ○○은행",
+    "2. 근저당권설정",
+    "접수 2022.08.19 제31234호",
+    "채권최고액 금 200,000,000원",
+    "채무자 주식회사 태성산업",
+    "근저당권자 김○○",
+    "말소 2023.10.05 제40001호 근저당권설정등기말소",
+    "3. 근저당권설정",
+    "접수 2023.11.20 제45678호",
+    "채권최고액 금 300,000,000원",
+    "채무자 주식회사 태성산업",
+    "근저당권자 중소기업은행",
+    "열람일시 2026.12.05 14:22"
+  ].join("\n");
+
+  $("btnSampleBuild").addEventListener("click", function(){
+    srcMode = "text";
+    Array.prototype.forEach.call($("srcSeg").querySelectorAll("button"), function(x){
+      x.setAttribute("aria-pressed", x.dataset.src === "text" ? "true" : "false");
+    });
+    $("panePdf").hidden = true;
+    $("paneText").hidden = false;
+    $("pasteText").value = SAMPLE_BUILD;
+    docType = "auto";
+    Array.prototype.forEach.call($("typeSeg").querySelectorAll("button"), function(x){
+      x.setAttribute("aria-pressed", x.dataset.type === "auto" ? "true" : "false");
+    });
+    showToast("건축물대장 샘플을 넣었습니다", "[⚡ 10초 요약하기]를 눌러 보세요.");
+  });
+
+  $("btnSampleReg").addEventListener("click", function(){
+    srcMode = "text";
+    Array.prototype.forEach.call($("srcSeg").querySelectorAll("button"), function(x){
+      x.setAttribute("aria-pressed", x.dataset.src === "text" ? "true" : "false");
+    });
+    $("panePdf").hidden = true;
+    $("paneText").hidden = false;
+    $("pasteText").value = SAMPLE_REG;
+    docType = "auto";
+    Array.prototype.forEach.call($("typeSeg").querySelectorAll("button"), function(x){
+      x.setAttribute("aria-pressed", x.dataset.type === "auto" ? "true" : "false");
+    });
+    showToast("등기부 샘플을 넣었습니다", "[⚡ 10초 요약하기]를 눌러 보세요.");
+  });
+
+  $("btnRun").addEventListener("click", runSummary);
+
+  /* 다른 도구(작업실)에서 이 화면으로 값을 보낼 때 — 지금은 받을 값 없음 */
+  window.addEventListener("message", function(e){
+    if(location.origin !== "null" && e.origin && e.origin !== location.origin) return;
+    var d = e.data;
+    if(d && d.type === "studio:prefill" && d.key === "doc" && d.payload && d.payload.text){
+      $("pasteText").value = String(d.payload.text);
+      srcMode = "text";
+      $("panePdf").hidden = true;
+      $("paneText").hidden = false;
+    }
+  });
+
+  /* 자가 점검용 */
+  window.docSummary = {
+    parseBuild: parseBuild,
+    parseReg: parseReg,
+    looksLikeBuild: looksLikeBuild,
+    looksLikeReg: looksLikeReg,
+    state: function(){ return S; },
+    kakao: kakaoBrief,
+    propertyPayload: propertyPayload,
+    contractPayload: contractPayload
+  };
+})();
+</script>
+</body>
+</html>
