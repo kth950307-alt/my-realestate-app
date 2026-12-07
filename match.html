@@ -949,7 +949,8 @@
     return '<button type="button" class="chip' + (on ? " on" : "") + '" aria-pressed="' + (on ? "true" : "false") + '" ' + (attrs||"") + ">" + esc(label) + n + "</button>";
   }
   function dealCounts(){
-    var ps = state.props || [], cnt = { "전체": ps.length };
+    var ps = (state.props || []).filter(function(p){ return state.includePriv || isOpen(p.홈페이지노출); });
+    var cnt = { "전체": ps.length };
     ps.forEach(function(p){ var d = p.거래구분 || "기타"; cnt[d] = (cnt[d] || 0) + 1; });
     return cnt;
   }
