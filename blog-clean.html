@@ -24,6 +24,8 @@
   .hero p{margin:0; color:var(--ink-2); font-size:14.5px;}
   .hero .tag{display:inline-block; background:#e8f8ef; color:var(--green-dark); font-weight:700;
     font-size:12px; padding:4px 9px; border-radius:999px; margin-bottom:10px;}
+  .hero .ver{display:inline-block; margin-left:7px; vertical-align:4px; background:#eef1f4; color:#5f6b7a;
+    font-size:11px; font-weight:800; letter-spacing:0; padding:2px 7px; border-radius:6px;}
 
   .steps{display:flex; gap:8px; margin:14px 0 18px; flex-wrap:wrap;}
   .steps .s{flex:1 1 190px; background:var(--card); border:1px solid var(--line); border-radius:14px;
@@ -209,7 +211,7 @@
 
   <header class="hero">
     <div class="tag">블로그 글 1초 정리 · 표 자동 인식</div>
-    <h1>✨ 블로그 글 줄바꿈 정리기</h1>
+    <h1>✨ 블로그 글 줄바꿈 정리기 <span class="ver" id="verTag" title="복사 서식 최신 버전">v12.07-2</span></h1>
     <p>제미나이·챗GPT가 써준 글을 그대로 붙여넣고 버튼 한 번만 누르면, <b>별표(**)</b>는 사라지고 <b>문장 중간에 끊긴 줄</b>이 이어집니다. 매물 원고의 <b>표</b>는 네이버 블로그에서 깨지지 않는 <b>표 서식</b>으로 살려서 복사됩니다.</p>
   </header>
 
@@ -816,8 +818,12 @@
     h += "</tbody></table>";
     return h;
   }
+  /* 네이버 스마트에디터 ONE(PC·모바일)은 <b> 만 있으면 붙여넣을 때 굵기를 풀어 버리는 경우가 있어
+     <strong> + 인라인 font-weight:700 을 함께 넣는다. 둘 중 하나만 살아도 굵게 보인다. */
+  var BOLD_OPEN  = '<strong><span style="font-weight:700;">';
+  var BOLD_CLOSE = '</span></strong>';
   function boldify(escaped){
-    return String(escaped).replace(/\u0003/g, "<b>").replace(/\u0004/g, "</b>");
+    return String(escaped).replace(/\u0003/g, BOLD_OPEN).replace(/\u0004/g, BOLD_CLOSE);
   }
   function buildHtml(res){
     var mobile = res.mode === "mobile";
@@ -844,7 +850,7 @@
       var head = atom;   /* 소제목 판정은 normalizeLines 에서 끝낸다(PC·모바일 모두 동일) */
       if(head){
         flush();
-        html.push("<p" + center + "><b style=\"font-weight:700;\">" + escLine(stripMarks(s)) + "</b></p>");
+        html.push("<p" + center + ">" + BOLD_OPEN + escLine(stripMarks(s)) + BOLD_CLOSE + "</p>");
         continue;
       }
       var esc = boldify(escLine(s));
@@ -1168,13 +1174,21 @@
     return ok;
   }
 
+  /* 클립보드용 HTML 한 벌: Windows/Android·네이버 에디터가 가장 잘 읽는 형식으로 감싼다.
+     StartFragment / EndFragment 표시 사이만 붙여넣기 대상으로 인식된다. */
+  function clipDoc(html){
+    return '<html><head><meta charset="utf-8"></head><body>' +
+           '<!--StartFragment-->' + html + '<!--EndFragment-->' +
+           '</body></html>';
+  }
+
   function copyRich(html, text, onDone){
     var done = false;
     function finish(ok){ if(done) return; done = true; onDone(ok); }
     if(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem && (window.isSecureContext !== false)){
       try {
         var item = new ClipboardItem({
-          "text/html": new Blob([html], {type: "text/html"}),
+          "text/html": new Blob([clipDoc(html)], {type: "text/html"}),
           "text/plain": new Blob([text], {type: "text/plain"})
         });
         navigator.clipboard.write([item]).then(function(){ finish(true); },
@@ -1627,6 +1641,9 @@
     cleanAll: cleanAll, toPlainText: toPlainText, buildHtml: buildHtml,
     render: render,
     getResult: function(){ return {text: lastResult, html: lastHtml}; },
+    clipHtml: function(h){ return clipDoc(h == null ? lastHtml : h); },   /* 클립보드에 들어가는 실제 HTML */
+    countStrong: function(h){ return (String(h == null ? lastHtml : h).match(/<strong>/g) || []).length; },
+    countOldB: function(h){ return (String(h == null ? lastHtml : h).match(/<b[\s>]/g) || []).length; },
     qa: {
       detect: function(t, ti){ return qaDetect(t, ti); },
       candidates: function(type, body, title){
