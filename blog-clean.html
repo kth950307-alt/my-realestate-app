@@ -1330,9 +1330,16 @@
     return b ? (a ? a + " " + String(b).trim() : String(b).trim()) : a;
   }
 
-  function qaKw(title, kws){
+  function qaKw(title, kws, body){
     if(kws && kws.length && kws[0].length >= 2) return kws[0];
-    var t = String(title || "").replace(/[\[\]{}()<>#*_]/g, " ").trim();
+    var t = String(title || "").trim();
+    if(!t){
+      /* 제목을 안 넣었으면 원고 첫 줄(보통 제목)을 쓴다 */
+      var first = String(body || "").split("\n").filter(function(x){ return x.trim(); })[0] || "";
+      first = first.replace(/[*#]/g, " ").trim();
+      if(first.length <= 40) t = first;
+    }
+    t = t.replace(/[\[\]{}()<>#*_]/g, " ").trim();
     var junk = /^(후기|리뷰|정보|정리|총정리|추천|방문기|다녀왔습니다|가성비|완벽|오늘|이번|솔직|신청|방법)$/;
     var tokens = t.split(/\s+/).filter(function(w){ return w.length >= 2 && !junk.test(w); });
     var useful = /(동|읍|면|리|구|역|공장|창고|임대|매매|아파트|단지|분양|청약|대출|맛집|카페|식당|호텔|마을)/;
@@ -1458,7 +1465,7 @@
     var kws = parseKeywords();
     var det = qaDetect(body, title);
     var type = (qaType === "auto") ? det.type : qaType;
-    var ctx = { body: body, sents: qaSentences(body), kw: qaKw(title, kws) };
+    var ctx = { body: body, sents: qaSentences(body), kw: qaKw(title, kws, body) };
     var cands = qaCandidates(type, ctx);
     var seen = {}, seenA = {}, list = [];
     for(var i = 0; i < cands.length; i++){
@@ -1570,7 +1577,7 @@
     qa: {
       detect: function(t, ti){ return qaDetect(t, ti); },
       candidates: function(type, body, title){
-        var ctx = { body: body, sents: qaSentences(body), kw: qaKw(title, parseKeywords()) };
+        var ctx = { body: body, sents: qaSentences(body), kw: qaKw(title, parseKeywords(), body) };
         return qaCandidates(type, ctx);
       },
       run: qaRun,

@@ -313,7 +313,7 @@
     if(eok) parts.push(eok + "억");
     if(man) parts.push(comma(man) + "만");
     if(!eok && !man && won) parts.push(comma(won));
-    return parts.join(" ") + "원";
+    return parts.join(" ") + " 원";
   }
 
   function copyPlain(text, done){
@@ -800,13 +800,14 @@
   function safetyOf(reg){
     if(!reg) return null;
     if(reg.risks && reg.risks.length){
-      return { level: "danger", text: "위험 — " + reg.risks.join("·") + " 권리가 살아 있습니다. 계약 전 해지·말소 확인 필수" };
+      return { level: "danger", text: reg.risks.join("·") + " 권리가 살아 있습니다. 계약 전 해지·말소 확인 필수" };
     }
     if(num(reg.mortgageSum) > 0){
-      return { level: "warn", text: "주의 — 근저당 " + reg.mortgageCount + "건 / 채권최고액 " + wonKR(reg.mortgageSum) + ". 계약 전 말소(상환) 약속을 특약으로 남기세요" };
+      return { level: "warn", text: "근저당 " + reg.mortgageCount + "건 / 채권최고액 " + wonKR(reg.mortgageSum) + ". 계약 전 말소(상환) 약속을 특약으로 남기세요" };
     }
-    return { level: "ok", text: "안전 — 근저당·압류 등 위험 권리가 없습니다" };
+    return { level: "ok", text: "근저당·압류 등 위험 권리가 없습니다" };
   }
+  function safetyLabel(level){ return level === "danger" ? "위험" : level === "warn" ? "주의" : "안전"; }
 
   /* ══════════════════════════════════════════════════════════
      5. 요약 실행
@@ -887,12 +888,10 @@
 
     if(S.reg){
       var sf = safetyOf(S.reg);
-      if(sf && sf.level === "danger"){
-        out.push({ cls: "danger", ico: "🚨", text: sf.text });
-      } else if(sf && sf.level === "warn"){
-        out.push({ cls: "warn", ico: "⚠️", text: sf.text });
-      } else if(sf){
-        out.push({ cls: "ok", ico: "✅", text: sf.text });
+      if(sf){
+        out.push({ cls: sf.level === "danger" ? "danger" : sf.level === "warn" ? "warn" : "ok",
+                   ico: sf.level === "danger" ? "🚨" : sf.level === "warn" ? "⚠️" : "✅",
+                   text: "<b>" + safetyLabel(sf.level) + "</b> — " + escHtml(sf.text) });
       }
       if(S.reg.missing && S.reg.missing.length){
         out.push({ cls: "info", ico: "✏️", text: "못 찾은 항목: <b>" + S.reg.missing.join(" · ") + "</b> — 표의 빈칸을 직접 채워 주세요." });
@@ -1008,8 +1007,8 @@
     var sf = safetyOf(r);
     rows.push(
       '<tr><th>임대차 안전도</th><td><span class="badge ' + (sf.level === "danger" ? "danger" : sf.level === "warn" ? "warn" : "ok") + '">' +
-        (sf.level === "danger" ? "위험" : sf.level === "warn" ? "주의" : "안전") + "</span>" +
-        '<div class="sub" style="margin-top:6px; font-size:12.5px; color:var(--ink2);">' + escHtml(sf.text) + "</div></td></tr>"
+      safetyLabel(sf.level) + "</span>" +
+      '<div class="sub" style="margin-top:6px; font-size:12.5px; color:var(--ink2);">' + escHtml(sf.text) + "</div></td></tr>"
     );
     if(r.issued) rows.push('<tr><th>열람·발급일</th><td><div class="sub" style="font-size:13.5px; font-weight:700; color:var(--ink);">' + escHtml(r.issued) + "</div></td></tr>");
 
@@ -1105,7 +1104,7 @@
       out.push("2) 소유자: " + (r2.owner || "확인 필요") + (r2.ownerType ? " (" + r2.ownerType + ")" : ""));
       out.push("3) 근저당: " + r2.mortgageCount + "건 / 채권최고액 " + wonKR(r2.mortgageSum));
       out.push("4) 위험 권리: " + ((r2.risks && r2.risks.length) ? r2.risks.join(" · ") : "없음"));
-      out.push("5) 임대차 안전도: " + (sf2.level === "danger" ? "위험" : sf2.level === "warn" ? "주의" : "안전") + " — " + sf2.text);
+      out.push("5) 임대차 안전도: " + safetyLabel(sf2.level) + " — " + sf2.text);
     }
     return out.join("\n");
   }
@@ -1127,17 +1126,20 @@
     }
 
     var floorChip = "", floorText = "";
-    var fl = String(b.floors || "");
+    var fl = String(b.floorAreaLabel || "");
     var mf = fl.match(/지상\s*(\d+)\s*층/);
     var mfb = fl.match(/지하\s*(\d+)\s*층/);
     if(mf){
       var n = Number(mf[1]);
       floorText = "지상 " + n + "층";
       floorChip = (n >= 5) ? "지상 5층 이상" : "지상 " + n + "층";
-      if(mfb && Number(mfb[1]) > 0) floorText += " (지하 " + mfb[1] + "층)";
     } else if(mfb){
       floorText = "지하 " + mfb[1] + "층";
       floorChip = "지하 1층";
+    } else {
+      /* 대장의 층수는 건물 전체 층수라서 임대할 층으로 쓰지 않고 기본 1층으로 둔다 */
+      floorText = "지상 1층";
+      floorChip = "지상 1층";
     }
 
     var m2 = areaForProperty();
