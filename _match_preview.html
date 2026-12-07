@@ -73,8 +73,9 @@
     color:var(--royal-dark); cursor:pointer; text-decoration:underline; text-underline-offset:2px;}
 
   /* ───── 필터 ───── */
-  .hintbar{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:#1d4ed8;
-    background:#eff6ff; border:1px solid #dbeafe; border-radius:11px; padding:8px 11px; margin-bottom:9px; line-height:1.45;}
+  .hintbar{display:block; font-size:12px; font-weight:700; color:#1d4ed8;
+    background:#eff6ff; border:1px solid #dbeafe; border-radius:11px; padding:8px 11px; margin-bottom:9px; line-height:1.5;}
+  .hintbar b{font-weight:900;}
   .flt{background:#fff; border:1px solid var(--line); border-radius:16px; padding:6px 12px; margin-bottom:10px;
     box-shadow:0 2px 10px rgba(15,23,42,.03);}
   .frow{display:flex; align-items:flex-start; gap:9px; padding:7px 0;}
@@ -170,6 +171,7 @@
   .badge.deal{background:var(--blue-soft); color:#1d4ed8; border:1px solid #dbeafe;}
   .badge.ex{background:#dcfce7; color:#047857;}
   .badge.sm{background:var(--gold-soft); color:#b45309;}
+  .badge.old{background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;}
   .why{font-size:11px; font-weight:800; color:#b45309; background:#fffbeb; border:1px solid #fde68a;
     border-radius:999px; padding:2px 8px; white-space:nowrap;}
   .sel{position:absolute; top:6px; right:6px; width:36px; height:36px; display:flex; align-items:center;
@@ -378,6 +380,12 @@
         <div class="chips" id="kwChips" role="group" aria-label="키워드 빠른 선택"></div>
       </div>
     </div>
+    <div class="frow">
+      <div class="fname">노출</div>
+      <div class="fbody">
+        <label class="chk" for="incPriv" style="font-size:12px"><input type="checkbox" id="incPriv"> 비공개 매물도 포함 <small style="color:#94a3b8;font-weight:700">— 구 홈페이지 거래완료분은 따로 표시됩니다</small></label>
+      </div>
+    </div>
   </section>
 
   <div class="condbar" id="condbar">
@@ -430,6 +438,7 @@
     areaPresets:$("areaPresets"), tolChips:$("tolChips"), regionChips:$("regionChips"),
     kwbar:$("kwbar"), kwInput:$("kwInput"), kwClear:$("kwClear"), kwChips:$("kwChips"),
     condText:$("condText"), condCount:$("condCount"), results:$("results"),
+    incPriv:$("incPriv"),
     bulk:$("bulk"), bulkN:$("bulkN"), btnBulkCopy:$("btnBulkCopy"), btnBulkClear:$("btnBulkClear"),
     toast:$("toast"), hintbar:$("hintbar"), btnReset:$("btnReset")
   };
@@ -437,12 +446,13 @@
   var state = {
     url:"", pw:"",
     props:null, loading:false, err:"",
-    deal:"전체", floor:"all",
+    deal:"전체", floors:["all"],
     area:null, areaPlus:false,
     tolMode:"flat", tol:"20",
     region:"전체", kw:"",
     sel:{}, expanded:{},
     photos:{}, photoState:"",
+    includePriv:false,
     limitExact:40, limitSim:40
   };
 
@@ -512,25 +522,29 @@
     if(r.floors.length || r.whole || r.single) r.unknown = false;
     return r;
   }
-  function floorMatch(fi, target){
-    if(target === "all") return true;
-    if(target === "single") return fi.whole || fi.single;
+  function floorMatch(fi, targets){
+    if(!targets || !targets.length || targets.indexOf("all") >= 0) return true;
+    if(targets.indexOf("single") >= 0) return fi.whole || fi.single;
     if(fi.whole || fi.single) return false;
     if(!fi.floors.length) return false;
-    if(target === "3up") return fi.floors.some(function(f){ return f >= 3; });
-    return fi.floors.indexOf(parseInt(target,10)) >= 0;
+    return targets.some(function(tg){
+      if(tg === "3up") return fi.floors.some(function(f){ return f >= 3; });
+      return fi.floors.indexOf(parseInt(tg,10)) >= 0;
+    });
   }
-  function floorDist(fi, target){
-    if(target === "all") return 0;
-    if(target === "single") return (fi.whole || fi.single) ? 0 : 99;
+  function floorDist(fi, targets){
+    if(!targets || !targets.length || targets.indexOf("all") >= 0) return 0;
+    if(targets.indexOf("single") >= 0) return (fi.whole || fi.single) ? 0 : 99;
     if(fi.whole || fi.single || !fi.floors.length) return 9;
     var best = 99;
-    if(target === "3up"){
-      fi.floors.forEach(function(f){ best = Math.min(best, f >= 3 ? 0 : Math.max(1, 3 - f)); });
-      return best;
-    }
-    var n = parseInt(target,10);
-    fi.floors.forEach(function(f){ best = Math.min(best, Math.abs(f - n)); });
+    targets.forEach(function(tg){
+      if(tg === "3up"){
+        fi.floors.forEach(function(f){ best = Math.min(best, f >= 3 ? 0 : Math.max(1, 3 - f)); });
+        return;
+      }
+      var n = parseInt(tg,10);
+      fi.floors.forEach(function(f){ best = Math.min(best, Math.abs(f - n)); });
+    });
     return best;
   }
   function shortFloor(p){
@@ -945,7 +959,7 @@
       return chipHTML(d, psCount(dc, d), state.deal === d, 'data-deal="' + esc(d) + '"');
     }).join("");
     el.floorChips.innerHTML = FLOORS.map(function(f){
-      return chipHTML(f.t, null, state.floor === f.v, 'data-floor="' + f.v + '"');
+      return chipHTML(f.t, null, state.floors.indexOf(f.v) >= 0, 'data-floor="' + f.v + '"');
     }).join("");
     el.regionChips.innerHTML = REGIONS.map(function(r){
       return chipHTML(r, null, state.region === r, 'data-region="' + esc(r) + '"');
@@ -973,7 +987,7 @@
       b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true":"false");
     });
     Array.prototype.forEach.call(el.floorChips.children, function(b){
-      var on = b.getAttribute("data-floor") === state.floor;
+      var on = state.floors.indexOf(b.getAttribute("data-floor")) >= 0;
       b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true":"false");
     });
     Array.prototype.forEach.call(el.regionChips.children, function(b){
@@ -1003,6 +1017,8 @@
     var out = { exact:[], sim:[], target:state.area, tol:toleranceOf(state.area) };
     for(var i=0;i<ps.length;i++){
       var p = ps[i];
+      /* 비공개는 기본으로 빼고 — 소장님이 [비공개 포함]을 켰을 때만 함께 봅니다 */
+      if(!state.includePriv && !isOpen(p.홈페이지노출)) continue;
       if(state.deal !== "전체" && p.거래구분 !== state.deal) continue;
       if(state.region !== "전체"){
         if(state.region === "기타"){
@@ -1013,8 +1029,8 @@
 
       var fi = p.__fi || (p.__fi = floorInfo(p.해당층수));
       var a = areaOf(p);
-      var fM = floorMatch(fi, state.floor);
-      var fD = floorDist(fi, state.floor);
+      var fM = floorMatch(fi, state.floors);
+      var fD = floorDist(fi, state.floors);
       var aD = (out.target && a != null) ? (a - out.target) : null;
       var aM = true;
       if(out.target){
@@ -1063,25 +1079,27 @@
   function condText(res){
     var parts = [];
     parts.push(state.deal === "전체" ? "거래 전체" : state.deal);
-    parts.push(state.floor === "all" ? "층 전체" : floorLabel(state.floor));
+    parts.push(state.floors.indexOf("all") >= 0 ? "층 전체" :
+      state.floors.map(function(v){ return floorLabel(v); }).join(" + "));
     if(state.area){
       parts.push(state.areaPlus ? (state.area + "평 이상") :
         (state.area + "평 " + (state.tolMode === "pct" ? "±30%" : "±" + state.tol + "평")));
     }
     if(state.region !== "전체") parts.push(state.region);
     if(state.kw) parts.push("“" + state.kw + "”");
+    if(state.includePriv) parts.push("비공개 포함");
     return parts.join(" · ");
   }
 
   /* ══════════ 카드 ══════════ */
   function whyChip(it){
     var bits = [];
-    if(state.floor !== "all" && it.fD > 0 && it.fD < 9) bits.push(shortFloor(it.p));
+    if(state.floors.indexOf("all") < 0 && it.fD > 0 && it.fD < 9) bits.push(shortFloor(it.p));
     if(it.aD != null && Math.abs(it.aD) >= 0.5){
       var d = Math.round(Math.abs(it.aD) * 10) / 10;
       bits.push(d + "평 " + (it.aD > 0 ? "큼" : "작음"));
     }
-    if(state.floor !== "all" && it.fD >= 9) bits.push(shortFloor(it.p));
+    if(state.floors.indexOf("all") < 0 && it.fD >= 9) bits.push(shortFloor(it.p));
     return bits.length ? '<span class="why">' + esc(bits.join(" · ")) + "</span>" : "";
   }
   function cardHTML(it, kind){
@@ -1131,6 +1149,7 @@
         '<div class="crow1">' +
           '<span class="pno">' + esc(p.매물번호 || "-") + "</span>" +
           '<span class="badge ' + (priv ? "priv" : "open") + '">' + (priv ? "🔒 비공개" : "공개") + "</span>" +
+          (priv && state.includePriv && /^OLD-/i.test(String(p.매물번호 || "")) ? '<span class="badge old">구 홈페이지 거래완료 추정</span>' : "") +
           '<span class="badge deal">' + esc(p.거래구분 || "-") + "</span>" +
           '<span class="badge ' + (kind === "exact" ? "ex" : "sm") + '">' + (kind === "exact" ? "✅ 딱 맞는 매물" : "💡 비슷한 대안") + "</span>" +
           (kind === "sim" ? whyChip(it) : "") +
@@ -1186,7 +1205,7 @@
     var res = compute();
     lastRes = res;
 
-    el.hintbar.hidden = !(state.floor === "all" && !state.area && state.deal === "전체" && state.region === "전체" && !state.kw);
+    el.hintbar.hidden = !(state.floors.indexOf("all") >= 0 && !state.area && state.deal === "전체" && state.region === "전체" && !state.kw);
     /* 사라진 선택은 정리 */
     var alive = {};
     res.exact.concat(res.sim).forEach(function(it){ alive[it.p.row] = 1; });
@@ -1249,7 +1268,16 @@
     });
     el.floorChips.addEventListener("click", function(e){
       var b = e.target.closest("[data-floor]"); if(!b) return;
-      state.floor = b.getAttribute("data-floor");
+      var fv = b.getAttribute("data-floor");
+      /* 여러 층을 같이 고를 수 있게 — 전체는 혼자만, 나머지는 토글 */
+      if(fv === "all"){
+        state.floors = ["all"];
+      } else {
+        var withoutAll = state.floors.filter(function(x){ return x !== "all"; });
+        var p = withoutAll.indexOf(fv);
+        if(p >= 0) withoutAll.splice(p, 1); else withoutAll.push(fv);
+        state.floors = withoutAll.length ? withoutAll : ["all"];
+      }
       state.limitExact = 40; state.limitSim = 40;
       syncChips(); render(); maybeScroll();
     });
@@ -1309,6 +1337,11 @@
       el.kwInput.value = state.kw;
       el.kwbar.classList.toggle("has", !!state.kw);
       buildChips(); render();
+    });
+    el.incPriv.addEventListener("change", function(){
+      state.includePriv = el.incPriv.checked;
+      render();
+      toast(state.includePriv ? "비공개 매물까지 함께 봅니다 — 구 홈페이지 거래완료분은 배지로 구분됩니다" : "공개 중인 매물만 봅니다");
     });
   }
 
@@ -1391,7 +1424,7 @@
   }
 
   function resetAll(){
-    state.deal = "전체"; state.floor = "all"; state.area = null; state.areaPlus = false;
+    state.deal = "전체"; state.floors = ["all"]; state.area = null; state.areaPlus = false;
     state.tolMode = "flat"; state.tol = "20"; state.region = "전체"; state.kw = "";
     state.sel = {}; state.expanded = {}; state.limitExact = 40; state.limitSim = 40;
     el.kwInput.value = ""; el.kwbar.classList.remove("has");
@@ -1474,7 +1507,6 @@
   "사용승인일": "🟢 정상 (위반건축물 표기 없음)",
   "핵심특징": "도화동 1층 230평 공장 임대 , 기계산업단지 내 위치 총 2동 사용 1동당 1층115평 2층 30평 사무실 \n2층 사무실 구비",
   "대표사진": "",
-  "상세그지번": "",
   "드라이브폴더": "",
   "row": 2
  },
@@ -1505,7 +1537,6 @@
   "사용승인일": "🟢 정상 (위반건축물 표기 없음)",
   "핵심특징": "원창동 1층 48평 구내식당 임대 , 평균식수 200명 , 권리금 3000만",
   "대표사진": "",
-  "상세그지번": "",
   "드라이브폴더": "",
   "row": 3
  },
@@ -1536,7 +1567,6 @@
   "사용승인일": "🟢 정상 (위반건축물 표기 없음)",
   "핵심특징": "석남동 2층 100평 공장 임대 집합공장 , 화물승강기 2t 구비 동력 여유 , 화장실 1개소 주차 2대 현재 공실",
   "대표사진": "",
-  "상세그지번": "",
   "드라이브폴더": "",
   "row": 4
  },
@@ -1560,14 +1590,13 @@
   "도로조건": "1톤~2.5톤 진입",
   "입주날짜": "즉시입주 / 협의가능",
   "추천업종": "창고",
-  "상세지번": "인천 서구 가좌동 233-4",
-  "건물주성함": "최창규",
-  "건물주연락처": "010-2660-8276",
+  "상세지번": "인천 서구 경서동 100-1",
+  "건물주성함": "정재훈",
+  "건물주연락처": "010-7777-8888",
   "용도지역": "일반공업지역 / 일반철골조",
   "사용승인일": "🟢 정상 (위반건축물 표기 없음)",
   "핵심특징": "가좌동 3층 70평 저렴한 공장 창고 임대 , 화물승강기 구비 ,",
   "대표사진": "",
-  "상세그지번": "",
   "드라이브폴더": "",
   "row": 5
  },
@@ -1591,52 +1620,105 @@
   "도로조건": "1톤~2.5톤 진입",
   "입주날짜": "즉시입주 / 협의가능",
   "추천업종": "일반제조업, 금속가공, 물류창고",
-  "상세지번": "인천 서구 석남동 655-2",
-  "건물주성함": "㈜둘로스기업",
-  "건물주연락처": "032-582-6200",
+  "상세지번": "인천 서구 가좌동 300-5",
+  "건물주성함": "김미영",
+  "건물주연락처": "032-576-2600",
   "용도지역": "일반공업지역 / 일반철골조",
   "사용승인일": "🟢 정상 (위반건축물 표기 없음)",
   "핵심특징": "가좌동 2층 50평 공장 창고 임대 , 내부 사무실 구비, 화물승강기 구비",
   "대표사진": "",
-  "상세그지번": "",
   "드라이브폴더": "",
   "row": 6
  },
  {
-  "등록일자": "2026-11-10",
-  "매물번호": "W-261110-1254",
+  "매물번호": "OLD-0245",
   "거래구분": "공장임대",
-  "권역": "가좌동",
+  "권역": "석남동",
   "해당층수": "지상 1층",
-  "홈페이지노출": "노출(공개)",
-  "매물제목": "가좌동 1층 90평 공장 창고 임대",
-  "가격설명": "보증금 2,400만 / 월 240만",
-  "보증금_매매가": "2400",
-  "월세": "240",
-  "전용평수": "90",
-  "사무실평수": "0",
-  "층고": "3.5",
-  "전력": "30kW",
+  "홈페이지노출": "비공개(내부장부용)",
+  "매물제목": "석남동 1층 120평 구 홈페이지 거래완료 매물",
+  "가격설명": "보증금 3,000만 / 월 300만",
+  "보증금_매매가": "3000",
+  "월세": "300",
+  "전용평수": "120",
+  "사무실평수": "",
+  "층고": "5",
+  "전력": "75kW",
   "호이스트유무": "없음",
-  "호이스트제원": "없음",
-  "도로조건": "1톤~2.5톤 진입",
-  "입주날짜": "즉시입주 / 협의가능",
-  "추천업종": "일반제조업, 금속가공, 물류창고",
-  "상세지번": "인천 서구 원창동 66-8",
-  "건물주성함": "박정수",
-  "건물주연락처": "010-3344-5566",
-  "용도지역": "일반공업지역 / 일반철골조",
-  "사용승인일": "🟢 정상 (위반건축물 표기 없음)",
-  "핵심특징": "",
-  "대표사진": "",
-  "상세그지번": "",
+  "호이스트제원": "",
+  "도로조건": "3톤 트럭 진입",
+  "입주날짜": "즉시입주",
+  "추천업종": "창고",
+  "상세지번": "인천 서구 석남동 789-1",
+  "건물주성함": "구본천",
+  "건물주연락처": "010-2222-3333",
+  "용도지역": "일반공업지역",
+  "사용승인일": "2001-03-15",
+  "핵심특징": "구 홈페이지 거래완료 매물입니다.",
+  "등록일자": "2026-05-02",
   "드라이브폴더": "",
   "row": 7
+ },
+ {
+  "매물번호": "W-261201-0900",
+  "거래구분": "창고임대",
+  "권역": "가좌동",
+  "해당층수": "지상 2층",
+  "홈페이지노출": "비공개(내부장부용)",
+  "매물제목": "가좌동 2층 60평 신식 창고 (비공개)",
+  "가격설명": "보증금 1,500만 / 월 150만",
+  "보증금_매매가": "1500",
+  "월세": "150",
+  "전용평수": "60",
+  "사무실평수": "10",
+  "층고": "3.5",
+  "전력": "40kW",
+  "호이스트유무": "있음",
+  "호이스트제원": "2t",
+  "도로조건": "2.5톤 진입",
+  "입주날짜": "12월 말",
+  "추천업종": "물류",
+  "상세지번": "인천 서구 가좌동 456-7",
+  "건물주성함": "한상록",
+  "건물주연락처": "010-9999-0000",
+  "용도지역": "일반공업지역",
+  "사용승인일": "2019-06-20",
+  "핵심특징": "비공개 신식 창고. 사장님 확인용.",
+  "등록일자": "2026-12-01",
+  "드라이브폴더": "",
+  "row": 8
+ },
+ {
+  "매물번호": "OLD-0188",
+  "거래구분": "공장매매",
+  "권역": "원창동",
+  "해당층수": "건물 전체",
+  "홈페이지노출": "비공개(내부장부용)",
+  "매물제목": "원창동 300평 공장 매매 (거래완료)",
+  "가격설명": "매매가 18억",
+  "보증금_매매가": "180000",
+  "월세": "",
+  "전용평수": "300",
+  "사무실평수": "40",
+  "층고": "6",
+  "전력": "200kW",
+  "호이스트유무": "있음",
+  "호이스트제원": "5t",
+  "도로조건": "20m 도로",
+  "입주날짜": "",
+  "추천업종": "제조",
+  "상세지번": "인천 서구 원창동 55-9",
+  "건물주성함": "윤경호",
+  "건물주연락처": "010-1234-5678",
+  "용도지역": "일반공업지역",
+  "사용승인일": "1998-11-02",
+  "핵심특징": "거래완료된 매물입니다.",
+  "등록일자": "2026-04-11",
+  "드라이브폴더": "",
+  "row": 9
  }
 ];
   state.props = DEMO;
-  window.__lastCopy=[];
-  copyText=function(t,m){ window.__lastCopy.push(t); toast(m||"복사했습니다"); };
   buildFilterCounts();
   render();
   return;

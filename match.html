@@ -171,6 +171,7 @@
   .badge.deal{background:var(--blue-soft); color:#1d4ed8; border:1px solid #dbeafe;}
   .badge.ex{background:#dcfce7; color:#047857;}
   .badge.sm{background:var(--gold-soft); color:#b45309;}
+  .badge.old{background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;}
   .why{font-size:11px; font-weight:800; color:#b45309; background:#fffbeb; border:1px solid #fde68a;
     border-radius:999px; padding:2px 8px; white-space:nowrap;}
   .sel{position:absolute; top:6px; right:6px; width:36px; height:36px; display:flex; align-items:center;
@@ -379,6 +380,12 @@
         <div class="chips" id="kwChips" role="group" aria-label="키워드 빠른 선택"></div>
       </div>
     </div>
+    <div class="frow">
+      <div class="fname">노출</div>
+      <div class="fbody">
+        <label class="chk" for="incPriv" style="font-size:12px"><input type="checkbox" id="incPriv"> 비공개 매물도 포함 <small style="color:#94a3b8;font-weight:700">— 구 홈페이지 거래완료분은 따로 표시됩니다</small></label>
+      </div>
+    </div>
   </section>
 
   <div class="condbar" id="condbar">
@@ -431,6 +438,7 @@
     areaPresets:$("areaPresets"), tolChips:$("tolChips"), regionChips:$("regionChips"),
     kwbar:$("kwbar"), kwInput:$("kwInput"), kwClear:$("kwClear"), kwChips:$("kwChips"),
     condText:$("condText"), condCount:$("condCount"), results:$("results"),
+    incPriv:$("incPriv"),
     bulk:$("bulk"), bulkN:$("bulkN"), btnBulkCopy:$("btnBulkCopy"), btnBulkClear:$("btnBulkClear"),
     toast:$("toast"), hintbar:$("hintbar"), btnReset:$("btnReset")
   };
@@ -438,12 +446,13 @@
   var state = {
     url:"", pw:"",
     props:null, loading:false, err:"",
-    deal:"전체", floor:"all",
+    deal:"전체", floors:["all"],
     area:null, areaPlus:false,
     tolMode:"flat", tol:"20",
     region:"전체", kw:"",
     sel:{}, expanded:{},
     photos:{}, photoState:"",
+    includePriv:false,
     limitExact:40, limitSim:40
   };
 
@@ -513,25 +522,29 @@
     if(r.floors.length || r.whole || r.single) r.unknown = false;
     return r;
   }
-  function floorMatch(fi, target){
-    if(target === "all") return true;
-    if(target === "single") return fi.whole || fi.single;
+  function floorMatch(fi, targets){
+    if(!targets || !targets.length || targets.indexOf("all") >= 0) return true;
+    if(targets.indexOf("single") >= 0) return fi.whole || fi.single;
     if(fi.whole || fi.single) return false;
     if(!fi.floors.length) return false;
-    if(target === "3up") return fi.floors.some(function(f){ return f >= 3; });
-    return fi.floors.indexOf(parseInt(target,10)) >= 0;
+    return targets.some(function(tg){
+      if(tg === "3up") return fi.floors.some(function(f){ return f >= 3; });
+      return fi.floors.indexOf(parseInt(tg,10)) >= 0;
+    });
   }
-  function floorDist(fi, target){
-    if(target === "all") return 0;
-    if(target === "single") return (fi.whole || fi.single) ? 0 : 99;
+  function floorDist(fi, targets){
+    if(!targets || !targets.length || targets.indexOf("all") >= 0) return 0;
+    if(targets.indexOf("single") >= 0) return (fi.whole || fi.single) ? 0 : 99;
     if(fi.whole || fi.single || !fi.floors.length) return 9;
     var best = 99;
-    if(target === "3up"){
-      fi.floors.forEach(function(f){ best = Math.min(best, f >= 3 ? 0 : Math.max(1, 3 - f)); });
-      return best;
-    }
-    var n = parseInt(target,10);
-    fi.floors.forEach(function(f){ best = Math.min(best, Math.abs(f - n)); });
+    targets.forEach(function(tg){
+      if(tg === "3up"){
+        fi.floors.forEach(function(f){ best = Math.min(best, f >= 3 ? 0 : Math.max(1, 3 - f)); });
+        return;
+      }
+      var n = parseInt(tg,10);
+      fi.floors.forEach(function(f){ best = Math.min(best, Math.abs(f - n)); });
+    });
     return best;
   }
   function shortFloor(p){
@@ -946,7 +959,7 @@
       return chipHTML(d, psCount(dc, d), state.deal === d, 'data-deal="' + esc(d) + '"');
     }).join("");
     el.floorChips.innerHTML = FLOORS.map(function(f){
-      return chipHTML(f.t, null, state.floor === f.v, 'data-floor="' + f.v + '"');
+      return chipHTML(f.t, null, state.floors.indexOf(f.v) >= 0, 'data-floor="' + f.v + '"');
     }).join("");
     el.regionChips.innerHTML = REGIONS.map(function(r){
       return chipHTML(r, null, state.region === r, 'data-region="' + esc(r) + '"');
@@ -974,7 +987,7 @@
       b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true":"false");
     });
     Array.prototype.forEach.call(el.floorChips.children, function(b){
-      var on = b.getAttribute("data-floor") === state.floor;
+      var on = state.floors.indexOf(b.getAttribute("data-floor")) >= 0;
       b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true":"false");
     });
     Array.prototype.forEach.call(el.regionChips.children, function(b){
@@ -1004,6 +1017,8 @@
     var out = { exact:[], sim:[], target:state.area, tol:toleranceOf(state.area) };
     for(var i=0;i<ps.length;i++){
       var p = ps[i];
+      /* 비공개는 기본으로 빼고 — 소장님이 [비공개 포함]을 켰을 때만 함께 봅니다 */
+      if(!state.includePriv && !isOpen(p.홈페이지노출)) continue;
       if(state.deal !== "전체" && p.거래구분 !== state.deal) continue;
       if(state.region !== "전체"){
         if(state.region === "기타"){
@@ -1014,8 +1029,8 @@
 
       var fi = p.__fi || (p.__fi = floorInfo(p.해당층수));
       var a = areaOf(p);
-      var fM = floorMatch(fi, state.floor);
-      var fD = floorDist(fi, state.floor);
+      var fM = floorMatch(fi, state.floors);
+      var fD = floorDist(fi, state.floors);
       var aD = (out.target && a != null) ? (a - out.target) : null;
       var aM = true;
       if(out.target){
@@ -1064,25 +1079,27 @@
   function condText(res){
     var parts = [];
     parts.push(state.deal === "전체" ? "거래 전체" : state.deal);
-    parts.push(state.floor === "all" ? "층 전체" : floorLabel(state.floor));
+    parts.push(state.floors.indexOf("all") >= 0 ? "층 전체" :
+      state.floors.map(function(v){ return floorLabel(v); }).join(" + "));
     if(state.area){
       parts.push(state.areaPlus ? (state.area + "평 이상") :
         (state.area + "평 " + (state.tolMode === "pct" ? "±30%" : "±" + state.tol + "평")));
     }
     if(state.region !== "전체") parts.push(state.region);
     if(state.kw) parts.push("“" + state.kw + "”");
+    if(state.includePriv) parts.push("비공개 포함");
     return parts.join(" · ");
   }
 
   /* ══════════ 카드 ══════════ */
   function whyChip(it){
     var bits = [];
-    if(state.floor !== "all" && it.fD > 0 && it.fD < 9) bits.push(shortFloor(it.p));
+    if(state.floors.indexOf("all") < 0 && it.fD > 0 && it.fD < 9) bits.push(shortFloor(it.p));
     if(it.aD != null && Math.abs(it.aD) >= 0.5){
       var d = Math.round(Math.abs(it.aD) * 10) / 10;
       bits.push(d + "평 " + (it.aD > 0 ? "큼" : "작음"));
     }
-    if(state.floor !== "all" && it.fD >= 9) bits.push(shortFloor(it.p));
+    if(state.floors.indexOf("all") < 0 && it.fD >= 9) bits.push(shortFloor(it.p));
     return bits.length ? '<span class="why">' + esc(bits.join(" · ")) + "</span>" : "";
   }
   function cardHTML(it, kind){
@@ -1132,6 +1149,7 @@
         '<div class="crow1">' +
           '<span class="pno">' + esc(p.매물번호 || "-") + "</span>" +
           '<span class="badge ' + (priv ? "priv" : "open") + '">' + (priv ? "🔒 비공개" : "공개") + "</span>" +
+          (priv && state.includePriv && /^OLD-/i.test(String(p.매물번호 || "")) ? '<span class="badge old">구 홈페이지 거래완료 추정</span>' : "") +
           '<span class="badge deal">' + esc(p.거래구분 || "-") + "</span>" +
           '<span class="badge ' + (kind === "exact" ? "ex" : "sm") + '">' + (kind === "exact" ? "✅ 딱 맞는 매물" : "💡 비슷한 대안") + "</span>" +
           (kind === "sim" ? whyChip(it) : "") +
@@ -1187,7 +1205,7 @@
     var res = compute();
     lastRes = res;
 
-    el.hintbar.hidden = !(state.floor === "all" && !state.area && state.deal === "전체" && state.region === "전체" && !state.kw);
+    el.hintbar.hidden = !(state.floors.indexOf("all") >= 0 && !state.area && state.deal === "전체" && state.region === "전체" && !state.kw);
     /* 사라진 선택은 정리 */
     var alive = {};
     res.exact.concat(res.sim).forEach(function(it){ alive[it.p.row] = 1; });
@@ -1250,7 +1268,16 @@
     });
     el.floorChips.addEventListener("click", function(e){
       var b = e.target.closest("[data-floor]"); if(!b) return;
-      state.floor = b.getAttribute("data-floor");
+      var fv = b.getAttribute("data-floor");
+      /* 여러 층을 같이 고를 수 있게 — 전체는 혼자만, 나머지는 토글 */
+      if(fv === "all"){
+        state.floors = ["all"];
+      } else {
+        var withoutAll = state.floors.filter(function(x){ return x !== "all"; });
+        var p = withoutAll.indexOf(fv);
+        if(p >= 0) withoutAll.splice(p, 1); else withoutAll.push(fv);
+        state.floors = withoutAll.length ? withoutAll : ["all"];
+      }
       state.limitExact = 40; state.limitSim = 40;
       syncChips(); render(); maybeScroll();
     });
@@ -1310,6 +1337,11 @@
       el.kwInput.value = state.kw;
       el.kwbar.classList.toggle("has", !!state.kw);
       buildChips(); render();
+    });
+    el.incPriv.addEventListener("change", function(){
+      state.includePriv = el.incPriv.checked;
+      render();
+      toast(state.includePriv ? "비공개 매물까지 함께 봅니다 — 구 홈페이지 거래완료분은 배지로 구분됩니다" : "공개 중인 매물만 봅니다");
     });
   }
 
@@ -1392,7 +1424,7 @@
   }
 
   function resetAll(){
-    state.deal = "전체"; state.floor = "all"; state.area = null; state.areaPlus = false;
+    state.deal = "전체"; state.floors = ["all"]; state.area = null; state.areaPlus = false;
     state.tolMode = "flat"; state.tol = "20"; state.region = "전체"; state.kw = "";
     state.sel = {}; state.expanded = {}; state.limitExact = 40; state.limitSim = 40;
     el.kwInput.value = ""; el.kwbar.classList.remove("has");
