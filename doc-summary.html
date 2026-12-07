@@ -641,7 +641,7 @@
       use: use,
       struct: struct,
       areaM2: areaM2 || "",
-      floorAreaM2: "",
+      floorAreaM2: floorAreas.length ? floorAreas[0].m2 : "",
       floorAreaLabel: floorAreas.length ? floorAreas[0].label : "",
       floorAreas: floorAreas,
       floors: floorsText,
