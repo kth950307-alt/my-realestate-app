@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>계약·잔금 D-7 관리판 · 우리부동산 사장님 작업실</title>
-<meta name="description" content="진행 중인 계약의 잔금일·전자계약 마감일을 D-Day로 세어 주고, 잔금 입금·중개보수·특약 이행·5채널 거래완료 체크리스트와 임대인·임차인 잔금 안내문 1초 복사를 한 화면에서 쓰는 관리판">
+<meta name="description" content="진행 중인 계약의 잔금일·전자계약 마감일을 D-Day로 세어 주고, 잔금 입금·중개보수·특약 이행·5채널 거래완료 체크리스트와 7일 전(준비)·잔금일(당일 정산) 안내문을 임대인·임차인별로 1초 복사하는 관리판">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -196,12 +196,19 @@
   .ch a:hover{background:var(--blue-soft);}
 
   /* 안내문 버튼 */
-  .guide{margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;}
-  .guide .btn{flex:1 1 150px; justify-content:center; font-size:12.5px; padding:10px 10px; font-weight:900;
+  .guide{margin-top:10px; border-top:1px dashed var(--line); padding-top:9px;}
+  .gcap{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; margin-bottom:6px;}
+  .gcap b{font-size:11.5px; font-weight:900; color:var(--navy); letter-spacing:-.2px;}
+  .gcap span{font-size:10.8px; font-weight:700; color:var(--muted);}
+  .gcap span b{font-size:10.8px; color:var(--royal-dark); background:#eff6ff; border-radius:5px; padding:1px 5px;}
+  .ggrid{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+  .guide .btn{justify-content:center; font-size:12.3px; padding:10px 8px; font-weight:900; letter-spacing:-.3px;
     color:var(--navy); background:#f8fbff; border-color:#cfdcf3;}
+  .guide .btn.due{color:#047857; background:#f6fdf9; border-color:#c8e6d5;}
   .guide .btn:hover{background:#eff6ff; border-color:#93c5fd;}
+  .guide .btn.due:hover{background:#ecfdf5; border-color:#6ee7b7;}
   .guide .btn.mute{opacity:.45; cursor:not-allowed; background:#fff; color:var(--muted); border-color:var(--line);}
-  .guide .btn.sum{flex:1 1 100%; background:#fff; color:var(--ink2); border-color:var(--line); font-weight:800;}
+  .guide .btn.sum{width:100%; margin-top:6px; background:#fff; color:var(--ink2); border-color:var(--line); font-weight:800;}
 
   .empty{background:#fff; border:1px dashed var(--line); border-radius:14px; padding:26px 16px; text-align:center;
     font-size:13px; font-weight:700; color:var(--muted);}
@@ -245,7 +252,8 @@
     .c-title{font-size:15.5px;}
     .grid2, .grid3{grid-template-columns:1fr;}
     .ch-grid{grid-template-columns:1fr 1fr;}
-    .guide .btn{flex:1 1 100%;}
+    .guide .btn{font-size:12px; padding:10px 6px;}
+    .gcap span{font-size:10.5px;}
   }
   @media (max-width:420px){
     .dd{min-width:56px;}
@@ -267,7 +275,7 @@
       <div class="logo" aria-hidden="true">📋</div>
       <div>
         <h1>계약·잔금 D-7 관리판</h1>
-        <p>잔금·전자계약 D-Day · 체크리스트 · 잔금 안내문 1초 복사 · 5채널 거래완료</p>
+        <p>잔금·전자계약 D-Day · 5채널 체크리스트 · 7일 전·잔금일 안내문(임대인·임차인) 1초 복사</p>
       </div>
     </div>
     <div class="top-actions">
@@ -431,7 +439,7 @@
   <p class="footnote">
     <b>이 관리판은 사장님 브라우저에만 저장됩니다.</b> 새 계약을 넣거나 체크하면 이 기기에 자동 저장되고, 다른 기기·다른 사람에게는 보이지 않습니다.
     잔금일·전자계약 마감일은 오늘 날짜를 기준으로 열 때마다 다시 계산됩니다. 5채널 링크는 각 채널 관리자 화면으로 바로 열립니다
-    (구 홈페이지는 <b>http</b> 주소라 새 창에서 열립니다). 안내문은 보내기 전에 한 번 읽고 고쳐서 쓰세요.
+    (구 홈페이지는 <b>http</b> 주소라 새 창에서 열립니다). 안내문은 <b>7일 전(준비)</b>과 <b>잔금일(당일 정산·인계)</b>로 나뉘어 있고, 보내기 전에 한 번 읽고 고쳐서 쓰세요.
   </p>
 </div>
 
@@ -738,11 +746,17 @@
       '</div></div></div>';
 
     const canTenant = !!String(c.tenant || '').trim();
+    const mute2 = canTenant ? '' : ' mute';
+    const dis2 = canTenant ? '' : ' aria-disabled="true" title="임차인 정보가 없어 만들 수 없습니다"';
     const guide =
       '<div class="guide">' +
-        '<button type="button" class="btn" data-copy="landlord" data-id="' + esc(c.id) + '">📋 임대인용 안내문</button>' +
-        '<button type="button" class="btn' + (canTenant ? '' : ' mute') + '" data-copy="tenant" data-id="' + esc(c.id) + '"' +
-          (canTenant ? '' : ' aria-disabled="true" title="임차인 정보가 없어 만들 수 없습니다"') + '>📋 임차인용 안내문</button>' +
+        '<div class="gcap"><b>안내문 복사</b><span>7일 전 = <b>준비</b> · 잔금일 = <b>당일 정산·인계</b></span></div>' +
+        '<div class="ggrid">' +
+          '<button type="button" class="btn d7" data-copy="landlord" data-stage="d7" data-id="' + esc(c.id) + '">🗓 7일 전 · 임대인</button>' +
+          '<button type="button" class="btn d7' + mute2 + '" data-copy="tenant" data-stage="d7" data-id="' + esc(c.id) + '"' + dis2 + '>🗓 7일 전 · 임차인</button>' +
+          '<button type="button" class="btn due" data-copy="landlord" data-stage="due" data-id="' + esc(c.id) + '">💰 잔금일 · 임대인</button>' +
+          '<button type="button" class="btn due' + mute2 + '" data-copy="tenant" data-stage="due" data-id="' + esc(c.id) + '"' + dis2 + '>💰 잔금일 · 임차인</button>' +
+        '</div>' +
         '<button type="button" class="btn sum" data-copy="summary" data-id="' + esc(c.id) + '">📝 계약 한 줄 요약 복사</button>' +
       '</div>';
 
@@ -896,67 +910,105 @@
     return String(c.memo || '').split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
   }
 
-  function buildMsg(c, who){
-    const lines = [];
-    const d = daysFromToday(c.due);
+  /* ── 안내문 ───────────────────────────────────────────────
+     7일 전(D-7)과 잔금일(D-Day)을 완전히 나눠 만듭니다.
+       · 7일 전 : 잔금 자금·서류·시설 점검·특약 이행 등 '미리 준비하는 일'
+       · 잔금일  : 송금·검침·정산·인수인계·영수증 등 '당일 처리하는 일'
+     임대인용·임차인용을 따로 만들어 서로 부탁할 내용이 섞이지 않게 했습니다. */
+  function buildMsg(c, who, stage){
+    const isD7 = stage !== 'due';
     const isSale = c.deal === '매매';
     const isJeonse = c.deal === '전세';
+    const isLandlord = who === 'landlord';
     const dateStr = fmtDay(c.due);
-    const phrase = ddayPhrase(d);
-
-    lines.push((who === 'landlord' ? '안녕하세요 사장님, ' : '안녕하세요, ') + '우리부동산 김태형입니다.');
-    lines.push((c.addr || '') + (c.area ? ' (' + c.area + ')' : '') + ' ' + c.deal + ' 건' +
-      (isSale ? ' 매매 잔금일이 ' : ' 잔금일이 ') + dateStr + '입니다.' + (phrase ? ' ' + phrase + '.' : ''));
-    lines.push('');
-
+    const where = (c.addr || '주소 미입력') + (c.area ? ' (' + c.area + ')' : '');
+    const bal = c.balance ? krw(c.balance) : '';
+    const fee = c.fee ? krw(c.fee) : '';
+    const lines = [];
     let n = 1;
     const add = function(s){ lines.push((n++) + '. ' + s); };
 
-    if (who === 'landlord'){
-      if (isSale){
-        add('잔금 ' + krw(c.balance) + ' 입금 확인 부탁드립니다. 등기 이전 서류와 함께 매수인 입금 시간을 맞춰 두겠습니다.');
-        add('잔금일 입회 시간과 열쇠·시설 인수인계 가능 시간을 알려주세요.');
-        add('중개보수' + (c.fee ? ' ' + krw(c.fee) : '') + ' 세금계산서(또는 현금영수증) 발행 준비 부탁드립니다.');
-      } else {
-        add('잔금 ' + krw(c.balance) + ' 입금 확인 부탁드립니다. 입금 계좌는 등기부상 소유자 명의로 다시 한 번 확인 부탁드립니다.');
-        add('잔금일 입회 시간과 열쇠·시설 인수인계 가능 시간을 알려주세요.');
-        add('중개보수' + (c.fee ? ' ' + krw(c.fee) : '') + ' 세금계산서(또는 현금영수증) 발행 준비 부탁드립니다.');
-      }
-      const m = memoLines(c);
-      if (m.length){
-        add('특약 이행 확인 부탁드립니다.\n   - ' + m.slice(0, 4).join('\n   - '));
-      } else {
-        add('특약(수리·렌트프리 등) 이행 상태 확인 부탁드립니다.');
-      }
-      if (c.cond) add('조건 확인 — ' + c.cond);
-      if (isJeonse && c.econtract){
-        add('전자계약 마감은 ' + fmtDay(c.econtract) + '입니다. 계약서 확정 전에 한 번 더 확인 부탁드립니다.');
-      }
-      add('잔금 확인 뒤 홈페이지·구 홈페이지·당근부동산·부동산뱅크·네이버 5채널은 거래완료로 정리하겠습니다.');
+    lines.push('안녕하세요 사장님, 우리부동산 김태형입니다.');
+    lines.push('[' + c.deal + '·' + (c.kind || '공장') + '] ' + where);
+    lines.push('잔금일 ' + dateStr + (bal ? ' · 잔금 ' + bal : ''));
+    lines.push('');
+
+    if (isD7){
+      lines.push(isLandlord
+        ? '잔금까지 일주일 남았습니다. 임차인이 들어오기 전에 사장님 쪽에서 먼저 봐 주셔야 할 것들을 정리해 보내드립니다.'
+        : '잔금까지 일주일 남았습니다. 잔금 당일에 몰아서 하면 놓치는 게 생기니, 미리 준비하실 것부터 정리해 보내드립니다.');
     } else {
-      if (isSale){
-        add('잔금 ' + krw(c.balance) + ' 준비 부탁드립니다. 잔금일 입회 시간을 정해 알려주세요.');
-      } else {
-        add('잔금 ' + krw(c.balance) + ' 준비 부탁드립니다. 입금 계좌는 임대인 명의 계좌로 다시 확인해 드리겠습니다.');
-        add('잔금일 입회 시간을 정해서 알려주세요.');
-      }
-      if (c.econtract){
-        const ec = daysFromToday(c.econtract);
-        add('전자계약을 ' + fmtDay(c.econtract) + '까지 마쳐 주세요.' +
-          (ec !== null && ec >= 0 ? ' (' + (ec === 0 ? '오늘' : ec + '일 남음') + ')' : '') +
-          ' 휴대폰 본인인증과 신분증이 필요합니다.');
-      }
-      const m = memoLines(c);
-      const special = m.filter(function(s){ return !/^⚠️/.test(s); });
-      if (special.length){
-        add('계약 특약 확인 부탁드립니다.\n   - ' + special.slice(0, 4).join('\n   - '));
-      }
-      if (c.cond) add('조건 확인 — ' + c.cond);
-      add('입주 전 내·외부 사진을 찍어 두시면 나중에 원상복구 분쟁을 막을 수 있습니다.');
-      add('잔금 치르신 뒤 전입신고와 확정일자는 바로 챙겨 주세요.');
+      lines.push(isLandlord
+        ? '오늘 잔금일입니다. 오늘 확인하고 정산하실 일을 순서대로 정리해 보내드립니다.'
+        : '오늘 잔금일입니다. 오늘 하실 일을 순서대로 정리해 보내드립니다.');
     }
     lines.push('');
-    lines.push('잔금일 전에 통화 한 번 드리겠습니다. 감사합니다.');
+
+    const memo = memoLines(c).filter(function(s){ return !/^⚠️/.test(s); });
+
+    if (isD7 && isLandlord){
+      /* 임대인 · 7일 전 — 가장 중요한 것은 '입주 전 내부 시설·현장 점검' */
+      add('임차인 입주 전 내부 시설 점검 먼저 부탁드립니다. 조명·전등, 수도·배수, 화장실, 천장 누수 흔적을 한 번 봐 주세요. 입주한 뒤에 발견되면 수리 주체를 두고 이야기가 길어집니다.');
+      if (isSale){
+        add('매수인이 들어오기 전 상태 정리 — 남겨 둘 설비와 철거할 설비를 정해 주시고, 도면·사용승인서·설비 설명서를 한데 모아 주세요.');
+      } else {
+        add('공장 설비 정상 작동 확인 — 호이스트, 배전반(전력 차단기), 셔터·출입문, 환기팬. 계약서에 「기본시설 정상 작동」 특약이 있으면 잔금 전까지 수리해 주세요.');
+      }
+      add('기존 짐 반출과 청소(명도) 상태를 확인해 주세요. 잔금일(인도일)에 그 상태 그대로 넘겨주시면 됩니다.');
+      add('잔금 받으실 계좌를 등기부상 소유자 명의로 다시 확인해 주시고, 계좌번호를 문자로 보내 주세요. 임차인에게는 저희가 정확히 안내하겠습니다.');
+      if (isSale){
+        add('등기이전 서류 준비 — 등기권리증, 인감증명서, 법인은 법인등기부등본·법인인감증명서. 근저당이 있으면 말소 일정도 미리 정해 주세요.');
+      } else {
+        add('세금계산서 발급 준비 — 임차인이 요청하면 발급해 주셔야 합니다. 사업자등록증 사본은 저희가 미리 받아 두겠습니다.');
+      }
+      if (memo.length){
+        add('계약 특약 중 잔금 전에 끝내야 하는 것 —\n   - ' + memo.slice(0, 4).join('\n   - '));
+      } else {
+        add('특약(수리·렌트프리 등) 중 잔금 전에 끝내야 하는 것이 있으면 이번 주 안에 마무리해 주세요.');
+      }
+      if (c.cond) add('월세·관리비 조건은 ' + c.cond + ' 기준입니다. 잔금일부터 어떻게 계산되는지 한 번 확인해 주세요.');
+      if (isJeonse && c.econtract) add('전자계약 마감은 ' + fmtDay(c.econtract) + '입니다. 계약서 확정 전에 한 번 더 확인 부탁드립니다.');
+
+    } else if (isD7){
+      /* 임차인 · 7일 전 — 자금·서류·특약 '준비'만 */
+      add('잔금 ' + bal + ' 자금 준비 — 잔금일 오전까지 통장에 들어와 있어야 합니다. 은행 1일 이체한도와 OTP(모바일 인증)가 되는지 미리 확인해 주세요. 한도가 모자라면 지점에서 미리 올려 두셔야 합니다.');
+      if (isSale) add('대출로 진행하시면 잔금일 오전까지 실행이 끝나야 합니다. 은행 담당자와 실행 시간을 미리 맞춰 주세요.');
+      add('중개보수' + (fee ? ' ' + fee : '') + ' 정산 준비 — 부가세 포함 여부까지 확인해 두었습니다. 세금계산서 발급을 위해 사업자등록증 사본을 미리 보내 주세요. (개인으로 받으시면 현금영수증으로 처리해 드립니다)');
+      add('잔금일 가져오실 서류 — 사업자등록증 사본, 대표자 신분증, 법인은 법인인감도장·인감증명서·법인등기부등본' + (isSale ? '. 매매는 인감증명서·주민등록등본도 챙겨 주세요.' : ''));
+      add('계약 특약 중 잔금 전에 하셔야 하는 것(시설공사·간판·보증금 증액 등)이 있으면 이번 주 안에 일정을 알려 주세요. 잔금 전에 끝내야 인도받을 때 문제가 없습니다.');
+      if (isJeonse && c.econtract) add('전자계약은 ' + fmtDay(c.econtract) + '까지 마쳐 주세요. 휴대폰 본인인증과 신분증이 필요합니다.');
+      if (c.cond) add('월세·관리비 조건은 ' + c.cond + ' 기준입니다. 첫 달 계산 기준일도 함께 확인해 두겠습니다.');
+
+    } else if (isLandlord){
+      /* 임대인 · 잔금일 — 입금 확인·정산·인계를 당일 처리 */
+      add('잔금 ' + bal + ' 입금 확인 — 입금되면 저에게 한 번 알려 주세요. 영수 확인 문자를 남겨 드리고, 관리판 체크리스트도 바로 마무리하겠습니다.');
+      add('관리비·공과금 정산 — 오늘 검침 숫자로 정산합니다. 미납분이 있으면 잔금에서 정리할지 미리 정해 주세요.' + (c.cond ? '\n   (조건: ' + c.cond + ')' : ''));
+      add('시설 인계 — 열쇠·출입카드·리모컨을 넘겨주시고, 배전반·셔터·환기팬' + (isSale ? '' : '·호이스트') + ' 작동 방법을 임차인에게 설명해 주세요.');
+      add('특약 이행 확인 — 수리·원상복구 범위를 사진으로 남겨 주세요. 어디까지 해 주는지 분명히 해 두면 나중에 분쟁이 없습니다.');
+      if (memo.length) add('오늘 마무리할 특약 —\n   - ' + memo.slice(0, 4).join('\n   - '));
+      add('중개보수' + (fee ? ' ' + fee : '') + ' 정산과 세금계산서 발급 — 오늘 마무리하겠습니다.');
+      if (isSale) add('등기이전 — 잔금과 동시에 접수되는지 등기소 접수번호로 확인해 드립니다. 근저당 말소도 함께 확인합니다.');
+      add('잔금이 끝나면 홈페이지·구 홈페이지·당근부동산·부동산뱅크·네이버 5채널은 거래완료로 내리겠습니다.');
+
+    } else {
+      /* 임차인 · 잔금일 — 송금·정산·검침·인계를 당일 처리 */
+      add((isSale ? '잔금(매매대금) ' : '보증금 잔금 ') + bal + ' 송금 — 오늘 임대인 계좌로 입금해 주세요. 계좌는 등기부상 소유자 명의 계좌로 다시 안내드립니다. 입금 전에 계좌번호를 저에게 한 번만 확인해 주세요. 입금하시면 사장님 성함으로 알려 주세요.');
+      add('중개보수' + (fee ? ' ' + fee : '') + ' 정산 — 오늘 마무리 부탁드립니다. 세금계산서(또는 현금영수증)는 오늘 바로 발행해 드립니다.');
+      add('관리비·전기·수도·가스 검침 — 오늘 검침 숫자로 일할 계산합니다. 계량기와 미터기 사진을 함께 남겨 두겠습니다.' + (c.cond ? '\n   (조건: ' + c.cond + ')' : ''));
+      add('열쇠·출입카드·리모컨 인계 — 현장에서 셔터·배전반·환기팬 작동을 함께 확인합니다. 입주 직후 내부 사진을 찍어 두시면 나중에 원상복구 분쟁을 막을 수 있습니다.');
+      add('특약 최종 확인 — 계약서 특약(수리·렌트프리 등)이 모두 이행됐는지 확인해 주세요. 계약서·영수증·세금계산서·확인서는 따로 보관해 주세요.');
+      if (isJeonse) add('잔금 치르신 뒤 전입신고와 확정일자는 바로 챙겨 주세요. (보증금 보호에 가장 중요합니다)');
+      if (isSale) add('등기이전은 잔금과 동시에 진행됩니다. 잔금 영수증과 등기 접수 확인은 꼭 받아 두세요.');
+    }
+
+    if (c.dueAlt && c.dueAlt !== c.due){
+      add('※ 확인서에 적힌 잔금일(' + fmtDay(c.dueAlt) + ')과 오늘 기준 잔금일이 다릅니다. 어느 날짜로 진행할지 한 번만 확인해 주세요.');
+    }
+
+    lines.push('');
+    lines.push(isD7
+      ? '잔금일 전에 통화 한 번 드리고 준비 상황을 마지막으로 확인하겠습니다. 감사합니다.'
+      : '오늘 통화 가능하실 때 한 번 드리겠습니다. 감사합니다.');
     lines.push('우리부동산 김태형 010-2660-8276');
     return lines.join('\n');
   }
@@ -986,9 +1038,9 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2000);
   }
-  function copyText(text){
+  function copyText(text, okMsg){
     const done = function(ok){
-      toast(ok ? '복사됐습니다 — 카톡에 붙여 넣으세요' : '복사가 막혔습니다. 문구를 길게 눌러 직접 복사해 주세요');
+      toast(ok ? (okMsg || '복사됐습니다 — 카톡에 붙여 넣으세요') : '복사가 막혔습니다. 문구를 길게 눌러 직접 복사해 주세요');
     };
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallback(text)); });
@@ -1054,7 +1106,9 @@
         toast('임차인 정보가 없어 임차인용 안내문을 만들 수 없습니다');
         return;
       }
-      copyText(buildMsg(c, kind));
+      copyText(buildMsg(c, kind, copyBtn.dataset.stage === 'due' ? 'due' : 'd7'),
+        (copyBtn.dataset.stage === 'due' ? '잔금일' : '7일 전') + ' · ' +
+        (kind === 'landlord' ? '임대인' : '임차인') + ' 안내문을 복사했습니다 — 카톡에 붙여 넣으세요');
       return;
     }
     const editBtn = e.target.closest('[data-edit]');
