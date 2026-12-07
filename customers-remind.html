@@ -126,39 +126,34 @@
     display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
     white-space:pre-wrap; word-break:break-word; line-height:1.45;}
   .c-memo.open{display:block; -webkit-line-clamp:unset;}
-  .m-toggle{flex:none; font-family:inherit; font-size:11px; font-weight:900; color:var(--royal-dark);
-    background:#eff6ff; border:1px solid var(--blue-line); border-radius:8px; padding:4px 8px;
-    cursor:pointer; white-space:nowrap;}
-  .m-toggle.on{background:#dbeafe;}
+  .m-toggle{display:none;}
   .t-pc{display:none;}
 
   .c-match{margin-top:7px; border-top:1px dashed var(--line); padding-top:7px;}
   .m-title{display:none;}
+  .m-headrow{display:flex; align-items:center; gap:8px; margin-bottom:6px;}
+  .m-head{flex:1; min-width:0; font-size:12.2px; font-weight:900; color:#1d4ed8; letter-spacing:-.2px;}
   .m-item{display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit; background:#fbfcfd;
-    border:1px solid var(--line); border-radius:9px; padding:5px 9px; margin-bottom:4px;}
+    border:1px solid var(--line); border-radius:9px; padding:7px 10px; margin-bottom:4px;}
   .m-item:last-child{margin-bottom:0;}
   .m-item:hover{border-color:#93c5fd; background:#f8fbff;}
-  .m-item .mid{font-size:10.5px; font-weight:900; color:#1d4ed8; flex:none;}
-  .m-item .mt{font-size:12.2px; font-weight:800; color:var(--ink); flex:1; min-width:0;
-    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .m-item .mp{font-size:11.5px; font-weight:800; color:var(--danger); flex:none; white-space:nowrap;}
-  .m-none{font-size:11.8px; color:var(--muted); font-weight:600;}
-  .m-approx{display:inline-block; background:#fff7ed; color:#b45309; border:1px solid #fed7aa; font-size:10px;
-    font-weight:800; padding:0 5px; border-radius:5px; margin-left:4px; vertical-align:1px;}
-
-  /* 카톡 1초 복사 + 비슷한 매물 더 보기 */
-  .m-tools{display:flex; gap:6px; margin-bottom:7px;}
-  .m-copyall{flex:1; font-family:inherit; font-size:12px; font-weight:900; color:#166534; background:#ecfdf5;
-    border:1px solid #a7f3d0; border-radius:9px; padding:8px 10px; cursor:pointer;}
-  .m-copyall:hover{background:#d1fae5;}
   .m-item .m-link{display:flex; align-items:center; gap:8px; flex:1; min-width:0; text-decoration:none; color:inherit;}
+  .m-item .mmain{display:flex; align-items:baseline; gap:5px; flex:1; min-width:0; flex-wrap:wrap;}
+  .m-item .mloc{font-size:12.2px; font-weight:900; color:#0f172a;}
+  .m-item .mfl{font-size:12.2px; font-weight:800; color:#334155;}
+  .m-item .mar{font-size:13px; font-weight:900; color:#1d4ed8;}
+  .m-item .msep{font-size:11px; color:#cbd5e1; font-weight:800;}
+  .m-item .mp{font-size:12.2px; font-weight:900; color:var(--danger); white-space:nowrap;}
+  .m-item .mid{font-size:10.5px; font-weight:800; color:#94a3b8; flex:none; font-variant-numeric:tabular-nums;}
+  .m-none{font-size:11.8px; color:var(--muted); font-weight:600;}
+
+  /* 카톡 복사 */
+  .m-copyall{flex:none; font-family:inherit; font-size:11.5px; font-weight:900; color:#166534; background:#ecfdf5;
+    border:1px solid #a7f3d0; border-radius:9px; padding:6px 11px; cursor:pointer; white-space:nowrap;}
+  .m-copyall:hover{background:#d1fae5;}
   .m-copy{flex:none; font-family:inherit; font-size:11px; font-weight:900; color:#475569; background:#fff;
     border:1px solid #dbe3ee; border-radius:8px; padding:4px 8px; cursor:pointer; line-height:1.4;}
   .m-copy:hover{background:#eff6ff; color:#1d4ed8; border-color:#93c5fd;}
-  .m-more{width:100%; margin-top:6px; font-family:inherit; font-size:12px; font-weight:900; color:#1d4ed8;
-    background:#eff6ff; border:1px dashed var(--blue-line); border-radius:9px; padding:8px 10px; cursor:pointer;}
-  .m-more:hover{background:#dbeafe;}
-  .m-more:disabled{opacity:.6; cursor:progress;}
 
   /* 카드 안 통화 메모 + 다음 연락일 */
   .c-memoform{margin-top:7px; border-top:1px dashed var(--line); padding-top:8px;}
@@ -275,37 +270,33 @@
     .c-last{font-size:13px; color:#94a3b8;}
     .c-call{font-size:16px; font-weight:900; padding:11px 18px; border-radius:12px; gap:7px;}
 
-    /* 2) 조건: 4칸 요약 그리드 */
-    .c-conds{order:2; display:grid; grid-template-columns:repeat(2,1fr); gap:14px 18px;
+    /* 2) 평수 맞는 매물: 연락처 바로 아래, 늘 펼쳐 둠 */
+    .c-match{order:2; margin-top:14px; padding-top:12px;}
+    .m-headrow{margin-bottom:9px;}
+    .m-head{font-size:14.5px;}
+    .m-item{padding:12px 16px; border-radius:11px; margin-bottom:9px; gap:12px;}
+    .m-item .mloc{font-size:15.5px;}
+    .m-item .mfl{font-size:15px;}
+    .m-item .mar{font-size:16.5px;}
+    .m-item .mp{font-size:15.5px;}
+    .m-item .mid{font-size:12.5px;}
+    .m-none{font-size:13.5px;}
+    .m-copyall{font-size:13.5px; padding:9px 15px; border-radius:10px;}
+    .m-copy{font-size:13px; padding:8px 12px; border-radius:10px;}
+
+    /* 3) 조건: 4칸 요약 그리드 */
+    .c-conds{order:3; display:grid; grid-template-columns:repeat(2,1fr); gap:14px 18px;
       margin-top:16px; background:#f8fafc; border:1px solid var(--line); border-radius:14px; padding:18px 20px;}
     .cd{min-width:0;}
     .cd .k{font-size:12.5px; font-weight:800; color:#7c8aa0; letter-spacing:-.1px;}
     .cd .v{margin-top:5px; font-size:16px; font-weight:800; color:#0f172a; line-height:1.4; word-break:break-word;}
 
-    /* 3) 메모: 4줄까지 바로 */
-    .c-memo{order:3; margin-top:14px; font-size:15px; line-height:1.65; padding:13px 16px;
+    /* 4) 메모: 4줄까지 바로 */
+    .c-memo{order:4; margin-top:14px; font-size:15px; line-height:1.65; padding:13px 16px;
       border-left-width:4px; border-radius:10px; -webkit-line-clamp:4; color:#334155;}
 
-    /* 4) 추천 매물: 큰 버튼 + 큰 글씨 */
-    .c-line{order:4; margin-top:14px; display:block;}
-    .c-line .cond{display:none;}
-    .m-toggle{display:flex; width:100%; align-items:center; justify-content:center; gap:8px;
-      font-size:15px; font-weight:900; padding:13px 16px; border-radius:12px;
-      background:#eff6ff; border-color:var(--blue-line); color:var(--royal-dark);}
-    .m-toggle.on{background:#dbeafe;}
-    .m-toggle .t-mob{display:none;}
-    .m-toggle .t-pc{display:inline;}
-    .c-match{order:5; margin-top:12px; padding-top:12px;}
-    .m-item{padding:12px 16px; border-radius:11px; margin-bottom:9px; gap:12px;}
-    .m-item .mid{font-size:13px;}
-    .m-item .mt{font-size:15.5px;}
-    .m-item .mp{font-size:15.5px;}
-    .m-none{font-size:13.5px;}
-    .m-approx{font-size:11.5px; padding:1px 7px; vertical-align:2px;}
-    .m-tools{gap:9px; margin-bottom:11px;}
-    .m-copyall{font-size:14.5px; font-weight:900; padding:13px 18px; border-radius:11px;}
-    .m-copy{font-size:13px; padding:8px 12px; border-radius:10px;}
-    .m-more{font-size:14.5px; padding:13px 16px; border-radius:11px; margin-top:9px;}
+    /* 조건 한 줄은 PC에서는 그리드로 대신합니다 */
+    .c-line{display:none;}
 
     /* 카드 안 통화 메모·다음 연락일 (PC) */
     .c-memoform{margin-top:14px; padding-top:14px;}
@@ -318,7 +309,7 @@
     .mf-hint{font-size:12.5px;}
 
     /* 5) 액션 */
-    .c-actions{order:6; gap:10px; margin-top:18px;}
+    .c-actions{order:5; gap:10px; margin-top:18px;}
     .c-actions button{font-size:15px; font-weight:900; padding:13px 8px; border-radius:11px;}
     .c-memoform{order:7;}
 
@@ -761,8 +752,65 @@
     return dayDiff(base, d) <= 7;
   }
 
-  /* ---------- 조건 → 매물 짝맞춤 (추천 3건 + 비슷한 매물 더 보기) ---------- */
-  /* mode: "strict"(조건 모두 일치) · "near"(동네·거래만 맞는 근접) · "wide"(평수·예산을 조금 넓힌 비슷한 매물) */
+  /* ---------- 조건 → 매물 짝맞춤 ----------
+     평수 포커스: 손님이 말한 평수(예: "하이웰 5층 50평 문의")를 잡아
+     그 평수 ±20평 안의 공개 매물을 전부 가져옵니다.
+     건물명·층수가 달라도 버리지 않고, 평수 차이가 적은 순으로 위에 놓습니다. */
+  function targetArea(c){
+    var minArea = num(c["최소평수"]);
+    if(minArea > 0) return minArea;
+    var text = [c["고객명"], c["상세메모"]].join(" ");
+    var m = text.match(/(\d{1,4})\s*[-~–]\s*(\d{1,4})\s*평/);
+    if(m){
+      var a = Number(m[1]), b = Number(m[2]);
+      if(b >= a && b <= 2000) return (a + b) / 2;    /* 60-80평 → 70평 */
+    }
+    var m2 = text.match(/(\d{1,4})\s*평/);
+    if(m2){
+      var v = Number(m2[1]);
+      if(v > 0 && v <= 2000) return v;
+    }
+    return 0;
+  }
+
+  function areaMatches(c){
+    var target = targetArea(c);
+    if(!(target > 0)) return matchFor(c);          /* 평수를 모르면 기존 조건 맞춤으로 */
+    var dealText = String(c["희망거래"] || "");
+    var wantRent = /임대/.test(dealText);
+    var wantSale = /매매|분양/.test(dealText);
+    var region = String(c["선호권역"] || "").trim();
+    var fl = String(c["희망층수"] || "").match(/(\d+)\s*층/);
+    var maxRent = num(c["최대월세"]);
+    var maxDep = num(c["최대예산_보증금"]);
+    var out = [];
+    for(var i = 0; i < state.properties.length; i++){
+      var p = state.properties[i];
+      if(!(p.area > 0)) continue;
+      if(wantRent && p.deal.indexOf("임대") < 0) continue;
+      if(wantSale && !/매매|분양/.test(p.deal)) continue;
+      var diff = Math.abs(p.area - target);
+      if(diff > 20) continue;                      /* ±20평 밖은 버립니다 */
+      var sameRegion = region && region.indexOf("기타") < 0 && region.indexOf("전역") < 0 &&
+                       String(p.region || "").indexOf(region) >= 0;
+      var sameFloor = !!(fl && String(p.floor || "").indexOf(fl[1] + "층") >= 0);
+      var over = 0;                                /* 예산을 조금 넘겨도 평수가 맞으면 남기고, 순서만 뒤로 */
+      if(maxRent > 0 && p.rent > 0 && p.rent > maxRent) over++;
+      if(maxDep > 0 && p.dep > 0 && p.dep > maxDep) over++;
+      out.push({
+        p: p,
+        areaDiff: diff,
+        approx: diff > 8,
+        s: -diff + (sameRegion ? 4 : 0) + (sameFloor ? 2 : 0) - over * 5
+      });
+    }
+    out.sort(function(a, b){
+      if(b.s !== a.s) return b.s - a.s;
+      return (b.p.area || 0) - (a.p.area || 0);
+    });
+    return out.slice(0, 5);
+  }
+
   function scoreProperty(c, p, mode){
     var relaxed = (mode === true || mode === "near");
     var wide = (mode === "wide");
@@ -855,24 +903,10 @@
   /* 카드마다 한 번만 계산해 둔다 (검색으로 다시 그려도 빠르게) */
   function cachedMatch(c){
     var key = String(c.row);
-    if(!state.matchCache[key]) state.matchCache[key] = matchFor(c);
+    if(!state.matchCache[key]) state.matchCache[key] = areaMatches(c);
     return state.matchCache[key];
   }
-  /* 비슷한 매물: 추천 3건에 없는 것 중 평수·예산을 조금 넓혀서 최대 4건 */
-  function moreFor(c){
-    var key = String(c.row);
-    if(state.moreCache[key]) return state.moreCache[key];
-    var used = {}, base = cachedMatch(c);
-    for(var i = 0; i < base.length; i++) used[base[i].p.id] = 1;
-    state.moreCache[key] = state.properties.length ? collectMatches(c, "wide", used, 4) : [];
-    return state.moreCache[key];
-  }
-  /* 지금 카드에 보이는 매물 (추천 3건 + 펼친 비슷한 매물) */
-  function visibleMatches(c){
-    var core = cachedMatch(c);
-    if(!state.moreOpen[String(c.row)]) return core;
-    return core.concat(moreFor(c));
-  }
+  function visibleMatches(c){ return cachedMatch(c); }
 
   /* ---------- 검색 ---------- */
   function norm(s){ return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, ""); }
@@ -1019,7 +1053,8 @@
     var want = [];
     if(c["희망거래"]) want.push(c["희망거래"]);
     if(c["선호권역"]) want.push(c["선호권역"]);
-    if(num(c["최소평수"])) want.push(commaNum(num(c["최소평수"])) + "평 이상");
+    var ta = targetArea(c);
+    if(ta > 0) want.push(commaNum(ta) + "평 내외(±20평)");
     if(num(c["최대예산_보증금"])) want.push("보증 " + commaNum(num(c["최대예산_보증금"])) + "만 이하");
     if(num(c["최대월세"])) want.push("월세 " + commaNum(num(c["최대월세"])) + "만 이하");
     if(want.length) out.push("· 희망 : " + want.join(" · "));
@@ -1040,56 +1075,43 @@
     if(!state.properties.length){
       return '<div class="m-none">매물 목록을 아직 못 불러왔습니다. 새로고침(↻)을 눌러 주세요.</div>';
     }
-    var core = cachedMatch(c);
-    if(!core.length){
-      return '<div class="m-none">조건(동네·거래)에 맞는 공개 매물이 없습니다. 비공개 매물은 직접 확인해 보세요.</div>';
-    }
+    var list = cachedMatch(c);
+    var target = targetArea(c);
     var rowKey = String(c.row);
-    var opened = !!state.moreOpen[rowKey];
-    var list = visibleMatches(c);
-    var extraN = moreFor(c).length;
-    var compact = !!(window.matchMedia && window.matchMedia("(max-width:640px)").matches);
 
-    var html = '<div class="m-tools"><button type="button" class="m-copyall" data-copyall="' + c.row + '">' +
-      '📋 카톡으로 ' + list.length + '건 복사</button></div>';
-    var anyApprox = false;
+    if(!list.length){
+      return '<div class="m-none">' +
+        (target > 0
+          ? '지금 공개 매물 중에 ' + commaNum(target) + '평 ±20평 안에 드는 게 없습니다.'
+          : '조건에 맞는 공개 매물이 아직 없습니다.') + '</div>';
+    }
+
+    var head = target > 0
+      ? '🎯 ' + commaNum(target) + '평 ±20평 · 공개 매물 ' + list.length + '건'
+      : '🎯 조건에 맞는 공개 매물 ' + list.length + '건';
+    var html = '<div class="m-headrow"><span class="m-head">' + esc(head) + '</span>' +
+      '<button type="button" class="m-copyall" data-copyall="' + rowKey + '">📋 카톡 복사</button></div>';
+
     for(var i = 0; i < list.length; i++){
       var p = list[i].p;
-      var isExtra = i >= core.length;
-      if(list[i].approx) anyApprox = true;
+      var money = propMoneyText(p);
       html += '<div class="m-item">' +
         '<a class="m-link" href="' + esc(propLink(p)) + '" target="_blank" rel="noopener">' +
+        '<span class="mmain">' +
+          '<span class="mloc">' + esc(p.region || "인천 서구") + '</span>' +
+          '<span class="msep">·</span>' +
+          '<span class="mfl">' + esc(String(p.floor || "").replace("지상 ", "") || "층 확인") + '</span>' +
+          '<span class="msep">·</span>' +
+          '<span class="mar">' + (p.area ? commaNum(p.area) + "평" : "평수 확인") + '</span>' +
+          '<span class="msep">·</span>' +
+          '<span class="mp">' + esc(money) + '</span>' +
+        '</span>' +
         '<span class="mid">' + esc(p.id) + '</span>' +
-        '<span class="mt">' + esc((p.title || p.deal || "").slice(0, compact ? 15 : 30)) +
-          (list[i].approx ? '<span class="m-approx">' + (isExtra ? "비슷" : "근접") + '</span>' : '') + '</span>' +
-        '<span class="mp">' + esc(p.price || "협의") + '</span>' +
         '</a>' +
-        '<button type="button" class="m-copy" data-copy="' + c.row + '|' + i + '" title="이 매물만 카톡 복사">복사</button>' +
+        '<button type="button" class="m-copy" data-copy="' + rowKey + '|' + i + '" title="이 매물만 카톡 복사">복사</button>' +
         '</div>';
     }
-    if(anyApprox) html += '<div class="m-none">조건을 모두 맞춘 매물이 모자라 동네·거래가 같은 매물도 함께 넣었습니다.</div>';
-    if(extraN){
-      html += '<button type="button" class="m-more" data-more="' + c.row + '">' +
-        (opened ? "🔎 비슷한 매물 접기 ▴" : "🔎 비슷한 매물 더 보기 (+" + extraN + ")") + '</button>';
-    }
-    if(opened) html += '<div class="m-none">평수를 30% 아래까지, 예산을 30% 위까지 넓혀 찾은 매물입니다.</div>';
     return html;
-  }
-
-  function matchBtnLabel(c){
-    if(!state.properties.length) return "🎯 매물 보기 ▾";
-    var n = cachedMatch(c).length;
-    return n ? ("🎯 매물 " + n + "건 ▾") : "🎯 매물 없음 ▾";
-  }
-  /* 같은 버튼을 휴대폰은 짧게, PC 큰 화면은 길고 큼직하게 */
-  function matchBtnHtml(c, open){
-    var mob = matchBtnLabel(c);
-    var mobTxt = mob.replace("▾", open ? "▴" : "▾");
-    var pcTxt = mob.replace("🎯 매물", "🎯 추천 매물").replace("▾", open ? "접기 ▴" : "보기 ▾");
-    return '<button type="button" class="m-toggle' + (open ? " on" : "") + '" data-toggle="' + c.row + '" ' +
-           'title="추천 매물 보기" aria-label="추천 매물 보기">' +
-           '<span class="t-mob">' + esc(mobTxt) + '</span>' +
-           '<span class="t-pc">' + esc(pcTxt) + '</span></button>';
   }
 
   /* 통화 직후 메모 + 다음 연락일 (카드 안에서 바로) */
@@ -1132,11 +1154,12 @@
     if(phone) html += '<a class="c-call" href="tel:' + esc(phone) + '">📞 ' + esc(c["연락처"]) + '</a>';
     html += '</div>';
 
-    /* 2줄: 조건 한 줄 + 추천 매물 토글 (PC에서는 토글이 큰 버튼이 되고 조건은 아래 그리드로) */
+    /* 추천 매물 — 연락처 바로 아래에 늘 펼쳐 둡니다 (토글 없음) */
+    html += '<div class="c-match">' + matchHtml(c) + '</div>';
+
+    /* 2줄: 조건 한 줄 */
     var full = condLine(c);
-    html += '<div class="c-line"><span class="cond" title="' + esc(String(full).replace(/<[^>]+>/g, "")) + '">' + full + '</span>';
-    html += matchBtnHtml(c, open);
-    html += '</div>';
+    html += '<div class="c-line"><span class="cond" title="' + esc(String(full).replace(/<[^>]+>/g, "")) + '">' + full + '</span></div>';
 
     /* 조건 요약 그리드 (PC 큰 화면 전용) */
     html += '<div class="c-conds">' + condGridHtml(c) + '</div>';
@@ -1145,10 +1168,6 @@
     if(c["상세메모"]){
       html += '<div class="c-memo" title="눌러서 메모 전체 보기">📝 ' + esc(c["상세메모"]) + '</div>';
     }
-
-    /* 추천 매물 (접힘/펼침) */
-    html += '<div class="c-match" data-match="' + (open ? "1" : "0") + '"' + (open ? "" : " hidden") + '>' +
-            (open ? matchHtml(c) : "") + '</div>';
 
     /* 액션 1줄 */
     html += '<div class="c-actions">';
@@ -1475,7 +1494,7 @@
     el.qSearch.value = ""; setQuery(""); el.qSearch.focus();
   });
 
-  /* 카드 안: 액션 · 추천 매물 토글 · 메모 펼치기 */
+  /* 카드 안: 액션 · 메모 펼치기 */
   function onCardClick(e){
     /* 카톡 1초 복사 — 손님 전체 추천 매물 */
     var copyAll = e.target.closest("button[data-copyall]");
@@ -1497,17 +1516,6 @@
       var it = oneItems[Number(parts[1])];
       if(!cOne || !it){ toast("매물을 찾지 못했습니다", true); return; }
       copyText(kakaoText(cOne, [it]), "✅ " + it.p.id + " 매물 하나만 복사했습니다 — 카톡에 붙여넣으세요");
-      return;
-    }
-
-    /* 비슷한 매물 더 보기 / 접기 */
-    var moreBtn = e.target.closest("button[data-more]");
-    if(moreBtn){
-      var rowMore = String(moreBtn.dataset.more);
-      state.moreOpen[rowMore] = !state.moreOpen[rowMore];
-      var cMore = findCustomer(rowMore);
-      var boxMore = moreBtn.closest(".c-match");
-      if(cMore && boxMore) boxMore.innerHTML = matchHtml(cMore);
       return;
     }
 
@@ -1554,29 +1562,6 @@
 
     var act = e.target.closest("button[data-act]");
     if(act){ doAction(act.dataset.row, act.dataset.act, act); return; }
-
-    var tog = e.target.closest("button[data-toggle]");
-    if(tog){
-      var card = tog.closest(".c-card");
-      var box = card ? card.querySelector(".c-match") : null;
-      if(!box) return;
-      var row = tog.dataset.toggle;
-      if(box.dataset.match === "0"){
-        var c = findCustomer(row);
-        box.innerHTML = c ? matchHtml(c) : "";
-        box.dataset.match = "1";
-      }
-      var willOpen = box.hasAttribute("hidden");
-      if(willOpen) box.removeAttribute("hidden"); else box.setAttribute("hidden", "");
-      tog.classList.toggle("on", willOpen);
-      var spans = tog.querySelectorAll(".t-mob, .t-pc");
-      for(var i = 0; i < spans.length; i++){
-        var txt = spans[i].textContent.replace(/[▾▴]/g, willOpen ? "▴" : "▾");
-        txt = willOpen ? txt.replace("보기", "접기") : txt.replace("접기", "보기");
-        spans[i].textContent = txt;
-      }
-      return;
-    }
 
     var memo = e.target.closest(".c-memo");
     if(memo){ memo.classList.toggle("open"); }
