@@ -1635,6 +1635,8 @@
  }
 ];
   state.props = DEMO;
+  window.__lastCopy=[];
+  copyText=function(t,m){ window.__lastCopy.push(t); toast(m||"복사했습니다"); };
   buildFilterCounts();
   render();
   return;
