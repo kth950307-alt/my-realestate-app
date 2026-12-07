@@ -82,6 +82,17 @@
   /* 캔버스 */
   .stage{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px;}
   #canvasWrap{position:relative; width:100%;}
+  #canvas3dWrap{position:relative; width:100%; display:none;}
+  #canvas3dWrap.on{display:block;}
+  .v3dHead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0 6px;}
+  .v3dHead .t{font-size:13.5px; font-weight:900; color:var(--navy);}
+  .v3dHead .tip{font-size:10.5px; font-weight:700; color:var(--muted);}
+  #plan3d{display:block; width:100%; touch-action:none; cursor:grab; border-radius:10px; background:#fff;}
+  #plan3d:active{cursor:grabbing;}
+  .viewSeg{display:flex; gap:4px; margin-left:auto;}
+  .viewSeg button{font-family:inherit; font-size:11.5px; font-weight:900; padding:6px 10px; border-radius:8px;
+    border:1.5px solid #dce4f1; background:#fff; color:#4b5b73; cursor:pointer; white-space:nowrap;}
+  .viewSeg button[aria-pressed="true"]{background:linear-gradient(140deg,#3B82F6,#1D4ED8); color:#fff; border-color:#1d4ed8;}
   #plan{display:block; width:100%; height:auto; border-radius:10px; background:#fff; touch-action:manipulation;}
   .stageHead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
   .stageHead .t{font-size:13.5px; font-weight:900; color:var(--navy);}
@@ -218,7 +229,7 @@
               <div class="inp"><input type="number" id="fRoadW" min="2" step="0.5" value="12"><span class="u">m</span></div>
             </div>
             <div class="fld">
-              <label>도크 앞 여유 <span class="u">m</span></label>
+              <label>출입문에서 도로까지 <span class="u">m</span></label>
               <div class="inp"><input type="number" id="fApron" min="0" step="0.5" value="30"><span class="u">m</span></div>
             </div>
           </div>
@@ -318,6 +329,11 @@
       <div class="stage">
         <div class="stageHead">
           <span class="t">🗺️ 배치 개략도</span>
+          <div class="viewSeg" id="viewSeg" role="group" aria-label="도면 보기 방식">
+            <button type="button" data-v="2d" aria-pressed="false">🗺️ 2D만</button>
+            <button type="button" data-v="both" aria-pressed="true">🧊 2D + 3D 같이 보기</button>
+            <button type="button" data-v="3d" aria-pressed="false">🧊 3D 크게</button>
+          </div>
           <div class="acts">
             <button type="button" class="btn primary sm" id="btnPng">🖼️ PNG 저장</button>
             <button type="button" class="btn sm" id="btnPrint">🖨️ A4 인쇄</button>
@@ -325,6 +341,17 @@
           </div>
         </div>
         <div id="canvasWrap"><canvas id="plan" width="1200" height="800"></canvas></div>
+        <div id="canvas3dWrap" class="on">
+          <div class="v3dHead">
+            <span class="t">🧊 입체 미리보기</span>
+            <span class="tip">드래그로 돌려 보기 · 휠/두 손가락으로 확대</span>
+            <div class="acts">
+              <button type="button" class="btn sm" id="btn3dReset">↺ 시점 초기화</button>
+              <button type="button" class="btn primary sm" id="btn3dPng">🖼️ 3D PNG 저장</button>
+            </div>
+          </div>
+          <canvas id="plan3d" width="1200" height="700"></canvas>
+        </div>
         <div class="legend">
           <span><i style="background:#93c5fd"></i>호실</span>
           <span><i style="background:#1e3a8a"></i>건물 벽</span>
@@ -334,7 +361,6 @@
           <span><i style="background:#0891b2"></i>호이스트</span>
         </div>
       </div>
-
       <div class="sumCard">
         <h3>📊 호실 요약</h3>
         <div style="overflow-x:auto"><table class="rooms" id="roomTable"></table></div>
@@ -345,7 +371,7 @@
   </div>
 </div>
 
-<div class="foot"><b>검증일 2026-12-01</b> · 상담용 개략도 (인허가·시공 도면이 아닙니다) · 40ft 기준 회전반경 12m · 도크 앞 여유 36m</div>
+<div class="foot"><b>검증일 2026-12-01</b> · 상담용 개략도 (인허가·시공 도면이 아닙니다) · 40ft 기준 회전반경 12m · 출입문에서 도로까지 36m</div>
 <div class="toast" id="toast"></div>
 <div id="printArea"></div>
 <div class="modal" id="modal"><div class="modalBox">
@@ -707,10 +733,10 @@
       c.fillStyle = '#0e7490';
       c.font = '900 ' + (10 * scaleF) + 'px Pretendard, sans-serif';
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      if (S.road === 'bottom') chip(c, '도크 앞 여유 ' + g.apron.toFixed(1) + 'm', X(g.bx0) + 16, Y((g.by1 + g.siteH) / 2), '#0e7490', 'center', scaleF);
-      else if (S.road === 'top') chip(c, '도크 앞 여유 ' + g.apron.toFixed(1) + 'm', X(g.bx0) + 16, Y(g.by0 / 2), '#0e7490', 'center', scaleF);
-      else if (S.road === 'left') chip(c, '여유 ' + g.apron.toFixed(1) + 'm', X(g.bx0 / 2), Y(g.by0) + 20, '#0e7490', 'center', scaleF);
-      else chip(c, '여유 ' + g.apron.toFixed(1) + 'm', X((g.bx1 + g.siteW) / 2), Y(g.by0) + 20, '#0e7490', 'center', scaleF);
+      if (S.road === 'bottom') chip(c, '출입문에서 도로까지 ' + g.apron.toFixed(1) + 'm', X(g.bx0) + 16, Y((g.by1 + g.siteH) / 2), '#0e7490', 'center', scaleF);
+      else if (S.road === 'top') chip(c, '출입문에서 도로까지 ' + g.apron.toFixed(1) + 'm', X(g.bx0) + 16, Y(g.by0 / 2), '#0e7490', 'center', scaleF);
+      else if (S.road === 'left') chip(c, '출입문에서 도로까지 ' + g.apron.toFixed(1) + 'm', X(g.bx0 / 2), Y(g.by0) + 20, '#0e7490', 'center', scaleF);
+      else chip(c, '출입문에서 도로까지 ' + g.apron.toFixed(1) + 'm', X((g.bx1 + g.siteW) / 2), Y(g.by0) + 20, '#0e7490', 'center', scaleF);
     }
 
     /* 치수선 — 대지 (도로 쪽을 피해 반대편에 그립니다) */
@@ -755,10 +781,273 @@
     return { ox: ox, oy: oy, sc: sc };
   }
 
+  /* ───────── 3D 입체 미리보기 (외부 라이브러리 없이 순수 캔버스 등각투영) ───────── */
+  var cv3 = $('plan3d'), c3 = cv3.getContext('2d');
+  var viewMode = 'both';
+  var iso = { yaw: -0.62, elev: 0.52, zoom: 1 };
+
+  function fit3d(){
+    var w = $('canvas3dWrap').clientWidth || 900;
+    var big = viewMode === '3d';
+    var h = big ? Math.max(480, Math.min(760, w * 0.66)) : Math.max(320, Math.min(560, w * 0.52));
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv3.style.height = h + 'px';
+    cv3.width = Math.round(w * dpr);
+    cv3.height = Math.round(h * dpr);
+    c3.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: w, h: h };
+  }
+
+  function quad3(c, pts, fill, stroke, lw, dash){
+    c.beginPath();
+    pts.forEach(function(p, i){ if(i === 0) c.moveTo(p.x, p.y); else c.lineTo(p.x, p.y); });
+    c.closePath();
+    if(dash){ c.setLineDash(dash); }
+    if(fill){ c.fillStyle = fill; c.fill(); }
+    if(stroke){ c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
+    if(dash){ c.setLineDash([]); }
+  }
+
+  function render3d(){
+    if(viewMode === '2d') return;
+    var dims = fit3d();
+    var w = dims.w, h = dims.h;
+    var g = geom();
+    c3.clearRect(0, 0, w, h);
+    c3.fillStyle = '#fff'; c3.fillRect(0, 0, w, h);
+
+    var siteW = g.siteW, siteH = g.siteH;
+    var wallH = Math.min(S.height * Math.max(1, S.floors), 40);
+    var roadOut = S.roadW;
+
+    /* 시점에 맞춰 화면에 맞게 축척 자동 계산 */
+    var ca = Math.cos(iso.yaw), sa = Math.sin(iso.yaw);
+    var kk = Math.cos(iso.elev), hh = Math.sin(iso.elev);
+    function raw(x, y, z){ var xr = x * ca - y * sa, yr = x * sa + y * ca; return { x: xr, y: z * hh - yr * kk }; }
+    var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    var bound = [];
+    var exW = siteW + roadOut + 4, exH = siteH + roadOut + 4;
+    [[0, 0], [exW, 0], [exW, exH], [0, exH]].forEach(function(q){
+      bound.push(raw(q[0], q[1], 0), raw(q[0], q[1], wallH + 2));
+    });
+    bound.forEach(function(p){
+      if(p.x < minX) minX = p.x; if(p.x > maxX) maxX = p.x;
+      if(p.y < minY) minY = p.y; if(p.y > maxY) maxY = p.y;
+    });
+    var pad = 40;
+    var s = Math.min((w - pad * 2) / (maxX - minX), (h - pad * 2) / (maxY - minY)) * iso.zoom;
+    var cx = w / 2 - (minX + maxX) / 2 * s;
+    var cy = h / 2 - (minY + maxY) / 2 * s;
+    function P(x, y, z){
+      var xr = x * ca - y * sa, yr = x * sa + y * ca;
+      return { x: cx + xr * s, y: cy + (z * hh - yr * kk) * s };
+    }
+
+    /* 대지 바닥 */
+    quad3(c3, [P(0, 0, 0), P(siteW, 0, 0), P(siteW, siteH, 0), P(0, siteH, 0)], '#f8fbff', '#94a3b8', 1.4, [6, 4]);
+
+    /* 도로 (대지 밖 도로변) */
+    var rq;
+    if (S.road === 'bottom') rq = [P(0, siteH, 0.01), P(siteW, siteH, 0.01), P(siteW, siteH + roadOut, 0.01), P(0, siteH + roadOut, 0.01)];
+    else if (S.road === 'top') rq = [P(0, -roadOut, 0.01), P(siteW, -roadOut, 0.01), P(siteW, 0, 0.01), P(0, 0, 0.01)];
+    else if (S.road === 'left') rq = [P(-roadOut, 0, 0.01), P(0, 0, 0.01), P(0, siteH, 0.01), P(-roadOut, siteH, 0.01)];
+    else rq = [P(siteW, 0, 0.01), P(siteW + roadOut, 0, 0.01), P(siteW + roadOut, siteH, 0.01), P(siteW, siteH, 0.01)];
+    quad3(c3, rq, '#e2e8f0', '#cbd5e1', 1);
+
+    /* 출입문에서 도로까지(전면 여유) 구역 */
+    var aq;
+    if (S.road === 'bottom') aq = [P(g.bx0, g.by1, 0.02), P(g.bx1, g.by1, 0.02), P(g.bx1, siteH, 0.02), P(g.bx0, siteH, 0.02)];
+    else if (S.road === 'top') aq = [P(g.bx0, 0, 0.02), P(g.bx1, 0, 0.02), P(g.bx1, g.by0, 0.02), P(g.bx0, g.by0, 0.02)];
+    else if (S.road === 'left') aq = [P(0, g.by0, 0.02), P(g.bx0, g.by0, 0.02), P(g.bx0, g.by1, 0.02), P(0, g.by1, 0.02)];
+    else aq = [P(g.bx1, g.by0, 0.02), P(siteW, g.by0, 0.02), P(siteW, g.by1, 0.02), P(g.bx1, g.by1, 0.02)];
+    quad3(c3, aq, 'rgba(8,145,178,.10)', null);
+
+    /* 12m 회전반경 */
+    var gt = g.gate;
+    c3.setLineDash([6, 5]);
+    c3.strokeStyle = 'rgba(220,38,38,.8)'; c3.lineWidth = 1.6;
+    c3.beginPath();
+    for (var a1 = 0; a1 <= 36; a1++) {
+      var an = a1 / 36 * Math.PI * 2;
+      var pp = P(gt.x + Math.cos(an) * 12, gt.y + Math.sin(an) * 12, 0.06);
+      if (a1 === 0) c3.moveTo(pp.x, pp.y); else c3.lineTo(pp.x, pp.y);
+    }
+    c3.stroke(); c3.setLineDash([]);
+
+    /* 건물 — 바닥·벽(먼 벽부터)·지붕 */
+    var bpts = [[g.bx0, g.by0], [g.bx1, g.by0], [g.bx1, g.by1], [g.bx0, g.by1]];
+    var faces = [];
+    for (var fi = 0; fi < 4; fi++) {
+      var pA = bpts[fi], pB = bpts[(fi + 1) % 4];
+      var mx = (pA[0] + pB[0]) / 2, my = (pA[1] + pB[1]) / 2;
+      var xr = mx * ca - my * sa, yr = mx * sa + my * ca;
+      faces.push({ i: fi, depth: yr });
+    }
+    faces.sort(function(a, b){ return b.depth - a.depth; });   /* 먼 면부터 */
+    faces.forEach(function(f){
+      var pA = bpts[f.i], pB = bpts[(f.i + 1) % 4];
+      quad3(c3, [P(pA[0], pA[1], 0), P(pB[0], pB[1], 0), P(pB[0], pB[1], wallH), P(pA[0], pA[1], wallH)],
+        '#e6edf9', '#1e3a8a', 1.4);
+    });
+    /* 지붕(반투명 — 안 기둥이 비쳐 보이게) */
+    quad3(c3, [P(g.bx0, g.by0, wallH), P(g.bx1, g.by0, wallH), P(g.bx1, g.by1, wallH), P(g.bx0, g.by1, wallH)],
+      'rgba(255,255,255,.5)', '#1e3a8a', 1.6);
+
+    /* 분할 구역(지붕 위 색칠) + 구분선 */
+    g.rooms.forEach(function(rm){
+      quad3(c3, [P(rm.x0, rm.y0, wallH + 0.02), P(rm.x1, rm.y0, wallH + 0.02), P(rm.x1, rm.y1, wallH + 0.02), P(rm.x0, rm.y1, wallH + 0.02)],
+        rm.color, '#1e3a8a', 1.2);
+    });
+
+    /* 기둥 */
+    if (S.span >= 4) {
+      c3.strokeStyle = 'rgba(30,58,138,.4)'; c3.lineWidth = 2;
+      for (var px = g.bx0 + S.span; px < g.bx1 - 0.5; px += S.span) {
+        for (var py = g.by0 + S.span; py < g.by1 - 0.5; py += S.span) {
+          var p0 = P(px, py, 0.05), p1 = P(px, py, wallH - 0.05);
+          c3.beginPath(); c3.moveTo(p0.x, p0.y); c3.lineTo(p1.x, p1.y); c3.stroke();
+        }
+      }
+    }
+
+    /* 호실 이름·평수 (지붕 위) */
+    g.rooms.forEach(function(rm){
+      var cxy = P((rm.x0 + rm.x1) / 2, (rm.y0 + rm.y1) / 2, wallH + 0.02);
+      chip(c3, rm.name + '호 ' + Math.round(rm.area / PY) + '평', cxy.x, cxy.y, '#0f172a', 'center', 1);
+    });
+
+    /* 도크 (전면 벽 주위 주황 판) */
+    var dockDepth = 1.4, dockW2 = 3;
+    g.rooms.forEach(function(rm){
+      if (!rm.docks || !rm.front) return;
+      for (var i = 0; i < rm.docks; i++) {
+        var t0 = (i + 0.5) / rm.docks, box;
+        if (S.road === 'bottom') { var cx0 = rm.x0 + rm.w * t0; box = { x: cx0 - dockW2 / 2, y: rm.y1, w: dockW2, h: dockDepth }; }
+        else if (S.road === 'top') { var cx1 = rm.x0 + rm.w * t0; box = { x: cx1 - dockW2 / 2, y: rm.y0 - dockDepth, w: dockW2, h: dockDepth }; }
+        else if (S.road === 'left') { var cy0 = rm.y0 + rm.d * t0; box = { x: rm.x0 - dockDepth, y: cy0 - dockW2 / 2, w: dockDepth, h: dockW2 }; }
+        else { var cy1 = rm.y0 + rm.d * t0; box = { x: rm.x1, y: cy1 - dockW2 / 2, w: dockDepth, h: dockW2 }; }
+        var z0 = 0.05, z1 = 1.1;
+        quad3(c3, [P(box.x, box.y, z1), P(box.x + box.w, box.y, z1), P(box.x + box.w, box.y + box.h, z1), P(box.x, box.y + box.h, z1)], '#f59e0b', '#b45309', 1);
+        quad3(c3, [P(box.x, box.y, z0), P(box.x + box.w, box.y, z0), P(box.x + box.w, box.y, z1), P(box.x, box.y, z1)], '#fbbf24', '#b45309', 1);
+        quad3(c3, [P(box.x, box.y, z0), P(box.x, box.y + box.h, z0), P(box.x, box.y + box.h, z1), P(box.x, box.y, z1)], '#f59e0b', '#b45309', 1);
+      }
+    });
+
+    /* 출입문 (도로 쪽 벽에 호실마다) */
+    g.rooms.forEach(function(rm){
+      if (!rm.front) return;
+      var dW = Math.min(4, rm.front * 0.6), dH = Math.min(3.4, wallH * 0.45);
+      var q4;
+      if (S.road === 'bottom') { var dx = (rm.x0 + rm.x1) / 2 - dW / 2; q4 = [P(dx, g.by1 + 0.02, 0), P(dx + dW, g.by1 + 0.02, 0), P(dx + dW, g.by1 + 0.02, dH), P(dx, g.by1 + 0.02, dH)]; }
+      else if (S.road === 'top') { var dx1 = (rm.x0 + rm.x1) / 2 - dW / 2; q4 = [P(dx1, g.by0 - 0.02, 0), P(dx1 + dW, g.by0 - 0.02, 0), P(dx1 + dW, g.by0 - 0.02, dH), P(dx1, g.by0 - 0.02, dH)]; }
+      else if (S.road === 'left') { var dy = (rm.y0 + rm.y1) / 2 - dW / 2; q4 = [P(g.bx0 - 0.02, dy, 0), P(g.bx0 - 0.02, dy + dW, 0), P(g.bx0 - 0.02, dy + dW, dH), P(g.bx0 - 0.02, dy, dH)]; }
+      else { var dy1 = (rm.y0 + rm.y1) / 2 - dW / 2; q4 = [P(g.bx1 + 0.02, dy1, 0), P(g.bx1 + 0.02, dy1 + dW, 0), P(g.bx1 + 0.02, dy1 + dW, dH), P(g.bx1 + 0.02, dy1, dH)]; }
+      quad3(c3, q4, '#334155', '#0f172a', 1);
+    });
+
+    /* 호이스트 표시 */
+    if (S.hoistPos !== 'none') {
+      var hw = 4, hd = 3, hr;
+      if (S.hoistPos === 'front') hr = { x: (g.bx0 + g.bx1) / 2 - hw / 2, y: S.road === 'bottom' ? g.by1 - hd : g.by0, w: hw, h: hd };
+      else if (S.hoistPos === 'rear') hr = { x: (g.bx0 + g.bx1) / 2 - hw / 2, y: S.road === 'bottom' ? g.by0 : g.by1 - hd, w: hw, h: hd };
+      else if (S.hoistPos === 'left') hr = { x: g.bx0, y: (g.by0 + g.by1) / 2 - hw / 2, w: hd, h: hw };
+      else hr = { x: g.bx1 - hd, y: (g.by0 + g.by1) / 2 - hw / 2, w: hd, h: hw };
+      quad3(c3, [P(hr.x, hr.y, wallH + 0.04), P(hr.x + hr.w, hr.y, wallH + 0.04), P(hr.x + hr.w, hr.y + hr.h, wallH + 0.04), P(hr.x, hr.y + hr.h, wallH + 0.04)], 'rgba(8,145,178,.9)', '#0e7490', 1);
+    }
+
+    /* 차량 출입구 (대지 도로변) */
+    var gtw = S.gateW;
+    var gp1, gp2, gpMid;
+    if (S.road === 'bottom') { gp1 = P(gt.x - gtw / 2, siteH, 0.08); gp2 = P(gt.x + gtw / 2, siteH, 0.08); gpMid = P(gt.x, siteH, 0.08); }
+    else if (S.road === 'top') { gp1 = P(gt.x - gtw / 2, 0, 0.08); gp2 = P(gt.x + gtw / 2, 0, 0.08); gpMid = P(gt.x, 0, 0.08); }
+    else if (S.road === 'left') { gp1 = P(0, gt.y - gtw / 2, 0.08); gp2 = P(0, gt.y + gtw / 2, 0.08); gpMid = P(0, gt.y, 0.08); }
+    else { gp1 = P(siteW, gt.y - gtw / 2, 0.08); gp2 = P(siteW, gt.y + gtw / 2, 0.08); gpMid = P(siteW, gt.y, 0.08); }
+    c3.strokeStyle = '#059669'; c3.lineWidth = 4;
+    c3.beginPath(); c3.moveTo(gp1.x, gp1.y); c3.lineTo(gp2.x, gp2.y); c3.stroke();
+
+    /* 라벨 */
+    var lb;
+    lb = P((g.bx0 + g.bx1) / 2, S.road === 'bottom' ? g.by1 : g.by0, wallH);
+    chip(c3, '높이 ' + wallH.toFixed(1) + 'm (층고 ' + S.height + 'm × ' + S.floors + '층)', lb.x, lb.y - 14, '#1e40af', 'center', 1);
+    var ac = P(0, 0, 0);
+    if (S.road === 'bottom') ac = P((g.bx0 + g.bx1) / 2, (g.by1 + siteH) / 2, 0);
+    else if (S.road === 'top') ac = P((g.bx0 + g.bx1) / 2, g.by0 / 2, 0);
+    else if (S.road === 'left') ac = P(g.bx0 / 2, (g.by0 + g.by1) / 2, 0);
+    else ac = P((g.bx1 + siteW) / 2, (g.by0 + g.by1) / 2, 0);
+    chip(c3, '출입문에서 도로까지 ' + g.apron.toFixed(1) + 'm', ac.x, ac.y, '#0e7490', 'center', 1);
+    chip(c3, '도로 ' + S.roadW + 'm', gpMid.x, gpMid.y + 16, '#64748b', 'center', 1);
+    chip(c3, '차량 출입구 ' + S.gateW + 'm', gpMid.x, gpMid.y - 14, '#059669', 'center', 1);
+    chip(c3, '건물 ' + Math.round(g.bldArea / PY) + '평 · ' + g.bW + '×' + g.bH + 'm', P(g.bx1, g.by0, wallH).x, P(g.bx1, g.by0, wallH).y - 14, '#475569', 'center', 1);
+
+    c3.fillStyle = 'rgba(100,116,139,.6)';
+    c3.font = '800 10px Pretendard, sans-serif';
+    c3.textAlign = 'right'; c3.textBaseline = 'bottom';
+    c3.fillText('상담용 개략도(3D) · 인허가·시공 도면 아님', w - 10, h - 8);
+  }
+
+  /* 3D 시점 조작 — 드래그 회전, 휠·두 손가락 확대 */
+  var drag3 = null, pinch3 = null, ptrs3 = {};
+  function pDist(){
+    var k = Object.keys(ptrs3);
+    if (k.length < 2) return 0;
+    var a = ptrs3[k[0]], b = ptrs3[k[1]];
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  }
+  cv3.addEventListener('pointerdown', function(e){
+    ptrs3[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (Object.keys(ptrs3).length >= 2) { drag3 = null; pinch3 = { d: pDist(), z: iso.zoom }; }
+    else { drag3 = { x: e.clientX, y: e.clientY, yaw: iso.yaw, elev: iso.elev }; }
+    try { cv3.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  cv3.addEventListener('pointermove', function(e){
+    if (ptrs3[e.pointerId]) ptrs3[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (pinch3 && Object.keys(ptrs3).length >= 2) {
+      var d = pDist();
+      if (d > 10) iso.zoom = Math.min(2.6, Math.max(0.5, pinch3.z * d / pinch3.d));
+      render3d(); return;
+    }
+    if (!drag3) return;
+    iso.yaw = drag3.yaw + (e.clientX - drag3.x) * 0.008;
+    iso.elev = Math.min(1.2, Math.max(0.14, drag3.elev + (e.clientY - drag3.y) * 0.004));
+    render3d();
+  });
+  function ptrEnd3(e){ delete ptrs3[e.pointerId]; if (Object.keys(ptrs3).length < 2) pinch3 = null; if (!Object.keys(ptrs3).length) drag3 = null; }
+  cv3.addEventListener('pointerup', ptrEnd3);
+  cv3.addEventListener('pointercancel', ptrEnd3);
+  cv3.addEventListener('wheel', function(e){
+    e.preventDefault();
+    iso.zoom = Math.min(2.6, Math.max(0.5, iso.zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
+    render3d();
+  }, { passive: false });
+  $('btn3dReset').addEventListener('click', function(){ iso = { yaw: -0.62, elev: 0.52, zoom: 1 }; render3d(); });
+  $('btn3dPng').addEventListener('click', function(){
+    try {
+      render3d();
+      exportUrl = cv3.toDataURL('image/png');
+      $('modalImg').src = exportUrl;
+      $('modal').classList.add('on');
+    } catch(e){ toast('이미지를 만들지 못했어요', true); }
+  });
+
+  function setView(v){
+    viewMode = v;
+    $('canvasWrap').style.display = v === '3d' ? 'none' : 'block';
+    $('canvas3dWrap').classList.toggle('on', v !== '2d');
+    Array.prototype.forEach.call($('viewSeg').querySelectorAll('button'), function(b){
+      b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false');
+    });
+    render();
+  }
+  $('viewSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    setView(b.dataset.v);
+  });
+
   /* ───────── 요약 표 ───────── */
   function render(){
     var g = geom();
     fit();
+    if (viewMode !== '2d') { fit3d(); render3d(); }
     ctx.clearRect(0, 0, cv.width, cv.height);
     drawPlan(ctx, 0, 0, cv.clientWidth || 900, parseFloat(cv.style.height) || 500, { g: g });
 
@@ -781,15 +1070,15 @@
     $('kpis').innerHTML =
       '<div class="kpi ' + bcrCls + '"><div class="t">건폐율</div><div class="v">' + g.bcr.toFixed(1) + '%</div><div class="s">법정 70% 이하</div></div>'
       + '<div class="kpi ' + farCls + '"><div class="t">용적률</div><div class="v">' + g.far.toFixed(1) + '%</div><div class="s">기준 ' + g.farLimit + '% · 연면적 ' + Math.round(g.floorArea).toLocaleString('ko-KR') + '㎡</div></div>'
-      + '<div class="kpi ' + apronCls + '"><div class="t">도크 앞 여유</div><div class="v">' + g.apron.toFixed(1) + 'm</div><div class="s">40ft 기준 36m</div></div>'
+      + '<div class="kpi ' + apronCls + '"><div class="t">출입문에서 도로까지</div><div class="v">' + g.apron.toFixed(1) + 'm</div><div class="s">40ft 기준 36m</div></div>'
       + '<div class="kpi"><div class="t">건물 면적</div><div class="v">' + Math.round(g.bldArea / PY) + '평</div><div class="s">' + g.bldArea.toFixed(0) + '㎡ · ' + S.floors + '층</div></div>';
 
     var W = [];
     if (g.bcr > 70) W.push(['b', '⛔', '건폐율 ' + g.bcr.toFixed(1) + '% — 공업지역 법정 70%를 넘었습니다. 증축 불가·이행강제금 대상입니다(조례 확인).']);
     else if (g.bcr > 65) W.push(['w', '⚠️', '건폐율 ' + g.bcr.toFixed(1) + '% — 법정 70%까지 여유 ' + (70 - g.bcr).toFixed(1) + '%p뿐입니다.']);
     if (g.far > g.farLimit) W.push(['b', '⛔', '용적률 ' + g.far.toFixed(1) + '% — 기준 ' + g.farLimit + '%를 넘었습니다.']);
-    if (g.apron < 30) W.push(['b', '🚚', '도크 앞 여유 ' + g.apron.toFixed(1) + 'm — 40ft 기준 36m에 크게 못 미칩니다(30m 미만). "대형차 진입 제한"을 명시하세요.']);
-    else if (g.apron < 36) W.push(['w', '🚚', '도크 앞 여유 ' + g.apron.toFixed(1) + 'm — 40ft 기준 36m 미달. 중형차·카고까지 가능한 수준입니다.']);
+    if (g.apron < 30) W.push(['b', '🚚', '출입문에서 도로까지 ' + g.apron.toFixed(1) + 'm — 40ft 기준 36m에 크게 못 미칩니다(30m 미만). "대형차 진입 제한"을 명시하세요.']);
+    else if (g.apron < 36) W.push(['w', '🚚', '출입문에서 도로까지 ' + g.apron.toFixed(1) + 'm — 40ft 기준 36m 미달. 중형차·카고까지 가능한 수준입니다.']);
     var tight = g.rooms.filter(function(r){ return r.docks > 0 && r.dockGap < 3.7; });
     if (tight.length) W.push(['w', '📏', tight.map(function(r){ return r.name + '호 도크 간격 ' + r.dockGap.toFixed(1) + 'm'; }).join(' · ') + ' — 기준 3.7m 미달입니다.']);
     if (g.distToBld < 12) W.push(['b', '🔄', '출입구에서 건물까지 ' + g.distToBld.toFixed(1) + 'm — 12m 회전반경이 건물과 겹칩니다. 출입구 위치를 옮기거나 앞 여유를 늘리세요.']);
@@ -912,7 +1201,7 @@
     g.rooms.forEach(function(rm){
       lines.push(rm.name + '호 ' + Math.round(rm.area / PY) + '평(' + rm.area.toFixed(0) + '㎡)' + (rm.front > 0 ? ' / 전면 ' + rm.front.toFixed(1) + 'm' : '') + (rm.docks ? ' / 도크 ' + rm.docks + '기' : ''));
     });
-    lines.push('건폐율 ' + g.bcr.toFixed(1) + '% · 용적률 ' + g.far.toFixed(1) + '% · 도크 앞 여유 ' + g.apron.toFixed(1) + 'm');
+    lines.push('건폐율 ' + g.bcr.toFixed(1) + '% · 용적률 ' + g.far.toFixed(1) + '% · 출입문에서 도로까지 ' + g.apron.toFixed(1) + 'm');
     return lines.join('\n');
   }
   $('btnCopyRooms').addEventListener('click', function(){ copyText(roomsText(), '호실 요약을 복사했어요'); });
@@ -1009,7 +1298,7 @@
     x.fillText('합계 ' + Math.round(g.bldArea / PY) + '평 (' + g.bldArea.toFixed(0) + '㎡) · ' + S.floors + '층 · 연면적 ' + Math.round(g.floorArea).toLocaleString('ko-KR') + '㎡', 60, sy);
     x.fillStyle = '#334155';
     x.font = '800 26px Pretendard, sans-serif';
-    x.fillText('건폐율 ' + g.bcr.toFixed(1) + '% (법정 70%) · 용적률 ' + g.far.toFixed(1) + '% (기준 ' + g.farLimit + '%) · 도크 앞 여유 ' + g.apron.toFixed(1) + 'm (40ft 36m)', 60, sy + 44);
+    x.fillText('건폐율 ' + g.bcr.toFixed(1) + '% (법정 70%) · 용적률 ' + g.far.toFixed(1) + '% (기준 ' + g.farLimit + '%) · 출입문에서 도로까지 ' + g.apron.toFixed(1) + 'm (40ft 36m)', 60, sy + 44);
 
     x.fillStyle = '#94a3b8';
     x.font = '700 22px Pretendard, sans-serif';
@@ -1082,6 +1371,7 @@
     clearTimeout(rt);
     rt = setTimeout(function(){
       fit();
+      if (viewMode !== '2d') render3d();
       var g = geom();
       ctx.clearRect(0, 0, cv.width, cv.height);
       drawPlan(ctx, 0, 0, cv.clientWidth || 900, parseFloat(cv.style.height) || 500, { g: g });
