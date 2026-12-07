@@ -922,8 +922,9 @@
     const isLandlord = who === 'landlord';
     const dateStr = fmtDay(c.due);
     const where = (c.addr || '주소 미입력') + (c.area ? ' (' + c.area + ')' : '');
-    const bal = c.balance ? krw(c.balance) : '';
-    const fee = c.fee ? krw(c.fee) : '';
+    const wonTxt = function(n){ return krw(n).replace(/([억만])원$/, '$1 원'); };
+    const bal = c.balance ? wonTxt(c.balance) : '';
+    const fee = c.fee ? wonTxt(c.fee) : '';
     const lines = [];
     let n = 1;
     const add = function(s){ lines.push((n++) + '. ' + s); };

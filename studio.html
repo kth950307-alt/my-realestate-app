@@ -97,35 +97,37 @@
   }
   .gbtn[aria-pressed="true"] .cnt{color:#fff; background:rgba(255,255,255,.22);}
 
-  /* ───────── 탭 ───────── */
+  /* ───────── 탭 — 14개를 2줄(더블 탭)로 ───────── */
   .tabbar{
     flex:0 0 auto; background:#fff; border-bottom:1px solid var(--line);
-    padding:0 8px; position:relative; z-index:4;
+    padding:9px 10px 7px; position:relative; z-index:4;
   }
   .tabs{
-    display:flex; gap:4px;
-    overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;
-    scroll-behavior:smooth;
+    display:grid;
+    grid-template-columns:repeat(var(--cols,7), minmax(0,1fr));
+    gap:6px;
   }
-  .tabs::-webkit-scrollbar{display:none;}
   .tab{
-    flex:0 0 auto; position:relative; display:flex; align-items:center; gap:7px;
-    font-family:inherit; font-size:13.5px; font-weight:800; letter-spacing:-.3px;
-    color:#5b6b82; background:transparent; border:0; cursor:pointer;
-    padding:13px 14px 12px; border-radius:12px 12px 0 0; white-space:nowrap;
-    transition:color .12s, background .12s;
+    min-width:0; position:relative; display:flex; align-items:center; justify-content:center; gap:6px;
+    font-family:inherit; font-size:13px; font-weight:800; letter-spacing:-.35px;
+    color:#54657d; background:#f8fafd; border:1.5px solid #e6edf8; cursor:pointer;
+    padding:10px 8px; border-radius:11px; white-space:nowrap;
+    transition:color .12s, background .12s, border-color .12s, box-shadow .12s;
   }
-  .tab .em{font-size:15px; line-height:1;}
-  .tab:hover{color:var(--royal-dark); background:var(--blue-soft);}
-  .tab[aria-selected="true"]{color:var(--navy); background:var(--blue-soft);}
-  .tab[aria-selected="true"]::after{
-    content:""; position:absolute; left:10px; right:10px; bottom:0; height:3px;
-    border-radius:3px 3px 0 0; background:linear-gradient(90deg,#3B82F6,#1D4ED8);
+  .tab .em{font-size:15px; line-height:1; flex:0 0 auto;}
+  .tab .txt{min-width:0; overflow:hidden; text-overflow:ellipsis;}
+  .tab:hover{color:var(--navy); background:#f1f6ff; border-color:#c3d3ee;}
+  .tab:active{transform:translateY(1px);}
+  .tab[aria-selected="true"]{
+    color:#fff; border-color:#1d4ed8;
+    background:linear-gradient(140deg,#3B82F6,#1D4ED8);
+    box-shadow:0 4px 12px rgba(37,99,235,.22);
   }
+  .tab[aria-selected="true"] .hint{color:#dbeafe;}
+  .tab[aria-selected="true"]::after{display:none;}
   .tab .hint{
     font-size:10.5px; font-weight:700; color:#94a3b8; letter-spacing:0;
   }
-  .tab[aria-selected="true"] .hint{color:#3b82f6;}
   .tab[hidden]{display:none;}
 
   /* ───────── 작업 화면 ───────── */
@@ -170,16 +172,17 @@
     .gbtn{font-size:15px; padding:13px 10px; gap:7px; border-radius:13px;}
     .gbtn .ico{font-size:18px;}
     .gbtn .cnt{display:none;}
-    .tabbar{padding:9px 9px 9px;}
-    .tabs{flex-wrap:wrap; overflow:visible; gap:6px;}
+    .tabbar{padding:8px 9px 6px;}
+    .tabs{grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px;}
     .tab{
-      font-size:12.5px; padding:9px 11px; gap:5px; border-radius:10px;
-      border:1px solid #e6edf8; background:#fbfcfe;
+      font-size:11.5px; padding:9px 4px; gap:4px; border-radius:9px; letter-spacing:-.55px;
     }
-    .tab[aria-selected="true"]{border-color:var(--blue-line);}
-    .tab[aria-selected="true"]::after{display:none;}
+    .tab .em{display:none;}
     .tab .hint{display:none;}
-    .tab .em{font-size:14px;}
+  }
+  @media (max-width:980px) and (min-width:721px){
+    .tab{font-size:11.8px; padding:9px 5px; gap:4px; letter-spacing:-.5px;}
+    .tab .em{font-size:13px;}
   }
   @media (max-width:520px){
     .brandText p{display:none;}
@@ -187,10 +190,10 @@
     .btn{padding:7px 9px; font-size:11px;}
     .gbtn{font-size:14px; padding:12px 8px; gap:6px;}
     .gbtn .ico{font-size:17px;}
-    .tab{font-size:12px; padding:8px 10px;}
+    .tab{font-size:11px; padding:9px 3px; letter-spacing:-.6px;}
   }
   @media (max-width:380px){
-    .tab .txt{font-size:12px;}
+    .tab .txt{font-size:10.5px;}
     .gbtn{font-size:13px; letter-spacing:-.6px;}
   }
 </style>
@@ -227,7 +230,8 @@
 </div>
 
 <nav class="tabbar" aria-label="작업 도구 선택">
-  <div class="tabs" role="tablist" id="tabs">
+  <div class="tabs" role="tablist" id="tabs" style="--cols:7">
+    <!-- 1줄째 · 매물·등록·고객·현황 (자주 쓰는 탭) -->
     <button type="button" class="tab" role="tab" data-group="factory" data-key="property" data-src="./properties-quick.html">
       <span class="em">🏭</span><span class="txt">매물 10초 등록</span>
     </button>
@@ -246,17 +250,22 @@
     <button type="button" class="tab" role="tab" data-group="factory" data-key="csv" data-src="./csv-organizer.html">
       <span class="em">📊</span><span class="txt">CSV 엑셀 정리</span>
     </button>
-    <button type="button" class="tab" role="tab" data-group="factory" data-key="terms" data-src="./special-terms.html">
-      <span class="em">📝</span><span class="txt">특약 생성기</span>
+    <button type="button" class="tab" role="tab" data-group="factory" data-key="home" data-src="./index.html">
+      <span class="em">🏠</span><span class="txt">공개 홈페이지</span>
     </button>
+
+    <!-- 2줄째 · 계약·서류·도구 -->
     <button type="button" class="tab" role="tab" data-group="factory" data-key="contract" data-src="./contract-confirm.html">
       <span class="em">📄</span><span class="txt">계약 확인서</span>
     </button>
     <button type="button" class="tab" role="tab" data-group="factory" data-key="board" data-src="./contract-board.html">
       <span class="em">📋</span><span class="txt">계약·잔금 D-7 관리판</span>
     </button>
-    <button type="button" class="tab" role="tab" data-group="factory" data-key="home" data-src="./index.html">
-      <span class="em">🏠</span><span class="txt">공개 홈페이지</span>
+    <button type="button" class="tab" role="tab" data-group="factory" data-key="terms" data-src="./special-terms.html">
+      <span class="em">📝</span><span class="txt">특약 생성기</span>
+    </button>
+    <button type="button" class="tab" role="tab" data-group="factory" data-key="doc" data-src="./doc-summary.html">
+      <span class="em">🏗️</span><span class="txt">서류 10초 요약</span>
     </button>
     <button type="button" class="tab" role="tab" data-group="factory" data-key="tax" data-src="./tax-sim.html">
       <span class="em">🧮</span><span class="txt">취득세 계산기</span>
@@ -267,9 +276,8 @@
     <button type="button" class="tab" role="tab" data-group="factory" data-key="layout" data-src="./factory-layout.html">
       <span class="em">📐</span><span class="txt">분할·배치 도면기</span>
     </button>
-    <button type="button" class="tab" role="tab" data-group="factory" data-key="doc" data-src="./doc-summary.html">
-      <span class="em">🏗️</span><span class="txt">서류 10초 요약</span>
-    </button>
+
+    <!-- 블로그 업무 -->
     <button type="button" class="tab" role="tab" data-group="blog" data-key="thumb" data-src="./thumbnail.html" hidden>
       <span class="em">🖼️</span><span class="txt">썸네일 만들기</span>
     </button>
@@ -305,6 +313,7 @@
   var K_LAST = 'studio.lastKey.v1.';
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var tabsEl = document.getElementById('tabs');
   var gbtns = Array.prototype.slice.call(document.querySelectorAll('.gbtn'));
   var wrap = document.getElementById('frameWrap');
   var loadingNote = document.getElementById('loadingNote');
@@ -431,6 +440,9 @@
     currentGroup = g;
 
     tabs.forEach(function(t){ t.hidden = (t.dataset.group !== g); });
+    /* 14개 = 7칸씩 2줄, 6개 = 6칸 1줄 (모바일은 CSS에서 3칸) */
+    var shown = tabsOf(g).length;
+    tabsEl.style.setProperty('--cols', String(Math.max(1, Math.min(7, shown))));
     gbtns.forEach(function(b){
       b.setAttribute('aria-pressed', b.dataset.group === g ? 'true' : 'false');
     });
