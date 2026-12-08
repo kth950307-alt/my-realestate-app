@@ -373,11 +373,15 @@
   .poi.shop{color:#0f766e; background:rgba(240,253,250,.92); border-color:rgba(13,148,136,.32);}
   .poi.edu{color:#5b21b6; background:rgba(245,243,255,.92); border-color:rgba(124,58,237,.3);}
   .poi.etc{color:#475569;}
-  .pm.pms{width:24px; height:24px; padding:0; display:flex; align-items:center; justify-content:center;
+  .pm.pms{width:26px; height:26px; padding:0; display:flex; align-items:center; justify-content:center;
     border-radius:50%; transform:translate(-50%,-50%); font-size:11px; letter-spacing:0;
-    box-shadow:0 2px 7px rgba(15,30,60,.32); border-width:2px;}
+    box-shadow:0 2px 7px rgba(15,30,60,.34); border:2.5px solid #fff; color:#fff;}
   .pm.pms:after,.pm.pms:before{display:none;}
-  .pm.pms b{font-size:11px; line-height:1;}
+  .pm.pms b{font-size:11px; line-height:1; color:#fff;}
+  .pm.pms .pm-dot{display:none;}
+  .pm.pms.pm-rent{background:#0f766e;}
+  .pm.pms.pm-sale{background:#ea580c;}
+  .pm.pms.pm-etc{background:#64748b;}
   .pm .pmlab{display:block; font-size:9.5px; font-weight:800; color:#64748b; margin:0 0 2px; letter-spacing:-.4px; text-align:center;}
   .porig{margin-top:8px; border-top:1px dashed #dbe3ee; padding-top:7px;}
   .porig .ph{font-size:11px; font-weight:900; color:#0f766e; margin-bottom:4px;}
@@ -1961,9 +1965,26 @@
   function drawPois(list){
     clearPois();
     if (!mapView || typeof L === 'undefined') return;
+    var c = mapView.getCenter();
+    var z = mapView.getZoom();
+    var cap = z >= 17 ? 90 : (z >= 16 ? 60 : 40);
+    var arr = (list || []).slice().sort(function(a, b){
+      function d(p){ return Math.pow(Number(p.lat) - c.lat, 2) + Math.pow(Number(p.lng) - c.lng, 2); }
+      return d(a) - d(b);
+    });
+    /* 같은 이름(편의점·약국 등)은 가까운 두 곳만 — 글자가 너무 겹치지 않게 */
+    var byName = {};
+    arr = arr.filter(function(p){
+      var nm = String(p.name || '').replace(/\s/g, '');
+      if (!nm) return false;
+      byName[nm] = (byName[nm] || 0) + 1;
+      return byName[nm] <= 2;
+    });
+    arr = arr.slice(0, cap);
+
     poiLayer = L.layerGroup();
     var n = 0;
-    (list || []).slice(0, 90).forEach(function(p){
+    arr.forEach(function(p){
       var ic = L.divIcon({
         className: 'poi-wrap',
         html: '<span class="poi ' + (p.cls || 'etc') + '">' + escHtml(p.name) + '</span>',
