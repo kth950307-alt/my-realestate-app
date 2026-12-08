@@ -176,7 +176,7 @@
   .seg .segbtn{border:0; border-radius:0; background:transparent; font-weight:800; font-size:13px; padding:9px 12px;}
   .seg .segbtn.on{background:var(--blue); color:#fff;}
   .mapwrap{display:flex; gap:12px; height:70vh; min-height:440px; margin-top:12px;}
-  #mapCard.compact .mapwrap, #mapCard.compact .lead, #mapCard.compact .mapfilter, #mapCard.compact .mapreset{display:none;}
+  #mapCard.compact .mapwrap, #mapCard.compact .lead, #mapCard.compact .mapfilter, #mapCard.compact .mapreset, #mapCard.compact .vfilter{display:none;}
   .mapbox{flex:1 1 auto; min-width:0; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#e9eef4; z-index:0;}
   .mapside{flex:0 0 360px; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff;}
   .mapside-head{display:flex; justify-content:space-between; align-items:center; padding:9px 12px; font-size:12.5px; font-weight:800; color:var(--ink2); border-bottom:1px solid var(--line); background:#f8fafc;}
@@ -277,6 +277,33 @@
   .fchip.on.rent{background:#0f766e; border-color:#0f766e;}
   .fchip.on.sale{background:#c2410c; border-color:#c2410c;}
   .fchip.on.unk{background:#b45309; border-color:#b45309;}
+
+  /* ── 보기 필터: 평수 · 층 · 동별 보기 · 조건 키워드 ── */
+  .vfilter{margin-top:9px; padding:10px 11px 9px; border:1px solid #e1e8f2; border-radius:13px; background:#f7fafd;}
+  .vrow{display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .vrow + .vrow{margin-top:6px;}
+  .vlbl{font-size:11.5px; font-weight:900; color:#334155; letter-spacing:-.2px; white-space:nowrap;}
+  .vrow .fchip{padding:5px 10px; font-size:12px; background:#fff;}
+  .vrow .fchip b{font-size:11px;}
+  .vrow .fchip.on{background:#4f46e5; border-color:#4f46e5;}
+  .vrow .fchip.on.fl{background:#0369a1; border-color:#0369a1;}
+  .vfilter select#dongView{font-family:inherit; font-size:12.5px; font-weight:800; padding:5px 8px; border:1px solid #cfd9e6; border-radius:9px; background:#fff; color:var(--ink2); max-width:190px;}
+  .kwbox{position:relative; flex:1 1 240px; min-width:170px; display:flex; align-items:center;}
+  .kwbox input{width:100%; font-family:inherit; font-size:12.5px; font-weight:700; padding:7px 28px 7px 10px; border:1px solid #cfd9e6; border-radius:9px; background:#fff; color:var(--ink);}
+  .kwbox input::placeholder{font-weight:700; color:#9aa8b8;}
+  .kwbox input:focus{outline:none; border-color:#4f46e5; box-shadow:0 0 0 3px rgba(79,70,229,.12);}
+  .kwbox .kwclr{position:absolute; right:5px; top:50%; transform:translateY(-50%); display:none; align-items:center; justify-content:center;
+    width:20px; height:20px; border:0; border-radius:50%; background:#e2e8f0; color:#475569; font-family:inherit; font-size:11px; font-weight:900; cursor:pointer;}
+  .kwbox .kwclr:hover{background:#cbd5e1;}
+  .kq{border:1px dashed #c7d2fe; background:#fff; color:#3730a3; font-family:inherit; font-size:11.5px; font-weight:900;
+    padding:5px 10px; border-radius:999px; cursor:pointer; letter-spacing:-.2px;}
+  .kq:hover{background:#eef2ff;}
+  .kq.on{background:#4f46e5; border:1px solid #4f46e5; color:#fff;}
+  .vfoot{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .vcount{font-size:11.5px; font-weight:900; color:#0b5c55; font-variant-numeric:tabular-nums;}
+  .vcount.zero{color:#b91c1c;}
+  .vnote{font-size:11px; font-weight:700; color:#8fa0b3; margin-top:5px;}
+  .vnote:empty{display:none;}
 
   .mapreset{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px; padding-top:9px; border-top:1px dashed var(--line);}
   .mapreset .rl{font-size:12px; font-weight:900; color:var(--muted); margin-right:2px;}
@@ -525,7 +552,7 @@
   <!-- 5. 지도로 보기 -->
   <section class="card" id="mapCard">
     <h2><span class="n">5</span>지도로 보기 — 임장용</h2>
-    <p class="lead">핀이 겹치지 않게 <b>구역별 숫자</b>로 묶어 보여 줍니다. <b>위성사진</b>으로 보면 건물 모양이 그대로 보이고, <b>🏢 주변 업체·건물명</b>을 켜면 지도에 업체·건물 이름이 같이 뜹니다(확대할수록 자세히). <b>월세/매매/미확인</b>만 골라 보거나, 같은 건물의 여러 층은 한 핀 안에서 넘겨보세요.</p>
+    <p class="lead">핀이 겹치지 않게 <b>구역별 숫자</b>로 묶어 보여 줍니다. <b>위성사진</b>으로 보면 건물 모양이 그대로 보이고, <b>🏢 주변 업체·건물명</b>을 켜면 지도에 업체·건물 이름이 같이 뜹니다(확대할수록 자세히). <b>월세/매매/미확인</b>만 골라 보거나, <b>평수·층·동·키워드</b>로도 바로 걸러 볼 수 있습니다(여러 개를 걸면 모두 맞는 매물만). 같은 건물의 여러 층은 한 핀 안에서 넘겨보세요.</p>
     <div class="row" style="flex-wrap:wrap;">
       <div class="seg" role="group" aria-label="보기 방식">
         <button type="button" class="segbtn on" id="btnViewSplit">화면 나누기</button>
@@ -550,6 +577,47 @@
       <button type="button" class="fchip rent" data-f="month">월세만<b id="fc-month">0</b></button>
       <button type="button" class="fchip sale" data-f="sale">매매만<b id="fc-sale">0</b></button>
       <button type="button" class="fchip unk" data-f="unknown">미확인만<b id="fc-unknown">0</b></button>
+    </div>
+
+    <div class="vfilter" id="viewFilter">
+      <div class="vrow">
+        <span class="vlbl">평수</span>
+        <div class="vrow" id="avgChips" role="group" aria-label="평수 구간 보기 필터" style="gap:6px;">
+          <button type="button" class="fchip avg on" data-avg="all">전체<b id="ac-all">0</b></button>
+          <button type="button" class="fchip avg" data-avg="s50">~50평<b id="ac-s50">0</b></button>
+          <button type="button" class="fchip avg" data-avg="m50_100">50~100평<b id="ac-m50_100">0</b></button>
+          <button type="button" class="fchip avg" data-avg="m100_200">100~200평<b id="ac-m100_200">0</b></button>
+          <button type="button" class="fchip avg" data-avg="g200">200평↑<b id="ac-g200">0</b></button>
+        </div>
+      </div>
+      <div class="vrow">
+        <span class="vlbl">층</span>
+        <div class="vrow" id="floorChips" role="group" aria-label="층수 보기 필터" style="gap:6px;">
+          <button type="button" class="fchip fl on" data-fl="all">전체<b id="flc-all">0</b></button>
+          <button type="button" class="fchip fl" data-fl="f1">1층<b id="flc-f1">0</b></button>
+          <button type="button" class="fchip fl" data-fl="f2up">2층↑<b id="flc-f2up">0</b></button>
+          <button type="button" class="fchip fl" data-fl="stand">단독(통건물)<b id="flc-stand">0</b></button>
+        </div>
+      </div>
+      <div class="vrow">
+        <span class="vlbl">동별 보기</span>
+        <select id="dongView" aria-label="동별 보기 필터"><option value="">모든 동</option></select>
+        <span class="vlbl">조건 키워드</span>
+        <div class="kwbox">
+          <input type="text" id="kwSearch" placeholder="호이스트 · 380V · 도크 … (띄어쓰면 모두 들어간 매물만)" autocomplete="off" enterkeyhint="search" aria-label="조건 키워드 검색">
+          <button type="button" class="kwclr" id="btnKwClear" aria-label="키워드 지우기">✕</button>
+        </div>
+      </div>
+      <div class="vrow vfoot">
+        <span class="vlbl">자주 쓰는</span>
+        <button type="button" class="kq" data-kw="호이스트">호이스트</button>
+        <button type="button" class="kq" data-kw="380V">380V</button>
+        <button type="button" class="kq" data-kw="도크">도크</button>
+        <span class="grow"></span>
+        <span class="vcount" id="viewCount">보기 0건 / 전체 0건</span>
+        <button type="button" class="btn sm" id="btnResetView">↺ 필터 초기화</button>
+      </div>
+      <div class="vnote" id="viewNote"></div>
     </div>
     <div class="mapreset" id="mapReset">
       <span class="rl">🧹 목록 비우기</span>
@@ -604,7 +672,7 @@
   <!-- 6. 표 -->
   <section class="card" id="tableCard">
     <h2><span class="n">6</span>매물 표 — 지번·소유자는 칸에서 바로 고치기</h2>
-    <p class="lead">지번이 조금 틀리면 칸을 눌러 직접 고치면 됩니다. 고친 값은 바로 저장됩니다. 여러 중개사가 올린 같은 물건은 위에서 <b>자동으로 1줄</b>로 묶이고, <b>층·평수가 다르면 따로</b> 남습니다.</p>
+    <p class="lead">지번이 조금 틀리면 칸을 눌러 직접 고치면 됩니다. 고친 값은 바로 저장됩니다. 여러 중개사가 올린 같은 물건은 위에서 <b>자동으로 1줄</b>로 묶이고, <b>층·평수가 다르면 따로</b> 남습니다. <span style="color:#64748b;">(지도의 <b>보기 필터</b>는 지도·목록만 줄입니다 — 이 표와 엑셀 저장은 쌓인 전체입니다.)</span></p>
     <div class="tablebox">
       <table class="grid">
         <thead>
@@ -970,6 +1038,8 @@
     var replace = (mode === 'replace');
     if (replace) { takeSnapshot('새 파일로 새로 시작'); state.rows = []; }
     filterMode = 'all';   // 새 파일을 올리면 항상 전체로 보여 준다 (필터 때문에 '비었다'고 오해하지 않게)
+    avgMode = 'all'; floorMode = 'all'; dongMode = ''; kwQuery = '';   // 보기 필터도 같이 풀어 준다
+    if ($('kwSearch')) $('kwSearch').value = '';
     $('filelist').innerHTML = list.map(function(f){ return '· ' + escHtml(f.name); }).join('<br>');
     var totalAdded = 0, totalUpdated = 0, totalNotes = 0, fails = [];
 
@@ -1410,6 +1480,80 @@
     return true;
   }
 
+  /* ───────── 보기 필터: 평수 · 층 · 동별 보기 · 조건 키워드 ─────────
+     지도 핀·오른쪽 목록에 함께 걸린다. 거래유형과 같이 쓰면 AND.
+     표·엑셀 내보내기는 쌓인 전체를 그대로 쓴다(화면에서 보는 것만 줄인다).
+  */
+  var avgMode = 'all';      /* all | s50 | m50_100 | m100_200 | g200 */
+  var floorMode = 'all';    /* all | f1 | f2up | stand */
+  var dongMode = '';        /* '' = 모든 동 */
+  var kwQuery = '';         /* 조건 키워드 (공백으로 여러 단어 = 모두 포함) */
+
+  var AVG_LABEL = { all: '전체', s50: '~50평', m50_100: '50~100평', m100_200: '100~200평', g200: '200평↑' };
+  var FLOOR_LABEL = { all: '전체', f1: '1층', f2up: '2층↑', stand: '단독(통건물)' };
+
+  /* 평수 구간 — 연면적(없으면 대지면적). ~50 / 50~100 / 100~200 / 200↑ */
+  function avgBucketOf(r){
+    var p = pyeongNum(r);
+    if (!p) return '';
+    if (p <= 50) return 's50';
+    if (p <= 100) return 'm50_100';
+    if (p <= 200) return 'm100_200';
+    return 'g200';
+  }
+
+  /* 층 — 1층 · 2층↑ · 단독(통건물). 지하·미상은 빈 값(층 필터에서 빠진다) */
+  function floorBucketOf(r){
+    var s = text(r.floor);
+    if (!s) return '';
+    if (/단독|통\s*건물|전\s*층|건물\s*전체|전체\s*층/.test(s)) return 'stand';
+    var first = s.split('/')[0].trim() || s;
+    if (/^B\s*\d/i.test(first) || /^B$/i.test(first) || /지하/i.test(first)) return '';
+    var m = first.match(/(\d+)/);
+    if (!m) return '';
+    var n = Number(m[1]);
+    if (!n) return '';
+    return n === 1 ? 'f1' : 'f2up';
+  }
+
+  /* 조건 키워드 — 입력한 대소문자는 그대로 두고 비교만 소문자로 */
+  function kwTokenList(){ return text(kwQuery).split(/\s+/).filter(Boolean); }
+  function kwTokens(){ return kwTokenList().map(function(t){ return t.toLowerCase(); }); }
+
+  /* 키워드가 찾는 곳: 설명 · 매물명 · 주소/지번 · 건물명 · 현장메모 · 중개사명 · 묶인 원본 설명 */
+  function kwHaystack(r){
+    var parts = [r.desc, r.name, r.jibun, r.addr, r.road, r.bname, r.memo, r.broker];
+    (r.orig || []).forEach(function(o){ parts.push(o.desc, o.name, o.jibun, o.addr, o.bname, o.broker); });
+    return parts.map(text).join(' ').toLowerCase();
+  }
+  function kwPass(r, toks){
+    toks = toks || kwTokens();
+    if (!toks.length) return true;
+    var hay = kwHaystack(r);
+    for (var i = 0; i < toks.length; i++) { if (hay.indexOf(toks[i]) < 0) return false; }
+    return true;
+  }
+
+  function avgPass(r){ return avgMode === 'all' || avgBucketOf(r) === avgMode; }
+  function floorPass(r){ return floorMode === 'all' || floorBucketOf(r) === floorMode; }
+  function dongPass(r){ return !dongMode || dongOf(r) === dongMode; }
+
+  /* skip: '' = 전부 / 'avg'|'floor'|'dong'|'kw' = 그 하나만 빼고 (칩 숫자 셀 때) */
+  function viewPass(r, skip, toks){
+    if (skip !== 'avg' && !avgPass(r)) return false;
+    if (skip !== 'floor' && !floorPass(r)) return false;
+    if (skip !== 'dong' && !dongPass(r)) return false;
+    if (skip !== 'kw' && !kwPass(r, toks)) return false;
+    return true;
+  }
+  function viewFilterOn(){ return avgMode !== 'all' || floorMode !== 'all' || !!dongMode || !!text(kwQuery); }
+
+  /* 지도·목록에 실제로 보이는 줄 (보기 필터 + 거래유형) */
+  function shownRows(){
+    var t = kwTokens();
+    return state.rows.filter(function(r){ return viewPass(r, '', t) && filterOf(r); });
+  }
+
   function sortRows(rows){
     var cmp = cmpRows;
     if (sortMode === 'pyeong') {
@@ -1640,7 +1784,7 @@
     if (!gone) { toast('비울 매물이 없습니다'); return false; }
     takeSnapshot(label);
     state.rows = keep;
-    if (!state.rows.length) filterMode = 'all';   // 다 비우면 전체 보기로
+    if (!state.rows.length) { filterMode = 'all'; avgMode = 'all'; floorMode = 'all'; dongMode = ''; kwQuery = ''; if ($('kwSearch')) $('kwSearch').value = ''; }   // 다 비우면 전체 보기로
     saveStateNow();
     renderAll();
     toast(gone + '건을 비웠습니다 · [↩️ 방금 비운 목록 되돌리기]로 바로 살릴 수 있습니다');
@@ -1692,15 +1836,51 @@
     });
   }
 
-  /* ───────── 거래 구분 필터 · 정렬 ───────── */
-  function updateFilterUI(){
-    var n = { all: state.rows.length, month: 0, sale: 0, unknown: 0 };
-    state.rows.forEach(function(r){
-      var k = tradeKind(r);
-      if (k === 'month' || k === 'jeonse') n.month++;
-      else if (k === 'sale') n.sale++;
-      if (visitUnknown(r)) n.unknown++;
+  /* ───────── 거래 구분 · 보기 필터 · 정렬 ───────── */
+  function renderDongView(counts){
+    var sel = $('dongView');
+    if (!sel) return;
+    var names = Object.keys(counts || {}).sort(function(a, b){ return a.localeCompare(b, 'ko'); });
+    var html = '<option value="">모든 동</option>' + names.map(function(d){
+      return '<option value="' + escHtml(d) + '">' + escHtml(d) + ' (' + counts[d] + '건)</option>';
+    }).join('');
+    if (sel.__html !== html) { sel.innerHTML = html; sel.__html = html; }
+    if (dongMode && names.indexOf(dongMode) < 0) dongMode = '';   // 목록에서 사라진 동은 자동으로 풀기
+    sel.value = dongMode || '';
+  }
+
+  function syncKwUI(){
+    var inp = $('kwSearch');
+    if (inp && inp.value !== kwQuery) inp.value = kwQuery;
+    var toks = kwTokens();
+    Array.prototype.forEach.call(document.querySelectorAll('#viewFilter .kq'), function(b){
+      b.classList.toggle('on', toks.indexOf(text(b.dataset.kw).toLowerCase()) >= 0);
     });
+    var clr = $('btnKwClear');
+    if (clr) clr.style.display = text(kwQuery) ? 'flex' : 'none';
+  }
+
+  function updateFilterUI(){
+    var toks = kwTokens();
+    /* 칩 숫자는 지금 고른 다른 필터를 건 결과 안에서 센다 (누르면 몇 건 나오는지 그대로) */
+    var n = { all: 0, month: 0, sale: 0, unknown: 0 };
+    var avgC = { all: 0, s50: 0, m50_100: 0, m100_200: 0, g200: 0, none: 0 };
+    var flC = { all: 0, f1: 0, f2up: 0, stand: 0, none: 0 };
+    var dongC = {};
+    state.rows.forEach(function(r){
+      if (!filterOf(r)) return;
+      if (viewPass(r, 'avg', toks)) { var ab = avgBucketOf(r); avgC.all++; if (ab) avgC[ab]++; else avgC.none++; }
+      if (viewPass(r, 'floor', toks)) { var fb = floorBucketOf(r); flC.all++; if (fb) flC[fb]++; else flC.none++; }
+      if (viewPass(r, 'dong', toks)) { var d = dongOf(r); if (d) dongC[d] = (dongC[d] || 0) + 1; }
+      if (viewPass(r, '', toks)) {
+        n.all++;
+        var k = tradeKind(r);
+        if (k === 'month' || k === 'jeonse') n.month++;
+        else if (k === 'sale') n.sale++;
+        if (visitUnknown(r)) n.unknown++;
+      }
+    });
+
     var ids = { all: 'fc-all', month: 'fc-month', sale: 'fc-sale', unknown: 'fc-unknown' };
     Object.keys(ids).forEach(function(k){ var el = $(ids[k]); if (el) el.textContent = n[k]; });
     Array.prototype.forEach.call(document.querySelectorAll('#mapFilter .fchip'), function(b){
@@ -1711,8 +1891,101 @@
       var cnt = b.querySelector('b');
       if (cnt) cnt.textContent = n[b.dataset.f] === undefined ? 0 : n[b.dataset.f];
     });
+
+    /* 보기 필터 칩 · 동 목록 · 키워드 상태 */
+    Array.prototype.forEach.call(document.querySelectorAll('#avgChips .fchip'), function(b){
+      b.classList.toggle('on', b.dataset.avg === avgMode);
+      var c = b.querySelector('b');
+      if (c) c.textContent = avgC[b.dataset.avg] || 0;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#floorChips .fchip'), function(b){
+      b.classList.toggle('on', b.dataset.fl === floorMode);
+      var c = b.querySelector('b');
+      if (c) c.textContent = flC[b.dataset.fl] || 0;
+    });
+    renderDongView(dongC);
+    syncKwUI();
+
+    var total = state.rows.length;
+    var vc = $('viewCount');
+    if (vc) {
+      vc.textContent = viewFilterOn() ? ('보기 ' + n.all + '건 / 전체 ' + total + '건') : ('전체 ' + total + '건');
+      vc.classList.toggle('zero', !!total && !n.all);
+    }
+    var vn = $('viewNote');
+    if (vn) {
+      var bits = [];
+      if (avgMode !== 'all' && avgC.none) bits.push('평수 없는 매물 ' + avgC.none + '건은 빠집니다');
+      if (floorMode !== 'all' && flC.none) bits.push('지하·층 미상 ' + flC.none + '건은 빠집니다');
+      if (dongMode) bits.push(dongMode + '만 보는 중');
+      if (text(kwQuery)) bits.push('“' + text(kwQuery) + '” 들어간 매물만');
+      vn.textContent = bits.join(' · ');
+    }
+
     var ss = $('sortSel');
     if (ss && ss.value !== sortMode) ss.value = sortMode;
+  }
+
+  /* 보기 필터를 바꿨을 때 — 지도 핀과 오른쪽 목록을 같이 다시 그린다 */
+  var viewTimer = null;
+  function applyViewFilter(fit){
+    updateFilterUI();
+    renderSideList();
+    if (mapView && viewMode !== 'table') { renderMap(fit === false ? { keepView: true } : { fit: true }); }
+    else { updateMapNote(); }
+  }
+  function queueViewFilter(){
+    clearTimeout(viewTimer);
+    viewTimer = setTimeout(function(){ applyViewFilter(true); }, 260);
+  }
+  function viewResultToast(){
+    if (!state.rows.length) return;
+    var shown = shownRows().length;
+    if (!shown) toast('이 조건에 맞는 매물이 없습니다 · [↺ 필터 초기화]를 눌러 보세요');
+  }
+
+  function setAvgMode(m){
+    avgMode = (m === 's50' || m === 'm50_100' || m === 'm100_200' || m === 'g200') ? m : 'all';
+    applyViewFilter(true);
+    toast('평수: ' + AVG_LABEL[avgMode] + ' · ' + shownRows().length + '건');
+    viewResultToast();
+  }
+  function setFloorMode(m){
+    floorMode = (m === 'f1' || m === 'f2up' || m === 'stand') ? m : 'all';
+    applyViewFilter(true);
+    toast('층: ' + FLOOR_LABEL[floorMode] + ' · ' + shownRows().length + '건');
+    viewResultToast();
+  }
+  function setDongMode(d){
+    dongMode = text(d);
+    applyViewFilter(true);
+    toast((dongMode ? dongMode + '만 보는 중' : '모든 동 보기') + ' · ' + shownRows().length + '건');
+    viewResultToast();
+  }
+  function toggleKwChip(word){
+    word = text(word);
+    if (!word) return;
+    var list = kwTokenList();
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) { if (list[i].toLowerCase() === word.toLowerCase()) { idx = i; break; } }
+    if (idx >= 0) list.splice(idx, 1); else list.push(word);
+    kwQuery = list.join(' ');
+    syncKwUI();
+    applyViewFilter(true);
+    viewResultToast();
+  }
+  function clearKeyword(){
+    kwQuery = '';
+    syncKwUI();
+    applyViewFilter(true);
+  }
+  function resetViewFilters(quiet){
+    avgMode = 'all'; floorMode = 'all'; dongMode = ''; kwQuery = '';
+    filterMode = 'all';
+    var inp = $('kwSearch');
+    if (inp) inp.value = '';
+    applyViewFilter(true);
+    if (!quiet) toast('필터를 모두 풀었습니다 · 전체 ' + state.rows.length + '건');
   }
 
   function setFilter(f){
@@ -2751,12 +3024,17 @@
   }
 
   function updateMapNote(){
+    var toks = kwTokens();
     var pos = 0, shown = 0, noPos = 0;
     state.rows.forEach(function(r){
       var la = Number(r.lat), lo = Number(r.lng);
-      if (isFinite(la) && isFinite(lo) && la && lo) { pos++; if (filterOf(r)) shown++; } else { noPos++; }
+      var has = isFinite(la) && isFinite(lo) && la && lo;
+      if (!has) { noPos++; return; }
+      pos++;
+      if (viewPass(r, '', toks) && filterOf(r)) shown++;
     });
-    var txt = shown ? ('지도에 ' + shown + '건' + (filterMode !== 'all' ? (' (전체 ' + pos + '건)') : ''))
+    var active = (filterMode !== 'all' || viewFilterOn());
+    var txt = shown ? ('지도에 ' + shown + '건' + (active ? (' (전체 ' + state.rows.length + '건)') : ''))
                     : (pos ? '이 조건에 지도에 뜰 매물이 없습니다' : '지도에 뜰 매물이 없습니다');
     $('mapNote').textContent = txt
       + (noPos ? (' · 위치정보 없음 ' + noPos + '건') : '')
@@ -2788,8 +3066,9 @@
 
     /* 필터된 매물을 좌표별로 묶는다 (한 건물의 1층·3층·5층 → 한 핀) */
     var groups = {}, order = [];
+    var kt = kwTokens();
     state.rows.forEach(function(r){
-      if (!filterOf(r)) return;
+      if (!viewPass(r, '', kt) || !filterOf(r)) return;
       var la = Number(r.lat), lo = Number(r.lng);
       if (!isFinite(la) || !isFinite(lo) || !la || !lo) return;
       var ck = la.toFixed(5) + ',' + lo.toFixed(5);
@@ -2977,17 +3256,21 @@
     var box = $('mapcards');
     if (!box) return;
     box.innerHTML = '';
-    var rows = state.rows.filter(filterOf);
+    var rows = shownRows();
     sortRows(rows);
-    $('sideCount').textContent = (filterMode === 'all') ? (state.rows.length + '건')
+    $('sideCount').textContent = (filterMode === 'all' && !viewFilterOn()) ? (state.rows.length + '건')
       : (rows.length + ' / ' + state.rows.length + '건');
 
     if (!rows.length) {
       var e = document.createElement('div');
       e.className = 'nores';
-      e.innerHTML = state.rows.length
-        ? '이 조건에 맞는 매물이 없습니다.<br>위의 <b>전체</b>를 눌러 보세요.'
-        : '아직 매물이 없습니다.<br>1번 칸에 CSV를 올려 주세요.';
+      if (!state.rows.length) {
+        e.innerHTML = '아직 매물이 없습니다.<br>1번 칸에 CSV를 올려 주세요.';
+      } else if (viewFilterOn()) {
+        e.innerHTML = '보기 필터에 맞는 매물이 없습니다.<br><b>↺ 필터 초기화</b>를 눌러 보세요.';
+      } else {
+        e.innerHTML = '이 조건에 맞는 매물이 없습니다.<br>위의 <b>전체</b>를 눌러 보세요.';
+      }
       box.appendChild(e);
       return;
     }
@@ -3269,7 +3552,8 @@
     $('st-rent').textContent = rent;
     $('st-sale').textContent = sale;
     $('st-jibun').textContent = jibun + ' / ' + all;
-    $('stickySum').textContent = '총 ' + all + '건 · 지번 ' + jibun + '건';
+    var shown = (viewFilterOn() || filterMode !== 'all') ? shownRows().length : all;
+    $('stickySum').textContent = '총 ' + all + '건 · 지번 ' + jibun + '건' + (shown !== all ? (' · 보기 ' + shown + '건') : '');
     $('btnXlsx').disabled = !all;
     $('btnXlsx2').disabled = !all;
     $('btnCsv').disabled = !all;
@@ -3484,6 +3768,31 @@
     Array.prototype.forEach.call(document.querySelectorAll('#mapFilter .fchip, #sideTabs .stab'), function(b){
       b.addEventListener('click', function(){ setFilter(b.dataset.f); });
     });
+
+    /* 보기 필터 — 평수 · 층 · 동별 보기 · 조건 키워드 (지도 핀과 옆 목록이 같이 걸러진다) */
+    Array.prototype.forEach.call(document.querySelectorAll('#avgChips .fchip'), function(b){
+      b.addEventListener('click', function(){ setAvgMode(b.dataset.avg); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#floorChips .fchip'), function(b){
+      b.addEventListener('click', function(){ setFloorMode(b.dataset.fl); });
+    });
+    var dongViewSel = $('dongView');
+    if (dongViewSel) dongViewSel.addEventListener('change', function(){ setDongMode(dongViewSel.value); });
+    var kwInp = $('kwSearch');
+    if (kwInp) {
+      kwInp.addEventListener('input', function(){ kwQuery = kwInp.value || ''; syncKwUI(); queueViewFilter(); });
+      kwInp.addEventListener('keydown', function(e){
+        if (e.key === 'Escape') { kwQuery = ''; kwInp.value = ''; syncKwUI(); applyViewFilter(true); }
+        else if (e.key === 'Enter') { e.preventDefault(); clearTimeout(viewTimer); applyViewFilter(true); viewResultToast(); }
+      });
+    }
+    var kwClr = $('btnKwClear');
+    if (kwClr) kwClr.addEventListener('click', function(){ clearKeyword(); if (kwInp) kwInp.focus(); });
+    Array.prototype.forEach.call(document.querySelectorAll('#viewFilter .kq'), function(b){
+      b.addEventListener('click', function(){ toggleKwChip(b.dataset.kw); });
+    });
+    var btnResetView = $('btnResetView');
+    if (btnResetView) btnResetView.addEventListener('click', function(){ resetViewFilters(); });
 
     var sortSel = $('sortSel');
     if (sortSel) {
