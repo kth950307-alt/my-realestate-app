@@ -385,9 +385,10 @@
   .pm .pmlab{display:block; font-size:9.5px; font-weight:800; color:#64748b; margin:0 0 2px; letter-spacing:-.4px; text-align:center;}
   .porig{margin-top:8px; border-top:1px dashed #dbe3ee; padding-top:7px;}
   .porig .ph{font-size:11px; font-weight:900; color:#0f766e; margin-bottom:4px;}
-  .porig .pi{font-size:11.5px; color:#475569; padding:2px 0; display:flex; gap:6px; align-items:baseline; flex-wrap:wrap;}
-  .porig .pi .bn{font-weight:900; color:#1e293b;}
-  .porig .pi a{color:#1d4ed8; text-decoration:none; font-weight:800;}
+  .porig .pi{font-size:11.5px; color:#475569; padding:2px 0; display:flex; gap:5px; align-items:baseline; flex-wrap:wrap;}
+  .porig .pi .bn{font-weight:900; color:#1e293b; flex:0 0 auto;}
+  .porig .pi .pt{min-width:0; overflow:hidden; text-overflow:ellipsis;}
+  .porig .pi a{color:#1d4ed8; text-decoration:none; font-weight:800; white-space:nowrap;}
 
   /* 파일 올릴 때 선택 창 */
   .modalwrap{position:fixed; inset:0; z-index:80; background:rgba(15,30,60,.45); display:flex; align-items:center; justify-content:center; padding:18px;}
@@ -1894,9 +1895,11 @@
     var eps = ['https://overpass.kumi.systems/api/interpreter',
                'https://overpass-api.de/api/interpreter',
                'https://overpass.private.coffee/api/interpreter'];
+    var start = poiSeq % eps.length;          /* 부를 때마다 서버 순서를 돌린다 (한 곳에 몰리지 않게) */
     function tryAt(i){
       if (i >= eps.length) return Promise.reject(new Error('주변 업체 조회 실패'));
-      return fetchTT(eps[i] + '?data=' + encodeURIComponent(q), { method: 'GET' }, 9000)
+      var ep = eps[(start + i) % eps.length];
+      return fetchTT(ep + '?data=' + encodeURIComponent(q), { method: 'GET' }, 12000)
         .then(function(res){
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
@@ -2032,8 +2035,7 @@
     }, function(){
       clearTimeout(guard);
       if (seq !== poiSeq) return;
-      clearPois();
-      setPoiNote('주변 업체명을 불러오지 못했습니다 · 잠시 뒤 지도를 조금 움직이면 다시 시도합니다');
+      setPoiNote('주변 업체명을 불러오지 못했습니다 · 지도를 조금 움직이면 다시 시도합니다');
     });
   }
 
@@ -2485,6 +2487,7 @@
       nm.textContent = (text(o.broker).split(' / ')[0] || '중개사 미상');
       row.appendChild(nm);
       var tx = document.createElement('span');
+      tx.className = 'pt';
       tx.textContent = [text(o.price), floorChip(o.floor).chip || text(o.floor), (text(o.floorArea) || text(o.land)) ? pyeong(text(o.floorArea) || text(o.land)) : ''].filter(Boolean).join(' · ');
       row.appendChild(tx);
       if (text(o.url)) {
