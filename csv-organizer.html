@@ -2009,7 +2009,7 @@
     if (z < 15) { clearPois(); setPoiNote('업체명은 지도를 당겨서(확대) 보면 나옵니다'); return; }
     var c = mapView.getCenter();
     var radius = z >= 17 ? 250 : (z >= 16 ? 400 : 700);
-    var key = c.lat.toFixed(3) + ',' + c.lng.toFixed(3) + '|' + z;
+    var key = c.lat.toFixed(2) + ',' + c.lng.toFixed(2);     /* 약 1km 칸 단위 — 조금 움직일 때마다 다시 부르지 않게 */
     poiCache = poiCache || loadJSON(LS_POICACHE, {}) || {};
     var cached = poiCache[key];
     if (cached && cached.list && (Date.now() - (cached.at || 0)) < 1000 * 60 * 30) {
@@ -2024,7 +2024,17 @@
       setPoiNote('주변 업체명 응답이 느립니다 · 지도를 조금 움직이면 다시 시도합니다');
     }, 26000);
     var k = kakaoKey();
-    (k ? fetchPoisKakao(c.lat, c.lng, radius, k) : fetchPoisOsm(c.lat, c.lng, radius)).then(function(res){
+    var seqAtCall = seq;
+    function attempt(tryNo){
+      return (k ? fetchPoisKakao(c.lat, c.lng, radius, k) : fetchPoisOsm(c.lat, c.lng, radius))
+        .then(null, function(err){
+          if (tryNo < 1 && seqAtCall === poiSeq) {
+            return sleep(4000).then(function(){ return attempt(tryNo + 1); });   /* 한 번은 다시 */
+          }
+          throw err;
+        });
+    }
+    attempt(0).then(function(res){
       clearTimeout(guard);
       if (seq !== poiSeq) return;
       var list = res.list || [];
