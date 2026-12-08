@@ -729,12 +729,17 @@
     saveJSON(LS_ROWS, { rows: state.rows, ownerAll: state.ownerAll, autoMerged: !!state.autoMerged });
   }
 
+  /* 네이버 화면 글자가 섞여 들어온 가격("62억변동상승내역 보기")을 정리 */
+  function cleanPrice(v){
+    return text(v).replace(/\s*변동[가-힣]*\s*내역\s*보기/g, '').replace(/\s*내역\s*보기/g, '').trim();
+  }
+
   function normalizeRow(r){
     var o = {
       key: text(r.key),
       id: text(r.id),
       trade: text(r.trade),
-      price: text(r.price),
+      price: cleanPrice(r.price),
       dong: text(r.dong),
       addr: text(r.addr),
       name: text(r.name),
