@@ -1912,34 +1912,31 @@
   }
   function ctIncomeLine(type, n){
     var lim = ctLimit(type, n), inc = Number(ctIncomeEl.value) || 0;
-    if(!lim) return "✅ 소득·자산 심사는 없습니다 (일반분양·무순위 모두 자격 심사 없음)";
+    var who = (n === 1 ? "1인 " : n + "인 ");
+    if(!lim) return "✅ 소득·자산 심사는 없습니다. 일반분양과 무순위 모두 소득·자산 기준을 보지 않습니다.";
     var pct = type === "public" ? "70%" : (n === 1 ? "120%" : (n === 2 ? "110%" : "100%"));
-    var head = "✅ 소득: 월 " + ctMan(inc) + " 원 → 기준 " + ctWonText(lim) + "(" + (n === 1 ? "1인 " : n + "인 ") + pct + ")";
-    if(!inc) return "✅ 소득 기준: 월 " + ctWonText(lim) + " 이하 (" + (n === 1 ? "1인 " : n + "인 ") + pct + ")" + (type === "public" ? " · 맞벌이는 90%까지" : "");
-    if(inc * 10000 <= lim){
-      return "✅ 소득: 월 " + ctMan(inc) + " 원 → 기준 " + ctWonText(lim) + "(" + (n === 1 ? "1인 " : n + "인 ") + pct + ")의 " +
-        Math.round(inc * 10000 / lim * 100) + "% · 통과";
+    if(!inc){
+      return "✅ 소득 기준: 월 " + ctWonText(lim) + " 이하입니다. " + who + "가구 기준 " + pct +
+        (type === "public" ? "이며 맞벌이는 90%까지 봅니다." : "가 적용됩니다.");
     }
-    return "❌ 소득: 월 " + ctMan(inc) + " 원 → 기준 " + ctWonText(lim) + "의 " +
-      Math.round(inc * 10000 / lim * 100) + "% · 약 " + ctMan(Math.round((inc * 10000 - lim) / 10000)) + " 원 초과";
+    var ratio = Math.round(inc * 10000 / lim * 100);
+    if(inc * 10000 <= lim){
+      return "✅ 소득: 월 " + ctMan(inc) + " 원은 기준 " + ctWonText(lim) + "(" + who + pct + ")의 " + ratio + "%로, 통과입니다.";
+    }
+    return "❌ 소득: 월 " + ctMan(inc) + " 원은 기준 " + ctWonText(lim) + "(" + who + pct + ")의 " + ratio +
+      "%로, 약 " + ctMan(Math.round((inc * 10000 - lim) / 10000)) + " 원 초과입니다.";
   }
   function ctAssetLine(type){
     var lim = ctAssetLimit(type), car = ctCarLimit(type);
     var asset = Number(ctAssetEl.value) || 0, carV = Number(ctCarEl.value) || 0;
-    if(!lim) return "✅ 자산·자동차 한도는 공고문 기준 — 넘으면 탈락입니다";
-    var out = "";
+    if(!lim) return "✅ 자산·자동차 한도는 공고문 기준이며, 넘으면 탈락합니다.";
     if(asset){
-      out = (asset <= lim ? "✅" : "❌") + " 자산: " + ctMan(asset) + " 원 → 기준 " + ctMan(lim) + " 원 · " +
-        (asset <= lim ? "통과" : (ctMan(asset - lim) + " 원 초과"));
-    } else {
-      out = "✅ 자산: 기준 " + ctMan(lim) + " 원 이하";
+      var ok = asset <= lim;
+      return (ok ? "✅" : "❌") + " 자산: " + ctMan(asset) + " 원은 기준 " + ctMan(lim) + " 원 " +
+        (ok ? "이하로 통과입니다." : "을 " + ctMan(asset - lim) + " 원 넘었습니다.") +
+        (car ? (carV ? " 자동차는 " + ctMan(carV) + " 원으로 " + (carV <= car ? "통과입니다." : "기준 초과입니다.") : " 자동차 한도는 " + ctMan(car) + " 원입니다.") : "");
     }
-    if(car && carV){
-      out += " / 자동차 " + ctMan(carV) + " 원 · " + (carV <= car ? "통과" : "기준 초과");
-    } else if(car){
-      out += " / 자동차 " + ctMan(car) + " 원 이하";
-    }
-    return out;
+    return "✅ 자산은 기준 " + ctMan(lim) + " 원 이하" + (car ? ", 자동차는 " + ctMan(car) + " 원 이하" : "") + "여야 합니다.";
   }
   function ctBuild(){
     var n = ctSizeN(), type = ctType;
@@ -1948,23 +1945,23 @@
     lines.push("📌 3초 자격 체크 · " + head[type]);
     lines.push(ctIncomeLine(type, n));
     if(type === "youth"){
-      lines.push("✅ 무주택: 본인만 무주택이면 됩니다 — 부모님 집에 살아도 신청 가능(세대원이면 본인 소득만 심사)");
+      lines.push("✅ 무주택: 본인만 무주택이면 됩니다. 부모님 집에 살아도 신청되고, 세대원이면 본인 소득만 심사합니다.");
       lines.push(ctAssetLine("youth"));
-      lines.push("1️⃣ 만 19~39세 미혼 · 청약통장 없이 신청 · 최대 10년 거주 (대학생은 부모 소득 합산·자동차 소유 불가)");
+      lines.push("1️⃣ 만 19~39세 미혼이면 되고, 청약통장 없이 신청해 최대 10년 거주합니다. 대학생은 부모 소득을 합산합니다.");
     } else if(type === "newly"){
-      lines.push("✅ 무주택: 부부와 세대 전원이 무주택이어야 합니다 — 부모님 집에 함께 살면 여기서 걸립니다");
+      lines.push("✅ 무주택: 부부와 세대 전원이 무주택이어야 합니다. 부모님 집에 함께 살면 여기서 걸립니다.");
       lines.push(ctAssetLine("newly"));
-      lines.push("1️⃣ 혼인 7년 이내 또는 6세 이하 자녀 · 맞벌이는 120%(2인 130%)까지 · 최대 10~14년");
+      lines.push("1️⃣ 혼인 7년 이내이거나 6세 이하 자녀가 있으면 되고, 맞벌이는 120%(2인 가구 130%)까지 봅니다.");
     } else if(type === "lottery"){
-      lines.push("✅ 무주택 요건은 단지별 — 무순위는 무주택만 보는 곳이 많습니다");
-      lines.push("✅ 청약통장: 일반분양은 필요, 무순위(줍줍)는 없이 접수되는 단지가 많습니다");
-      lines.push("1️⃣ 계약금 10~20% + 잔금 60일~3개월 · 부적격이면 당첨 취소와 통장 제한이 있을 수 있습니다");
+      lines.push("✅ 무주택 요건은 단지마다 다릅니다. 무순위(줍줍)는 무주택만 보는 곳이 많습니다.");
+      lines.push("✅ 청약통장은 일반분양에 필요하고, 무순위는 통장 없이 접수되는 단지가 많습니다.");
+      lines.push("1️⃣ 계약금 10~20%와 잔금 60일~3개월이 걸리고, 부적격이면 당첨 취소와 통장 제한이 있습니다.");
     } else {
-      lines.push("✅ 무주택: 세대 전원이 무주택세대구성원이어야 합니다");
-      lines.push("✅ 자산·자동차 한도는 공고문 기준 — 넘으면 탈락입니다");
-      lines.push("1️⃣ 소득은 도시근로자 월평균의 70%(맞벌이 90%) · 청약통장 없이 신청 가능");
+      lines.push("✅ 무주택: 세대 전원이 무주택세대구성원이어야 합니다.");
+      lines.push("✅ 자산·자동차 한도는 공고문 기준이며, 넘으면 탈락합니다.");
+      lines.push("1️⃣ 소득은 도시근로자 월평균의 70%(맞벌이 90%)이고, 청약통장 없이 신청합니다.");
     }
-    lines.push("※ 2026년 적용 기준입니다. 최종 판정은 신청할 단지 모집공고문으로 확인하세요.");
+    lines.push("※ 2026년 적용 기준이며, 최종 판정은 신청할 단지 모집공고문으로 확인하세요.");
     ctOutEl.value = lines.join("\n");
     ctPaintBase();
   }
