@@ -1693,7 +1693,7 @@
       }
       var s = e.src ? qaFind(ctx.sents, e.src, 120) : "";
       if(s) sc += 4;
-      out.push({ t: e.t, q: e.q, a: e.a, s: s, sc: sc, hit: sc > (e.prio || 0) });
+      out.push({ t: e.t, q: e.q, a: e.a, s: s, sc: sc, k: e.k || [] });
     }
     out.sort(function(a, b){ return b.sc - a.sc; });
     return out;
@@ -1885,7 +1885,7 @@
       var e = Math.floor(v / 10000), r = Math.round(v % 10000);
       return e + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만" : "");
     }
-    return v.toLocaleString("ko-KR");
+    return v.toLocaleString("ko-KR") + "만";
   }
   function ctWonText(won){
     var e = Math.floor(won / 10000), r = Math.round(won % 10000);
@@ -1914,14 +1914,14 @@
     var lim = ctLimit(type, n), inc = Number(ctIncomeEl.value) || 0;
     if(!lim) return "✅ 소득·자산 심사는 없습니다 (일반분양·무순위 모두 자격 심사 없음)";
     var pct = type === "public" ? "70%" : (n === 1 ? "120%" : (n === 2 ? "110%" : "100%"));
-    var head = "✅ 소득: 월 " + ctMan(inc) + "만 원 → 기준 " + ctWonText(lim) + "(" + (n === 1 ? "1인 " : n + "인 ") + pct + ")";
+    var head = "✅ 소득: 월 " + ctMan(inc) + " 원 → 기준 " + ctWonText(lim) + "(" + (n === 1 ? "1인 " : n + "인 ") + pct + ")";
     if(!inc) return "✅ 소득 기준: 월 " + ctWonText(lim) + " 이하 (" + (n === 1 ? "1인 " : n + "인 ") + pct + ")" + (type === "public" ? " · 맞벌이는 90%까지" : "");
     if(inc * 10000 <= lim){
-      return "✅ 소득: 월 " + ctMan(inc) + "만 원 → 기준 " + ctWonText(lim) + "(" + (n === 1 ? "1인 " : n + "인 ") + pct + ")의 " +
+      return "✅ 소득: 월 " + ctMan(inc) + " 원 → 기준 " + ctWonText(lim) + "(" + (n === 1 ? "1인 " : n + "인 ") + pct + ")의 " +
         Math.round(inc * 10000 / lim * 100) + "% · 통과";
     }
-    return "❌ 소득: 월 " + ctMan(inc) + "만 원 → 기준 " + ctWonText(lim) + "의 " +
-      Math.round(inc * 10000 / lim * 100) + "% · 약 " + Math.round((inc * 10000 - lim) / 10000) + "만 원 초과";
+    return "❌ 소득: 월 " + ctMan(inc) + " 원 → 기준 " + ctWonText(lim) + "의 " +
+      Math.round(inc * 10000 / lim * 100) + "% · 약 " + ctMan(Math.round((inc * 10000 - lim) / 10000)) + " 원 초과";
   }
   function ctAssetLine(type){
     var lim = ctAssetLimit(type), car = ctCarLimit(type);
@@ -1929,15 +1929,15 @@
     if(!lim) return "✅ 자산·자동차 한도는 공고문 기준 — 넘으면 탈락입니다";
     var out = "";
     if(asset){
-      out = (asset <= lim ? "✅" : "❌") + " 자산: " + ctMan(asset) + "만 원 → 기준 " + ctMan(lim) + "만 원 · " +
-        (asset <= lim ? "통과" : (ctMan(asset - lim) + "만 원 초과"));
+      out = (asset <= lim ? "✅" : "❌") + " 자산: " + ctMan(asset) + " 원 → 기준 " + ctMan(lim) + " 원 · " +
+        (asset <= lim ? "통과" : (ctMan(asset - lim) + " 원 초과"));
     } else {
-      out = "✅ 자산: 기준 " + ctMan(lim) + "만 원 이하";
+      out = "✅ 자산: 기준 " + ctMan(lim) + " 원 이하";
     }
     if(car && carV){
-      out += " / 자동차 " + ctMan(carV) + "만 원 · " + (carV <= car ? "통과" : "기준 초과");
+      out += " / 자동차 " + ctMan(carV) + " 원 · " + (carV <= car ? "통과" : "기준 초과");
     } else if(car){
-      out += " / 자동차 " + car.toLocaleString("ko-KR") + "만 원 이하";
+      out += " / 자동차 " + ctMan(car) + " 원 이하";
     }
     return out;
   }
@@ -1976,8 +1976,8 @@
     }
     var lim = ctLimit(type, n), asset = ctAssetLimit(type), car = ctCarLimit(type);
     var t = "<b>" + (n === 1 ? "1인" : n + "인") + "</b> 소득 기준 <b>" + ctWonText(lim) + "</b>";
-    if(asset) t += " · 총자산 <b>" + ctMan(asset) + "만 원</b>";
-    if(car) t += " · 자동차 <b>" + car.toLocaleString("ko-KR") + "만 원</b>";
+    if(asset) t += " · 총자산 <b>" + ctMan(asset) + " 원</b>";
+    if(car) t += " · 자동차 <b>" + ctMan(car) + " 원</b>";
     if(type === "public") t += " · (도시근로자 100%의 70%)";
     ctBaseEl.innerHTML = t + " <span style=\"font-weight:700;color:#5b7d6c\">· 2026년 적용</span>";
   }
