@@ -1302,6 +1302,26 @@
     }
     return n.toLocaleString();
   }
+  /* 금액 표기: 8억 5,000만 원 / 350만 원 */
+  function csvMoney(v){
+    var n = Number(v);
+    if(!isFinite(n) || n <= 0) return "";
+    if(n >= 10000){
+      var e = Math.floor(n / 10000), r = Math.round(n % 10000);
+      return e + "억" + (r ? " " + r.toLocaleString() + "만" : "") + " 원";
+    }
+    return n.toLocaleString() + "만 원";
+  }
+  /* 층 표기: 네이버의 “1/-” 같은 값을 “1층·단독”으로 */
+  function csvFloor(v){
+    var s = csvText(v);
+    if(!s) return "";
+    if(/단독|건물\s*전체|전체/.test(s)) return "단독";
+    var first = s.split("/")[0].trim();
+    if(/지하|^[Bb]/.test(first)) return "지하";
+    var m = first.match(/(\d+)/);
+    return m ? (m[1] + "층") : s;
+  }
   function csvNorm(r){
     var o = {
       id: csvText(r.id), trade: csvText(r.trade), price: csvText(r.price),
@@ -1315,7 +1335,7 @@
     o.pyeong = csvPyeong(o);
     var pp = csvPrice(o);
     o.dep = pp.dep; o.rent = pp.rent;
-    o.where = o.jibun || o.road || [o.dong, o.addr].filter(Boolean).join(" ") || o.addr;
+    o.where = (o.jibun || o.road || o.addr || [o.dong, o.name].filter(Boolean).join(" ")).replace(/^(인천광역시|인천)\s+/, "");
     o.hay = [o.id, o.trade, o.price, o.dong, o.addr, o.name, o.use, o.floor, o.desc, o.jibun, o.road, o.broker].join(" ");
     return o;
   }
@@ -1382,10 +1402,10 @@
   }
 
   function csvPriceText(r){
-    if(r.kind === "sale") return "매매 " + (csvManText(r.dep) || "금액 확인") + (csvManText(r.dep) ? "만 원" : "");
-    if(r.kind === "jeonse") return "전세 " + (csvManText(r.dep) || "금액 확인") + (csvManText(r.dep) ? "만 원" : "");
-    var dep = csvManText(r.dep), rent = csvManText(r.rent);
-    if(dep || rent) return "보증금 " + (dep || "?") + " / 월 " + (rent || "?") + "만 원";
+    if(r.kind === "sale") return "매매 " + (csvMoney(r.dep) || "금액 확인");
+    if(r.kind === "jeonse") return "전세 " + (csvMoney(r.dep) || "금액 확인");
+    var dep = csvMoney(r.dep), rent = csvMoney(r.rent);
+    if(dep || rent) return "보증금 " + (dep || "?") + " / 월 " + (rent || "?");
     return r.price || "금액 확인 필요";
   }
   function csvTradeBadge(r){
@@ -1395,7 +1415,8 @@
   }
   function csvCardHTML(r){
     var meta = [];
-    if(r.floor) meta.push(csvText(r.floor).replace(/\s+/g, "") );
+    var fl = csvFloor(r.floor);
+    if(fl) meta.push(fl);
     if(r.use) meta.push(r.use);
     if(r.built) meta.push("사용승인 " + r.built);
     if(r.broker) meta.push(r.broker);
