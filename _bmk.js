@@ -262,11 +262,56 @@
 
   var seen = {}, order = [], seenDup = {}, dupMerged = 0, mergedIds = {};
 
-  /* 같은 자리 · 같은 물건인지 판단하는 열쇄 (중개사만 다르게 여러 번 올린 매물) */
+  /* 같은 자리 · 같은 물건인지 판단하는 열쇄 (중개사만 다르게 여러 번 올린 매물)
+     사이트마다 표기만 다른 값(층 '1F'·'지상1층'·'1/-층', 면적 '198.3'·'198.30', 가격 '1,800만/180만'·'1,800/180')을
+     같은 값으로 맞춰 비교한다. */
+  function numOf(v) {
+    var s = String(v == null ? '' : v).replace(/,/g, '').trim();
+    if (!s) { return ''; }
+    var n = Number(s.replace(/[^\d.]/g, ''));
+    return (isFinite(n) && n) ? String(n) : '';
+  }
+  function areaKeyOf(v) {          /* ㎡ — 1㎡ 단위로 반올림해 소수점 표기 차이를 흡수 */
+    var n = numOf(v);
+    return n ? String(Math.round(Number(n))) : '';
+  }
+  function floorKeyOf(v) {         /* '1F' · '지상1층' · '1/-층' → '1', 'B1' → 'B1', '단독' → 'D' */
+    var s = String(v || '').trim();
+    if (!s) { return ''; }
+    if (/단독|건물\s*전체|전체/.test(s)) { return 'D'; }
+    var bm = s.match(/^B\s*(\d+)/i) || s.match(/지하\s*(\d+)/);
+    if (bm) { return 'B' + Number(bm[1]); }
+    if (/지하/i.test(s)) { return 'B'; }
+    var m = s.match(/(\d+)/);
+    return m ? String(Number(m[1])) : '';
+  }
+  function wonMan(v) {             /* '9억 5,000만' · '1,800만' · '180' → 만원 숫자 */
+    var s = String(v == null ? '' : v).replace(/\uC6D0/g, '').replace(/\s/g, '');
+    if (!s) { return 0; }
+    var eok = s.match(/([\d.,]+)\uC5B5/), man = s.match(/([\d.,]+)\uB9CC/);
+    var t = 0;
+    if (eok) { t += parseFloat(eok[1].replace(/,/g, '')) * 10000; }
+    if (man) { t += parseFloat(man[1].replace(/,/g, '')); }
+    if (!eok && !man) { var n = s.match(/([\d.,]+)/); if (n) { t = parseFloat(n[1].replace(/,/g, '')); } }
+    return (isFinite(t) && t) ? Math.round(t) : 0;
+  }
+  function priceKeyOf(v) {         /* '1,800만/180만' 과 '1,800/180' 을 같은 값으로 */
+    var p = String(v || '').replace(/^(매매|전세|월세|단기)\s*/, '');
+    var bits = p.split('/');
+    if (bits.length >= 2) { return wonMan(bits[0]) + '/' + wonMan(bits[1]); }
+    return String(wonMan(p));
+  }
+  function tradeKeyOf(v) {
+    var s = String(v == null ? '' : v);
+    var m = s.match(/(매매|전세|월세|단기)/);
+    return m ? m[1] : s.trim();
+  }
+
   function dedupeKeyOf(d) {
-    var tail = '|' + d.trade + '|' + d.price + '|' + d.land + '|' + d.floorArea + '|' + d.floor;
+    var tail = '|' + tradeKeyOf(d.trade) + '|' + priceKeyOf(d.price)
+             + '|' + areaKeyOf(d.land) + '|' + areaKeyOf(d.floorArea) + '|' + floorKeyOf(d.floor);
     if (d.lat && d.lng) {
-      return 'C|' + Number(d.lat).toFixed(5) + ',' + Number(d.lng).toFixed(5) + tail;
+      return 'C|' + Number(d.lat).toFixed(4) + ',' + Number(d.lng).toFixed(4) + tail;
     }
     if (d.dong && d.sub) { return 'T|' + d.dong + '|' + d.sub + tail; }
     return '';
@@ -298,6 +343,9 @@
         if (!rep.desc && d.desc) { rep.desc = d.desc; }
         if (!rep.owner && d.owner) { rep.owner = d.owner; }
         if (!rep.addr && d.addr) { rep.addr = d.addr; }
+        if (!rep.floor && d.floor) { rep.floor = d.floor; }
+        if (!rep.price && d.price) { rep.price = d.price; }
+        rep.same = (rep.same || 1) + 1;      /* 몇 곳이 올렸는지 */
         if (k && !mergedIds[k]) { mergedIds[k] = 1; dupMerged++; }
         return;
       }

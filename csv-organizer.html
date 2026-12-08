@@ -357,6 +357,34 @@
   .gitem .gb button:hover{background:#f1f6ff;}
   .gdetail{margin-top:6px; border-top:1px dashed #dbe3ee; padding-top:6px;}
 
+  /* ── 지도 배경 선택 · 주변 업체명 라벨 · 작은 핀 ── */
+  .mapbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;}
+  .mapbar .seg .segbtn{font-size:12.5px; padding:8px 11px;}
+  .mapbar label{display:inline-flex; gap:6px; align-items:center; font-size:12.5px; font-weight:800; color:var(--ink2);}
+  .poi-wrap{background:none !important; border:0 !important;}
+  .poi{display:inline-block; transform:translate(-50%,-50%); white-space:nowrap; font-size:10.5px; font-weight:800;
+    letter-spacing:-.3px; line-height:1.35; color:#334155; background:rgba(255,255,255,.88);
+    border:1px solid rgba(100,116,139,.32); border-radius:6px; padding:1px 5px; pointer-events:none;
+    box-shadow:0 1px 3px rgba(15,30,60,.14); max-width:150px; overflow:hidden; text-overflow:ellipsis;}
+  .poi.bld{color:#1f2937; background:rgba(255,255,255,.94); border-color:rgba(100,116,139,.5);}
+  .poi.ind{color:#7c2d12; background:rgba(255,247,237,.93); border-color:rgba(234,88,12,.4);}
+  .poi.office{color:#1e3a8a; background:rgba(238,244,255,.93); border-color:rgba(37,99,235,.32);}
+  .poi.food{color:#92400e; background:rgba(255,251,235,.92); border-color:rgba(245,158,11,.35);}
+  .poi.shop{color:#0f766e; background:rgba(240,253,250,.92); border-color:rgba(13,148,136,.32);}
+  .poi.edu{color:#5b21b6; background:rgba(245,243,255,.92); border-color:rgba(124,58,237,.3);}
+  .poi.etc{color:#475569;}
+  .pm.pms{width:24px; height:24px; padding:0; display:flex; align-items:center; justify-content:center;
+    border-radius:50%; transform:translate(-50%,-50%); font-size:11px; letter-spacing:0;
+    box-shadow:0 2px 7px rgba(15,30,60,.32); border-width:2px;}
+  .pm.pms:after,.pm.pms:before{display:none;}
+  .pm.pms b{font-size:11px; line-height:1;}
+  .pm .pmlab{display:block; font-size:9.5px; font-weight:800; color:#64748b; margin:0 0 2px; letter-spacing:-.4px; text-align:center;}
+  .porig{margin-top:8px; border-top:1px dashed #dbe3ee; padding-top:7px;}
+  .porig .ph{font-size:11px; font-weight:900; color:#0f766e; margin-bottom:4px;}
+  .porig .pi{font-size:11.5px; color:#475569; padding:2px 0; display:flex; gap:6px; align-items:baseline; flex-wrap:wrap;}
+  .porig .pi .bn{font-weight:900; color:#1e293b;}
+  .porig .pi a{color:#1d4ed8; text-decoration:none; font-weight:800;}
+
   /* 파일 올릴 때 선택 창 */
   .modalwrap{position:fixed; inset:0; z-index:80; background:rgba(15,30,60,.45); display:flex; align-items:center; justify-content:center; padding:18px;}
   .modalwrap[hidden]{display:none;}
@@ -384,7 +412,7 @@
   <div class="in">
     <div class="tag">우리부동산 김소장 전용 도구</div>
     <h1>📊 CSV → 지번 변환 · 누적 엑셀 정리기</h1>
-    <p>네이버에서 뽑은 CSV를 올리면 <b>지번을 자동으로 채우고</b>, <b>월세는 위 · 매매는 아래</b>로 묶어서 엑셀(.xlsx)로 저장합니다. <b>같은 지번 중복은 한 줄로 정리</b>합니다.</p>
+    <p>네이버에서 뽑은 CSV를 올리면 <b>지번을 자동으로 채우고</b>, <b>월세는 위 · 매매는 아래</b>로 묶어서 엑셀(.xlsx)로 저장합니다. <b>여러 중개사가 올린 같은 매물은 자동으로 한 줄</b>로 묶습니다.</p>
   </div>
 </header>
 
@@ -433,13 +461,16 @@
     <div class="pmsg" id="geomsg">아직 실행하지 않았습니다.</div>
 
     <div class="row" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);">
-      <button class="btn" id="btnDedupe">🧹 같은 지번 중복 빼기</button>
-      <label class="row" style="gap:6px; font-size:13px; color:var(--ink2); font-weight:700;">
-        <input type="checkbox" id="chkDedupeTrade" checked> 거래구분(매매/월세) 상관없이 같은 지번은 1건만
-      </label>
+      <button class="btn" id="btnDedupe">🧹 같은 물건 중복 정리</button>
+      <select id="dedupeMode" aria-label="중복 정리 기준" style="font-family:inherit; font-size:13px; font-weight:800; padding:9px 10px; border:1px solid #cfd9e6; border-radius:10px; background:#fff; color:var(--ink2);">
+        <option value="same">같은 물건만 (층·평수·가격까지 같을 때)</option>
+        <option value="price">가격이 달라도 (층·평수 같으면 1건)</option>
+        <option value="jibun">같은 지번·같은 거래는 1건</option>
+      </select>
       <span class="grow"></span>
       <button class="btn sm" id="btnUndoDedupe" style="display:none">↩ 방금 뺀 것 되돌리기</button>
     </div>
+    <p class="note">파일을 올리거나 지번을 찾으면 <b>저절로</b> 같은 물건을 1건으로 묶습니다. 여러 중개사가 올린 같은 매물은 <b>한 줄에 중개사 이름이 모두</b> 남고, 그 매물을 누르면 <b>누가 어디에 올렸는지(원본 N곳)</b>도 같이 보입니다. <b>같은 건물이라도 층·평수가 다르면 따로</b> 남습니다.</p>
 
     <details class="keybox" id="keybox">
       <summary>정확 지번 모드 — 카카오 무료 키 넣기 (선택)</summary>
@@ -489,7 +520,7 @@
   <!-- 5. 지도로 보기 -->
   <section class="card" id="mapCard">
     <h2><span class="n">5</span>지도로 보기 — 임장용</h2>
-    <p class="lead">핀이 겹치지 않게 <b>구역별 숫자</b>로 묶어 보여 줍니다. <b>월세/매매/미확인</b>만 골라 보거나, 같은 건물의 여러 층은 한 핀 안에서 넘겨보세요.</p>
+    <p class="lead">핀이 겹치지 않게 <b>구역별 숫자</b>로 묶어 보여 줍니다. <b>위성사진</b>으로 보면 건물 모양이 그대로 보이고, <b>🏢 주변 업체·건물명</b>을 켜면 지도에 업체·건물 이름이 같이 뜹니다(확대할수록 자세히). <b>월세/매매/미확인</b>만 골라 보거나, 같은 건물의 여러 층은 한 핀 안에서 넘겨보세요.</p>
     <div class="row" style="flex-wrap:wrap;">
       <div class="seg" role="group" aria-label="보기 방식">
         <button type="button" class="segbtn on" id="btnViewSplit">화면 나누기</button>
@@ -499,6 +530,16 @@
       <span class="grow"></span>
       <span class="pmsg" id="mapNote">아직 매물이 없습니다</span>
     </div>
+    <div class="mapbar" id="mapBar">
+      <div class="seg" id="layerSeg" role="group" aria-label="지도 배경">
+        <button type="button" class="segbtn on" data-layer="osm">🗺️ 일반지도</button>
+        <button type="button" class="segbtn" data-layer="sat">🛰️ 위성사진</button>
+        <button type="button" class="segbtn" data-layer="vw">🇰🇷 브이월드</button>
+      </div>
+      <span class="grow"></span>
+      <label for="chkPoi"><input type="checkbox" id="chkPoi" checked> 🏢 주변 업체·건물명</label>
+    </div>
+    <div class="pmsg" id="poiNote" style="margin-top:6px;"></div>
     <div class="mapfilter" id="mapFilter" role="group" aria-label="거래 구분 필터">
       <button type="button" class="fchip on" data-f="all">전체<b id="fc-all">0</b></button>
       <button type="button" class="fchip rent" data-f="month">월세만<b id="fc-month">0</b></button>
@@ -535,12 +576,30 @@
         <div class="mapcards" id="mapcards"></div>
       </div>
     </div>
+
+    <details class="keybox" id="vwbox">
+      <summary>한국지도(브이월드) — 무료 키 넣기 (선택) · 지번 밑 건물·업체명이 더 잘 보입니다</summary>
+      <div class="body">
+        <p style="margin:0 0 6px;">키 없이도 <b>일반지도·위성사진</b>과 <b>주변 업체명</b>은 바로 나옵니다. <b>국가 공식 한국지도(건물·지번·도로명)</b>와 <b>지적편집도</b>까지 쓰고 싶으면 브이월드 키를 한 번만 넣어 두세요. (무료, 즉시 발급)</p>
+        <ol>
+          <li><b>vworld.kr</b> 접속 → 회원가입(무료)</li>
+          <li><b>오픈API → 인증키 발급</b>에서 <b>[WMTS/TMS API]</b>를 꼭 체크하고 신청</li>
+          <li>발급된 키(예: 1A2B3C4D-....)를 복사해 아래 칸에 붙여넣고 <b>저장</b></li>
+        </ol>
+        <div class="keyrow">
+          <input type="password" id="vwKey" placeholder="브이월드 인증키 붙여넣기" autocomplete="off">
+          <button class="btn sm pri" id="btnSaveVw">저장</button>
+          <button class="btn sm danger" id="btnClearVw">지우기</button>
+        </div>
+        <p class="note">키는 <b>이 브라우저에만</b> 저장됩니다. 키가 거부되거나 모자라면 지도가 회색으로 나오면 <b>🗺️ 일반지도</b>로 돌아옵니다.</p>
+      </div>
+    </details>
   </section>
 
   <!-- 6. 표 -->
   <section class="card" id="tableCard">
     <h2><span class="n">6</span>매물 표 — 지번·소유자는 칸에서 바로 고치기</h2>
-    <p class="lead">지번이 조금 틀리면 칸을 눌러 직접 고치면 됩니다. 고친 값은 바로 저장됩니다. 위의 <b>🧹 같은 지번 중복 빼기</b>를 누르면 같은 지번이 여러 줄일 때 1줄만 남기고 정리합니다.</p>
+    <p class="lead">지번이 조금 틀리면 칸을 눌러 직접 고치면 됩니다. 고친 값은 바로 저장됩니다. 여러 중개사가 올린 같은 물건은 위에서 <b>자동으로 1줄</b>로 묶이고, <b>층·평수가 다르면 따로</b> 남습니다.</p>
     <div class="tablebox">
       <table class="grid">
         <thead>
@@ -598,6 +657,11 @@
   var LS_OWN  = 'woori.csvorg.owner.v2';
   var LS_NOTES = 'woori.csvorg.fieldnotes.v1';   /* 지번별 현장 수첩 — 목록을 비워도 남는다 */
   var LS_SORT  = 'woori.csvorg.sort.v1';
+  var LS_MAPLAYER = 'woori.csvorg.maplayer.v1';   /* osm | sat | vw */
+  var LS_VWKEY = 'woori.csvorg.vworldkey.v1';     /* 브이월드 WMTS 인증키 (이 브라우저에만) */
+  var LS_POI = 'woori.csvorg.poion.v1';           /* 주변 업체·건물명 표시 ON/OFF */
+  var LS_POICACHE = 'woori.csvorg.poicache.v1';   /* 주변 업체 조회 결과 (지도 위치별) */
+  var LS_DEDUPE = 'woori.csvorg.dedupemode.v1';   /* same | price | jibun */
 
   var EXPORT_HEAD = ['매물번호','거래구분','가격','건물지번','도로명주소','소유자명','동','주소','매물명','용도','사용승인(연차)','대지면적(㎡)','연면적(㎡)','층','중개사','구분','확인일','중복등록','설명','위도','경도','지도링크','매물URL'];
 
@@ -685,6 +749,9 @@
       url: text(r.url),
       jibun: text(r.jibun),
       road: text(r.road),
+      bname: text(r.bname),             /* 카카오가 알려 준 건물명 (있으면 핀·말풍선에 표시) */
+      orig: (Object.prototype.toString.call(r.orig) === '[object Array]') ? r.orig : [],   /* 같은 물건으로 묶인 원본(중개사별) 목록 */
+      mergedFrom: Number(r.mergedFrom) || 0,   /* 몇 개가 한 줄로 묶였는지 */
       ownerName: text(r.ownerName),
       ownerPhone: text(r.ownerPhone),   /* 집주인(건물주) 연락처 — 현장에서 적는 값 */
       fixDep: text(r.fixDep),           /* 현장에서 확정한 보증금(매매가) — 비우면 네이버 값 그대로 */
@@ -910,10 +977,13 @@
     });
 
     chain.then(function(){
+      // 같은 물건(다른 중개사가 올린 같은 매매/임대)을 바로 1건으로 묶는다
+      var mergedNow = (totalAdded || totalUpdated) ? autoMerge() : 0;
       saveStateNow();
       renderAll();
       var msg = (replace ? '새로 시작 · ' : '') + '새로 ' + totalAdded + '건 추가';
       if (totalUpdated) msg += ' · 기존 ' + totalUpdated + '건 갱신';
+      if (mergedNow) msg += ' · 같은 물건 ' + mergedNow + '건을 1건으로';
       if (totalNotes) msg += ' · 현장 수첩 ' + totalNotes + '건 복원';
       $('filelist').innerHTML = '<b>' + msg + '</b> (총 ' + state.rows.length + '건)';
       var w = $('importWarn');
@@ -1044,7 +1114,8 @@
         if (!d) return { status: 'fail' };
         var road = text(d.road_address && d.road_address.address_name);
         var jibun = text(d.address && d.address.address_name) || road;   // 지번필지가 없으면 도로명으로
-        var out = { status: jibun ? 'ok' : 'fail', jibun: jibun, road: road, mode: 'kakao' };
+        var bname = text(d.road_address && d.road_address.building_name);
+        var out = { status: jibun ? 'ok' : 'fail', jibun: jibun, road: road, bname: bname, mode: 'kakao' };
         if (out.status === 'ok') geoCache[gk] = out;
         return out;
       }).catch(function(err){
@@ -1123,6 +1194,7 @@
         if (res && res.status === 'ok') {
           r.jibun = res.jibun || '';
           if (res.road) r.road = res.road;
+          if (res.bname && !text(r.bname)) r.bname = res.bname;   /* 건물명(있으면 지도에 같이 보임) */
           r.geo = mode === 'kakao' ? '카카오' : '자동';
           ok++;
         } else if (res && res.status === 'no_coord') {
@@ -1153,10 +1225,10 @@
       renderTable();
       updateStats();
 
-      // 지번이 채워졌으면 같은 지번 중복을 바로 정리한다 (뺄 건이 없으면 아무 일도 없다)
+      // 지번이 채워졌으면 같은 물건을 바로 1건으로 묶는다 (뺄 건이 없으면 아무 일도 없다)
       var cleanedNow = 0;
-      if (ok > 0) { cleanedNow = dedupeByJibun({ sameTradeOnly: !$('chkDedupeTrade').checked }); }
-      var cleanTxt = cleanedNow ? (' · 같은 지번 중복 ' + cleanedNow + '건 정리') : '';
+      if (ok > 0) { cleanedNow = autoMerge(); }
+      var cleanTxt = cleanedNow ? (' · 같은 물건 ' + cleanedNow + '건을 1건으로 정리') : '';
 
       if (result === 'cancelled') {
         setProgress(done, targets.length, '멈췄습니다 · ' + ok + '건 채움 (다시 누르면 이어서 합니다)' + cleanTxt);
@@ -1358,52 +1430,171 @@
     return s;
   }
 
-  function dedupeByJibun(opts){
-    opts = opts || {};
-    var sameTradeOnly = !!opts.sameTradeOnly;
-    var groups = {}, keys = [];
+  /* ───────── 같은 물건 1건으로 묶기 (여러 중개사가 올린 같은 매물) ─────────
+     · 자리: 지번이 있으면 지번(표기 차이 흡수), 없으면 좌표(약 11m 안이면 같은 자리)
+     · 같은 건물이라도 층이 다르거나 평수가 다르면 따로 남긴다
+     · 묶인 줄은 대표 줄에 중개사 이름을 모두 모으고, 원본 목록(orig)을 남긴다 (원본 보기·되돌리기용)
+  */
+  function floorKeyOf(r){
+    var s = text(r.floor);
+    if (!s) return '';
+    if (/단독|건물\s*전체|전체/.test(s)) return 'D';
+    var first = s.split('/')[0].trim() || s;
+    var bm = first.match(/^B\s*(\d+)/i) || first.match(/지하\s*(\d+)/);
+    if (bm) return 'B' + Number(bm[1]);
+    if (/지하/i.test(first)) return 'B';
+    var m = first.match(/(\d+)/);
+    return m ? String(Number(m[1])) : '';
+  }
+
+  function pyeongKeyOf(r){
+    var p = pyeongNum(r);
+    return p ? Math.round(p * 10) / 10 : 0;
+  }
+
+  function priceKeyOf(r){
+    var pp = priceParts(r);
+    var d = numOnly(pp.dep), rt = numOnly(pp.rent);
+    if (!d && !rt) return '';
+    return (Number(d) || 0) + '/' + (Number(rt) || 0);
+  }
+
+  function placeKeyOf(r){
+    var jk = jibunKeyOf(r);
+    if (jk) return 'J:' + jk;
+    var la = Number(r.lat), lo = Number(r.lng);
+    if (isFinite(la) && isFinite(lo) && la && lo) return 'C:' + la.toFixed(4) + ',' + lo.toFixed(4);
+    return '';
+  }
+
+  /* 같은 칸(층·평수)인지 — 평수는 1평 또는 5% 안이면 같은 물건으로 본다 */
+  function sameUnit(a, b){
+    if (floorKeyOf(a) !== floorKeyOf(b)) return false;
+    var pa = pyeongKeyOf(a), pb = pyeongKeyOf(b);
+    if (!pa || !pb) return true;
+    return Math.abs(pa - pb) <= Math.max(1, Math.max(pa, pb) * 0.05);
+  }
+
+  function addBroker(rep, name){
+    name = text(name);
+    if (!name) return;
+    var have = text(rep.broker).split(' / ').map(text).filter(Boolean);
+    name.split(' / ').map(text).forEach(function(n){
+      if (n && have.indexOf(n) < 0) have.push(n);
+    });
+    rep.broker = have.join(' / ');
+  }
+
+  /* 대표 줄에 원본 한 줄을 접어 넣는다 */
+  function foldInto(rep, r){
+    if (!(Object.prototype.toString.call(rep.orig) === '[object Array]')) rep.orig = [];
+    var o = {
+      id: text(r.id), broker: text(r.broker), price: text(r.price), floor: text(r.floor),
+      land: text(r.land), floorArea: text(r.floorArea), name: text(r.name), url: text(r.url),
+      desc: text(r.desc), lat: text(r.lat), lng: text(r.lng), jibun: text(r.jibun), addr: text(r.addr),
+      dong: text(r.dong), trade: text(r.trade), use: text(r.use), bname: text(r.bname),
+      ownerName: text(r.ownerName), ownerPhone: text(r.ownerPhone), kind: text(r.kind), dup: text(r.dup),
+      mapUrl: text(r.mapUrl), geo: text(r.geo)
+    };
+    if (o.id || o.broker || o.url) rep.orig.push(o);
+
+    ['ownerName','bname','desc','land','floorArea','floor','road','addr','jibun','mapUrl','url','ownerPhone','memo','visit','fixDep','fixRent'].forEach(function(f){
+      if (!text(rep[f]) && text(r[f])) rep[f] = r[f];
+    });
+    if (!text(rep.lat) && text(r.lat)) { rep.lat = r.lat; rep.lng = r.lng; }
+    if (!rep.id && text(r.id)) rep.id = r.id;
+    if (r.ownerRow && !rep.ownerRow) rep.ownerRow = true;
+    if (r.geo === '카카오') rep.geo = '카카오';
+    else if (!rep.geo) rep.geo = text(r.geo);
+    addBroker(rep, r.broker);
+  }
+
+  /* mode: 'same'(같은 물건) | 'price'(가격 무시) | 'jibun'(지번·거래만) */
+  function mergeGroups(mode){
+    mode = (mode === 'price' || mode === 'jibun') ? mode : 'same';
+    var buckets = {}, order = [];
     state.rows.forEach(function(r){
-      var jk = jibunKeyOf(r);
-      if (!jk) return;
-      var gk = sameTradeOnly ? (jk + '|' + tradeKind(r)) : jk;
-      if (!groups[gk]) { groups[gk] = []; keys.push(gk); }
-      groups[gk].push(r);
+      var pk = placeKeyOf(r);
+      if (!pk) return;
+      var base = pk;
+      if (mode !== 'jibun') base += '|' + tradeKind(r);
+      if (mode === 'same') base += '|' + priceKeyOf(r);
+      if (!buckets[base]) { buckets[base] = []; order.push(base); }
+      buckets[base].push(r);
     });
 
-    var removed = [];
-    keys.forEach(function(gk){
-      var g = groups[gk];
-      if (g.length < 2) return;
-      var rep = g[0];
-      g.forEach(function(r){ if (infoScore(r) > infoScore(rep)) { rep = r; } });
-      g.forEach(function(r){
-        if (r === rep) return;
-        ['ownerName','broker','desc','land','floorArea','floor','price','road','addr'].forEach(function(f){
-          if (!text(rep[f]) && text(r[f])) rep[f] = r[f];
-        });
-        if (r.ownerRow && !rep.ownerRow) rep.ownerRow = true;
-        removed.push(r);
+    var removed = [], groups = 0;
+    order.forEach(function(base){
+      var list = buckets[base];
+      if (list.length < 2) return;
+      var units = [];
+      list.forEach(function(r){
+        var hit = null;
+        for (var i = 0; i < units.length; i++) {
+          if (mode === 'jibun' || sameUnit(units[i][0], r)) { hit = units[i]; break; }
+        }
+        if (hit) hit.push(r); else units.push([r]);
+      });
+      units.forEach(function(u){
+        if (u.length < 2) return;
+        var rep = u[0];
+        u.forEach(function(r){ if (infoScore(r) > infoScore(rep)) rep = r; });
+        u.forEach(function(r){ if (r !== rep) foldInto(rep, r); });
+        rep.mergedFrom = (rep.orig ? rep.orig.length : 0) + 1;
+        u.forEach(function(r){ if (r !== rep) removed.push(r); });
+        groups++;
       });
     });
-    if (!removed.length) return 0;
 
+    if (!removed.length) return { removed: 0, groups: 0 };
     var gone = {};
     removed.forEach(function(r){ gone[r.key] = 1; });
-    lastDedupe = { rows: removed, at: Date.now() };
+    lastDedupe = { rows: removed, at: Date.now(), mode: mode };
     state.rows = state.rows.filter(function(r){ return !gone[r.key]; });
+    return { removed: removed.length, groups: groups };
+  }
+
+  function dedupeModeOf(){
+    var v = text(loadJSON(LS_DEDUPE, 'same'));
+    return (v === 'price' || v === 'jibun') ? v : 'same';
+  }
+
+  /* csv를 올리거나 지번을 찾은 직후 — 말없이 정리하고 몇 건 묶었는지 돌려준다 */
+  function autoMerge(){
+    var res = mergeGroups(dedupeModeOf());
+    if (!res.removed) return 0;
     saveStateNow();
     renderAll();
     $('btnUndoDedupe').style.display = 'inline-flex';
-    return removed.length;
+    return res.removed;
+  }
+
+  /* 예전 이름 — 지번을 찾은 뒤에 부르던 자리에서 그대로 쓴다 */
+  function dedupeByJibun(opts){
+    opts = opts || {};
+    var res = mergeGroups(opts.mode || dedupeModeOf());
+    if (!res.removed) return 0;
+    saveStateNow();
+    renderAll();
+    $('btnUndoDedupe').style.display = 'inline-flex';
+    return res.removed;
   }
 
   function undoDedupe(){
     if (!lastDedupe || !lastDedupe.rows.length) { toast('되돌릴 것이 없습니다'); return 0; }
     var have = {};
     state.rows.forEach(function(r){ have[r.key] = 1; });
-    var n = 0;
+    var n = 0, back = {};
     lastDedupe.rows.forEach(function(r){
-      if (!have[r.key]) { state.rows.push(r); have[r.key] = 1; n++; }
+      if (!have[r.key]) { state.rows.push(normalizeRow(r)); have[r.key] = 1; back[r.id || r.key] = 1; n++; }
+    });
+    /* 대표 줄에 접어 두었던 원본 목록에서 되살린 것만 덜어 낸다 */
+    state.rows.forEach(function(r){
+      if (!r.orig || !r.orig.length) return;
+      var keep = r.orig.filter(function(o){ return !back[o.id || '']; });
+      r.orig = keep;
+      r.mergedFrom = keep.length + 1;
+      if (!keep.filter(Boolean).length) r.mergedFrom = 0;
     });
     lastDedupe = null;
     saveStateNow();
@@ -1525,19 +1716,24 @@
   // 수동 정리 (버튼)
   function dedupeNow(){
     var before = state.rows.length;
-    var n = dedupeByJibun({ sameTradeOnly: !$('chkDedupeTrade').checked });
-    if (!n) {
-      $('geomsg').textContent = '같은 지번 중복이 없습니다 (총 ' + state.rows.length + '건)';
-      toast('같은 지번 중복이 없습니다');
+    var mode = $('dedupeMode') ? $('dedupeMode').value : dedupeModeOf();
+    var res = mergeGroups(mode);
+    if (!res.removed) {
+      $('geomsg').textContent = '같은 물건 중복이 없습니다 (총 ' + state.rows.length + '건)';
+      toast('같은 물건 중복이 없습니다');
       return;
     }
-    $('geomsg').textContent = '같은 지번 중복 정리: ' + before + '건 → ' + state.rows.length + '건 (' + n + '건 뺐음 · [↩ 방금 뺀 것 되돌리기])';
-    toast('같은 지번 ' + n + '건을 뺐습니다 · ' + state.rows.length + '건 남았습니다');
+    saveStateNow();
+    renderAll();
+    $('btnUndoDedupe').style.display = 'inline-flex';
+    $('geomsg').textContent = '같은 물건 정리: ' + before + '건 → ' + state.rows.length + '건 (' + res.removed + '건 뺐음 · ' + res.groups + '곳을 1건으로 · [↩ 방금 뺀 것 되돌리기])';
+    toast('같은 물건 ' + res.removed + '건을 1건으로 묶었습니다 · ' + state.rows.length + '건 남았습니다');
   }
 
   /* ───────── 지도로 보기 (임장용) ───────── */
   var mapView = null, mapMarkers = [], markerByKey = {}, viewMode = 'split';
   var mapLayer = null, markerEntries = {}, mapGroups = [], mapClusterTried = false;
+  var mapZoomShown = 0, mapFitted = false;
 
   function escHtml(s){
     return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
@@ -1563,17 +1759,255 @@
     });
   }
 
+  /* ───────── 지도 배경 (일반 · 위성 · 브이월드) ───────── */
+  var baseLayer = null, baseName = '';
+  var poiLayer = null, poiCache = null, poiTimer = null, poiSeq = 0, poiLastText = '';
+
+  function mapLayerName(){
+    var v = text(loadJSON(LS_MAPLAYER, 'osm'));
+    return (v === 'sat' || v === 'vw') ? v : 'osm';
+  }
+  function vwKey(){ return text(loadJSON(LS_VWKEY, '') || ''); }
+  function poiOn(){ return loadJSON(LS_POI, true) !== false; }
+
+  function tileSpec(name){
+    if (name === 'sat') {
+      return {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        opt: { maxZoom: 19, attribution: '위성사진 &copy; Esri, Maxar, Earthstar Geographics' }
+      };
+    }
+    if (name === 'vw' && vwKey()) {
+      return {
+        url: 'https://api.vworld.kr/req/wmts/1.0.0/' + encodeURIComponent(vwKey()) + '/Base/{z}/{y}/{x}.png',
+        opt: { maxZoom: 19, attribution: '&copy; 국토교통부 브이월드(VWorld)' }
+      };
+    }
+    return {
+      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      opt: { maxZoom: 19, subdomains: 'abc', attribution: '&copy; OpenStreetMap contributors' }
+    };
+  }
+
+  function syncLayerButtons(name){
+    Array.prototype.forEach.call(document.querySelectorAll('#layerSeg .segbtn'), function(b){
+      b.classList.toggle('on', b.dataset.layer === name);
+    });
+  }
+
+  function setBaseLayer(name, keep){
+    if (!mapView || typeof L === 'undefined') return;
+    if (name === 'vw' && !vwKey()) {
+      toast('브이월드 키를 먼저 넣어 주세요 — 지도 아래 [한국지도(브이월드)] 칸');
+      name = 'osm';
+    }
+    if (baseLayer) { try { mapView.removeLayer(baseLayer); } catch(e){} baseLayer = null; }
+    var spec = tileSpec(name);
+    baseLayer = L.tileLayer(spec.url, spec.opt);
+    var errs = 0;
+    baseLayer.on('tileerror', function(){
+      errs++;
+      if (errs === 4 && name === 'vw') {
+        toast('브이월드 키가 거부됐거나 한도를 넘었습니다 · 일반지도로 돌아갑니다');
+        setBaseLayer('osm', true);
+        syncLayerButtons('osm');
+        try { saveJSON(LS_MAPLAYER, 'osm'); } catch(e){}
+      }
+    });
+    baseLayer.addTo(mapView);
+    baseName = name;
+    syncLayerButtons(name);
+    try { saveJSON(LS_MAPLAYER, name); } catch(e){}
+  }
+
+  /* ───────── 주변 업체·건물명 (카카오 키가 있으면 카카오, 없으면 무료 지도) ───────── */
+  function setPoiNote(t){ poiLastText = t || ''; var el = $('poiNote'); if (el) el.textContent = poiLastText; }
+
+  function clearPois(){
+    if (poiLayer && mapView) { try { mapView.removeLayer(poiLayer); } catch(e){} }
+    poiLayer = null;
+  }
+
+  function poiClsOf(cat, name){
+    var s = (text(cat) + ' ' + text(name));
+    if (/공장|창고|물류|제조|산업|공업|철강|금속|플라스틱|기계/.test(s)) return 'ind';
+    if (/부동산|중개|공인/.test(s)) return 'office';
+    if (/은행|관공서|공공|법원|경찰|우체국|행정/.test(s)) return 'office';
+    if (/음식|식당|카페|커피|제과|분식|치킨|고기/.test(s)) return 'food';
+    if (/편의점|마트|슈퍼|약국|병원|의원|주유|판매|상점/.test(s)) return 'shop';
+    if (/학교|유치원|학원|도서관|교육/.test(s)) return 'edu';
+    return 'etc';
+  }
+
+  function dedupePoi(list){
+    var seen = {}, out = [];
+    (list || []).forEach(function(p){
+      if (!p || !p.name || !p.lat || !p.lng) return;
+      var k = p.name.replace(/\s/g, '') + '|' + Number(p.lat).toFixed(3) + ',' + Number(p.lng).toFixed(3);
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push(p);
+    });
+    return out;
+  }
+
+  function parseOsmPois(j){
+    var out = [];
+    ((j && j.elements) || []).forEach(function(e){
+      var t = e.tags || {};
+      var nm = text(t.name || t['name:ko'] || '');
+      if (!nm || nm.length > 26) return;
+      if (/^\d+$/.test(nm)) return;
+      var la = (e.lat != null) ? e.lat : (e.center && e.center.lat);
+      var lo = (e.lon != null) ? e.lon : (e.center && e.center.lon);
+      if (!la || !lo) return;
+      var cat = text(t.amenity || t.shop || t.office || t.man_made || t.craft || t.industrial || t.landuse || (t.building ? '건물' : ''));
+      out.push({ name: nm, lat: Number(la), lng: Number(lo), cat: cat, cls: poiClsOf(cat, nm), src: 'osm' });
+    });
+    return dedupePoi(out);
+  }
+
+  function fetchPoisOsm(lat, lng, radius){
+    var q = '[out:json][timeout:20];('
+      + 'nwr(around:' + radius + ',' + lat + ',' + lng + ')["name"]["amenity"];'
+      + 'nwr(around:' + radius + ',' + lat + ',' + lng + ')["name"]["shop"];'
+      + 'nwr(around:' + radius + ',' + lat + ',' + lng + ')["name"]["office"];'
+      + 'nwr(around:' + radius + ',' + lat + ',' + lng + ')["name"]["man_made"];'
+      + 'nwr(around:' + radius + ',' + lat + ',' + lng + ')["name"]["craft"];'
+      + 'nwr(around:' + radius + ',' + lat + ',' + lng + ')["name"]["industrial"];'
+      + 'nwr(around:' + radius + ',' + lat + ',' + lng + ')["name"]["building"];'
+      + ');out center 150;';
+    var eps = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+    function tryAt(i){
+      if (i >= eps.length) return Promise.reject(new Error('주변 업체 조회 실패'));
+      return requestJSON(eps[i], {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'data=' + encodeURIComponent(q)
+      }).then(function(j){ return { list: parseOsmPois(j), src: 'osm' }; },
+      function(){ return sleep(350).then(function(){ return tryAt(i + 1); }); });
+    }
+    return tryAt(0);
+  }
+
+  function fetchPoisKakao(lat, lng, radius, key){
+    var hdr = { headers: { Authorization: 'KakaoAK ' + key } };
+    var jobs = [
+      { t: 'keyword', q: '공장' }, { t: 'keyword', q: '창고' },
+      { t: 'category', code: 'AG2' }, { t: 'category', code: 'FD6' }, { t: 'category', code: 'CE7' }
+    ];
+    var all = [];
+    function step(i){
+      if (i >= jobs.length) return Promise.resolve(all);
+      var job = jobs[i];
+      var url = (job.t === 'keyword')
+        ? 'https://dapi.kakao.com/v2/local/search/keyword.json?query=' + encodeURIComponent(job.q)
+            + '&x=' + lng + '&y=' + lat + '&radius=' + radius + '&sort=distance&size=10'
+        : 'https://dapi.kakao.com/v2/local/search/category.json?category_group_code=' + job.code
+            + '&x=' + lng + '&y=' + lat + '&radius=' + radius + '&sort=distance&size=10';
+      return requestJSON(url, hdr).then(function(j){
+        ((j && j.documents) || []).forEach(function(d){
+          var la = Number(d.y), lo = Number(d.x);
+          if (!la || !lo) return;
+          var cat = text(d.category_name).split('>').pop().replace(/,/g, ' ').trim();
+          all.push({
+            name: text(d.place_name), lat: la, lng: lo, cat: cat,
+            addr: text(d.road_address_name || d.address_name), phone: text(d.phone),
+            url: text(d.place_url), cls: poiClsOf(cat, d.place_name), src: 'kakao'
+          });
+        });
+      }, function(){ /* 이 종류는 건넌다 */ }).then(function(){
+        return sleep(120).then(function(){ return step(i + 1); });
+      });
+    }
+    return step(0).then(function(list){
+      list = dedupePoi(list);
+      if (list.length) return { list: list, src: 'kakao' };
+      return fetchPoisOsm(lat, lng, radius);
+    });
+  }
+
+  function savePoiCache(){
+    try {
+      var keys = Object.keys(poiCache || {});
+      if (keys.length > 24) {
+        keys.sort(function(a, b){ return (poiCache[a].at || 0) - (poiCache[b].at || 0); });
+        keys.slice(0, keys.length - 24).forEach(function(k){ delete poiCache[k]; });
+      }
+      saveJSON(LS_POICACHE, poiCache);
+    } catch(e){}
+  }
+
+  function drawPois(list){
+    clearPois();
+    if (!mapView || typeof L === 'undefined') return;
+    poiLayer = L.layerGroup();
+    var n = 0;
+    (list || []).slice(0, 90).forEach(function(p){
+      var ic = L.divIcon({
+        className: 'poi-wrap',
+        html: '<span class="poi ' + (p.cls || 'etc') + '">' + escHtml(p.name) + '</span>',
+        iconSize: [0, 0], iconAnchor: [0, 0]
+      });
+      poiLayer.addLayer(L.marker([p.lat, p.lng], { icon: ic, interactive: false, keyboard: false, zIndexOffset: -200 }));
+      n++;
+    });
+    poiLayer.addTo(mapView);
+    return n;
+  }
+
+  function loadPois(){
+    if (!mapView || typeof L === 'undefined') return;
+    if (!poiOn()) { clearPois(); setPoiNote('주변 업체명 표시가 꺼져 있습니다'); return; }
+    var z = mapView.getZoom();
+    if (z < 15) { clearPois(); setPoiNote('업체명은 지도를 당겨서(확대) 보면 나옵니다'); return; }
+    var c = mapView.getCenter();
+    var radius = z >= 17 ? 250 : (z >= 16 ? 400 : 700);
+    var key = c.lat.toFixed(3) + ',' + c.lng.toFixed(3) + '|' + z;
+    poiCache = poiCache || loadJSON(LS_POICACHE, {}) || {};
+    var cached = poiCache[key];
+    if (cached && cached.list && (Date.now() - (cached.at || 0)) < 1000 * 60 * 30) {
+      var cn = drawPois(cached.list) || 0;
+      setPoiNote(cached.src === 'kakao' ? ('🏢 주변 업체·건물 ' + cn + '곳 (카카오 지도 기준)') : ('🏢 주변 업체·건물 ' + cn + '곳 (무료 지도 기준 · 카카오 키를 넣으면 더 정확해집니다)'));
+      return;
+    }
+    var seq = ++poiSeq;
+    setPoiNote('주변 업체·건물명을 찾는 중...');
+    var k = kakaoKey();
+    (k ? fetchPoisKakao(c.lat, c.lng, radius, k) : fetchPoisOsm(c.lat, c.lng, radius)).then(function(res){
+      if (seq !== poiSeq) return;
+      var list = res.list || [];
+      poiCache[key] = { at: Date.now(), list: list, src: res.src };
+      savePoiCache();
+      var n = drawPois(list) || 0;
+      if (!n) { setPoiNote('이 근처에서 이름이 등록된 업체를 찾지 못했습니다 · 카카오 키를 넣으면 잘 나옵니다'); return; }
+      setPoiNote(res.src === 'kakao' ? ('🏢 주변 업체·건물 ' + n + '곳 (카카오 지도 기준)')
+        : ('🏢 주변 업체·건물 ' + n + '곳 (무료 지도 기준 · 카카오 키를 넣으면 더 정확해집니다)'));
+    }, function(){
+      if (seq !== poiSeq) return;
+      clearPois();
+      setPoiNote('주변 업체명을 불러오지 못했습니다 · 잠시 뒤 지도를 조금 움직이면 다시 시도합니다');
+    });
+  }
+
+  function schedulePoi(){
+    clearTimeout(poiTimer);
+    poiTimer = setTimeout(loadPois, 500);
+  }
+
   function ensureMap(){
     if (mapView) return Promise.resolve(mapView);
     return new Promise(function(resolve, reject){
       var build = function(){
         if (typeof L === 'undefined') { reject(new Error('지도 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.')); return; }
         mapView = L.map('map', { zoomControl: true, scrollWheelZoom: true }).setView([37.5, 126.67], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19,
-          subdomains: 'abc',
-          attribution: '&copy; OpenStreetMap contributors'
-        }).addTo(mapView);
+        setBaseLayer(mapLayerName(), true);
+        /* 지도를 움직이면: 주변 업체명 다시 찾기 / 확대 수준이 바뀌면 핀 모양도 바꾼다 */
+        mapView.on('moveend', function(){
+          var z = mapView.getZoom();
+          if (z !== mapZoomShown) { mapZoomShown = z; renderMap({ keepView: true }); }
+          schedulePoi();
+        });
         resolve(mapView);
       };
       if (typeof L !== 'undefined') { build(); return; }
@@ -1613,12 +2047,32 @@
     return 'etc';
   }
 
-  function bubbleIcon(r, count){
+  function bubbleIcon(r, count, zoom){
+    var z = zoom || (mapView ? mapView.getZoom() : 16);
     var dot = '<i class="pm-dot ' + visitClass(visitOf(r)) + '"></i>';
+    var kind = markerKind(r);
+    /* 축소해서 볼 때는 글자가 겹치므로 동그란 점으로만 */
+    if (z < 16) {
+      var inner = (count && count > 1) ? ('<b>' + count + '</b>') : dot;
+      return L.divIcon({
+        className: 'pm-wrap',
+        html: '<div class="pm pms pm-' + kind + '" data-k="' + escHtml(r.key) + '">' + inner + '</div>',
+        iconSize: [0, 0],
+        iconAnchor: [0, 0]
+      });
+    }
     var cnt = (count && count > 1) ? ('<span class="pmcnt">' + count + '</span>') : '';
+    var lab = '';
+    if (z >= 17) {
+      var lb = text(r.bname) || shortJibun(r);
+      if (lb) {
+        if (lb.length > 13) lb = lb.slice(0, 12) + '…';
+        lab = '<span class="pmlab">' + escHtml(lb) + '</span>';
+      }
+    }
     return L.divIcon({
       className: 'pm-wrap',
-      html: '<div class="pm pm-' + markerKind(r) + '" data-k="' + escHtml(r.key) + '">' + dot + escHtml(shortPrice(r)) + cnt + '</div>',
+      html: '<div class="pm pm-' + kind + '" data-k="' + escHtml(r.key) + '">' + lab + dot + escHtml(shortPrice(r)) + cnt + '</div>',
       iconSize: [0, 0],
       iconAnchor: [0, 0]
     });
@@ -1953,6 +2407,50 @@
     return a;
   }
 
+  /* 이 한 줄에 접어 넣은 원본(중개사별) 목록 — 누가 어디에 올렸는지 */
+  function origListEl(r){
+    var orig = (r.orig && r.orig.length) ? r.orig : null;
+    if (!orig) return null;
+    var box = document.createElement('div');
+    box.className = 'porig';
+    var h = document.createElement('div');
+    h.className = 'ph';
+    h.textContent = '📄 같은 물건을 올린 곳 ' + (orig.length + 1) + '곳 — 중개사별 원본';
+    box.appendChild(h);
+
+    var me = document.createElement('div');
+    me.className = 'pi';
+    var mn = document.createElement('span');
+    mn.className = 'bn';
+    mn.textContent = (text(r.broker).split(' / ')[0] || '대표');
+    me.appendChild(mn);
+    var mt = document.createElement('span');
+    mt.textContent = [text(r.price), floorLabel(r), areaLabel(r)].filter(Boolean).join(' · ');
+    me.appendChild(mt);
+    if (text(r.url)) { var ma = document.createElement('a'); ma.href = r.url; ma.target = '_blank'; ma.rel = 'noopener'; ma.textContent = '매물 보기'; me.appendChild(ma); }
+    box.appendChild(me);
+
+    orig.forEach(function(o){
+      var row = document.createElement('div');
+      row.className = 'pi';
+      var nm = document.createElement('span');
+      nm.className = 'bn';
+      nm.textContent = (text(o.broker).split(' / ')[0] || '중개사 미상');
+      row.appendChild(nm);
+      var tx = document.createElement('span');
+      tx.textContent = [text(o.price), floorChip(o.floor).chip || text(o.floor), (text(o.floorArea) || text(o.land)) ? pyeong(text(o.floorArea) || text(o.land)) : ''].filter(Boolean).join(' · ');
+      row.appendChild(tx);
+      if (text(o.url)) {
+        var a = document.createElement('a');
+        a.href = o.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '매물 보기';
+        row.appendChild(a);
+      }
+      if (text(o.name)) { var nn = document.createElement('span'); nn.style.color = '#94a3b8'; nn.textContent = '· ' + text(o.name); row.appendChild(nn); }
+      box.appendChild(row);
+    });
+    return box;
+  }
+
   /* 말풍선을 눌렀을 때 열리는 카드 */
   function popupEl(r){
     var wrap = document.createElement('div');
@@ -1962,6 +2460,15 @@
     jb.className = 'pj';
     jb.textContent = text(r.jibun) || ((text(r.addr) || text(r.dong)) ? (text(r.addr) || text(r.dong)) + ' (번지 없음)' : '지번 미확인');
     wrap.appendChild(jb);
+
+    if (text(r.bname)) {
+      var bn = document.createElement('div');
+      bn.className = 'cond';
+      bn.style.marginTop = '2px';
+      bn.style.fontWeight = '800';
+      bn.textContent = '🏢 건물명 ' + text(r.bname);
+      wrap.appendChild(bn);
+    }
 
     var orow = document.createElement('div');
     orow.className = 'row2';
@@ -2012,6 +2519,10 @@
       d.textContent = text(r.desc);
       wrap.appendChild(d);
     }
+
+    /* 같은 물건을 올린 여러 중개사 원본 */
+    var ols = origListEl(r);
+    if (ols) wrap.appendChild(ols);
 
     /* 현장 확인 — 상태 · 집주인 연락처 · 한 줄 메모 · 10초 매물등록 보내기 */
     wrap.appendChild(visitEditor(r));
@@ -2064,6 +2575,8 @@
       d.textContent = text(r.desc);
       box.appendChild(d);
     }
+    var ols = origListEl(r);
+    if (ols) box.appendChild(ols);
     box.appendChild(visitEditor(r, { noSend: true }));
     var lnks = document.createElement('div');
     lnks.className = 'lnks';
@@ -2190,13 +2703,14 @@
     return rep;
   }
 
-  function renderMap(){
+  function renderMap(opts){
+    opts = opts || {};
     if (!mapView) return;
 
     // 클러스터 도구가 아직이면 한 번 더 불러오고, 그동안은 일반 핀으로 그린다
     if (typeof L !== 'undefined' && !L.markerClusterGroup && !mapClusterTried) {
       mapClusterTried = true;
-      ensureClusterLib().then(function(ok){ if (ok) renderMap(); });
+      ensureClusterLib().then(function(ok){ if (ok) renderMap(opts); });
     }
 
     if (mapLayer) { try { mapView.removeLayer(mapLayer); } catch(e){} mapLayer = null; }
@@ -2260,10 +2774,12 @@
 
     mapView.addLayer(layer);
     mapLayer = layer;
-    if (pts.length) {
-      try { mapView.fitBounds(L.latLngBounds(pts).pad(0.08)); } catch(e){}
+    if (pts.length && !opts.keepView && (!mapFitted || opts.fit)) {
+      try { mapView.fitBounds(L.latLngBounds(pts).pad(0.08)); mapFitted = true; } catch(e){}
     }
+    mapZoomShown = mapView.getZoom();
     updateMapNote();
+    schedulePoi();
   }
 
   function chipEl(txt, cls){
@@ -2323,6 +2839,12 @@
       l2.appendChild(ow);
     }
     if (!hasPos) l2.appendChild(chipEl('위치 없음'));
+    if (text(r.bname) && text(r.bname) !== text(r.name)) {
+      var bnc = document.createElement('span');
+      bnc.className = 'own';
+      bnc.textContent = '🏢 ' + text(r.bname);
+      l2.appendChild(bnc);
+    }
     el.appendChild(l2);
 
     var l3 = document.createElement('div');
@@ -2716,6 +3238,7 @@
       noteEl.style.fontWeight = '';
     }
     $('kakaoKey').value = kakaoKey();
+    if ($('vwKey')) $('vwKey').value = vwKey();
     $('ownerAll').value = state.ownerAll || '';
   }
 
@@ -2839,7 +3362,17 @@
 
     $('btnGeo').addEventListener('click', function(){ startGeo($('chkForce').checked); });
     $('btnGeoStop').addEventListener('click', function(){ geoCancelled = true; });
-    $('btnDedupe').addEventListener('click', dedupeNow);    $('btnUndoDedupe').addEventListener('click', function(){
+    $('btnDedupe').addEventListener('click', dedupeNow);
+    var dmSel = $('dedupeMode');
+    if (dmSel) {
+      dmSel.value = dedupeModeOf();
+      dmSel.addEventListener('change', function(){
+        saveJSON(LS_DEDUPE, dmSel.value);
+        var txt = dmSel.options[dmSel.selectedIndex].text;
+        toast('중복 정리 기준: ' + txt + ' · [🧹 같은 물건 중복 정리]를 누르면 바로 적용됩니다');
+      });
+    }
+    $('btnUndoDedupe').addEventListener('click', function(){
       var n = undoDedupe();
       if (n) {
         $('geomsg').textContent = n + '건을 되돌렸습니다 · 총 ' + state.rows.length + '건';
@@ -2935,6 +3468,37 @@
       if (e.key === 'Escape' && !$('importChoice').hidden) closeImportChoice();
     });
 
+    $('btnSaveVw').addEventListener('click', function(){
+      var v = text($('vwKey').value);
+      if (!v) { toast('브이월드 인증키를 붙여넣어 주세요'); return; }
+      saveJSON(LS_VWKEY, v);
+      $('vwKey').value = v;
+      setBaseLayer('vw', true);
+      toast('브이월드 키를 저장했습니다 · [🇰🇷 브이월드] 지도로 바뀝니다');
+    });
+    $('btnClearVw').addEventListener('click', function(){
+      try { localStorage.removeItem(LS_VWKEY); } catch(e){}
+      $('vwKey').value = '';
+      setBaseLayer('osm', true);
+      toast('브이월드 키를 지웠습니다 · 일반지도로 동작합니다');
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('#layerSeg .segbtn'), function(b){
+      b.addEventListener('click', function(){
+        setBaseLayer(b.dataset.layer);
+        if (b.dataset.layer === 'sat') toast('위성사진 — 건물 지붕과 도로가 실제 모습으로 보입니다');
+      });
+    });
+    var poiChk = $('chkPoi');
+    if (poiChk) {
+      poiChk.checked = poiOn();
+      poiChk.addEventListener('change', function(){
+        saveJSON(LS_POI, !!poiChk.checked);
+        if (poiChk.checked) { loadPois(); toast('주변 업체·건물명을 다시 켰습니다'); }
+        else { clearPois(); setPoiNote('주변 업체명 표시가 꺼져 있습니다'); }
+      });
+    }
+
     $('btnXlsx').addEventListener('click', exportXlsx);
     $('btnXlsx2').addEventListener('click', exportXlsx);
     $('btnCsv').addEventListener('click', exportCsv);
@@ -2945,7 +3509,21 @@
   function boot(){
     loadState();
     bind();
+    /* 예전에 쌓아 둔 목록에 같은 물건이 여러 줄이면 한 번 깔끔하게 묶는다 */
+    var mergedAtBoot = 0;
+    if (state.rows.length) {
+      var res = mergeGroups(dedupeModeOf());
+      if (res.removed) {
+        mergedAtBoot = res.removed;
+        saveStateNow();
+      }
+    }
     renderAll();
+    if (mergedAtBoot) {
+      $('btnUndoDedupe').style.display = 'inline-flex';
+      setProgress(0, 1, '같은 물건 ' + mergedAtBoot + '건을 1건으로 묶었습니다 · [↩ 방금 뺀 것 되돌리기]로 되살릴 수 있습니다');
+      toast('같은 물건 ' + mergedAtBoot + '건을 1건으로 묶었습니다');
+    }
     var savedView = null;
     try { savedView = localStorage.getItem('woori.csvorg.view'); } catch(e){}
     applyView(savedView === 'map' || savedView === 'table' ? savedView : 'split');
