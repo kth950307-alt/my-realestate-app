@@ -670,7 +670,7 @@
 
   var EXPORT_HEAD = ['매물번호','거래구분','가격','건물지번','도로명주소','소유자명','동','주소','매물명','용도','사용승인(연차)','대지면적(㎡)','연면적(㎡)','층','중개사','구분','확인일','중복등록','설명','위도','경도','지도링크','매물URL'];
 
-  var state = { rows: [], ownerAll: '' };
+  var state = { rows: [], ownerAll: '', autoMerged: false };
   var geoCache = {};
   var fieldNotes = {};                 /* 지번 → {visit, ownerName, ownerPhone, fixDep, fixRent, memo} */
   var filterMode = 'all';              /* all | month | sale | unknown */
@@ -709,6 +709,7 @@
     if (saved && saved.rows && saved.rows.length !== undefined) {
       state.rows = saved.rows.map(function(r){ return normalizeRow(r); });
       state.ownerAll = text(saved.ownerAll);
+      state.autoMerged = !!saved.autoMerged;      /* 이미 한 번 자동으로 묶은 목록인지 */
     }
     state.rows.forEach(function(r){ applyFieldNote(r); });   // 수첩에 더 새 값이 있으면 붙인다
     seedFieldNotes(state.rows);
@@ -720,12 +721,12 @@
   function saveState(){
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function(){
-      saveJSON(LS_ROWS, { rows: state.rows, ownerAll: state.ownerAll });
+      saveJSON(LS_ROWS, { rows: state.rows, ownerAll: state.ownerAll, autoMerged: !!state.autoMerged });
     }, 350);
   }
   function saveStateNow(){
     clearTimeout(saveTimer);
-    saveJSON(LS_ROWS, { rows: state.rows, ownerAll: state.ownerAll });
+    saveJSON(LS_ROWS, { rows: state.rows, ownerAll: state.ownerAll, autoMerged: !!state.autoMerged });
   }
 
   function normalizeRow(r){
@@ -1567,6 +1568,7 @@
   /* csv를 올리거나 지번을 찾은 직후 — 말없이 정리하고 몇 건 묶었는지 돌려준다 */
   function autoMerge(){
     var res = mergeGroups(dedupeModeOf());
+    state.autoMerged = true;
     if (!res.removed) return 0;
     saveStateNow();
     renderAll();
@@ -3559,14 +3561,14 @@
   function boot(){
     loadState();
     bind();
-    /* 예전에 쌓아 둔 목록에 같은 물건이 여러 줄이면 한 번 깔끔하게 묶는다 */
+    /* 예전에 쌓아 둔 목록에 같은 물건이 여러 줄이면 한 번 깔끔하게 묶는다
+       (사용자가 [↩ 방금 뺀 것 되돌리기]로 되살렸으면 다시 묶지 않는다) */
     var mergedAtBoot = 0;
-    if (state.rows.length) {
+    if (state.rows.length && !state.autoMerged) {
       var res = mergeGroups(dedupeModeOf());
-      if (res.removed) {
-        mergedAtBoot = res.removed;
-        saveStateNow();
-      }
+      mergedAtBoot = res.removed || 0;
+      state.autoMerged = true;
+      saveStateNow();
     }
     renderAll();
     if (mergedAtBoot) {
