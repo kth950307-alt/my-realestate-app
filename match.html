@@ -213,6 +213,59 @@
   .btn.call:hover{background:linear-gradient(135deg,#1d4ed8,#1a45c2);}
   .btn.call.off{background:#f8fafc; border-color:var(--line); color:#94a3b8; box-shadow:none; cursor:default;}
 
+  /* ───── 네이버 2차 확인 + 추출 CSV ───── */
+  .nv{background:linear-gradient(150deg,#eef7ff,#ffffff 62%); border:1.5px solid #cbdffb; border-radius:16px;
+    padding:11px 13px 12px; margin:0 0 10px; box-shadow:0 2px 12px rgba(37,99,235,.07);}
+  .nv-ti{font-size:14px; font-weight:900; color:#1d4ed8; letter-spacing:-.4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .nv-ti .pill{font-size:10.5px; font-weight:900; color:#047857; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:999px; padding:2px 7px; letter-spacing:0;}
+  .nv-sub{font-size:11.5px; font-weight:700; color:#64748b; margin-top:3px; line-height:1.5;}
+  .nv-cond{margin:8px 0 9px; font-size:12.5px; font-weight:800; color:#334155; background:#fff;
+    border:1px dashed #c6d8f4; border-radius:10px; padding:7px 10px; line-height:1.5;}
+  .nv-cond b{color:#1d4ed8; font-weight:900;}
+  .nv-cond .mut{color:#94a3b8; font-weight:700;}
+  .nv-btns{display:flex; gap:7px; flex-wrap:wrap;}
+  .nv-main{flex:1 1 auto; justify-content:center; font-size:13.5px; padding:11px 13px; color:#fff;
+    background:linear-gradient(140deg,#05c46b,#03a75a); border-color:#03a75a; box-shadow:0 4px 13px rgba(3,167,90,.24);}
+  .nv-main:hover{background:linear-gradient(140deg,#06d978,#05c46b); border-color:#05c46b; color:#fff;}
+  .nv-copy{flex:0 0 auto;}
+  .nv-csv{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:10px; padding-top:9px; border-top:1px dashed #dbe6f6;}
+  .nv-csv .lbl{font-size:11.5px; font-weight:900; color:#475569;}
+  .nv-stat{font-size:11.5px; font-weight:800; color:#1d4ed8; background:#fff; border:1px solid #d9e6fa;
+    border-radius:999px; padding:3px 9px;}
+  .nv-stat.zero{color:#94a3b8; border-color:var(--line);}
+  .mini2{font-family:inherit; font-size:11.5px; font-weight:900; letter-spacing:-.2px; color:#1e40af; background:#fff;
+    border:1.5px solid #cbdffb; border-radius:9px; padding:6px 9px; cursor:pointer; white-space:nowrap;}
+  .mini2:hover{background:#eff6ff;}
+  .mini2.warn{color:#b45309; border-color:#fde68a; background:#fffbeb;}
+
+  /* 추출 CSV 결과 */
+  .csvsec{margin-top:16px;}
+  .csvsec .sech{margin-top:0;}
+  .nvc{background:#fff; border:1px solid var(--line); border-left:4px solid #03a75a; border-radius:13px;
+    padding:9px 11px 10px; margin-bottom:8px; box-shadow:0 1px 3px rgba(15,23,42,.04);}
+  .nvc-top{display:flex; align-items:center; gap:5px; flex-wrap:wrap;}
+  .nvc-trade{font-size:10.5px; font-weight:900; border-radius:999px; padding:2px 8px; white-space:nowrap;}
+  .nvc-trade.m{background:#eff6ff; color:#1d4ed8;}
+  .nvc-trade.s{background:#fef3c7; color:#b45309;}
+  .nvc-trade.j{background:#ecfdf5; color:#047857;}
+  .nvc-loc{font-size:11.5px; font-weight:800; color:#475569;}
+  .nvc-area{margin-left:auto; font-size:11.5px; font-weight:900; color:#0f172a; background:#f1f5f9; border-radius:7px; padding:2px 7px;}
+  .nvc-price{margin:6px 0 3px; font-size:15px; font-weight:900; color:#1d4ed8; letter-spacing:-.4px; font-variant-numeric:tabular-nums;}
+  .nvc-meta{display:flex; gap:5px; flex-wrap:wrap; margin-top:4px;}
+  .nvc-meta span{font-size:11px; font-weight:800; color:#475569; background:#f8fafc; border:1px solid #eef2f7; border-radius:6px; padding:2px 6px;}
+  .nvc-desc{margin:6px 0 0; font-size:12px; font-weight:600; color:#334155; line-height:1.5;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .nvc-act{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;}
+  .nvc-act a,.nvc-act button{font-family:inherit; font-size:11.5px; font-weight:900; letter-spacing:-.2px;
+    padding:7px 10px; border-radius:9px; border:1.5px solid #cbdffb; background:#fff; color:#1d4ed8;
+    cursor:pointer; white-space:nowrap; text-decoration:none; display:inline-flex; align-items:center; gap:4px;}
+  .nvc-act a.ng{background:#f0fdf4; border-color:#bbf7d0; color:#047857;}
+  .nvc-act a:hover,.nvc-act button:hover{background:#eff6ff;}
+  .nvc-empty{background:#fff; border:1px dashed #cbd5e1; border-radius:13px; padding:18px 14px;
+    font-size:12.5px; font-weight:700; color:#475569; line-height:1.6; text-align:center;}
+  .nvc-empty b{color:#1e40af;}
+  .nvc-note{font-size:11.5px; font-weight:700; color:#64748b; margin:0 0 7px; line-height:1.5;}
+
   /* ───── 사진 크게 보기 ───── */
   .viewer{position:fixed; inset:0; z-index:120; background:rgba(9,15,28,.9); display:flex; align-items:center;
     justify-content:center; padding:16px;}
@@ -394,7 +447,26 @@
     <button type="button" class="condreset" id="btnReset" title="조건 처음으로" aria-label="조건 초기화">↺</button>
   </div>
 
+  <section class="nv" id="nvBox" aria-label="네이버 매물 확인">
+    <div class="nv-ti">🔍 놓친 네이버 매물 바로 보기 <span class="pill">우리 장부에 없을 때</span></div>
+    <div class="nv-sub">지금 고른 동네·거래·평수 그대로 네이버 부동산 공장·창고 목록이 새 탭에 열립니다. 우리 장부에 없던 물건은 직접 확인해서 따면 됩니다.</div>
+    <div class="nv-cond" id="nvCond">조건을 고르면 여기에 표시됩니다</div>
+    <div class="nv-btns">
+      <a class="btn nv-main" id="nvOpen" href="https://fin.land.naver.com/map?realEstateTypes=E02" target="_blank" rel="noopener">🔍 놓친 네이버 매물 바로 보기</a>
+      <button type="button" class="btn nv-copy" id="nvCopy" title="이 조건의 네이버 주소를 복사합니다">🔗 주소 복사</button>
+    </div>
+    <div class="nv-csv">
+      <span class="lbl">📋 추출해 둔 네이버 매물</span>
+      <span class="nv-stat zero" id="csvStat">저장된 타사 매물 0건</span>
+      <button type="button" class="mini2" id="csvPick">📂 CSV 불러오기</button>
+      <button type="button" class="mini2" id="csvAgain" title="저장된 추출 매물을 다시 읽습니다" hidden>↻ 다시 읽기</button>
+      <button type="button" class="mini2 warn" id="csvClear" title="#csv 탭에 저장된 추출 매물을 비웁니다" hidden>🗑 비우기</button>
+      <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+    </div>
+  </section>
+
   <div id="results"></div>
+  <div id="csvSec"></div>
 
 </div>
 
@@ -440,7 +512,10 @@
     condText:$("condText"), condCount:$("condCount"), results:$("results"),
     incPriv:$("incPriv"),
     bulk:$("bulk"), bulkN:$("bulkN"), btnBulkCopy:$("btnBulkCopy"), btnBulkClear:$("btnBulkClear"),
-    toast:$("toast"), hintbar:$("hintbar"), btnReset:$("btnReset")
+    toast:$("toast"), hintbar:$("hintbar"), btnReset:$("btnReset"),
+    nvCond:$("nvCond"), nvOpen:$("nvOpen"), nvCopy:$("nvCopy"),
+    csvStat:$("csvStat"), csvPick:$("csvPick"), csvAgain:$("csvAgain"), csvClear:$("csvClear"),
+    csvFile:$("csvFile"), csvSec:$("csvSec")
   };
 
   var state = {
@@ -1092,6 +1167,379 @@
     return parts.join(" · ");
   }
 
+  /* ══════════════════════════════════════════════════════════
+     네이버 부동산 바로 열기 (2차 확인)
+     · fin.land.naver.com 은 center 값을 “경도-위도” base62 로 받습니다.
+       값 = round((좌표 + 200) × 1e7) → 62진수
+     · realEstateTypes=E02 (공장/창고), tradeTypes=A1(매매)·B1(전세)·B2(월세)
+     ══════════════════════════════════════════════════════════ */
+  var B62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  function b62enc(v){
+    v = Math.round(v);
+    if(!isFinite(v) || v <= 0) return "0";
+    var s = "";
+    while(v > 0){ s = B62.charAt(v % 62) + s; v = Math.floor(v / 62); }
+    return s;
+  }
+  function nvCenter(lat, lng){
+    return b62enc((lng + 200) * 1e7) + "-" + b62enc((lat + 200) * 1e7);
+  }
+
+  /* 주력 9개 동 좌표(동 중심) — 네이버 지도에서 확인한 위치 기준 */
+  var DONG = {
+    "석남동": [37.5066, 126.6705],
+    "가좌동": [37.4882, 126.6764],
+    "원창동": [37.5135, 126.6299],
+    "경서동": [37.5547, 126.6485],
+    "청라동": [37.5331, 126.6299],
+    "도화동": [37.4704, 126.6633],
+    "송현동": [37.4863, 126.6413],
+    "송림동": [37.4774, 126.6488],
+    "주안동": [37.4585, 126.6854]
+  };
+  var DONG_ALL = {
+    name: "인천 서구 일대",
+    lat: 37.5300, lng: 126.6480, zoom: 13
+  };
+
+  function nvDongOf(){
+    if(state.region !== "전체" && state.region !== "기타" && DONG[state.region]){
+      return { name: state.region, lat: DONG[state.region][0], lng: DONG[state.region][1], zoom: 15 };
+    }
+    var txt = String(state.kw || "");
+    var names = Object.keys(DONG);
+    for(var i = 0; i < names.length; i++){
+      if(txt.indexOf(names[i]) >= 0){
+        return { name: names[i], lat: DONG[names[i]][0], lng: DONG[names[i]][1], zoom: 15 };
+      }
+    }
+    return DONG_ALL;
+  }
+  function nvTradeOf(){
+    var d = state.deal;
+    if(d === "공장매매" || d === "창고매매") return { code: "A1", text: "매매" };
+    if(d === "공장임대" || d === "창고임대") return { code: "B1-B2", text: "전세·월세" };
+    return { code: "A1-B1-B2", text: "매매·전세·월세" };
+  }
+  function nvUrlOf(){
+    var d = nvDongOf(), t = nvTradeOf();
+    return "https://fin.land.naver.com/map?realEstateTypes=E02&tradeTypes=" + t.code +
+      "&center=" + nvCenter(d.lat, d.lng) + "&zoom=" + d.zoom;
+  }
+  function nvSync(){
+    var d = nvDongOf(), t = nvTradeOf();
+    var areaTxt = "";
+    if(state.area){
+      areaTxt = state.areaPlus ? (state.area + "평 이상") :
+        (state.area + "평 " + (state.tolMode === "pct" ? "±30%" : "±" + state.tol + "평"));
+    }
+    var bits = ["<b>" + esc(d.name) + "</b>", "공장·창고", "<b>" + esc(t.text) + "</b>"];
+    if(areaTxt) bits.push(areaTxt);
+    if(d.zoom === 15) bits.push('<span class="mut">네이버에서 “' + esc(d.name) + '만 보기”를 누르면 그 동만</span>');
+    else bits.push('<span class="mut">동네를 고르면 그 동으로 바로 열립니다</span>');
+    el.nvCond.innerHTML = bits.join(' <span class="mut">·</span> ');
+    el.nvOpen.href = nvUrlOf();
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     추출해 둔 네이버 매물(CSV) 함께 보기 — #csv 탭과 같은 저장소
+     ══════════════════════════════════════════════════════════ */
+  var LS_CSVROWS = "woori.csvorg.rows.v2";   /* csv-organizer.html 과 같은 키 */
+  var csvRows = [];
+
+  function csvText(v){ return (v === null || v === undefined) ? "" : String(v).trim(); }
+  function csvNum(v){ var n = Number(csvText(v).replace(/[^\d.]/g, "")); return isFinite(n) ? n : 0; }
+  function csvTrade(r){
+    var t = csvText(r.trade), p = csvText(r.price), all = t + " " + p;
+    if(/매매/.test(t) || (!t && /매매/.test(p))) return "sale";
+    if(/월세|단기/.test(t) || (!t && /월세|단기/.test(p))) return "month";
+    if(/전세/.test(t) || (!t && /전세/.test(p))) return "jeonse";
+    if(/매매/.test(all)) return "sale";
+    if(/월세|단기/.test(all)) return "month";
+    if(/전세/.test(all)) return "jeonse";
+    return "month";
+  }
+  function csvWonToMan(v){
+    var s = csvText(v).replace(/원/g, "").replace(/\s/g, "");
+    if(!s) return "";
+    var eok = s.match(/([\d.,]+)억/), man = s.match(/([\d.,]+)만/);
+    if(eok || man){
+      var total = 0;
+      if(eok) total += parseFloat(eok[1].replace(/,/g, "")) * 10000;
+      if(man) total += parseFloat(man[1].replace(/,/g, ""));
+      if(eok && !man){
+        var rest = s.split("억")[1] || "";
+        var m2 = rest.match(/([\d.,]+)/);
+        var rv = m2 ? parseFloat(m2[1].replace(/,/g, "")) : 0;
+        if(rv && rv < 10000) total += rv;
+      }
+      return isFinite(total) ? Math.round(total) : "";
+    }
+    var n = s.match(/([\d.,]+)/);
+    return n ? Math.round(parseFloat(n[1].replace(/,/g, ""))) : "";
+  }
+  function csvPrice(r){
+    var p = csvText(r.price).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    var k = csvTrade(r);
+    if(k === "sale") return { dep: csvWonToMan(p.split(/[\/·]/)[0].replace(/^(매매가|매매|가격|금액)\s*:?\s*/, "")), rent: "" };
+    var m1 = p.match(/보증금\s*([^\/]+?)\s*\/\s*(?:월세|월|월임대)\s*([^\/]+)/);
+    if(m1) return { dep: csvWonToMan(m1[1]), rent: csvWonToMan(m1[2]) };
+    var m2 = p.replace(/^(월세|임대|전세)\s*/, "").match(/^([\d.,억만천]+)\s*\/\s*([\d.,억만천]+)/);
+    if(m2) return { dep: csvWonToMan(m2[1]), rent: csvWonToMan(m2[2]) };
+    return { dep: csvWonToMan(p.replace(/^(보증금|월세|전세|임대)\s*:?/, "")), rent: "" };
+  }
+  function csvPyeong(r){
+    var v = csvText(r.floorArea) || csvText(r.land);
+    var n = csvNum(v);
+    return n ? Math.round((n / 3.3058) * 10) / 10 : 0;
+  }
+  function csvManText(v){
+    var n = Number(v);
+    if(!isFinite(n) || !n) return "";
+    if(n >= 10000){
+      var eok = Math.floor(n / 10000), rest = Math.round(n % 10000);
+      return eok + "억" + (rest ? " " + rest.toLocaleString() : "");
+    }
+    return n.toLocaleString();
+  }
+  function csvNorm(r){
+    var o = {
+      id: csvText(r.id), trade: csvText(r.trade), price: csvText(r.price),
+      dong: csvText(r.dong), addr: csvText(r.addr), name: csvText(r.name),
+      use: csvText(r.use), floor: csvText(r.floor), land: csvText(r.land),
+      floorArea: csvText(r.floorArea), desc: csvText(r.desc), url: csvText(r.url),
+      jibun: csvText(r.jibun), road: csvText(r.road), broker: csvText(r.broker),
+      date: csvText(r.date), built: csvText(r.built), visit: csvText(r.visit)
+    };
+    o.kind = csvTrade(o);
+    o.pyeong = csvPyeong(o);
+    var pp = csvPrice(o);
+    o.dep = pp.dep; o.rent = pp.rent;
+    o.where = o.jibun || o.road || [o.dong, o.addr].filter(Boolean).join(" ") || o.addr;
+    o.hay = [o.id, o.trade, o.price, o.dong, o.addr, o.name, o.use, o.floor, o.desc, o.jibun, o.road, o.broker].join(" ");
+    return o;
+  }
+  function loadCsvStore(silent){
+    try {
+      var raw = localStorage.getItem(LS_CSVROWS);
+      if(!raw){ csvRows = []; }
+      else {
+        var o = JSON.parse(raw);
+        var arr = (o && o.rows) ? o.rows : (Object.prototype.toString.call(o) === "[object Array]" ? o : []);
+        csvRows = (arr || []).map(csvNorm).filter(function(r){ return r.price || r.name || r.where; });
+      }
+    } catch(e){ csvRows = []; }
+    paintCsvStat();
+    if(!silent) renderCsv();
+  }
+  function saveCsvStore(rows, ownerAll){
+    try {
+      localStorage.setItem(LS_CSVROWS, JSON.stringify({ rows: rows, ownerAll: ownerAll || "" }));
+      return true;
+    } catch(e){ return false; }
+  }
+  function paintCsvStat(){
+    var n = csvRows.length;
+    el.csvStat.textContent = n ? ("저장된 타사 매물 " + n.toLocaleString() + "건") : "저장된 타사 매물 0건";
+    el.csvStat.classList.toggle("zero", !n);
+    el.csvClear.hidden = !n;
+    el.csvAgain.hidden = !n;
+  }
+
+  function csvRegionHit(r){
+    if(state.region === "전체") return true;
+    var txt = r.hay + " " + String(r.where || "");
+    if(state.region === "기타"){
+      var core = ["가좌동", "석남동", "원창동", "경서동"];
+      for(var i = 0; i < core.length; i++) if(txt.indexOf(core[i]) >= 0) return false;
+      return true;
+    }
+    return txt.indexOf(state.region) >= 0;
+  }
+  function csvList(useKw){
+    var out = [], tol = toleranceOf(state.area);
+    for(var i = 0; i < csvRows.length; i++){
+      var r = csvRows[i];
+      if(!csvRegionHit(r)) continue;
+      if(state.deal !== "전체"){
+        var d = state.deal;
+        if(d.indexOf("매매") >= 0 && r.kind !== "sale") continue;
+        if(d.indexOf("임대") >= 0 && r.kind === "sale") continue;
+      }
+      if(state.area){
+        if(!r.pyeong) continue;
+        if(state.areaPlus){ if(r.pyeong < state.area) continue; }
+        else if(Math.abs(r.pyeong - state.area) > tol + 1e-9) continue;
+      }
+      if(useKw && state.kw && r.hay.toLowerCase().indexOf(state.kw.toLowerCase()) < 0) continue;
+      out.push(r);
+    }
+    out.sort(function(a, b){
+      if(state.area) return Math.abs(a.pyeong - state.area) - Math.abs(b.pyeong - state.area);
+      return a.where.localeCompare(b.where, "ko");
+    });
+    return out;
+  }
+
+  function csvPriceText(r){
+    if(r.kind === "sale") return "매매 " + (csvManText(r.dep) || "금액 확인") + (csvManText(r.dep) ? "만 원" : "");
+    if(r.kind === "jeonse") return "전세 " + (csvManText(r.dep) || "금액 확인") + (csvManText(r.dep) ? "만 원" : "");
+    var dep = csvManText(r.dep), rent = csvManText(r.rent);
+    if(dep || rent) return "보증금 " + (dep || "?") + " / 월 " + (rent || "?") + "만 원";
+    return r.price || "금액 확인 필요";
+  }
+  function csvTradeBadge(r){
+    if(r.kind === "sale") return '<span class="nvc-trade s">매매</span>';
+    if(r.kind === "jeonse") return '<span class="nvc-trade j">전세</span>';
+    return '<span class="nvc-trade m">월세</span>';
+  }
+  function csvCardHTML(r){
+    var meta = [];
+    if(r.floor) meta.push(csvText(r.floor).replace(/\s+/g, "") );
+    if(r.use) meta.push(r.use);
+    if(r.built) meta.push("사용승인 " + r.built);
+    if(r.broker) meta.push(r.broker);
+    if(r.date) meta.push("확인 " + r.date);
+    var url = /^https?:/i.test(r.url) ? r.url : "";
+    var areaTxt = r.pyeong ? (r.pyeong + "평") : "평수 ?";
+    return '<article class="nvc" data-id="' + esc(r.id) + '">' +
+      '<div class="nvc-top">' + csvTradeBadge(r) +
+        '<span class="nvc-loc">' + esc(r.where || r.name || "위치 확인") + '</span>' +
+        '<span class="nvc-area">' + esc(areaTxt) + '</span></div>' +
+      '<div class="nvc-price">' + esc(csvPriceText(r)) + '</div>' +
+      (meta.length ? '<div class="nvc-meta">' + meta.map(function(m){ return '<span>' + esc(m) + '</span>'; }).join("") + '</div>' : "") +
+      (r.desc ? '<div class="nvc-desc">' + esc(r.desc) + '</div>' : (r.name ? '<div class="nvc-desc">' + esc(r.name) + '</div>' : "")) +
+      '<div class="nvc-act">' +
+        (url ? '<a class="ng" href="' + esc(url) + '" target="_blank" rel="noopener">네이버에서 보기 ↗</a>' : "") +
+        '<button type="button" data-nvcopy="' + esc(r.id) + '">📞 문의용 문구 복사</button>' +
+      '</div></article>';
+  }
+  function csvSearchText(r){
+    var lines = [];
+    lines.push("[네이버 매물] " + (r.name || r.where || "공장/창고"));
+    if(r.where) lines.push("· 위치: " + r.where);
+    if(r.pyeong) lines.push("· 평수: " + r.pyeong + "평");
+    if(r.floor) lines.push("· 층: " + r.floor);
+    lines.push("· 금액: " + csvPriceText(r));
+    if(r.broker) lines.push("· 중개사: " + r.broker);
+    if(r.url) lines.push("· 링크: " + r.url);
+    return lines.join("\n");
+  }
+  function renderCsv(){
+    var box = el.csvSec;
+    if(!csvRows.length){
+      box.innerHTML = '<div class="csvsec"><div class="sech"><h2>📋 추출해 둔 네이버 매물 <span class="cnt sm">0</span></h2></div>' +
+        '<div class="nvc-empty">아직 저장된 추출 매물이 없습니다.<br><b>[📂 CSV 불러오기]</b>로 네이버 추출기 CSV를 올리면, ' +
+        '지금 고른 동네·거래·평수에 맞는 타사 매물만 아래에 함께 모아 드립니다.<br>' +
+        '<span style="font-size:11.5px;color:#94a3b8">(#CSV 엑셀 정리 탭에 이미 올려둔 목록이 있으면 자동으로 읽어 옵니다.)</span></div></div>';
+      return;
+    }
+    var list = csvList(true), usedKw = true;
+    if(state.kw && !list.length){ list = csvList(false); usedKw = false; }
+    var shown = list.slice(0, 30);
+    var head = '<div class="sech"><h2>📋 추출해 둔 네이버 매물 <span class="cnt sm">' + list.length.toLocaleString() + '</span></h2></div>';
+    if(!list.length){
+      var why = [];
+      if(state.area) why.push(state.area + "평 조건");
+      if(state.region !== "전체") why.push(state.region);
+      if(state.deal !== "전체") why.push(state.deal);
+      box.innerHTML = '<div class="csvsec">' + head +
+        '<div class="nvc-empty">지금 조건' + (why.length ? "(" + esc(why.join("·")) + ")" : "") + '에 맞는 추출 매물은 없습니다.<br>' +
+        '저장된 ' + csvRows.length.toLocaleString() + '건 중에서 조건을 넓혀 보려면 동네를 [전체]로 바꿔 보세요.</div></div>';
+      return;
+    }
+    box.innerHTML = '<div class="csvsec">' + head +
+      (state.kw && usedKw ? '<div class="nvc-note">검색어 “' + esc(state.kw) + '”까지 맞는 매물만 골랐습니다.</div>' :
+        (state.kw ? '<div class="nvc-note">검색어 “' + esc(state.kw) + '”에 맞는 게 없어 동네·거래·평수만 맞춘 목록입니다.</div>' :
+                     '<div class="nvc-note">우리 장부에 없던 물건은 [네이버에서 보기]로 원문을 확인하고 직접 수배하세요.</div>')) +
+      shown.map(csvCardHTML).join("") +
+      (list.length > shown.length ? '<div class="nvc-note">앞의 ' + shown.length + '건만 보여줍니다 — 동네나 평수를 좁히면 정확해집니다.</div>' : "") +
+      '</div>';
+  }
+
+  /* CSV 파싱(엑셀에서 저장한 그대로) */
+  function parseCsvText(str){
+    var s = String(str).replace(/^\uFEFF/, "");
+    var rows = [], row = [], cur = "", q = false, i, ch;
+    for(i = 0; i < s.length; i++){
+      ch = s.charAt(i);
+      if(q){
+        if(ch === '"'){ if(s.charAt(i + 1) === '"'){ cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else {
+        if(ch === '"') q = true;
+        else if(ch === ","){ row.push(cur); cur = ""; }
+        else if(ch === "\n"){ row.push(cur); rows.push(row); row = []; cur = ""; }
+        else if(ch !== "\r") cur += ch;
+      }
+    }
+    if(cur !== "" || row.length){ row.push(cur); rows.push(row); }
+    return rows;
+  }
+  function csvHeadKey(h){
+    var k = csvText(h).toLowerCase().replace(/\s+/g, "").replace(/[()\[\]{}]/g, "").replace(/㎡/g, "");
+    var map = {
+      "매물번호": "id", "번호": "id", "id": "id", "매물no": "id",
+      "거래구분": "trade", "거래유형": "trade", "거래": "trade", "거래종류": "trade",
+      "가격": "price", "금액": "price",
+      "건물지번": "jibun", "지번": "jibun", "지번주소": "jibun", "상세지번": "jibun",
+      "도로명주소": "road", "도로명": "road",
+      "동": "dong", "법정동": "dong", "주소": "addr", "기본주소": "addr",
+      "매물명": "name", "제목": "name", "건물명": "name",
+      "용도": "use", "용도지역": "use",
+      "사용승인": "built", "준공일": "built",
+      "대지면적": "land", "대지": "land",
+      "연면적": "floorArea", "건물면적": "floorArea",
+      "층": "floor", "해당층": "floor", "중개사": "broker", "중개사무소": "broker",
+      "확인일": "date", "등록일": "date", "설명": "desc", "메모": "desc", "특징": "desc",
+      "매물url": "url", "url": "url", "링크": "url", "매물링크": "url"
+    };
+    return map[k] || "";
+  }
+  function importCsvText(text){
+    var aoa = parseCsvText(text);
+    if(!aoa.length) return { ok: false, msg: "CSV가 비어 있습니다" };
+    var headIdx = -1, map = null;
+    for(var i = 0; i < Math.min(aoa.length, 8); i++){
+      var m = {}, cnt = 0;
+      for(var c = 0; c < aoa[i].length; c++){
+        var f = csvHeadKey(aoa[i][c]);
+        if(f && m[f] === undefined){ m[f] = c; cnt++; }
+      }
+      if(cnt >= 2){ headIdx = i; map = m; break; }
+    }
+    if(headIdx < 0) return { ok: false, msg: "네이버 추출기 CSV 형식이 아닙니다" };
+
+    var ownerAll = "";
+    try {
+      var prev = JSON.parse(localStorage.getItem(LS_CSVROWS) || "null");
+      if(prev && prev.ownerAll) ownerAll = prev.ownerAll;
+      var base = (prev && prev.rows) ? prev.rows.slice() : [];
+    } catch(e){ var base = []; }
+
+    var seen = {};
+    base.forEach(function(r){ if(r && (r.id || r.key)) seen[r.id || r.key] = 1; });
+
+    var added = 0, dup = 0, bad = 0;
+    for(var r2 = headIdx + 1; r2 < aoa.length; r2++){
+      var line = aoa[r2] || [];
+      if(!line.join("").replace(/\s/g, "")) continue;
+      if(/^■/.test(csvText(line[0]))) continue;
+      var o = {};
+      Object.keys(map).forEach(function(f){ o[f] = csvText(line[map[f]]); });
+      if(!o.id && !o.name && !o.price){ bad++; continue; }
+      var key = o.id || ("X-" + [o.dong, o.name, o.price, o.land, o.floorArea, o.floor].join("|"));
+      if(seen[key]){ dup++; continue; }
+      seen[key] = 1; added++;
+      o.key = key; o.addedAt = Date.now();
+      base.push(o);
+    }
+    if(!added) return { ok: true, msg: dup ? (dup + "건은 이미 목록에 있었습니다") : "새로 담을 매물이 없습니다", added: 0 };
+    if(!saveCsvStore(base, ownerAll)) return { ok: false, msg: "저장 공간이 부족합니다 — #CSV 엑셀 정리에서 엑셀로 저장한 뒤 비워 주세요" };
+    loadCsvStore(false);
+    return { ok: true, msg: added.toLocaleString() + "건을 담았습니다" + (dup ? " (이미 있던 " + dup + "건 제외)" : ""), added: added };
+  }
+
   /* ══════════ 카드 ══════════ */
   function whyChip(it){
     var bits = [];
@@ -1202,7 +1650,7 @@
 
   var lastRes = null;
   function render(){
-    if(!state.props){ if(state.err) renderError(); else renderLoading(); return; }
+    if(!state.props){ nvSync(); renderCsv(); if(state.err) renderError(); else renderLoading(); return; }
     var res = compute();
     lastRes = res;
 
@@ -1229,6 +1677,8 @@
         '<button type="button" class="btn big" data-reset="1">조건 초기화</button></div></div>';
     }
     el.results.innerHTML = html;
+    nvSync();
+    renderCsv();
     updateBulk();
     /* 사진은 목록이 먼저 뜨고 나서 뒤에서 한 번만 받아 옵니다 */
     if((res.exact.length || res.sim.length) && !PHOTO_STARTED) setTimeout(loadPhotos, 600);
@@ -1474,13 +1924,62 @@
     location.href = "./properties-quick.html";
   });
 
+  /* ══════════ 네이버 바로 열기 / 추출 CSV ══════════ */
+  function bindNaver(){
+    el.nvCopy.addEventListener("click", function(){
+      copyText(nvUrlOf(), "네이버 매물 주소를 복사했습니다");
+    });
+    el.csvPick.addEventListener("click", function(){ el.csvFile.click(); });
+    el.csvFile.addEventListener("change", function(){
+      var f = el.csvFile.files && el.csvFile.files[0];
+      if(!f) return;
+      var reader = new FileReader();
+      reader.onload = function(){
+        var res = importCsvText(String(reader.result || ""));
+        toast(res.ok ? ("✅ " + res.msg) : ("CSV를 담지 못했습니다 — " + res.msg), !res.ok);
+        el.csvFile.value = "";
+        renderCsv();
+      };
+      reader.onerror = function(){ toast("파일을 읽지 못했습니다", true); };
+      reader.readAsText(f, "utf-8");
+    });
+    el.csvAgain.addEventListener("click", function(){
+      loadCsvStore(false);
+      toast("저장된 추출 매물을 다시 읽었습니다");
+    });
+    el.csvClear.addEventListener("click", function(){
+      if(!csvRows.length) return;
+      if(!window.confirm("저장된 추출 매물 " + csvRows.length + "건을 비울까요?\n(#CSV 엑셀 정리 탭의 목록도 같이 비워집니다)")) return;
+      var ownerAll = "";
+      try { var prev = JSON.parse(localStorage.getItem(LS_CSVROWS) || "null"); if(prev && prev.ownerAll) ownerAll = prev.ownerAll; } catch(e){}
+      saveCsvStore([], ownerAll);
+      loadCsvStore(false);
+      toast("추출 매물 목록을 비웠습니다");
+    });
+    el.csvSec.addEventListener("click", function(e){
+      var b = e.target.closest("[data-nvcopy]");
+      if(!b) return;
+      var id = b.getAttribute("data-nvcopy"), hit = null;
+      for(var i = 0; i < csvRows.length; i++) if(String(csvRows[i].id) === id){ hit = csvRows[i]; break; }
+      if(!hit) return;
+      copyText(csvSearchText(hit), "네이버 매물 문의용 문구를 복사했습니다");
+      var old = b.textContent;
+      b.textContent = "✅ 복사됨";
+      setTimeout(function(){ b.textContent = old; }, 1600);
+    });
+  }
+
   /* ══════════ 시작 ══════════ */
   buildChips();
   bindChips();
   bindResults();
   bindViewer();
+  bindNaver();
   loadConfig();
+  loadCsvStore(true);
   syncChips();
+  renderCsv();
+  nvSync();
   if(state.url && state.pw) load(false);
   else {
     el.condText.textContent = "장부에 연결해 주세요";

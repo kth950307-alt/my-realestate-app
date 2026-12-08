@@ -237,7 +237,7 @@
     <button type="button" class="tab" role="tab" data-group="factory" data-key="property" data-src="./properties-quick.html">
       <span class="em">🏭</span><span class="txt">매물 10초 등록</span>
     </button>
-    <button type="button" class="tab" role="tab" data-group="factory" data-key="match" data-src="./match.html">
+    <button type="button" class="tab" role="tab" data-group="factory" data-key="match" data-src="./match.html?v=20261208a">
       <span class="em">⚡</span><span class="txt">3초 매물 매칭</span>
     </button>
     <button type="button" class="tab" role="tab" data-group="factory" data-key="channel" data-src="./channel-board.html">
@@ -292,7 +292,7 @@
     <button type="button" class="tab" role="tab" data-group="blog" data-key="photo" data-src="./photo-tool.html" hidden>
       <span class="em">📸</span><span class="txt">사진 보정·워터마크</span>
     </button>
-    <button type="button" class="tab" role="tab" data-group="blog" data-key="clean" data-src="./blog-clean.html?v=20261207c" hidden>
+    <button type="button" class="tab" role="tab" data-group="blog" data-key="clean" data-src="./blog-clean.html?v=20261208a" hidden>
       <span class="em">✂️</span><span class="txt">글 줄바꿈 정리</span>
     </button>
     <button type="button" class="tab" role="tab" data-group="blog" data-key="title" data-src="./title-check.html" hidden>
@@ -328,7 +328,7 @@
   var STAMP = Date.now();   /* 도구 화면이 예전 버전으로 남지 않도록 열 때마다 새로 받아옵니다 */
 
   function srcFor(base){
-    /* data-src 에 ?v=20261207c 처럼 버전이 적혀 있으면 그대로 두고, 뒤에 시간 값만 붙여
+    /* data-src 에 ?v=20261208a 처럼 버전이 적혀 있으면 그대로 두고, 뒤에 시간 값만 붙여
        브라우저 캐시에 걸리지 않게 한다. (버전 표기는 화면 확인용) */
     var sep = base.indexOf('?') >= 0 ? '&' : '?';
     return base + sep + '_t=' + STAMP;
