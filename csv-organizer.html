@@ -1930,6 +1930,7 @@
   var viewTimer = null;
   function applyViewFilter(fit){
     updateFilterUI();
+    updateStats();          /* 맨 아래 [총 N건 · 보기 M건]도 같이 */
     renderSideList();
     if (mapView && viewMode !== 'table') { renderMap(fit === false ? { keepView: true } : { fit: true }); }
     else { updateMapNote(); }
