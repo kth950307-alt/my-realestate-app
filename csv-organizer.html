@@ -1600,13 +1600,13 @@
 
   function addToWeek(rows){
     if (!weekSess) return 0;
-    var have = {};
-    weekSess.rows.forEach(function(r){ have[r.key] = 1; });
+    var idx = {};
+    weekSess.rows.forEach(function(r, i){ idx[r.key] = i; });
     var n = 0;
     snapshotRows(rows).forEach(function(r){
-      if (!r.key || have[r.key]) return;
-      weekSess.rows.push(r);
-      have[r.key] = 1;
+      if (!r.key) return;
+      if (idx[r.key] !== undefined) { weekSess.rows[idx[r.key]] = r; n++; return; }   // 같은 매물을 다시 올렸으면 새 내용으로
+      idx[r.key] = weekSess.rows.push(r) - 1;
       n++;
     });
     if (n) saveJSON(LS_WEEK, weekSess);
