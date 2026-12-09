@@ -510,6 +510,8 @@
   .mbadge.mine{background:#ecfdf5; color:#065f46; border-color:#a7f3d0;}
   .mbadge.bldg{background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe;}
   .mbadge.none{background:#fff7ed; color:#9a3412; border-color:#fed7aa;}
+  .mbadge.todo{background:#f8fafc; color:#64748b; border-color:#e2e8f0;}
+  .pop .mtie.todo{background:#f8fafc; border:1px solid #e2e8f0; color:#475569;}
   .mbadge.dnew{background:#f5f3ff; color:#5b21b6; border-color:#ddd6fe;}
   .mbadge.dprice{background:#fef2f2; color:#b91c1c; border-color:#fecaca;}
   .pop .mtie{margin-top:7px; padding:7px 9px; border-radius:9px; font-size:12px; font-weight:800; line-height:1.55;}
@@ -1413,9 +1415,10 @@
   /* level: mine = 내 광고중 / bldg = 같은 건물 다른 칸 / none = 내 미등록 */
   function myStateOf(r){
     if (myCache[r.key]) return myCache[r.key];
-    var m = myMatchOf(r);
     var st;
-    if (!m) st = { level: 'none', e: null };
+    var m = myMatchOf(r);
+    if (!myPlaceOfRow(r)) st = { level: 'todo', e: null };          /* 지번이 아직 없어 대조 전 */
+    else if (!m) st = { level: 'none', e: null };
     else if (m.floorSame === false || (m.floorSame === null && m.pyClose === false)) st = { level: 'bldg', e: m.e };
     else st = { level: 'mine', e: m.e };
     myCache[r.key] = st;
@@ -1441,11 +1444,12 @@
   function myBadgeEl(r){
     var st = myStateOf(r);
     var b = document.createElement('span');
-    b.className = 'mbadge ' + (st.level === 'mine' ? 'mine' : st.level === 'bldg' ? 'bldg' : 'none');
-    b.textContent = st.level === 'mine' ? '✅ 내 광고중' : st.level === 'bldg' ? '🏢 같은 건물 다른 칸' : '🆕 내 미등록';
+    b.className = 'mbadge ' + (st.level === 'mine' ? 'mine' : st.level === 'bldg' ? 'bldg' : st.level === 'todo' ? 'todo' : 'none');
+    b.textContent = st.level === 'mine' ? '✅ 내 광고중' : st.level === 'bldg' ? '🏢 같은 건물 다른 칸' : st.level === 'todo' ? '❓ 지번 필요' : '🆕 내 미등록';
     if (st.level === 'mine') b.title = '내 부동산뱅크·장부에 있는 물건입니다 (' + (st.e.id || '장부') + ' · ' + myEntryPrice(st.e) + ')';
     else if (st.level === 'bldg') b.title = '같은 건물(' + (st.e.id || '장부') + ')은 있는데 이 층·평수는 내 광고에 없습니다';
-    else b.title = myPlaceOfRow(r) ? '내 부동산뱅크·장부에 이 지번이 없습니다 — 아직 안 올린 물건' : '지번을 채우면 [🏠 지번 자동 채우기] 후 더 정확히 대조됩니다';
+    else if (st.level === 'todo') b.title = '[🏠 지번 자동 채우기]를 한 번 누르면 이 매물도 내 매물과 대조됩니다';
+    else b.title = '내 부동산뱅크·장부에 이 지번이 없습니다 — 아직 안 올린 물건';
     return b;
   }
 
@@ -1453,13 +1457,15 @@
   function mineRowEl(r){
     var st = myStateOf(r);
     var box = document.createElement('div');
-    box.className = 'mtie ' + (st.level === 'mine' ? 'mine' : st.level === 'bldg' ? 'bldg' : 'none');
+    box.className = 'mtie ' + (st.level === 'mine' ? 'mine' : st.level === 'bldg' ? 'bldg' : st.level === 'todo' ? 'todo' : 'none');
     if (st.level === 'mine') {
       box.textContent = '✅ 내 광고중 · ' + (st.e.id ? st.e.id + ' · ' : '') + myEntryPrice(st.e);
     } else if (st.level === 'bldg') {
       box.textContent = '🏢 같은 건물은 내 광고에 있음(' + (st.e.id || '장부') + ') · 이 층·평수는 없음';
+    } else if (st.level === 'todo') {
+      box.textContent = '❓ 지번이 아직 없어 대조 전입니다 · [🏠 지번 자동 채우기]를 누르면 내 매물과 맞춰 봅니다';
     } else {
-      box.textContent = myPlaceOfRow(r) ? '🆕 내가 아직 안 올린 매물 (내 부동산뱅크·장부에 없음)' : '🆕 내가 아직 안 올린 매물 (지번을 채우면 대조 정확)';
+      box.textContent = '🆕 내가 아직 안 올린 매물 (내 부동산뱅크·장부에 없음)';
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = '📌 내 매물로 표시';
@@ -1752,7 +1758,7 @@
     var nNew = (diffData.new || []).length;
     var nPrice = (diffData.price || []).length;
     var nEnd = (diffData.ended || []).length;
-    var nMine = state.rows.filter(function(r){ return !isHidden(r) && myStateOf(r).level !== 'mine'; }).length;
+    var nMine = state.rows.filter(function(r){ if (isHidden(r)) return false; var lv3 = myStateOf(r).level; return lv3 === 'none' || lv3 === 'bldg'; }).length;
     var set = function(id, v){ var el = $(id); if (el) el.textContent = v; };
     set('wt-new', nNew); set('wt-price', nPrice); set('wt-ended', nEnd); set('wt-mine', nMine);
     var basis = $('weekBasis');
@@ -1767,7 +1773,7 @@
     bits.push('내 매물 기준 <b>' + myList.length + '건</b> (' + (myMeta.label || '기본값') + (myMeta.savedAt ? ' · ' + fmtDateAll(myMeta.savedAt) : '') + ')');
     var noJ = 0;
     state.rows.forEach(function(r){ if (!isHidden(r) && !myPlaceOfRow(r)) noJ++; });
-    if (noJ) bits.push('지번 없는 ' + noJ + '건은 대조에서 빠집니다');
+    if (noJ) bits.push('지번 없는 ' + noJ + '건은 [🏠 지번 자동 채우기]를 누르면 대조됩니다');
     basis.innerHTML = bits.join(' · ');
   }
 
@@ -1784,7 +1790,7 @@
     if (wfMode === 'all') return true;
     if (wfMode === 'new') return diffTagOf(r) === 'new';
     if (wfMode === 'price') return diffTagOf(r) === 'price';
-    if (wfMode === 'mine-new') return myStateOf(r).level !== 'mine';
+    if (wfMode === 'mine-new') { var lv = myStateOf(r).level; return lv === 'none' || lv === 'bldg'; }
     return true;
   }
   function wfFilterOn(){ return wfMode !== 'all'; }
@@ -1946,6 +1952,7 @@
     saveJSON(LS_DIFF, diffData);
     rebuildDiffIndex();
     updateWeekUI();
+    updateFilterUI();
     renderSideList();
     renderTable();
     toast('이번 주 비교를 새로 시작했습니다 · 다음 CSV를 올리면 비교됩니다');
@@ -1959,6 +1966,7 @@
     diffByKey = {}; diffByPlace = {};
     wfMode = 'all';
     updateWeekUI();
+    updateFilterUI();
     applyViewFilter(true);
     toast('주간 비교 기록을 지웠습니다');
   }
@@ -2780,7 +2788,8 @@
       var dt = diffTagOf(r);
       if (dt === 'new') wfC.new++;
       if (dt === 'price') wfC.price++;
-      if (myStateOf(r).level !== 'mine') wfC.mine++;
+      var lv2 = myStateOf(r).level;
+      if (lv2 === 'none' || lv2 === 'bldg') wfC.mine++;
     });
     if ($('wf-new')) $('wf-new').textContent = wfC.new;
     if ($('wf-price')) $('wf-price').textContent = wfC.price;
