@@ -254,6 +254,61 @@
   .vtag.v-hold{background:#fffbeb; color:#92400e;}
   .vtag.v-done{background:#f1f5f9; color:#475569;}
 
+  /* ── 🚗 오늘의 임장 동선표 ── */
+  .mtour{border:1px solid #dbe3ee; background:#fff; border-radius:8px; padding:2px 7px; font-family:inherit;
+    font-size:11px; font-weight:800; color:#12294d; cursor:pointer; white-space:nowrap; letter-spacing:-.2px;}
+  .mtour:hover{background:#f1f6ff; border-color:#b9cbe4;}
+  .mtour.on{background:#12294d; border-color:#12294d; color:#fff;}
+  .tourbtn.has{background:linear-gradient(140deg,#f59e0b,#b45309); border-color:#b45309; color:#fff; box-shadow:0 4px 12px rgba(180,83,9,.24);}
+  .fchip.tour{background:#fffbeb; border-color:#fde68a; color:#92400e;}
+  .fchip.tour:hover{background:#fef3c7;}
+  .tourwrap{align-items:flex-start; padding:16px 12px;}
+  .modal.tour{max-width:660px; max-height:88vh; display:flex; flex-direction:column; padding:16px 15px 12px;}
+  .tour .thead{display:flex; align-items:center; gap:8px;}
+  .tour .thead h3{margin:0; font-size:17px;}
+  .tour .thead .tn{font-size:13px; font-weight:900; color:#b45309; background:#fffbeb; border:1px solid #fde68a;
+    border-radius:999px; padding:2px 9px; white-space:nowrap;}
+  .tour .tx{margin-left:auto; border:0; background:#f1f5f9; color:#475569; width:28px; height:28px; border-radius:50%;
+    font-size:13px; font-weight:900; cursor:pointer; font-family:inherit;}
+  .tour .tsub{font-size:12px; color:#64748b; font-weight:700; margin:7px 0 10px; line-height:1.5;}
+  .tour .tbar{display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--line);}
+  .tour .tbar .btn.sm{padding:7px 10px; font-size:12px; border-radius:9px;}
+  .tour .tlist{flex:1 1 auto; min-height:0; overflow:auto; margin-top:10px; padding-right:2px; -webkit-overflow-scrolling:touch;}
+  .titem{display:flex; gap:9px; border:1px solid #e2e8f0; border-radius:13px; padding:10px 11px; margin-bottom:8px; background:#fff;}
+  .titem.done{background:#f8fafc; border-color:#cbd5e1;}
+  .titem .tno{flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:#12294d; color:#fff; font-size:13px;
+    font-weight:900; display:flex; align-items:center; justify-content:center; letter-spacing:0;}
+  .titem.done .tno{background:#94a3b8;}
+  .titem .tbody{flex:1 1 auto; min-width:0;}
+  .titem .th{display:flex; gap:5px; align-items:center; flex-wrap:wrap;}
+  .titem .tj{font-size:14.5px; font-weight:900; letter-spacing:-.4px; color:var(--navy);}
+  .titem .chip{display:inline-block; font-size:10.5px; font-weight:900; border-radius:6px; padding:1px 6px;
+    background:#f1f5f9; color:#475569; border:1px solid #e2e8f0; white-space:nowrap; letter-spacing:-.2px;}
+  .titem .chip.area{background:#eef2ff; color:#3730a3; border-color:#e0e7ff;}
+  .titem .chip.floor{background:#fff7ed; color:#9a3412; border-color:#fed7aa;}
+  .titem .chip.done{background:#f1f5f9; color:#334155; border-color:#cbd5e1;}
+  .tt-price{display:flex; gap:6px; align-items:center; margin-top:3px; font-size:13px; flex-wrap:wrap;}
+  .tt-feat{font-size:11.5px; color:#475569; margin-top:3px; line-height:1.45;}
+  .tt-own{font-size:11.5px; color:#0f766e; font-weight:800; margin-top:2px;}
+  .tleg{font-size:11px; font-weight:900; color:#92400e; margin-top:4px;}
+  .tmem{display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;}
+  .tmem input{flex:1 1 150px; min-width:0; border:1px solid #cfd8e3; border-radius:8px; padding:5px 8px;
+    font-family:inherit; font-size:12px; color:var(--ink); background:#fff;}
+  .tmem input.ttphone{flex:0 1 140px;}
+  .tmem input:focus{outline:none; border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.10);}
+  .tacts{display:flex; gap:5px; margin-top:7px; flex-wrap:wrap;}
+  .tacts a, .tacts button{font-family:inherit; font-size:11.5px; font-weight:800; border-radius:8px; padding:4px 9px;
+    text-decoration:none; border:1px solid #dbe3ee; background:#fff; color:#1d4ed8; cursor:pointer; white-space:nowrap;}
+  .tacts a:hover, .tacts button:hover{background:#f1f6ff;}
+  .tacts button.tok{border-color:#a7f3d0; background:#ecfdf5; color:#065f46;}
+  .tacts button.tok:hover{background:#dcfce7;}
+  .tacts button.thide{border-color:#fde68a; background:#fffbeb; color:#92400e;}
+  .tacts button.thide:hover{background:#fef3c7;}
+  .tacts button.trm{border-color:#e2e8f0; background:#f8fafc; color:#64748b;}
+  .tempty{padding:26px 14px; text-align:center; color:var(--muted); font-size:12.5px; line-height:1.7;}
+  .pop .tourrow{margin-top:7px;}
+  .pop .tourrow .mtour{font-size:12px; padding:5px 10px; border-radius:8px;}
+
   /* 팝업 카드 */
   .leaflet-popup-content{margin:12px 14px; max-height:52vh; overflow:auto;}
   .pop{font-size:13px; line-height:1.45; color:var(--ink);}
@@ -577,6 +632,7 @@
       <button type="button" class="fchip rent" data-f="month">월세만<b id="fc-month">0</b></button>
       <button type="button" class="fchip sale" data-f="sale">매매만<b id="fc-sale">0</b></button>
       <button type="button" class="fchip unk" data-f="unknown">미확인만<b id="fc-unknown">0</b></button>
+      <button type="button" class="fchip tour" id="btnMapTour" title="오늘 임장 동선표 열기">🚗 오늘 임장 <b class="tourN">0</b></button>
     </div>
 
     <div class="vfilter" id="viewFilter">
@@ -626,6 +682,7 @@
       <button class="btn sm" type="button" data-reset="dong">선택한 동만 비우기</button>
       <button class="btn danger sm" type="button" data-reset="all">전체 비우기</button>
       <button class="btn sm undobtn" type="button" data-reset="undo">↩️ 방금 비운 목록 되돌리기</button>
+      <button class="btn sm" type="button" id="btnUndoHide" style="display:none">↩ 숨긴 매물 되돌리기</button>
     </div>
     <div class="mapwrap" id="mapwrap">
       <div class="mapbox" id="map"></div>
@@ -700,10 +757,30 @@
 
 <div class="stickybar">
   <span class="sum" id="stickySum">총 0건</span>
+  <button class="btn tourbtn" type="button" id="btnTour" title="오늘 임장 동선표 열기">🚗 오늘 임장 <b class="tourN">0</b>곳</button>
   <button class="btn pri" id="btnXlsx2">📥 엑셀 저장</button>
 </div>
 
 <div id="toast"></div>
+
+<div class="modalwrap tourwrap" id="tourModal" hidden>
+  <div class="modal tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="thead">
+      <h3 id="tourTitle">🚗 오늘의 임장 동선표</h3>
+      <span class="tn" id="tourHeadN">0곳</span>
+      <button type="button" class="tx" id="tourClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="tsub" id="tourSub">지도 핀이나 오른쪽 매물 목록에서 <b>[🚗 임장 담기]</b>를 누르면 여기에 차례로 쌓입니다.</div>
+    <div class="tbar">
+      <button class="btn sm pri" type="button" id="tourSort">🔄 동선 자동정렬</button>
+      <button class="btn sm" type="button" id="tourCopy">📋 순서 복사</button>
+      <button class="btn sm" type="button" id="tourUndo" style="display:none">↩ 숨김 되돌리기</button>
+      <span class="grow"></span>
+      <button class="btn sm danger" type="button" id="tourClear">전체 비우기</button>
+    </div>
+    <div class="tlist" id="tourList"></div>
+  </div>
+</div>
 
 <div class="modalwrap" id="importChoice" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importChoiceTitle">
@@ -735,12 +812,18 @@
   var LS_POI = 'woori.csvorg.poion.v1';           /* 주변 업체·건물명 표시 ON/OFF */
   var LS_POICACHE = 'woori.csvorg.poicache.v1';   /* 주변 업체 조회 결과 (지도 위치별) */
   var LS_DEDUPE = 'woori.csvorg.dedupemode.v1';   /* same | price | jibun */
+  var LS_TOUR   = 'woori.csvorg.tour.v1';         /* 오늘의 임장 동선 — 담은 매물 key (방문 순서) */
+  var LS_HIDDEN = 'woori.csvorg.hidden.v1';       /* 계약완료·보류로 지도·목록에서 숨긴 매물 key */
 
   var EXPORT_HEAD = ['매물번호','거래구분','가격','건물지번','도로명주소','소유자명','동','주소','매물명','용도','사용승인(연차)','대지면적(㎡)','연면적(㎡)','층','중개사','구분','확인일','중복등록','설명','위도','경도','지도링크','매물URL'];
 
   var state = { rows: [], ownerAll: '', autoMerged: false };
   var geoCache = {};
   var fieldNotes = {};                 /* 지번 → {visit, ownerName, ownerPhone, fixDep, fixRent, memo} */
+  var tourKeys = [];                   /* 오늘 임장에 담은 매물 key — 담은 순서대로 */
+  var hiddenSet = {};                  /* 숨김(계약완료·보류) 매물 key */
+  var lastHidden = [];                 /* 방금 숨긴 매물 — 되돌리기용 */
+  var tourOpen = false;
   var filterMode = 'all';              /* all | month | sale | unknown */
   var sortMode = 'jibun';              /* jibun | pyeong | price | unknown */
   var lastReset = null;                /* ↩ 되돌리기용 직전 목록 스냅샷 */
@@ -773,6 +856,7 @@
   /* ───────── 저장/불러오기 ───────── */
   function loadState(){
     fieldNotes = loadJSON(LS_NOTES, {}) || {};
+    loadTour();
     var saved = loadJSON(LS_ROWS, null);
     if (saved && saved.rows && saved.rows.length !== undefined) {
       state.rows = saved.rows.map(function(r){ return normalizeRow(r); });
@@ -839,6 +923,7 @@
       memo: text(r.memo),               /* 한 줄 현장 메모 */
       geo: text(r.geo),
       ownerRow: !!r.ownerRow,
+      hidden: !!r.hidden,               /* 계약완료·보류로 지도·목록에서 숨긴 줄 */
       addedAt: Number(r.addedAt) || Date.now()
     };
     if (!o.key) o.key = makeKey(o);
@@ -1548,10 +1633,10 @@
   }
   function viewFilterOn(){ return avgMode !== 'all' || floorMode !== 'all' || !!dongMode || !!text(kwQuery); }
 
-  /* 지도·목록에 실제로 보이는 줄 (보기 필터 + 거래유형) */
+  /* 지도·목록에 실제로 보이는 줄 (보기 필터 + 거래유형, 숨긴 매물은 빼고) */
   function shownRows(){
     var t = kwTokens();
-    return state.rows.filter(function(r){ return viewPass(r, '', t) && filterOf(r); });
+    return state.rows.filter(function(r){ return !isHidden(r) && viewPass(r, '', t) && filterOf(r); });
   }
 
   function sortRows(rows){
@@ -2735,6 +2820,344 @@
     setTimeout(function(){ location.href = 'studio.html#property'; }, 350);
   }
 
+  /* ───────── 🚗 오늘의 임장 동선표 (담기 → 가까운 순 정렬 → 현장 처리) ───────── */
+  function loadTour(){
+    var t = loadJSON(LS_TOUR, []);
+    tourKeys = (Object.prototype.toString.call(t) === '[object Array]')
+      ? t.filter(function(k){ return typeof k === 'string' && k; }) : [];
+    var h = loadJSON(LS_HIDDEN, []);
+    hiddenSet = {};
+    if (Object.prototype.toString.call(h) === '[object Array]') {
+      h.forEach(function(k){ if (k) hiddenSet[k] = 1; });
+    }
+  }
+  function saveTour(){ saveJSON(LS_TOUR, tourKeys); }
+  function saveHidden(){ saveJSON(LS_HIDDEN, Object.keys(hiddenSet)); }
+
+  function tourOn(r){ return tourKeys.indexOf(r.key) >= 0; }
+  function isHidden(r){ return !!hiddenSet[r.key]; }
+  function rowByKey(k){
+    for (var i = 0; i < state.rows.length; i++) { if (state.rows[i].key === k) return state.rows[i]; }
+    return null;
+  }
+  function hasPos(r){
+    var la = Number(r.lat), lo = Number(r.lng);
+    return isFinite(la) && isFinite(lo) && !!la && !!lo;
+  }
+
+  /* 담기 / 빼기 — localStorage에 바로 저장해 새로고침해도 남는다 */
+  function toggleTour(r){
+    var i = tourKeys.indexOf(r.key);
+    if (i >= 0) {
+      tourKeys.splice(i, 1);
+      toast('임장 동선에서 뺐습니다 · 남은 ' + tourKeys.length + '곳');
+    } else {
+      tourKeys.push(r.key);
+      toast('🚗 오늘 임장에 담았습니다 — 모두 ' + tourKeys.length + '곳');
+    }
+    saveTour();
+    syncTourButtons();
+    updateTourBar();
+    renderTour();
+  }
+
+  function clearTour(){
+    if (!tourKeys.length) { toast('담아 둔 임장이 없습니다'); return; }
+    if (!confirm(tourKeys.length + '곳을 오늘 동선표에서 모두 뺄까요?\n(매물 목록과 현장 수첩·메모는 그대로 남습니다.)')) return;
+    tourKeys = [];
+    saveTour();
+    syncTourButtons();
+    updateTourBar();
+    renderTour();
+    toast('오늘 임장 동선을 비웠습니다');
+  }
+
+  /* 화면에 그려진 담기 버튼들의 글자·색만 바꾼다 (목록을 다시 그리지 않아 스크롤이 안 튄다) */
+  function syncTourButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tourkey]'), function(b){
+      var on = tourKeys.indexOf(b.dataset.tourkey) >= 0;
+      b.classList.toggle('on', on);
+      b.textContent = on ? '✅ 임장 담김' : '🚗 임장 담기';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function updateTourBar(){
+    var n = tourKeys.length;
+    Array.prototype.forEach.call(document.querySelectorAll('.tourN'), function(el){ el.textContent = n; });
+    var b = $('btnTour');
+    if (b) b.classList.toggle('has', n > 0);
+  }
+
+  function updateHiddenBtn(){
+    var b = $('btnUndoHide');
+    if (!b) return;
+    var n = Object.keys(hiddenSet).length;
+    b.style.display = n ? 'inline-flex' : 'none';
+    b.textContent = '↩ 숨긴 매물 되돌리기' + (n ? ' (' + n + ')' : '');
+  }
+
+  function openTour(){
+    if (!tourKeys.length) toast('먼저 지도 핀이나 목록에서 [🚗 임장 담기]를 눌러 주세요');
+    renderTour();
+    $('tourModal').hidden = false;
+    tourOpen = true;
+    try { document.body.style.overflow = 'hidden'; } catch(e){}
+  }
+  function closeTour(){
+    $('tourModal').hidden = true;
+    tourOpen = false;
+    try { document.body.style.overflow = ''; } catch(e){}
+  }
+
+  /* 두 지점 사이 직선거리(km) */
+  function kmBetween(a, b){
+    var la1 = Number(a.lat), lo1 = Number(a.lng), la2 = Number(b.lat), lo2 = Number(b.lng);
+    if (!isFinite(la1) || !isFinite(lo1) || !isFinite(la2) || !isFinite(lo2)) return 0;
+    var R = 6371, d = Math.PI / 180;
+    var dLa = (la2 - la1) * d, dLo = (lo2 - lo1) * d;
+    var h = Math.sin(dLa / 2) * Math.sin(dLa / 2)
+          + Math.cos(la1 * d) * Math.cos(la2 * d) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function kmTxt(km){ return km < 1 ? Math.round(km * 1000) + 'm' : (Math.round(km * 10) / 10) + 'km'; }
+
+  /* 담은 매물 — 지금 목록에 남아 있는 것만 (목록을 비우면 동선에서도 빠진다) */
+  function tourRows(){
+    var out = [];
+    tourKeys.forEach(function(k){ var r = rowByKey(k); if (r) out.push(r); });
+    return out;
+  }
+  function pruneTour(){
+    var keep = tourRows().map(function(r){ return r.key; });
+    if (keep.length !== tourKeys.length) { tourKeys = keep; saveTour(); }
+    return keep.length;
+  }
+
+  /* 가까운 곳부터 1번·2번… — 처음 담은 곳에서 출발 */
+  function sortTourNow(){
+    var rows = tourRows();
+    if (rows.length < 2) { toast('2곳 이상 담으면 가까운 순서로 잡아 드립니다'); return; }
+    var withPos = rows.filter(hasPos);
+    var noPos = rows.filter(function(r){ return !hasPos(r); });
+    var out = [];
+    if (withPos.length) {
+      var rest = withPos.slice(1);
+      out.push(withPos[0]);
+      while (rest.length) {
+        var cur = out[out.length - 1], bi = 0, bd = Infinity;
+        for (var i = 0; i < rest.length; i++) {
+          var dd = kmBetween(cur, rest[i]);
+          if (dd < bd) { bd = dd; bi = i; }
+        }
+        out.push(rest.splice(bi, 1)[0]);
+      }
+    }
+    tourKeys = out.concat(noPos).map(function(r){ return r.key; });
+    saveTour();
+    renderTour();
+    toast('🔄 가까운 곳부터 1번·2번… 순서를 잡았습니다');
+  }
+
+  /* 계약완료/보류 — 지도·목록에서 숨기고 동선표에는 완료 표시로 남긴다 */
+  function hideTourRow(r){
+    var v = visitOf(r);
+    if (v !== '거래완료' && v !== '보류') r.visit = '거래완료';
+    r.hidden = true;
+    hiddenSet[r.key] = 1;
+    lastHidden = [r.key];
+    saveHidden();
+    saveStateNow();
+    saveFieldNote(r);
+    renderAll();
+    toast('🚫 지도·목록에서 숨겼습니다 — [↩ 숨긴 매물 되돌리기]로 살릴 수 있습니다');
+  }
+
+  function undoHidden(){
+    var keys = lastHidden.length ? lastHidden.slice() : Object.keys(hiddenSet);
+    if (!keys.length) { toast('되돌릴 숨김이 없습니다'); return; }
+    var n = 0;
+    keys.forEach(function(k){
+      if (!hiddenSet[k]) return;
+      delete hiddenSet[k];
+      var r = rowByKey(k);
+      if (r) r.hidden = false;
+      n++;
+    });
+    lastHidden = [];
+    saveHidden();
+    saveStateNow();
+    renderAll();
+    toast(n ? ('↩ ' + n + '건을 다시 보이게 했습니다') : '되돌릴 숨김이 없습니다');
+  }
+
+  /* 동선표 한 칸 내용 — 무엇을 보고 갈 곳인지 한 줄로 */
+  function featureOf(r){
+    var bits = [];
+    var nm = text(r.name);
+    if (nm) bits.push(nm);
+    var use = text(r.use);
+    if (use && use !== nm) bits.push(use);
+    if (text(r.bname) && text(r.bname) !== nm) bits.push('🏢 ' + text(r.bname));
+    var d = text(r.desc).replace(/\s+/g, ' ').trim();
+    var out = bits.join(' · ');
+    if (d) out += (out ? ' — ' : '') + (d.length > 70 ? d.slice(0, 70) + '…' : d);
+    return out;
+  }
+
+  function naverUrlOf(r){
+    var q = text(r.jibun) || text(r.addr) || text(r.road) || labelOf(r);
+    return 'https://map.naver.com/p/search/' + encodeURIComponent(q);
+  }
+
+  function tEl(tag, cls, txt){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined && txt !== null) e.textContent = txt;
+    return e;
+  }
+
+  function renderTour(){
+    var list = $('tourList');
+    if (!list) return;
+    pruneTour();
+    var rows = tourRows();
+    list.innerHTML = '';
+
+    var headN = $('tourHeadN');
+    if (headN) headN.textContent = rows.length + '곳';
+
+    var doneN = rows.filter(isHidden).length;
+    var total = 0;
+    for (var i = 1; i < rows.length; i++) {
+      if (hasPos(rows[i - 1]) && hasPos(rows[i])) total += kmBetween(rows[i - 1], rows[i]);
+    }
+    var sub = $('tourSub');
+    if (sub) {
+      if (!rows.length) {
+        sub.innerHTML = '아직 담은 곳이 없습니다. 지도 핀이나 오른쪽 매물 목록에서 <b>[🚗 임장 담기]</b>를 누르면 여기에 차례로 쌓입니다.';
+      } else {
+        var bits = ['<b>' + rows.length + '곳</b>'];
+        if (total >= 0.05) bits.push('이동 약 <b>' + kmTxt(total) + '</b>');
+        if (doneN) bits.push('<b>' + doneN + '곳</b> 처리됨');
+        bits.push('1번은 처음 담은 곳에서 출발');
+        sub.innerHTML = bits.join(' · ') + '<br>[🔄 동선 자동정렬]을 누르면 가까운 곳부터 다시 1번·2번…으로 잡습니다.';
+      }
+    }
+
+    var undoBtn = $('tourUndo');
+    if (undoBtn) undoBtn.style.display = (lastHidden.length || Object.keys(hiddenSet).length) ? 'inline-flex' : 'none';
+
+    if (!rows.length) {
+      list.appendChild(tEl('div', 'tempty', '오늘 보러 갈 매물을 3~5곳 담아 보세요. 담은 곳은 이 브라우저에 저장되어 창을 닫았다 열어도 그대로 남습니다.'));
+      return;
+    }
+
+    rows.forEach(function(r, idx){
+      var done = isHidden(r);
+      var item = tEl('div', 'titem' + (done ? ' done' : ''));
+      item.appendChild(tEl('div', 'tno', String(idx + 1)));
+
+      var body = tEl('div', 'tbody');
+
+      var h = tEl('div', 'th');
+      h.appendChild(tEl('b', 'tj', shortJibun(r)));
+      var al = areaLabel(r), fl = floorLabel(r);
+      if (al) h.appendChild(tEl('span', 'chip area', al));
+      if (fl) h.appendChild(tEl('span', 'chip floor', fl));
+      if (done) h.appendChild(tEl('span', 'chip done', '✅ ' + visitOf(r) + ' · 숨김'));
+      body.appendChild(h);
+
+      var pr = tEl('div', 'tt-price');
+      pr.appendChild(tEl('span', 'badge ' + badgeClass(r), tradeLabel(r)));
+      pr.appendChild(tEl('b', null, text(r.price) || '-'));
+      body.appendChild(pr);
+
+      var feat = featureOf(r);
+      if (feat) body.appendChild(tEl('div', 'tt-feat', feat));
+      if (text(r.ownerName)) body.appendChild(tEl('div', 'tt-own', '소유자 ' + text(r.ownerName)));
+
+      if (hasPos(r) && rows[idx + 1] && hasPos(rows[idx + 1])) {
+        body.appendChild(tEl('div', 'tleg', '↓ 다음 ' + (idx + 2) + '번까지 ' + kmTxt(kmBetween(r, rows[idx + 1]))));
+      } else if (hasPos(r) && idx === rows.length - 1 && rows.length > 1) {
+        body.appendChild(tEl('div', 'tleg', '🏁 마지막 방문지'));
+      } else if (!hasPos(r)) {
+        body.appendChild(tEl('div', 'tleg', '· 위치정보(좌표)가 없어 지도·순서에서 뒤로 뺐습니다 — 지번을 넣으면 잡힙니다'));
+      }
+
+      /* 현장 메모 · 건물주 연락처 — 지번별 현장 수첩과 양방향으로 같이 저장 */
+      var mr = tEl('div', 'tmem');
+      var mi = document.createElement('input');
+      mi.type = 'text';
+      mi.className = 'ttmemo';
+      mi.value = text(r.memo);
+      mi.placeholder = '현장 메모 한 줄 (예: 주인 통화됨 · 1층 화장실 있음)';
+      mi.addEventListener('input', function(){ r.memo = mi.value; saveState(); saveFieldNote(r); reflectRow(r); });
+      mi.addEventListener('change', function(){ saveStateNow(); saveFieldNote(r); });
+      var pi = document.createElement('input');
+      pi.type = 'tel';
+      pi.className = 'ttphone';
+      pi.value = text(r.ownerPhone);
+      pi.placeholder = '건물주 연락처';
+      pi.addEventListener('input', function(){ r.ownerPhone = pi.value; saveState(); saveFieldNote(r); reflectRow(r); });
+      pi.addEventListener('change', function(){ saveStateNow(); saveFieldNote(r); });
+      mr.appendChild(mi);
+      mr.appendChild(pi);
+      body.appendChild(mr);
+
+      var acts = tEl('div', 'tacts');
+      if (hasPos(r)) {
+        acts.appendChild(linkA('https://map.kakao.com/link/to/' + encodeURIComponent(labelOf(r)) + ',' + Number(r.lat) + ',' + Number(r.lng), '🗺️ 카카오맵 길찾기'));
+      }
+      acts.appendChild(linkA(naverUrlOf(r), '📍 네이버지도'));
+
+      var ok = tEl('button', 'tok', '✅ 공실 → 10초 등록');
+      ok.type = 'button';
+      ok.title = '공실을 확인했으면 현장 상태를 [임대가능]으로 바꾸고 10초 매물등록 화면에 지번·금액·메모를 채워 넘깁니다';
+      ok.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        r.visit = '임대가능';
+        saveStateNow();
+        saveFieldNote(r);
+        reflectRow(r);
+        sendToProperty(r);
+      });
+      acts.appendChild(ok);
+
+      var hid = tEl('button', 'thide', '🚫 계약완료/보류 → 숨기기');
+      hid.type = 'button';
+      hid.title = '계약됐거나 보류한 매물을 지도·목록에서 숨깁니다 (동선표에는 완료로 남습니다)';
+      hid.addEventListener('click', function(ev){ ev.stopPropagation(); hideTourRow(r); });
+      acts.appendChild(hid);
+
+      var rm = tEl('button', 'trm', '✕ 동선에서 빼기');
+      rm.type = 'button';
+      rm.title = '이 곳만 동선표에서 뺍니다 (매물 목록에는 그대로 남습니다)';
+      rm.addEventListener('click', function(ev){ ev.stopPropagation(); toggleTour(r); });
+      acts.appendChild(rm);
+
+      body.appendChild(acts);
+      item.appendChild(body);
+      list.appendChild(item);
+    });
+  }
+
+  function copyTourOrder(){
+    var rows = tourRows();
+    if (!rows.length) { toast('담은 곳이 없습니다'); return; }
+    var lines = ['[오늘 임장 동선 ' + rows.length + '곳]'];
+    rows.forEach(function(r, i){
+      var bits = [shortJibun(r), tradeLabel(r), text(r.price), areaLabel(r), floorLabel(r)].filter(Boolean);
+      if (text(r.ownerPhone)) bits.push('☎ ' + text(r.ownerPhone));
+      lines.push((i + 1) + '. ' + bits.join(' · '));
+    });
+    var t = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast('📋 동선 순서를 복사했습니다 — 카톡에 붙여넣으세요'); },
+        function(){ toast('복사가 막혔습니다 — 화면의 순서를 직접 보세요'); });
+    } else { toast('이 브라우저에서는 복사가 안 됩니다'); }
+  }
+
   function copyText(t){
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(t).then(function(){ toast('복사했습니다: ' + t); }, function(){ toast('직접 선택해 복사해 주세요: ' + t); });
@@ -2845,6 +3268,20 @@
     prow.appendChild(b);
     prow.appendChild(pv);
     wrap.appendChild(prow);
+
+    /* 오늘 임장 동선 담기 — 말풍선에서 바로 */
+    var trow = document.createElement('div');
+    trow.className = 'tourrow';
+    var tb = document.createElement('button');
+    tb.type = 'button';
+    tb.className = 'mtour' + (tourOn(r) ? ' on' : '');
+    tb.dataset.tourkey = r.key;
+    tb.textContent = tourOn(r) ? '✅ 임장 담김' : '🚗 임장 담기';
+    tb.setAttribute('aria-pressed', tourOn(r) ? 'true' : 'false');
+    tb.title = '오늘 임장 동선표에 담습니다 — 담은 순서대로 동선표에 쌓입니다';
+    tb.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); toggleTour(r); });
+    trow.appendChild(tb);
+    wrap.appendChild(trow);
 
     var conds = condText(r);
     if (conds) {
@@ -3010,7 +3447,14 @@
       send.className = 'send';
       send.textContent = '🚀 10초 등록';
       send.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); sendToProperty(r); });
+      var tourB = document.createElement('button');
+      tourB.type = 'button';
+      tourB.textContent = tourOn(r) ? '✅ 임장 담김' : '🚗 임장 담기';
+      tourB.dataset.tourkey = r.key;
+      tourB.setAttribute('aria-pressed', tourOn(r) ? 'true' : 'false');
+      tourB.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); toggleTour(r); });
       gb.appendChild(more);
+      gb.appendChild(tourB);
       gb.appendChild(send);
       item.appendChild(gb);
 
@@ -3028,6 +3472,7 @@
     var toks = kwTokens();
     var pos = 0, shown = 0, noPos = 0;
     state.rows.forEach(function(r){
+      if (isHidden(r)) return;
       var la = Number(r.lat), lo = Number(r.lng);
       var has = isFinite(la) && isFinite(lo) && la && lo;
       if (!has) { noPos++; return; }
@@ -3069,6 +3514,7 @@
     var groups = {}, order = [];
     var kt = kwTokens();
     state.rows.forEach(function(r){
+      if (isHidden(r)) return;
       if (!viewPass(r, '', kt) || !filterOf(r)) return;
       var la = Number(r.lat), lo = Number(r.lng);
       if (!isFinite(la) || !isFinite(lo) || !la || !lo) return;
@@ -3169,6 +3615,17 @@
     if (al) l1.appendChild(chipEl(al, 'area'));
     var fl = floorLabel(r);
     if (fl) l1.appendChild(chipEl(fl, 'floor'));
+
+    /* 오늘 임장 동선에 담기/빼기 — 목록 카드에서 바로 */
+    var tb = document.createElement('button');
+    tb.type = 'button';
+    tb.className = 'mtour' + (tourOn(r) ? ' on' : '');
+    tb.dataset.tourkey = r.key;
+    tb.textContent = tourOn(r) ? '✅ 임장 담김' : '🚗 임장 담기';
+    tb.setAttribute('aria-pressed', tourOn(r) ? 'true' : 'false');
+    tb.title = '오늘 임장 동선표에 담습니다 (이 브라우저에 저장돼 새로고침해도 남습니다)';
+    tb.addEventListener('click', function(ev){ ev.stopPropagation(); toggleTour(r); });
+    l1.appendChild(tb);
     el.appendChild(l1);
 
     var l2 = document.createElement('div');
@@ -3525,7 +3982,7 @@
       tbody.appendChild(tr);
       return;
     }
-    groupRows(state.rows).forEach(function(g){
+    groupRows(state.rows.filter(function(r){ return !isHidden(r); })).forEach(function(g){
       var tr = document.createElement('tr');
       tr.className = 'sec' + (g.cls ? ' ' + g.cls : '');
       var td = document.createElement('td');
@@ -3541,24 +3998,28 @@
   }
 
   function updateStats(){
-    var all = state.rows.length;
-    var rent = 0, sale = 0, jibun = 0;
+    var total = state.rows.length;
+    var hiddenN = 0, rent = 0, sale = 0, jibun = 0;
     state.rows.forEach(function(r){
+      if (isHidden(r)) { hiddenN++; return; }
       var k = tradeKind(r);
       if (k === 'sale') sale++;
       else if (k === 'month' || k === 'jeonse') rent++;
       if (text(r.jibun)) jibun++;
     });
+    var all = total - hiddenN;
     $('st-all').textContent = all;
     $('st-rent').textContent = rent;
     $('st-sale').textContent = sale;
     $('st-jibun').textContent = jibun + ' / ' + all;
     var shown = (viewFilterOn() || filterMode !== 'all') ? shownRows().length : all;
-    $('stickySum').textContent = '총 ' + all + '건 · 지번 ' + jibun + '건' + (shown !== all ? (' · 보기 ' + shown + '건') : '');
+    $('stickySum').textContent = '총 ' + all + '건 · 지번 ' + jibun + '건'
+      + (shown !== all ? (' · 보기 ' + shown + '건') : '')
+      + (hiddenN ? (' · 숨김 ' + hiddenN + '건') : '');
     $('btnXlsx').disabled = !all;
     $('btnXlsx2').disabled = !all;
     $('btnCsv').disabled = !all;
-    $('btnClear').disabled = !all;
+    $('btnClear').disabled = !total;
     updateFilename();
   }
 
@@ -3577,8 +4038,11 @@
     updateFilterUI();
     renderDongPicks();
     updateUndoBtns();
+    updateTourBar();
+    updateHiddenBtn();
     renderSideList();
     if (mapView && viewMode !== 'table') { renderMap(); } else { updateMapNote(); }
+    renderTour();
     var noteEl = $('geoModeNote');
     if (kakaoKey()) {
       noteEl.textContent = '✅ 정확 지번 모드 (카카오 키 사용 중)';
@@ -3610,7 +4074,7 @@
   /* ───────── 엑셀 / CSV 내보내기 ───────── */
   function exportAoa(){
     var aoa = [EXPORT_HEAD.slice()];
-    groupRows(state.rows).forEach(function(g){
+    groupRows(state.rows.filter(function(r){ return !isHidden(r); })).forEach(function(g){
       var head = new Array(EXPORT_HEAD.length).fill('');
       head[0] = g.title + ' ' + g.rows.length + '건';
       aoa.push(head);
@@ -3766,7 +4230,7 @@
     });
 
     /* 거래 구분 필터 — 지도 핀과 옆 목록이 같이 걸러진다 */
-    Array.prototype.forEach.call(document.querySelectorAll('#mapFilter .fchip, #sideTabs .stab'), function(b){
+    Array.prototype.forEach.call(document.querySelectorAll('#mapFilter .fchip[data-f], #sideTabs .stab'), function(b){
       b.addEventListener('click', function(){ setFilter(b.dataset.f); });
     });
 
@@ -3875,6 +4339,32 @@
         else { clearPois(); setPoiNote('주변 업체명 표시가 꺼져 있습니다'); }
       });
     }
+
+    /* 🚗 오늘의 임장 동선표 */
+    var btnTour = $('btnTour');
+    if (btnTour) btnTour.addEventListener('click', openTour);
+    var btnMapTour = $('btnMapTour');
+    if (btnMapTour) btnMapTour.addEventListener('click', openTour);
+    var tourSort = $('tourSort');
+    if (tourSort) tourSort.addEventListener('click', sortTourNow);
+    var tourCopy = $('tourCopy');
+    if (tourCopy) tourCopy.addEventListener('click', copyTourOrder);
+    var tourClear = $('tourClear');
+    if (tourClear) tourClear.addEventListener('click', clearTour);
+    var tourUndo = $('tourUndo');
+    if (tourUndo) tourUndo.addEventListener('click', undoHidden);
+    var btnUndoHide = $('btnUndoHide');
+    if (btnUndoHide) btnUndoHide.addEventListener('click', undoHidden);
+    var tourClose = $('tourClose');
+    if (tourClose) tourClose.addEventListener('click', closeTour);
+    var tourModal = $('tourModal');
+    if (tourModal) tourModal.addEventListener('click', function(e){ if (e.target === tourModal) closeTour(); });
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape' || !tourOpen) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      closeTour();
+    });
 
     $('btnXlsx').addEventListener('click', exportXlsx);
     $('btnXlsx2').addEventListener('click', exportXlsx);
