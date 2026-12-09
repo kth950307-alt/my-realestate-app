@@ -822,7 +822,7 @@
   var fieldNotes = {};                 /* 지번 → {visit, ownerName, ownerPhone, fixDep, fixRent, memo} */
   var tourKeys = [];                   /* 오늘 임장에 담은 매물 key — 담은 순서대로 */
   var hiddenSet = {};                  /* 숨김(계약완료·보류) 매물 key */
-  var lastHidden = [];                 /* 방금 숨긴 매물 — 되돌리기용 */
+  var lastHidden = [];                 /* 방금 숨긴 매물 {k:key, v:이전 상태} — 되돌리기용 */
   var tourOpen = false;
   var filterMode = 'all';              /* all | month | sale | unknown */
   var sortMode = 'jibun';              /* jibun | pyeong | price | unknown */
@@ -2962,10 +2962,10 @@
   /* 계약완료/보류 — 지도·목록에서 숨기고 동선표에는 완료 표시로 남긴다 */
   function hideTourRow(r){
     var v = visitOf(r);
+    lastHidden.push({ k: r.key, v: v });            /* 되돌릴 때 상태까지 원래대로 */
     if (v !== '거래완료' && v !== '보류') r.visit = '거래완료';
     r.hidden = true;
     hiddenSet[r.key] = 1;
-    lastHidden = [r.key];
     saveHidden();
     saveStateNow();
     saveFieldNote(r);
@@ -2974,14 +2974,19 @@
   }
 
   function undoHidden(){
-    var keys = lastHidden.length ? lastHidden.slice() : Object.keys(hiddenSet);
-    if (!keys.length) { toast('되돌릴 숨김이 없습니다'); return; }
+    /* 이번에 숨긴 묶음이 있으면 그 상태까지 되돌리고, 없으면(창을 다시 열었을 때) 숨김만 푼다 */
+    var batch = lastHidden.length ? lastHidden.slice()
+      : Object.keys(hiddenSet).map(function(k){ return { k: k, v: undefined }; });
+    if (!batch.length) { toast('되돌릴 숨김이 없습니다'); return; }
     var n = 0;
-    keys.forEach(function(k){
-      if (!hiddenSet[k]) return;
-      delete hiddenSet[k];
-      var r = rowByKey(k);
-      if (r) r.hidden = false;
+    batch.forEach(function(e){
+      if (!hiddenSet[e.k]) return;
+      delete hiddenSet[e.k];
+      var r = rowByKey(e.k);
+      if (r) {
+        r.hidden = false;
+        if (e.v !== undefined) r.visit = e.v;
+      }
       n++;
     });
     lastHidden = [];
