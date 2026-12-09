@@ -1758,7 +1758,7 @@
     var basis = $('weekBasis');
     if (!basis) return;
     var bits = [];
-    if (prevSnap && prevSnap.rows) {
+    if (prevSnap && prevSnap.rows && prevSnap.rows.length) {
       bits.push('지난 기준 <b>' + (fmtDateAll(prevSnap.savedAt) || '-') + '</b> · ' + (prevSnap.rows.length || 0) + '건'
         + ' → 이번 CSV <b>' + ((weekSess && weekSess.rows.length) || 0) + '건</b>');
     } else {
@@ -4879,6 +4879,7 @@
   }
 
   function renderAll(){
+    resetMyCache();          /* 매물·지번이 바뀌면 대조 결과를 새로 계산한다 */
     renderTable();
     updateStats();
     updateFilterUI();
