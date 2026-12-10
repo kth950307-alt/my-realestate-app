@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>우리부동산 사장님 작업실</title>
-<meta name="description" content="공개 홈페이지·매물 10초 등록·3초 매물 매칭·건축물대장·등기부 10초 요약·채널별 현황판·썸네일 만들기·포레스트 슬라이드·블로그 표 이미지·사진 워터마크·글 정리·홈판 제목 점검·매물 추출·계약 특약·계약 확인서·계약·잔금 D-7 관리판·손님 리마인드·취득세 계산기·분양 체크리스트·분할 배치 도면기를 한 화면에서 바로 쓰는 우리부동산 업무 도구 모음">
+<meta name="description" content="공개 홈페이지·매물 10초 등록·새 물건 감시·통화 후 조건 기록·3초 매물 매칭·건축물대장·등기부 10초 요약·채널별 현황판·썸네일 만들기·포레스트 슬라이드·블로그 표 이미지·사진 워터마크·글 정리·홈판 제목 점검·매물 추출·계약 특약·계약 확인서·계약·잔금 D-7 관리판·손님 리마인드·취득세 계산기·분양 체크리스트·분할 배치 도면기를 한 화면에서 바로 쓰는 우리부동산 업무 도구 모음">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -139,7 +139,7 @@
   }
   .gbtn[aria-pressed="true"] .cnt{color:#fff; background:rgba(255,255,255,.22);}
 
-  /* ───────── 탭 — 14개를 2줄(더블 탭)로 ───────── */
+  /* ───────── 탭 — 16개를 2줄(더블 탭)로 ───────── */
   .tabbar{
     flex:0 0 auto; background:#fff; border-bottom:1px solid var(--line);
     padding:9px 10px 7px; position:relative; z-index:4;
@@ -223,6 +223,7 @@
     .tab .hint{display:none;}
   }
   @media (max-width:1100px) and (min-width:721px){
+    .tabs{grid-template-columns:repeat(7, minmax(0,1fr));}
     .tab{font-size:11.5px; padding:8px 5px; gap:4px; letter-spacing:-.5px;
       white-space:normal; line-height:1.25; word-break:keep-all; text-align:center;}
     .tab .em{display:none;}
@@ -268,7 +269,7 @@
 <div class="groupbar" role="group" aria-label="업무 구분 선택">
   <div class="gswitch">
     <button type="button" class="gbtn" data-group="factory" aria-pressed="true">
-      <span class="ico" aria-hidden="true">🏭</span><span class="nm">공장 업무</span><span class="cnt">14개</span>
+      <span class="ico" aria-hidden="true">🏭</span><span class="nm">공장 업무</span><span class="cnt">16개</span>
     </button>
     <button type="button" class="gbtn" data-group="blog" aria-pressed="false">
       <span class="ico" aria-hidden="true">✍️</span><span class="nm">블로그 업무</span><span class="cnt">6개</span>
@@ -277,10 +278,16 @@
 </div>
 
 <nav class="tabbar" aria-label="작업 도구 선택">
-  <div class="tabs" role="tablist" id="tabs" style="--cols:7">
+  <div class="tabs" role="tablist" id="tabs" style="--cols:8">
     <!-- 1줄째 · 매물·등록·고객·현황 (자주 쓰는 탭) -->
     <button type="button" class="tab" role="tab" data-group="factory" data-key="property" data-src="./properties-quick.html">
       <span class="em">🏭</span><span class="txt">매물 10초 등록</span>
+    </button>
+    <button type="button" class="tab" role="tab" data-group="factory" data-key="watch" data-src="./watch.html">
+      <span class="em">🔔</span><span class="txt">새 물건 감시</span><b class="tabn" id="watchN" hidden>0</b>
+    </button>
+    <button type="button" class="tab" role="tab" data-group="factory" data-key="call" data-src="./call-note.html">
+      <span class="em">☎</span><span class="txt">통화 기록</span>
     </button>
     <button type="button" class="tab" role="tab" data-group="factory" data-key="match" data-src="./match.html?v=20261208a">
       <span class="em">⚡</span><span class="txt">3초 매물 매칭</span>
@@ -361,6 +368,8 @@
     </div>
     <div id="cpList"></div>
     <div class="cp-foot">
+      <button type="button" class="btn" id="btnGoCall" title="방금 통화한 손님 조건을 한 줄로 적어 장부에 바로 저장합니다">☎ 통화 끝나면 기록</button>
+      <button type="button" class="btn" id="btnGoWatch" title="관심 동네 새 물건·지금 전화할 손님을 엽니다">🔔 새 물건</button>
       <button type="button" class="btn" id="btnNoti">🔔 전화 시간 알림 켜기</button>
       <button type="button" class="btn" id="btnNotiTimes" title="알림 시각을 직접 정합니다 (24시간, 쉼표로)">🕘 시각 바꾸기</button>
       <span class="note2" id="notiNote">작업실을 열어 둔 동안 정한 시각(오전 9시·오후 2시·오후 6시)에 화면 알림과 소리로 알려 드립니다. 앱을 완전히 끈 상태는 피클 정기 알림(09:00·18:00)이 맡습니다.</span>
@@ -372,6 +381,7 @@
   </div>
 </main>
 
+<script src="./watch-core.js"></script>
 <script>
 (function(){
   var GROUPS = ['factory', 'blog'];
@@ -511,7 +521,7 @@
     tabs.forEach(function(t){ t.hidden = (t.dataset.group !== g); });
     /* 14개 = 7칸씩 2줄, 6개 = 6칸 1줄 (모바일은 CSS에서 3칸) */
     var shown = tabsOf(g).length;
-    tabsEl.style.setProperty('--cols', String(Math.max(1, Math.min(7, shown))));
+    tabsEl.style.setProperty('--cols', String(Math.max(1, Math.min(8, shown))));
     gbtns.forEach(function(b){
       b.setAttribute('aria-pressed', b.dataset.group === g ? 'true' : 'false');
     });
@@ -577,7 +587,12 @@
   window.addEventListener('message', function(e){
     if (location.origin !== 'null' && e.origin !== location.origin) return;
     var d = e.data;
-    if (!d || d.type !== 'studio:goto' || !d.key) return;
+    if (!d) return;
+    if (d.type === 'studio:watch') {          /* 감시 화면이 ‘확인’하고 나면 배지를 맞춤 */
+      paintWatchN(Number(d.n) || 0);
+      return;
+    }
+    if (d.type !== 'studio:goto' || !d.key) return;
     var tab = tabByKey(d.key);
     if (!tab) return;
     var msg = d.payload ? { type:'studio:prefill', key:d.key, payload:d.payload } : null;
@@ -953,6 +968,10 @@
     });
     var x = document.getElementById('cpClose');
     if(x) x.addEventListener('click', function(){ document.getElementById('callPanel').hidden = true; });
+    var gc = document.getElementById('btnGoCall');
+    if(gc) gc.addEventListener('click', function(){ setGroup('factory', 'call'); });
+    var gw = document.getElementById('btnGoWatch');
+    if(gw) gw.addEventListener('click', function(){ setGroup('factory', 'watch'); });
     var nb = document.getElementById('btnNoti');
     if(nb) nb.addEventListener('click', function(){
       var o = notiCfg();
@@ -1015,6 +1034,35 @@
     setInterval(notiTick, 20000);
     setInterval(loadDue, 10 * 60 * 1000);
   })();
+
+  /* ══════════ 🔔 새 물건 감시 배지 ══════════
+     관심 동네의 새 물건·가격 변동을 열어 둔 동안 조용히 확인해 [새 물건 감시] 탭에 숫자로 띄웁니다.
+     기준(마지막으로 확인한 상태)은 그 화면에서 [✅ 확인했습니다]를 눌러야 넘어갑니다. */
+  var watchLastN = 0, watchInit = false;
+  function paintWatchN(n){
+    var b = document.getElementById('watchN');
+    if(!b) return;
+    n = Number(n) || 0;
+    b.textContent = n;
+    b.hidden = !(n > 0);
+  }
+  function touchWatch(){
+    if(!window.WATCH || !WATCH.refreshQuiet) return;
+    try {
+      WATCH.refreshQuiet().then(function(r){
+        if(!r) return;
+        paintWatchN(r.n);
+        if(r.n > 0 && (!watchInit || r.n > watchLastN)){
+          toast2('🔔 ' + (watchInit ? '새로 ' : '') + '관심 동네 새 물건 ' + r.n + '건 — [새 물건 감시]에서 보세요');
+        }
+        watchLastN = r.n;
+        watchInit = true;
+      }, function(){ paintWatchN(WATCH.pendingCount()); });
+    } catch(e){}
+  }
+  try { paintWatchN(window.WATCH && WATCH.pendingCount ? WATCH.pendingCount() : 0); } catch(e){}
+  touchWatch();
+  setInterval(touchWatch, 10 * 60 * 1000);
 
   /* 처음 열 때
      · 주소 끝(#clean 등)에 도구가 적혀 있으면 그 도구가 속한 업무로 바로

@@ -516,8 +516,16 @@
   }
   function inInterest(item){
     var list = interestDongs();
-    if(!item || !item.dong) return false;
-    for(var i = 0; i < list.length; i++) if(item.dong === list[i]) return true;
+    if(!item) return false;
+    var d = item.dong;
+    if(!d) return false;
+    /* '인천 서구'·'기타/인천전역' 처럼 동을 모르는 물건은 내 배후지 전체로 본다 */
+    if(/인천|서구|기타|전체|전역/.test(d)){
+      for(var j = 0; j < list.length; j++){
+        if(DONG_ALL.indexOf(list[j]) >= 0) return true;
+      }
+    }
+    for(var i = 0; i < list.length; i++) if(d === list[i]) return true;
     return false;
   }
 
@@ -702,6 +710,7 @@
       out.push({ c:c, m:m });
     });
     out.sort(function(a, b){
+      if(a.m.warn.length !== b.m.warn.length) return a.m.warn.length - b.m.warn.length;
       if(b.m.score !== a.m.score) return b.m.score - a.m.score;
       var ga = a.m.gap < 0 ? 999 : a.m.gap, gb = b.m.gap < 0 ? 999 : b.m.gap;
       return ga - gb;
@@ -717,6 +726,7 @@
       out.push({ p:p, m:m });
     });
     out.sort(function(a, b){
+      if(a.m.warn.length !== b.m.warn.length) return a.m.warn.length - b.m.warn.length;
       if(b.m.score !== a.m.score) return b.m.score - a.m.score;
       var ga = a.m.gap < 0 ? 999 : a.m.gap, gb = b.m.gap < 0 ? 999 : b.m.gap;
       return ga - gb;
@@ -835,8 +845,8 @@
     /* 돈 — '보 3000 월 280' · '3000/280' · '보증금 3,000 / 월 280' · '매매 8억' */
     var dep = 0, rent = 0;
     var slash = rest.match(/([\d.,억만천]+)\s*\/\s*([\d.,억만천]+)/);
-    var pair = rest.match(/보증금?\s*[:]?\s*([\d.,억만천]+)\s*(?:\/|,|·|월세?|월)?\s*([\d.,억만천]+)/);
-    var depOnly = rest.match(/보증금?\s*[:]?\s*([\d.,억만천]+)/);
+    var pair = rest.match(/보(?:증금?)?\s*[:]?\s*([\d.,억만천]+)\s*(?:\/|,|·|월세?|월)?\s*([\d.,억만천]+)/);
+    var depOnly = rest.match(/보(?:증금?)?\s*[:]?\s*([\d.,억만천]+)/);
     var rentOnly = rest.match(/월세?\s*[:]?\s*([\d.,억만천]+)/);
     if(slash){
       dep = wonToMan(slash[1]); rent = wonToMan(slash[2]);
@@ -849,25 +859,29 @@
       if(rentOnly){ rent = wonToMan(rentOnly[1]); rest = rest.replace(rentOnly[0], ' '); }
     }
     if(out.deal === '공장매매'){
-      if(!dep && dealMoney) dep = dealMoney;
+      if(!dep && dealMoney){ dep = dealMoney; rest = rest.replace(/([\d.,]+)\s*(?:억|만)\s*원?/, ' '); }
       rent = 0;
     }
     out.dep = dep ? String(dep) : '';
     out.rent = rent ? String(rent) : '';
 
     /* 남은 글자 → 이름(앞 두 낱말) + 메모 */
+    var STOP = /^(급함|급해요|급구|급매|문의|필수|바로|이번주|내외|정도|가능|협의)$/;
     var left = trim(rest.replace(/[,·\/]+/g, ' ').replace(/\s+/g, ' '));
     var toks = left ? left.split(' ') : [];
-    var nameToks = [];
-    for(var t = 0; t < toks.length && nameToks.length < 2; t++){
-      if(/^[\d.,\-~]+$/.test(toks[t])) { if(!nameToks.length) nameToks.push(toks[t]); continue; }
-      nameToks.push(toks[t]);
+    var nameToks = [], restToks = [];
+    for(var t = 0; t < toks.length; t++){
+      if(nameToks.length < 2 && !STOP.test(toks[t])) nameToks.push(toks[t]);
+      else restToks.push(toks[t]);
     }
     var name = trim(nameToks.join(' '));
-    var memo = trim(toks.slice(nameToks.length).join(' '));
+    var memo = trim(restToks.join(' '));
     /* 연락처 앞에서 사람/업체 이름을 잡는 쪽이 더 정확할 때 */
     if(ph){
       var pre = trim(raw.slice(0, raw.indexOf(ph[0])).replace(/[,·\/]+$/, ''));
+      if(out.floor) pre = trim(pre.replace(out.floor, ' '));
+      if(dong) pre = trim(pre.replace(dong, ' '));
+      pre = trim(pre.replace(/\s+/g, ' '));
       if(pre && pre.length <= 20 && !/\d{2,}/.test(pre) && name.indexOf(pre) < 0){ name = pre; }
     }
     out.name = name.slice(0, 24);
