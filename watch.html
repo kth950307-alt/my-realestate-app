@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>🔔 새 물건 감시 · 지금 전화할 손님 — 우리부동산 작업실</title>
+<meta name="description" content="관심 동네의 새 공장 물건과 가격 변동을 네이버 추출 자료·내 장부와 대조해 잡아내고, 조건이 맞는 손님을 지금 전화할 순서로 보여 주는 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%94%94%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#1e3a8a; --royal:#2563eb; --royal-d:#1d4ed8; --blue-soft:#eff6ff; --blue-line:#bfdbfe;
+    --ink:#1e293b; --ink2:#475569; --muted:#64748b; --line:#e2e8f0; --bg:#f6f8fc; --card:#fff;
+    --ok:#059669; --ok-soft:#ecfdf5; --ok-line:#a7f3d0;
+    --hot:#dc2626; --hot-soft:#fef2f2; --hot-line:#fecaca;
+    --gold:#b45309; --gold-soft:#fffbeb; --gold-line:#fde68a;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%; padding-bottom:34px;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:900px; margin:0 auto; padding:0 12px;}
+
+  /* ── 머리 ── */
+  .head{
+    position:sticky; top:0; z-index:20; background:linear-gradient(140deg,#1e3a8a,#1d4ed8);
+    color:#fff; padding:11px 14px 12px; box-shadow:0 4px 16px rgba(30,58,138,.18);
+  }
+  .head .row1{display:flex; align-items:center; gap:9px;}
+  .head h1{margin:0; font-size:17px; font-weight:900; letter-spacing:-.6px; white-space:nowrap;}
+  .head .sp{margin-left:auto; display:flex; gap:6px;}
+  .hbtn{
+    font-family:inherit; font-size:12px; font-weight:900; padding:8px 11px; border-radius:9px;
+    border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.14); color:#fff; cursor:pointer;
+    white-space:nowrap;
+  }
+  .hbtn:hover{background:rgba(255,255,255,.24);}
+  .hbtn.solid{background:#fff; color:var(--royal-d); border-color:#fff;}
+  .hbtn .em{font-size:13px;}
+  .head .state{
+    margin-top:7px; font-size:11.5px; font-weight:700; color:#c7d8ff; letter-spacing:-.1px;
+    display:flex; gap:9px; flex-wrap:wrap; align-items:center;
+  }
+  .head .state b{color:#fff; font-weight:900;}
+  .dot{width:6px; height:6px; border-radius:50%; background:#6ee7b7; display:inline-block; margin-right:3px; vertical-align:1px;}
+  .dot.off{background:#fca5a5;}
+
+  /* ── 카드 ── */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:13px 14px; margin-top:11px; box-shadow:0 2px 10px rgba(15,23,42,.03);
+  }
+  .card>h2{
+    margin:0 0 3px; font-size:14.5px; font-weight:900; letter-spacing:-.4px; color:var(--navy);
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+  }
+  .card>h2 .n{
+    flex:0 0 auto; width:20px; height:20px; border-radius:7px; background:var(--blue-soft); color:var(--royal-d);
+    display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:900;
+  }
+  .card>h2 .sub{font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:0;}
+  .lead{font-size:12.5px; font-weight:600; color:var(--muted); margin:4px 0 10px; line-height:1.5;}
+  .note{font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.55; margin:8px 0 0;}
+  .note.gold{color:var(--gold);}
+  .btn{
+    font-family:inherit; font-size:12.5px; font-weight:800; padding:9px 12px; border-radius:10px;
+    border:1px solid var(--line); background:#fff; color:var(--ink2); cursor:pointer; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .btn:hover{background:#f8fafc; border-color:#cbd5e1;}
+  .btn.pri{background:linear-gradient(140deg,#3b82f6,#1d4ed8); border-color:#1d4ed8; color:#fff; box-shadow:0 4px 12px rgba(37,99,235,.22);}
+  .btn.pri:hover{background:linear-gradient(140deg,#2f74e8,#1a45c2);}
+  .btn.ok{background:linear-gradient(140deg,#10b981,#059669); border-color:#059669; color:#fff;}
+  .btn.ghost{background:transparent; border-color:var(--blue-line); color:var(--royal-d);}
+  .btn:disabled{opacity:.5; cursor:default;}
+  .btn.sm{font-size:11.5px; padding:7px 10px;}
+
+  /* ── 관심 동네 ── */
+  .dsum{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:2px;}
+  .dsum .names{font-size:13px; font-weight:900; color:var(--ink); letter-spacing:-.3px;}
+  .dsum .cnt{font-size:11.5px; font-weight:800; color:var(--royal-d); background:var(--blue-soft); border-radius:999px; padding:3px 9px;}
+  .dgroups{margin-top:10px;}
+  .dgrp{margin-top:9px;}
+  .dgh{font-size:11.5px; font-weight:900; color:var(--muted); margin:0 0 5px;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{
+    font-family:inherit; font-size:12.5px; font-weight:800; padding:7px 11px; border-radius:999px;
+    border:1px solid #d7e2f2; background:#fff; color:#40506a; cursor:pointer; letter-spacing:-.2px;
+  }
+  .chip.on{background:linear-gradient(140deg,#3b82f6,#1d4ed8); border-color:#1d4ed8; color:#fff;}
+  .chip .n{font-size:10.5px; font-weight:900; margin-left:4px; opacity:.8;}
+
+  /* ── 결과 요약 ── */
+  .tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:7px; margin:4px 0 10px;}
+  @media (max-width:520px){ .tiles{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  .tile{
+    border:1px solid var(--line); border-radius:12px; padding:9px 8px; text-align:center; background:#fbfcfe;
+  }
+  .tile b{display:block; font-size:20px; font-weight:900; line-height:1.1; letter-spacing:-1px; font-variant-numeric:tabular-nums;}
+  .tile span{display:block; font-size:11px; font-weight:800; color:var(--muted); margin-top:2px;}
+  .tile.new{border-color:#bbf7d0; background:var(--ok-soft);} .tile.new b{color:#047857;}
+  .tile.down{border-color:#bfdbfe; background:var(--blue-soft);} .tile.down b{color:#1d4ed8;}
+  .tile.up{border-color:#fecaca; background:var(--hot-soft);} .tile.up b{color:#b91c1c;}
+  .tile.same b{color:#475569;}
+  .tile.zero b{color:#cbd5e1;}
+
+  /* ── 물건 한 줄 ── */
+  .item{border:1px solid var(--line); border-radius:12px; margin-bottom:7px; overflow:hidden; background:#fff;}
+  .item.new{border-color:#bbf7d0; box-shadow:inset 3px 0 0 #10b981;}
+  .item.down{border-color:#bfdbfe; box-shadow:inset 3px 0 0 #3b82f6;}
+  .item.up{border-color:#fecaca; box-shadow:inset 3px 0 0 #ef4444;}
+  .ihead{display:flex; align-items:flex-start; gap:8px; padding:9px 11px; cursor:pointer;}
+  .ihead .t{flex:1 1 auto; min-width:0;}
+  .ihead .t b{display:block; font-size:13px; font-weight:900; letter-spacing:-.35px; color:var(--ink);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .ihead .t span{display:block; font-size:11.5px; font-weight:700; color:var(--ink2); margin-top:2px;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .tags{display:flex; gap:4px; flex-wrap:wrap; margin-top:5px;}
+  .tag{font-size:10.5px; font-weight:900; border-radius:999px; padding:2px 7px; border:1px solid transparent; white-space:nowrap;}
+  .tag.new{background:var(--ok-soft); color:#047857; border-color:#a7f3d0;}
+  .tag.down{background:var(--blue-soft); color:#1d4ed8; border-color:#bfdbfe;}
+  .tag.up{background:var(--hot-soft); color:#b91c1c; border-color:#fecaca;}
+  .tag.nol{background:#f8fafc; color:#64748b; border-color:#e2e8f0;}
+  .tag.mine{background:#f5f3ff; color:#6d28d9; border-color:#ddd6fe;}
+  .tag.hot{background:#fff7ed; color:#c2410c; border-color:#fed7aa;}
+  .imine{flex:0 0 auto; font-size:11px; font-weight:900; padding:5px 9px; border-radius:8px; background:#f1f5f9; color:#475569; white-space:nowrap;}
+  .imine.on{background:#ecfeff; color:#0e7490;}
+  .ibody{border-top:1px dashed var(--line); padding:9px 11px; background:#fbfcfe;}
+  .ibody .memo{font-size:12px; font-weight:600; color:var(--ink2); line-height:1.5; margin-bottom:7px; white-space:pre-wrap;}
+
+  /* ── 손님 카드 ── */
+  .pc{display:flex; align-items:center; gap:9px; padding:9px 10px; border:1px solid var(--line); border-radius:11px; background:#fff; margin-bottom:6px;}
+  .pc .who{flex:1 1 auto; min-width:0;}
+  .pc .who b{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pc .who span{display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pc .who .why{margin-top:4px; display:flex; gap:4px; flex-wrap:wrap;}
+  .pc .who .why i{font-style:normal; font-size:10.5px; font-weight:900; border-radius:999px; padding:2px 7px; background:#eef6ff; color:#1d4ed8; border:1px solid #dbeafe;}
+  .pc .who .why i.w{background:#fff7ed; color:#c2410c; border-color:#fed7aa;}
+  .pc .call{
+    flex:0 0 auto; font-size:13px; font-weight:900; padding:10px 13px; border-radius:10px;
+    background:linear-gradient(140deg,#f97316,#ea580c); color:#fff; white-space:nowrap;
+    box-shadow:0 3px 10px rgba(234,88,12,.22);
+  }
+  .pc .call.none{background:#f1f5f9; color:#94a3b8; box-shadow:none;}
+  .pc .dealtag{flex:0 0 auto; font-size:10.5px; font-weight:900; padding:3px 7px; border-radius:7px; background:#f8fafc; color:#475569; border:1px solid var(--line);}
+  .empty{border:1px dashed var(--line); border-radius:11px; padding:14px; text-align:center; font-size:12.5px; font-weight:700; color:var(--muted); background:#fbfcfe;}
+
+  /* ── 입력 ── */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:7px;}
+  @media (max-width:520px){ .grid2{grid-template-columns:1fr;} }
+  label.f{display:block; font-size:11.5px; font-weight:900; color:var(--ink2); margin:0 0 3px;}
+  input.f, select.f, textarea.f{
+    width:100%; font-family:inherit; font-size:13px; font-weight:800; color:var(--ink);
+    border:1px solid #d7e2f2; border-radius:9px; padding:9px 10px; background:#fff;
+  }
+  input.f:focus, select.f:focus, textarea.f:focus{outline:none; border-color:var(--royal); box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  textarea.f{min-height:78px; resize:vertical; font-weight:600; line-height:1.5;}
+  .rowbtn{display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;}
+  details.box{border:1px solid var(--line); border-radius:12px; margin-top:9px; background:#fff; overflow:hidden;}
+  details.box>summary{
+    cursor:pointer; list-style:none; padding:11px 13px; font-size:12.5px; font-weight:900; color:var(--ink2);
+    display:flex; align-items:center; gap:7px;
+  }
+  details.box>summary::-webkit-details-marker{display:none;}
+  details.box>summary .em{font-size:14px;}
+  details.box>summary .r{margin-left:auto; font-size:11px; font-weight:800; color:var(--muted);}
+  details.box[open]>summary{border-bottom:1px solid var(--line); background:#fbfcfe;}
+  details.box .in{padding:11px 13px;}
+  .banner{
+    display:flex; align-items:center; gap:9px; border:1px solid #fde68a; background:#fffbeb; border-radius:12px;
+    padding:10px 12px; margin:10px 0 0; font-size:12.5px; font-weight:800; color:#92400e; line-height:1.5;
+  }
+  .banner.pri{border-color:#bbf7d0; background:var(--ok-soft); color:#047857;}
+  .banner .b{margin-left:auto; display:flex; gap:6px; flex:0 0 auto;}
+  .banner .b .btn{background:#fff;}
+  .toast{
+    position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:60;
+    background:#111827; color:#fff; font-size:12.5px; font-weight:800; padding:10px 16px; border-radius:999px;
+    box-shadow:0 8px 24px rgba(0,0,0,.24); opacity:0; pointer-events:none; transition:opacity .18s;
+    max-width:88vw; text-align:center;
+  }
+  .toast.on{opacity:1;}
+  .spin{display:inline-block; width:11px; height:11px; border:2px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%; animation:sp .7s linear infinite; vertical-align:-1px;}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .kv{display:flex; gap:8px; font-size:11.5px; font-weight:700; color:var(--muted); flex-wrap:wrap;}
+  .kv b{color:var(--ink2);}
+  .mini{font-size:11px; font-weight:800; color:var(--muted);}
+  footer{max-width:900px; margin:14px auto 0; padding:0 12px; font-size:11px; font-weight:700; color:#94a3b8; text-align:center; line-height:1.6;}
+  .hide{display:none !important;}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="row1">
+    <h1>🔔 새 물건 감시</h1>
+    <div class="sp">
+      <button type="button" class="hbtn solid" id="btnScan"><span class="em">🔍</span> 지금 확인</button>
+      <button type="button" class="hbtn" id="btnCfg"><span class="em">⚙</span></button>
+    </div>
+  </div>
+  <div class="state" id="stateLine">
+    <span id="stConn"><span class="dot off"></span>확인 중…</span>
+    <span id="stSrc"></span>
+    <span id="stBase"></span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ① 관심 동네 -->
+  <section class="card">
+    <h2><span class="n">1</span> 관심 동네 <span class="sub" id="dSub"></span></h2>
+    <div class="dsum">
+      <span class="names" id="dNames">—</span>
+      <span class="cnt" id="dCnt">0곳</span>
+      <button type="button" class="btn sm ghost" id="btnDongs" style="margin-left:auto;">바꾸기</button>
+    </div>
+    <div class="dgroups hide" id="dGroups"></div>
+    <p class="note">여기 체크한 동네의 새 물건·가격 변동만 알려 드립니다. 처음엔 주력 9곳(석남·가좌·원창·경서·청라·도화·송현·송림·주안)으로 맞춰 두었습니다.</p>
+  </section>
+
+  <!-- ② 확인 결과 -->
+  <section class="card" id="resCard">
+    <h2><span class="n">2</span> 지금 확인 <span class="sub" id="resSub"></span></h2>
+    <p class="lead" id="resLead">네이버 매물 추출 저장분과 내 장부를 마지막으로 확인한 상태와 맞춰 봅니다.</p>
+    <div class="tiles" id="tiles"></div>
+    <div id="banner"></div>
+    <div id="items"></div>
+    <div class="rowbtn" id="resBtns">
+      <button type="button" class="btn ok" id="btnCommit">✅ 확인했습니다 (기준 맞추기)</button>
+      <button type="button" class="btn" id="btnMore">관심 동네 밖도 보기</button>
+      <button type="button" class="btn" id="btnGone">내려간 물건</button>
+    </div>
+  </section>
+
+  <!-- ③ 지금 전화할 손님 -->
+  <section class="card" id="callCard">
+    <h2><span class="n">3</span> 📞 지금 전화할 손님 <span class="sub" id="callSub"></span></h2>
+    <p class="lead">새로 잡힌 물건(관심 동네)에 조건이 맞는 손님만 골랐습니다 — 평수 ±20평·동네·층·예산을 보고, 맞는 이유를 배지로 답니다.</p>
+    <div id="callList"></div>
+    <p class="note">통화 끝나면 <b>아래 ④ 한 줄 기록</b>에 적어 두면 장부에 바로 들어갑니다. 손님 명단은 [👥 손님 리마인드]와 같은 장부를 씁니다.</p>
+  </section>
+
+  <!-- ③-2 물건 조건 직접 넣기 -->
+  <section class="card">
+    <h2><span class="n">3</span> 물건 조건 직접 넣기 <span class="sub">방금 들은 물건으로 손님 찾기</span></h2>
+    <p class="lead">전화로 새 물건을 들었을 때, 조건만 넣으면 지금 전화할 손님이 바로 나옵니다.</p>
+    <div class="grid2">
+      <div><label class="f" for="qDong">동네</label><input class="f" id="qDong" list="dongList" placeholder="예: 석남동"></div>
+      <div><label class="f" for="qArea">평수</label><input class="f" id="qArea" inputmode="decimal" placeholder="예: 80"></div>
+      <div><label class="f" for="qFloor">층</label><input class="f" id="qFloor" placeholder="예: 1층 / 지하1층"></div>
+      <div><label class="f" for="qDeal">거래</label>
+        <select class="f" id="qDeal"><option value="임대">임대(월세·전세)</option><option value="매매">매매</option></select>
+      </div>
+      <div><label class="f" for="qDep">보증금(만원)</label><input class="f" id="qDep" inputmode="numeric" placeholder="예: 3000"></div>
+      <div><label class="f" for="qRent">월세(만원)</label><input class="f" id="qRent" inputmode="numeric" placeholder="예: 280"></div>
+    </div>
+    <div class="rowbtn"><button type="button" class="btn pri" id="btnCond">👥 맞는 손님 보기</button></div>
+    <div id="condOut"></div>
+    <datalist id="dongList"></datalist>
+  </section>
+
+  <!-- ④ 통화 후 한 줄 기록 -->
+  <section class="card" id="noteCard">
+    <h2><span class="n">4</span> ☎ 통화 끝나면 한 줄로 적기 <span class="sub">장부에 바로 저장</span></h2>
+    <p class="lead">예) <b>김사장 010-1234-5678 가좌동 80평 1층 보3000 월280</b> — 이름·연락처·동네·평수·층·돈을 알아서 나눠 읽습니다.</p>
+    <textarea class="f" id="noteText" placeholder="통화 끝나고 그대로 적으세요.&#10;김사장 010-1234-5678 가좌동 80평 1층 보3000 월280"></textarea>
+    <div class="rowbtn">
+      <button type="button" class="btn" id="btnMic">🎤 말로 적기</button>
+      <button type="button" class="btn pri" id="btnNote">📄 읽어서 확인</button>
+      <a class="btn" id="btnNoteFull" href="./call-note.html" target="_top">크게 열기 ↗</a>
+    </div>
+    <div id="noteOut"></div>
+    <p class="note">저장은 <b>실제 손님 장부(customers 시트)</b>에 바로 들어갑니다. 저장 뒤에 맞는 매물도 함께 보여 드립니다.</p>
+  </section>
+
+  <!-- 자료 -->
+  <details class="box" id="srcBox">
+    <summary><span class="em">📥</span> 감시 자료 넣기 <span class="r" id="srcR"></span></summary>
+    <div class="in">
+      <p class="lead" style="margin-top:0;">네이버 추출기에서 받은 <b>naver_listings_날짜.csv</b>를 올리면 임장 지도 저장분에 합치고 바로 감시합니다.</p>
+      <div class="rowbtn">
+        <button type="button" class="btn" id="btnFile">📄 CSV 파일 올리기</button>
+        <button type="button" class="btn" id="btnPaste">📋 붙여넣기</button>
+        <button type="button" class="btn" id="btnSrcInfo">저장분 보기</button>
+      </div>
+      <input type="file" id="fileCsv" accept=".csv,text/csv,text/plain" class="hide">
+      <div id="pasteBox" class="hide" style="margin-top:9px;">
+        <textarea class="f" id="pasteText" placeholder="CSV 표 전체를 붙여넣으세요 (첫 줄: 매물번호,거래구분,가격,동…)"></textarea>
+        <div class="rowbtn"><button type="button" class="btn pri" id="btnPasteGo">합치고 감시하기</button></div>
+      </div>
+      <div id="srcOut"></div>
+      <p class="note">합친 자료는 [경로: 임장 지도 · 네이버 매물 추출]과 같은 저장칸을 씁니다 — 한 곳에 넣으면 양쪽에서 다 보입니다.</p>
+    </div>
+  </details>
+
+  <!-- 설정 -->
+  <details class="box" id="cfgBox">
+    <summary><span class="em">⚙</span> 장부·알림 연결 <span class="r" id="cfgR"></span></summary>
+    <div class="in">
+      <div class="grid2">
+        <div><label class="f" for="cCustUrl">손님 장부 웹앱 주소</label><input class="f" id="cCustUrl" placeholder="https://script.google.com/macros/s/…/exec"></div>
+        <div><label class="f" for="cCustPw">손님 장부 비밀번호</label><input class="f" id="cCustPw" type="password" placeholder="비밀번호"></div>
+        <div><label class="f" for="cPropUrl">매물 장부 웹앱 주소 (선택)</label><input class="f" id="cPropUrl" placeholder="3초 매물 매칭에 넣은 주소"></div>
+        <div><label class="f" for="cPropPw">매물 장부 비밀번호</label><input class="f" id="cPropPw" type="password" placeholder="비밀번호"></div>
+      </div>
+      <div class="rowbtn">
+        <button type="button" class="btn pri" id="btnSaveCfg">저장하고 확인</button>
+        <button type="button" class="btn" id="btnNoti">🔔 화면 알림 켜기</button>
+        <button type="button" class="btn" id="btnResetBase">↺ 기준 다시 잡기</button>
+      </div>
+      <p class="note">주소·비밀번호는 <b>이 브라우저 안에만</b> 저장하고 공개 파일에는 넣지 않습니다. [손님 리마인드]·[3초 매칭]에 이미 넣어 두었다면 그대로 잡혀 있습니다.</p>
+      <p class="note">작업실을 닫아 둔 때의 알림은 피클 정기 알림(10:00 네이버·당근 매물 추적)이 맡습니다.</p>
+    </div>
+  </details>
+
+</div>
+
+<footer>우리부동산 사장님 작업실 · 새 물건 감시</footer>
+<div class="toast" id="toast"></div>
+
+<script src="./watch-core.js"></script>
+<script>
+(function(){
+  var W = window.WATCH;
+  var $ = function(id){ return document.getElementById(id); };
+  var state = {
+    d:null, busy:false, showOutside:false, showGone:false, lastSig:'', notiOn:false
+  };
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('on'); }, 3200);
+  }
+  function el(tag, cls, html){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(html !== undefined) e.innerHTML = html;
+    return e;
+  }
+  var esc = W.esc;
+
+  /* ───────── 머리 상태 ───────── */
+  function paintState(){
+    var c = W.cfg();
+    var props = W.propsCacheInfo();
+    var rows = W.extractCount();
+    var connected = !!(c.custUrl && c.custPw);
+    $('stConn').innerHTML = '<span class="dot' + (connected ? '' : ' off') + '"></span>' + (connected ? '장부 연결됨' : '장부 연결 전');
+    var bits = [];
+    bits.push('장부 <b>' + (props ? props.n : 0) + '건</b>');
+    bits.push('추출 <b>' + rows + '건</b>');
+    $('stSrc').innerHTML = bits.join(' · ');
+    var b = W.baseInfo();
+    if(b && b.at){
+      var d = new Date(b.at);
+      $('stBase').innerHTML = '기준 <b>' + (d.getMonth()+1) + '/' + d.getDate() + ' ' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2) + '</b>';
+    } else {
+      $('stBase').innerHTML = '기준 없음 — 한 번 확인하면 잡힙니다';
+    }
+    $('cfgR').textContent = connected ? ('연결됨 · 매물 ' + (props ? props.n : 0) + '건') : '연결 전';
+    var nb = $('btnNoti');
+    if(nb) nb.textContent = (('Notification' in window) && Notification.permission === 'granted') ? '🔔 화면 알림 켜짐' : '🔔 화면 알림 켜기';
+  }
+
+  /* ───────── ① 관심 동네 ───────── */
+  function paintDongs(){
+    var list = W.interestDongs();
+    $('dNames').textContent = list.length > 6 ? (list.slice(0, 6).join(' · ') + ' 외') : (list.join(' · ') || '없음');
+    $('dCnt').textContent = list.length + '곳';
+    $('dSub').textContent = list.length ? (list.length + '곳 감시 중') : '동네를 골라 주세요';
+    var box = $('dGroups');
+    var html = '';
+    W.DONG_GROUPS.forEach(function(gr){
+      html += '<div class="dgrp"><div class="dgh">' + esc(gr.g) + ' <span style="color:#94a3b8">' + gr.dongs.length + '곳</span></div><div class="chips">';
+      gr.dongs.forEach(function(d){
+        var on = list.indexOf(d) >= 0;
+        html += '<button type="button" class="chip' + (on ? ' on' : '') + '" data-dong="' + esc(d) + '">' + esc(d) + '</button>';
+      });
+      html += '</div></div>';
+    });
+    box.innerHTML = html;
+    if(!box.dataset.wired){
+      box.dataset.wired = '1';
+      box.addEventListener('click', function(e){
+        var b = e.target.closest && e.target.closest('button[data-dong]');
+        if(!b) return;
+        var d = b.getAttribute('data-dong');
+        var cur = W.interestDongs();
+        var i = cur.indexOf(d);
+        if(i >= 0) cur.splice(i, 1);
+        else cur.push(d);
+        W.setInterestDongs(cur);
+        paintDongs();
+        if(state.d) renderAll();
+      });
+    }
+    /* 자동완성 */
+    var dl = $('dongList');
+    if(dl) dl.innerHTML = W.DONG_ALL.map(function(d){ return '<option value="' + esc(d) + '"></option>'; }).join('');
+  }
+
+  /* ───────── ② 결과 ───────── */
+  function itemsOf(d){
+    var arr = d.fresh.slice();
+    d.up.forEach(function(x){ arr.push(x); });
+    d.down.forEach(function(x){ arr.push(x); });
+    return arr;
+  }
+  function inLedger(it, props){
+    if(!it) return false;
+    if(it.src === 'ledger') return true;
+    var j = W.dongOf(it.jibun) ? it.jibun : '';
+    for(var i = 0; i < (props || []).length; i++){
+      var p = props[i];
+      if(p.src !== 'ledger') continue;
+      if(j && p.jibun && W.trim(p.jibun).replace(/\s+/g, '') === W.trim(j).replace(/\s+/g, '')) return true;
+      if(p.dong && it.dong && p.dong === it.dong && p.area > 0 && it.area > 0 && Math.abs(p.area - it.area) <= Math.max(3, it.area * 0.05)){
+        var pf = W.floorOf(p.floor), tf = W.floorOf(it.floor);
+        if(!pf.known || !tf.known || pf.whole || tf.whole || (pf.n === tf.n && !!pf.under === !!tf.under)) return true;
+      }
+    }
+    return false;
+  }
+  function itemHtml(it, props, idx){
+    var isNew = !it.change;
+    var cls = isNew ? 'new' : (it.change.dir === 'down' ? 'down' : 'up');
+    var tags = '';
+    if(isNew) tags += '<span class="tag new">🆕 새 물건</span>';
+    if(it.change){
+      var c = it.change;
+      tags += '<span class="tag ' + c.dir + '">' + (c.dir === 'down' ? '🔻 ' : '🔺 ') + c.field +
+        ' ' + (W.moneyText(c.from) || '-') + ' → ' + (W.moneyText(c.to) || '-') + '</span>';
+      if(c.extra){
+        tags += '<span class="tag ' + c.extra.dir + '">' + (c.extra.dir === 'down' ? '🔻 ' : '🔺 ') + c.extra.field +
+          ' ' + (W.moneyText(c.extra.from) || '-') + ' → ' + (W.moneyText(c.extra.to) || '-') + '</span>';
+      }
+    }
+    if(it.src === 'ledger') tags += '<span class="tag mine">📒 내 장부</span>';
+    else if(!inLedger(it, props)) tags += '<span class="tag nol">📒 장부에 없음</span>';
+    var link = it.url ? '<a class="imine on" href="' + esc(it.url) + '" target="_blank" rel="noopener">네이버 ↗</a>' : '<span class="imine">' + (it.src === 'ledger' ? '내 물건' : '자료') + '</span>';
+    return '<div class="item ' + cls + '" data-idx="' + idx + '">' +
+      '<div class="ihead">' +
+        '<div class="t"><b>' + esc(it.title || W.propLine(it)) + '</b>' +
+          '<span>' + esc(W.propLine(it)) + '</span>' +
+          '<div class="tags">' + tags + '</div>' +
+        '</div>' + link +
+      '</div>' +
+      '<div class="ibody hide">' +
+        (it.memo ? '<div class="memo">' + esc(it.memo) + '</div>' : '') +
+        '<div id="mt' + idx + '"></div>' +
+      '</div>' +
+    '</div>';
+  }
+  function renderResult(){
+    var d = state.d;
+    if(!d) return;
+    var all = itemsOf(d);
+    var shown = all.filter(function(it){ return state.showOutside || W.inInterest(it); });
+    $('resSub').textContent = d.first ? '처음 기준 잡기' : (d.total + '건 대조');
+    var freshIn = d.fresh.filter(W.inInterest).length;
+    var downIn = d.down.filter(W.inInterest).length;
+    var upIn = d.up.filter(W.inInterest).length;
+    var sameIn = d.total - all.filter(W.inInterest).length;
+    $('tiles').innerHTML =
+      '<div class="tile new' + (freshIn ? '' : ' zero') + '"><b>' + freshIn + '</b><span>새 물건</span></div>' +
+      '<div class="tile down' + (downIn ? '' : ' zero') + '"><b>' + downIn + '</b><span>가격 내림</span></div>' +
+      '<div class="tile up' + (upIn ? '' : ' zero') + '"><b>' + upIn + '</b><span>가격 올림</span></div>' +
+      '<div class="tile same"><b>' + Math.max(0, d.same) + '</b><span>그대로</span></div>';
+
+    var bn = '';
+    if(d.first){
+      $('resLead').innerHTML = '아직 기준이 없습니다 — 지금 있는 물건 <b>' + d.total + '건</b>으로 기준을 잡습니다. 다음 확인부터 새 물건과 가격 변동만 잡힙니다.';
+      bn = '<div class="banner pri">이번 확인으로 기준을 잡습니다.<div class="b"><button type="button" class="btn sm ok" id="bCommit">기준 잡기</button></div></div>';
+    } else if(!all.length){
+      $('resLead').innerHTML = '마지막으로 확인한 상태와 달라진 물건이 없습니다.';
+    } else {
+      $('resLead').innerHTML = '관심 동네에서 <b>새 물건 ' + freshIn + '건 · 가격 변동 ' + (downIn + upIn) + '건</b>이 잡혔습니다. 줄을 누르면 설명과 맞는 손님이 열립니다.';
+      bn = '<div class="banner">확인한 물건은 <b>[✅ 확인했습니다]</b>를 누르면 기준에 들어가 다음부터는 다시 안 나옵니다.<div class="b">' +
+        '<button type="button" class="btn sm ok" id="bCommit">확인</button></div></div>';
+    }
+    if(d.error) bn += '<div class="banner">장부를 읽지 못해 저장분만 봤습니다 — ' + esc(d.error) + '</div>';
+    $('banner').innerHTML = bn;
+    var bc = $('bCommit');
+    if(bc) bc.addEventListener('click', commit);
+
+    var box = $('items');
+    if(!shown.length){
+      box.innerHTML = '<div class="empty">' + (all.length
+        ? '관심 동네 밖의 물건만 바뀌었습니다 — [관심 동네 밖도 보기]를 눌러 보세요.'
+        : (d.first ? '기준을 잡으면 다음 확인부터 달라진 물건을 보여 드립니다.' : '새 물건·가격 변동이 없습니다.')) + '</div>';
+      return;
+    }
+    box.innerHTML = shown.map(function(it, i){ return itemHtml(it, d.props, i); }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.ihead'), function(h){
+      h.addEventListener('click', function(){
+        var item = h.parentNode;
+        var body = item.querySelector('.ibody');
+        var idx = item.getAttribute('data-idx');
+        var it = shown[Number(idx)];
+        if(body.classList.contains('hide')){
+          body.classList.remove('hide');
+          paintItemCustomers(it, $('mt' + idx));
+        } else {
+          body.classList.add('hide');
+        }
+      });
+    });
+    var bs = $('btnMore');
+    bs.textContent = state.showOutside ? '관심 동네만 보기' : '관심 동네 밖도 보기';
+  }
+  function paintItemCustomers(it, box){
+    if(!box || box.dataset.done) return;
+    box.dataset.done = '1';
+    var custs = W.cachedCustomers();
+    if(!custs){
+      box.innerHTML = '<div class="mini">손님 장부를 읽는 중…</div>';
+      W.fetchCustomers().then(function(list){ box.dataset.done = ''; box.innerHTML=''; paintItemCustomers(it, box); });
+      return;
+    }
+    var m = W.matchForProp(it, custs);
+    box.innerHTML = '<div class="mini" style="margin-bottom:6px;">이 물건에 맞는 손님 <b>' + m.length + '명</b></div>' +
+      (m.length ? m.slice(0, 6).map(customerCard).join('') : '<div class="empty" style="padding:10px;">조건이 맞는 손님이 없습니다.</div>');
+  }
+  function customerCard(x, withProp){
+    var c = x.c, mm = x.m;
+    var ph = W.custPhone(c);
+    var why = mm.badges.map(function(b){ return '<i>' + esc(b) + '</i>'; }).join('') +
+      mm.warn.map(function(b){ return '<i class="w">' + esc(b) + '</i>'; }).join('');
+    return '<div class="pc">' +
+      '<div class="who"><b>' + esc(W.custName(c)) + '</b>' +
+        '<span>' + esc(W.custLine(c)) + (c['연락처'] ? ' · ' + esc(c['연락처']) : '') + '</span>' +
+        (withProp ? '<span style="color:#1d4ed8">' + esc(withProp) + '</span>' : '') +
+        '<div class="why">' + why + '</div>' +
+      '</div>' +
+      (ph ? '<a class="call" href="tel:' + esc(ph) + '">📞 전화</a>' : '<span class="call none">번호 없음</span>') +
+    '</div>';
+  }
+
+  /* ───────── ③ 지금 전화할 손님 ───────── */
+  function renderCallList(){
+    var d = state.d;
+    var box = $('callList');
+    if(!d){ box.innerHTML = ''; return; }
+    var custs = W.cachedCustomers();
+    if(!custs){
+      box.innerHTML = '<div class="empty">손님 장부를 읽는 중…</div>';
+      return;
+    }
+    var fresh = d.fresh.concat(d.down, d.up).filter(W.inInterest);
+    if(!fresh.length){
+      $('callSub').textContent = '새 물건 없음';
+      box.innerHTML = '<div class="empty">지금은 새로 잡힌 물건이 없습니다. 물건이 잡히면 여기에 전화할 손님이 나옵니다.</div>';
+      return;
+    }
+    var byRow = {}, order = [];
+    fresh.forEach(function(it){
+      var m = W.matchForProp(it, custs);
+      m.forEach(function(x){
+        var k = String(x.c.row);
+        if(!byRow[k]){ byRow[k] = { c:x.c, m:x.m, items:[it] }; order.push(k); }
+        else { byRow[k].items.push(it); if(x.m.score > byRow[k].m.score) byRow[k].m = x.m; }
+      });
+    });
+    var list = order.map(function(k){ return byRow[k]; }).sort(function(a, b){
+      if(b.m.score !== a.m.score) return b.m.score - a.m.score;
+      return b.items.length - a.items.length;
+    });
+    $('callSub').textContent = list.length ? (list.length + '명') : '맞는 손님 없음';
+    if(!list.length){
+      box.innerHTML = '<div class="empty">새 물건에 조건이 맞는 손님이 없습니다. [물건 조건 직접 넣기]에서 조건을 바꿔 보세요.</div>';
+      return;
+    }
+    box.innerHTML = list.slice(0, 12).map(function(x){
+      var propTxt = x.items.map(function(it){ return it.title + ' (' + W.propLine(it) + ')'; })[0];
+      return customerCard(x, propTxt);
+    }).join('') + (list.length > 12 ? '<div class="mini">앞의 12명만 보여 줍니다.</div>' : '');
+  }
+
+  /* ───────── ③-2 조건 직접 넣기 ───────── */
+  function renderCond(){
+    var custs = W.cachedCustomers();
+    var box = $('condOut');
+    var dong = W.trim($('qDong').value);
+    var area = W.num($('qArea').value);
+    var floor = W.trim($('qFloor').value);
+    var deal = $('qDeal').value;
+    var dep = W.num($('qDep').value);
+    var rent = W.num($('qRent').value);
+    if(!dong && !area){
+      box.innerHTML = '<div class="banner" style="margin-top:9px;">동네나 평수를 하나는 넣어 주세요.</div>';
+      return;
+    }
+    var prop = {
+      key:'Q', src:'cond', trade: deal === '매매' ? '매매' : '임대', tradeText: deal,
+      dong: W.dongOf(dong) || dong, area: area, floor: floor, dep: dep, rent: rent,
+      sale: deal === '매매' ? dep : 0,
+      priceText: deal === '매매' ? ('매매 ' + (W.moneyText(dep) || '-')) : ('보증 ' + (W.moneyText(dep) || '-') + ' / 월 ' + (W.moneyText(rent) || '-')),
+      title: [W.dongOf(dong) || dong, area ? (area + '평') : ''].filter(Boolean).join(' ')
+    };
+    if(!custs){
+      box.innerHTML = '<div class="empty" style="margin-top:9px;">손님 장부를 읽는 중…</div>';
+      W.fetchCustomers().then(function(){ renderCond(); });
+      return;
+    }
+    var m = W.matchForProp(prop, custs);
+    box.innerHTML = '<div class="banner pri" style="margin-top:9px;">' + esc(W.propLine(prop)) + ' → 맞는 손님 <b>' + m.length + '명</b></div>' +
+      (m.length ? m.slice(0, 10).map(customerCard).join('') : '<div class="empty" style="margin-top:7px;">조건이 맞는 손님이 없습니다.</div>');
+  }
+
+  /* ───────── ④ 통화 기록 (한 줄) ───────── */
+  var parsed = null;
+  function renderNote(){
+    var t = $('noteText').value;
+    var out = $('noteOut');
+    if(!W.trim(t)){ out.innerHTML = ''; parsed = null; return; }
+    var p = W.parseCallNote(t);
+    parsed = p;
+    var rows = '';
+    function row(label, val, key, ph){
+      return '<div><label class="f">' + label + '</label><input class="f" data-pk="' + key + '" value="' + esc(val) + '" placeholder="' + esc(ph) + '"></div>';
+    }
+    rows += row('이름', p.name, 'name', '예: 김사장');
+    rows += row('연락처', p.phone, 'phone', '010-0000-0000');
+    rows += row('동네', p.dong, 'dong', '예: 가좌동');
+    rows += row('평수', p.areaMin, 'areaMin', '예: 80');
+    rows += row('층', p.floor, 'floor', '예: 지상 1층');
+    rows += row('보증금(만원)', p.dep, 'dep', '예: 3000');
+    rows += row('월세(만원)', p.rent, 'rent', '예: 280');
+    out.innerHTML =
+      '<div class="banner pri" style="margin-top:9px;">읽은 내용 — <b>' + esc(p.name || '이름?') + '</b> · ' +
+        esc(p.dong || '동네?') + ' · ' + esc(p.areaText || '평수?') + ' · ' + esc(p.floor || '층?') + ' · ' +
+        esc(p.deal || '거래?') + ' · 보 ' + esc(p.dep || '-') + ' / 월 ' + esc(p.rent || '-') + '</div>' +
+      '<div class="grid2" style="margin-top:9px;">' + rows + '</div>' +
+      '<div class="grid2" style="margin-top:7px;">' +
+        '<div><label class="f">메모</label><input class="f" data-pk="memo" value="' + esc(p.memo) + '" placeholder="예: 5톤 진입, 급함"></div>' +
+        '<div><label class="f">다음 연락</label><input class="f" data-pk="remind" type="date" value="' + esc(p.remind) + '"></div>' +
+      '</div>' +
+      '<div class="rowbtn">' +
+        '<button type="button" class="btn pri" id="btnSaveNote">💾 손님 장부에 저장</button>' +
+        '<button type="button" class="btn" id="btnClearNote">지우기</button>' +
+      '</div>' +
+      (p.phone ? '' : '<p class="note gold">연락처가 없습니다 — 위 칸에 직접 넣어 주세요.</p>');
+    Array.prototype.forEach.call(out.querySelectorAll('[data-pk]'), function(inp){
+      inp.addEventListener('input', function(){
+        parsed[inp.getAttribute('data-pk')] = inp.value;
+      });
+    });
+    $('btnSaveNote').addEventListener('click', saveNote);
+    $('btnClearNote').addEventListener('click', function(){
+      $('noteText').value = ''; out.innerHTML = ''; parsed = null;
+    });
+  }
+  function saveNote(){
+    if(!parsed) return;
+    var p = parsed;
+    if(!W.trim(p.name)){ toast('이름을 넣어 주세요'); return; }
+    if(!W.trim(p.phone)){ toast('연락처를 넣어 주세요'); return; }
+    var c = W.cfg();
+    if(!c.custUrl || !c.custPw){ toast('먼저 [⚙ 장부 연결]에서 손님 장부를 연결해 주세요'); $('cfgBox').open = true; return; }
+    var btn = $('btnSaveNote');
+    btn.disabled = true; btn.textContent = '저장 중…';
+    var payload = {
+      action:'add', pw:c.custPw,
+      name:W.trim(p.name), phone:W.trim(p.phone),
+      deal:p.deal || '공장임대', region:p.dong || '전체(인천서구)', floor:p.floor || '',
+      minArea:p.areaMin || '', deposit:p.dep || '', rent:p.rent || '',
+      memo:W.trim([p.memo, p.areaText ? ('평수 ' + p.areaText) : ''].filter(Boolean).join(' · ')),
+      remind:p.remind || '', status:'📞 콜백대기(리마인드)'
+    };
+    W.apiWrite(c.custUrl, payload).then(function(res){
+      toast('✅ ' + p.name + ' 손님을 장부에 저장했습니다' + (res && res.row ? (' (' + res.row + '행)') : ''));
+      rememberSave(p, res && res.row);
+      W.fetchCustomers(true).then(function(){ renderCallList(); }).catch(function(){});
+      showAfterSave(p);
+      btn.disabled = false; btn.textContent = '💾 손님 장부에 저장';
+    }).catch(function(e){
+      btn.disabled = false; btn.textContent = '💾 손님 장부에 저장';
+      toast('저장하지 못했습니다 — ' + (e && e.message ? e.message : '연결을 확인해 주세요'));
+    });
+  }
+  function rememberSave(p, row){
+    try {
+      var cur = JSON.parse(localStorage.getItem(W.LS.recentCall) || '[]') || [];
+      cur.unshift({ at:Date.now(), name:p.name, phone:p.phone, dong:p.dong, area:p.areaText, floor:p.floor, dep:p.dep, rent:p.rent, deal:p.deal, row:row || 0 });
+      localStorage.setItem(W.LS.recentCall, JSON.stringify(cur.slice(0, 20)));
+    } catch(e){}
+  }
+  /* 저장 직후 — 이 손님에게 맞는 지금 매물 */
+  function showAfterSave(p){
+    var out = $('noteOut');
+    var wrap = out.querySelector('.after');
+    if(!wrap){ wrap = el('div', 'after'); out.appendChild(wrap); }
+    wrap.innerHTML = '<div class="banner pri" style="margin-top:9px;">저장 완료 — <b>' + esc(p.name) + '</b> 님에게 맞는 지금 매물을 찾는 중…</div>';
+    W.fetchProps(true).then(function(props){
+      var cust = {
+        row:0, '고객명':p.name, '연락처':p.phone, '선호권역':p.dong || '전체',
+        '희망층수':p.floor || '', '최소평수':p.areaMin || '', '최대예산_보증금':p.dep || '',
+        '최대월세':p.rent || '', '희망거래':p.deal || '공장임대', '상세메모':p.memo || '', '진행상태':''
+      };
+      var m = W.matchForCustomer(cust, props, 6);
+      wrap.innerHTML = '<div class="banner pri" style="margin-top:9px;">✅ <b>' + esc(p.name) + '</b> 님에게 지금 맞는 매물 <b>' + m.length + '건</b></div>' +
+        (m.length ? m.map(function(x){
+          var pr = x.p;
+          var why = x.m.badges.map(function(b){ return '<i>' + esc(b) + '</i>'; }).join('') + x.m.warn.map(function(b){ return '<i class="w">' + esc(b) + '</i>'; }).join('');
+          return '<div class="pc"><div class="who"><b>' + esc(pr.title) + '</b><span>' + esc(W.propLine(pr)) + '</span>' +
+            '<div class="why">' + why + '</div></div>' +
+            '<a class="dealtag" href="./studio.html#match" target="_top">매칭</a></div>';
+        }).join('') : '<div class="empty">지금은 딱 맞는 매물이 없습니다 — 새 물건이 나오면 [🔔 새 물건 감시]에서 알려 드립니다.</div>');
+    }).catch(function(e){
+      wrap.innerHTML = '<div class="banner" style="margin-top:9px;">매물 장부를 읽지 못했습니다 — ' + esc((e && e.message) || '연결 확인') + '</div>';
+    });
+  }
+
+  /* ───────── ① 자료 넣기 ───────── */
+  function afterMerge(res){
+    if(!res.ok){ toast(res.msg); $('srcOut').innerHTML = '<div class="banner" style="margin-top:9px;">' + esc(res.msg) + '</div>'; return; }
+    toast(res.msg);
+    $('srcOut').innerHTML = '<div class="banner pri" style="margin-top:9px;">✅ ' + esc(res.msg) + ' 저장분 ' + res.total + '건</div>';
+    paintState();
+    doScan(true);
+  }
+  function readFile(f){
+    if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){ afterMerge(W.mergeCsv(String(r.result || ''))); };
+    r.onerror = function(){ toast('파일을 읽지 못했습니다'); };
+    r.readAsText(f, 'utf-8');
+  }
+
+  /* ───────── 확인 ───────── */
+  function doScan(force, manual){
+    if(state.busy) return;
+    state.busy = true;
+    var b = $('btnScan');
+    b.disabled = true;
+    b.innerHTML = '<span class="spin"></span> 확인 중';
+    $('resLead').textContent = '장부와 저장분을 맞춰 보는 중…';
+    W.scan({ force: !!force }).then(function(d){
+      state.d = d;
+      state.busy = false;
+      b.disabled = false;
+      b.innerHTML = '<span class="em">🔍</span> 지금 확인';
+      paintState();
+      renderAll();
+      var ents = itemsOf(d).filter(W.inInterest);
+      var sig = ents.map(function(x){ return x.key + (x.change && x.change.field || '') + (x.change && x.change.to || ''); }).join(',');
+      if(ents.length && sig !== state.lastSig){
+        state.lastSig = sig;
+        var title = '🔔 관심 동네 새 물건 ' + d.fresh.filter(W.inInterest).length + '건';
+        if(d.down.length || d.up.length) title += ' · 가격 변동 ' + (d.down.filter(W.inInterest).length + d.up.filter(W.inInterest).length) + '건';
+        var body = ents.slice(0, 3).map(function(x){ return x.title; }).join(' / ');
+        if(manual || state.notiOn){
+          W.notify(title, body, 'woori-watch');
+          toast(title);
+        }
+      }
+    }).catch(function(e){
+      state.busy = false;
+      b.disabled = false;
+      b.innerHTML = '<span class="em">🔍</span> 지금 확인';
+      toast('확인하지 못했습니다 — ' + ((e && e.message) || '연결을 확인해 주세요'));
+    });
+  }
+  function commit(){
+    var d = state.d;
+    if(!d) return;
+    var n = W.commitBase(allItems(d.props, d.rows));
+    toast('✅ 지금 물건 ' + n + '건으로 기준을 맞췄습니다');
+    try { if(window.parent && window.parent !== window) window.parent.postMessage({ type:'studio:watch', n:0 }, '*'); } catch(e){}
+    doScan(false);
+  }
+  function renderAll(){
+    renderResult();
+    renderCallList();
+  }
+
+  /* ───────── 설정 ───────── */
+  function paintCfg(){
+    var c = W.cfg();
+    $('cCustUrl').value = c.custUrl;
+    $('cCustPw').value = c.custPw;
+    $('cPropUrl').value = c.propUrl;
+    $('cPropPw').value = c.propPw;
+  }
+
+  /* ───────── 연결 ───────── */
+  function wire(){
+    $('btnScan').addEventListener('click', function(){ doScan(true, true); });
+    $('btnCfg').addEventListener('click', function(){
+      $('cfgBox').open = true;
+      $('cfgBox').scrollIntoView({ behavior:'smooth', block:'center' });
+      paintCfg();
+    });
+    $('btnDongs').addEventListener('click', function(){
+      var g = $('dGroups');
+      g.classList.toggle('hide');
+      this.textContent = g.classList.contains('hide') ? '바꾸기' : '접기';
+    });
+    $('btnMore').addEventListener('click', function(){ state.showOutside = !state.showOutside; renderResult(); });
+    $('btnGone').addEventListener('click', function(){
+      var d = state.d;
+      if(!d) return;
+      var gone = (d.gone || []).filter(function(x){ return W.inInterest(x); });
+      $('items').innerHTML = gone.length
+        ? '<div class="mini" style="margin-bottom:6px;">지난번엔 있었는데 지금은 없는 물건 — <b>' + gone.length + '건</b></div>' +
+          gone.map(function(x){ return '<div class="item"><div class="ihead"><div class="t"><b>' + esc(x.title || W.propLine(x)) + '</b><span>' + esc(W.propLine(x)) + '</span>' +
+            '<div class="tags"><span class="tag nol">사라짐</span></div></div></div></div>'; }).join('')
+        : '<div class="empty">지난 확인 때보다 없어진 물건이 없습니다.</div>';
+    });
+    $('btnCommit').addEventListener('click', commit);
+
+    $('btnCond').addEventListener('click', renderCond);
+
+    $('btnNote').addEventListener('click', function(){
+      renderNote();
+      var out = $('noteOut');
+      if(out && out.scrollIntoView) out.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    });
+    $('noteText').addEventListener('input', function(){
+      if(parsed) renderNote();
+    });
+    $('btnMic').addEventListener('click', function(){
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var btn = this;
+      if(!SR){ toast('이 브라우저는 말로 적기를 지원하지 않습니다 — 크롬에서 열어 주세요'); return; }
+      try {
+        var rec = new SR();
+        rec.lang = 'ko-KR';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        btn.textContent = '🎙 듣는 중… (다시 누르면 멈춤)';
+        rec.onresult = function(e){
+          var t = e.results[0][0].transcript;
+          var box = $('noteText');
+          box.value = (box.value ? box.value + ' ' : '') + t;
+          renderNote();
+        };
+        rec.onerror = function(){ toast('말을 알아듣지 못했습니다 — 다시 눌러 주세요'); btn.textContent = '🎤 말로 적기'; };
+        rec.onend = function(){ btn.textContent = '🎤 말로 적기'; };
+        if(btn._rec){ try { btn._rec.stop(); } catch(e){} btn._rec = null; return; }
+        btn._rec = rec;
+        rec.start();
+      } catch(e){ toast('말로 적기를 켜지 못했습니다'); }
+    });
+
+    $('btnFile').addEventListener('click', function(){ $('fileCsv').click(); });
+    $('fileCsv').addEventListener('change', function(){
+      readFile(this.files && this.files[0]);
+      this.value = '';
+    });
+    $('btnPaste').addEventListener('click', function(){
+      $('pasteBox').classList.toggle('hide');
+    });
+    $('btnPasteGo').addEventListener('click', function(){
+      var t = $('pasteText').value;
+      if(!W.trim(t)){ toast('붙여넣은 내용이 없습니다'); return; }
+      afterMerge(W.mergeCsv(t));
+      $('pasteText').value = '';
+    });
+    $('btnSrcInfo').addEventListener('click', function(){
+      var n = W.extractCount();
+      var pb = W.propsCacheInfo();
+      var bc = W.baseCount();
+      $('srcOut').innerHTML = '<div class="banner" style="margin-top:9px;">저장분 <b>' + n + '건</b> · 장부 매물 <b>' + (pb ? pb.n : 0) + '건</b> · 기준 <b>' + bc + '건</b>' +
+        (pb ? (' (' + (pb.from === 'public' ? '공개 매물' : '내 장부') + ' · ' + new Date(pb.at).toLocaleString('ko-KR') + ')') : '') + '</div>';
+    });
+    $('btnSaveCfg').addEventListener('click', function(){
+      W.saveCfg({ custUrl:$('cCustUrl').value, custPw:$('cCustPw').value, propUrl:$('cPropUrl').value, propPw:$('cPropPw').value });
+      paintState();
+      toast('연결을 저장했습니다');
+      W.fetchProps(true).then(function(){ W.fetchCustomers(true); }).catch(function(){}).then(function(){ doScan(true, true); });
+    });
+    $('btnNoti').addEventListener('click', function(){
+      W.askNotify().then(function(perm){
+        state.notiOn = perm === 'granted';
+        paintState();
+        toast(perm === 'granted' ? '화면 알림을 켰습니다' : '브라우저가 알림을 막아 두었습니다 — 주소창 자물쇠에서 허용');
+      });
+    });
+    $('btnResetBase').addEventListener('click', function(){
+      if(!confirm('기준을 지웁니다. 지금 있는 물건이 모두 [새 물건]으로 보이고, 다음 확인에서 기준을 다시 잡습니다. 계속할까요?')) return;
+      W.resetBase();
+      toast('기준을 지웠습니다');
+      doScan(true);
+    });
+  }
+
+  /* ───────── 시작 ───────── */
+  paintDongs();
+  paintCfg();
+  paintState();
+  wire();
+  if(W.cfg().custUrl) W.fetchCustomers(true).catch(function(){});
+  doScan(false);
+  setInterval(function(){ doScan(false); }, 10 * 60 * 1000);
+
+  /* 확인용 (개발·검사) */
+  window.__watch = {
+    state:state, scan:doScan, render:renderAll, commit:commit,
+    parse:function(t){ return W.parseCallNote(t); },
+    setDongs:function(l){ W.setInterestDongs(l); paintDongs(); if(state.d) renderAll(); }
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>☎ 통화 후 손님 조건 기록 — 우리부동산 작업실</title>
+<meta name="description" content="통화 직후 한 줄이나 4칸으로 적으면 손님 조건을 읽어 실제 손님 장부(customers 시트)에 바로 저장하고, 그 조건에 맞는 지금 매물까지 보여 주는 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%E2%98%8E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#1e3a8a; --royal:#2563eb; --royal-d:#1d4ed8; --blue-soft:#eff6ff; --blue-line:#bfdbfe;
+    --ink:#1e293b; --ink2:#475569; --muted:#64748b; --line:#e2e8f0; --bg:#f6f8fc; --card:#fff;
+    --ok:#059669; --ok-soft:#ecfdf5; --hot:#dc2626; --gold:#b45309;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%; padding-bottom:30px;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:820px; margin:0 auto; padding:0 12px;}
+  .head{
+    position:sticky; top:0; z-index:20; background:linear-gradient(140deg,#9a3412,#ea580c);
+    color:#fff; padding:11px 14px 12px; box-shadow:0 4px 16px rgba(154,52,18,.18);
+  }
+  .head .row1{display:flex; align-items:center; gap:9px;}
+  .head h1{margin:0; font-size:17px; font-weight:900; letter-spacing:-.6px;}
+  .head .sp{margin-left:auto; display:flex; gap:6px;}
+  .hbtn{font-family:inherit; font-size:12px; font-weight:900; padding:8px 11px; border-radius:9px;
+    border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.14); color:#fff; cursor:pointer; white-space:nowrap;}
+  .hbtn.solid{background:#fff; color:#c2410c; border-color:#fff;}
+  .head .state{margin-top:6px; font-size:11.5px; font-weight:700; color:#ffe6d5; display:flex; gap:8px; flex-wrap:wrap;}
+  .dot{width:6px; height:6px; border-radius:50%; background:#6ee7b7; display:inline-block; margin-right:3px; vertical-align:1px;}
+  .dot.off{background:#fca5a5;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 14px; margin-top:11px; box-shadow:0 2px 10px rgba(15,23,42,.03);}
+  .card>h2{margin:0 0 4px; font-size:14.5px; font-weight:900; letter-spacing:-.4px; color:#9a3412; display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .card>h2 .n{flex:0 0 auto; width:20px; height:20px; border-radius:7px; background:#fff7ed; color:#c2410c; display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:900;}
+  .card>h2 .sub{font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:0;}
+  .lead{font-size:12.5px; font-weight:600; color:var(--muted); margin:4px 0 9px; line-height:1.55;}
+  .note{font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.55; margin:8px 0 0;}
+  .note.gold{color:var(--gold);}
+  .btn{font-family:inherit; font-size:12.5px; font-weight:800; padding:9px 12px; border-radius:10px; border:1px solid var(--line);
+    background:#fff; color:var(--ink2); cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:5px;}
+  .btn:hover{background:#f8fafc; border-color:#cbd5e1;}
+  .btn.pri{background:linear-gradient(140deg,#fb923c,#ea580c); border-color:#ea580c; color:#fff; box-shadow:0 4px 12px rgba(234,88,12,.22);}
+  .btn.ok{background:linear-gradient(140deg,#10b981,#059669); border-color:#059669; color:#fff;}
+  .btn:disabled{opacity:.55; cursor:default;}
+  .btn.sm{font-size:11.5px; padding:7px 10px;}
+  textarea.f{width:100%; min-height:96px; font-family:inherit; font-size:15px; font-weight:700; line-height:1.55; color:var(--ink);
+    border:1.5px solid #fed7aa; border-radius:12px; padding:11px 12px; background:#fffdf9; resize:vertical;}
+  textarea.f:focus{outline:none; border-color:#ea580c; box-shadow:0 0 0 3px rgba(234,88,12,.12);}
+  input.f, select.f{width:100%; font-family:inherit; font-size:13px; font-weight:800; color:var(--ink);
+    border:1px solid #d7e2f2; border-radius:9px; padding:9px 10px; background:#fff;}
+  input.f:focus, select.f:focus{outline:none; border-color:var(--royal); box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  label.f{display:block; font-size:11.5px; font-weight:900; color:var(--ink2); margin:0 0 3px;}
+  .rowbtn{display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:7px;}
+  @media (max-width:520px){ .grid2{grid-template-columns:1fr;} }
+  .banner{display:flex; align-items:center; gap:8px; border:1px solid #fde68a; background:#fffbeb; border-radius:12px;
+    padding:10px 12px; margin:9px 0 0; font-size:12.5px; font-weight:800; color:#92400e; line-height:1.5; flex-wrap:wrap;}
+  .banner.pri{border-color:#a7f3d0; background:var(--ok-soft); color:#047857;}
+  .banner.bad{border-color:#fecaca; background:#fef2f2; color:#b91c1c;}
+  .chips{display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;}
+  .chips .k{font-size:11px; font-weight:900; border-radius:999px; padding:4px 9px; background:#eef6ff; color:#1d4ed8; border:1px solid #dbeafe;}
+  .chips .k.miss{background:#f8fafc; color:#94a3b8; border-color:#e2e8f0;}
+  .pc{display:flex; align-items:center; gap:9px; padding:10px; border:1px solid var(--line); border-radius:11px; background:#fff; margin-bottom:6px;}
+  .pc .who{flex:1 1 auto; min-width:0;}
+  .pc .who b{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pc .who span{display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pc .why{margin-top:4px; display:flex; gap:4px; flex-wrap:wrap;}
+  .pc .why i{font-style:normal; font-size:10.5px; font-weight:900; border-radius:999px; padding:2px 7px; background:#eef6ff; color:#1d4ed8; border:1px solid #dbeafe;}
+  .pc .why i.w{background:#fff7ed; color:#c2410c; border-color:#fed7aa;}
+  .pc .goto{flex:0 0 auto; font-size:11.5px; font-weight:900; padding:9px 11px; border-radius:9px; background:#f1f5f9; color:#475569; white-space:nowrap;}
+  .pc .call{flex:0 0 auto; font-size:12.5px; font-weight:900; padding:9px 12px; border-radius:9px; background:linear-gradient(140deg,#f97316,#ea580c); color:#fff; white-space:nowrap;}
+  .empty{border:1px dashed var(--line); border-radius:11px; padding:14px; text-align:center; font-size:12.5px; font-weight:700; color:var(--muted); background:#fbfcfe;}
+  .recent{display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px dashed var(--line); font-size:12px; font-weight:700; color:var(--ink2);}
+  .recent:last-child{border-bottom:0;}
+  .recent b{font-weight:900; color:var(--ink);}
+  .recent .t{margin-left:auto; font-size:10.5px; font-weight:800; color:#94a3b8; flex:0 0 auto;}
+  details.box{border:1px solid var(--line); border-radius:12px; margin-top:9px; background:#fff; overflow:hidden;}
+  details.box>summary{cursor:pointer; list-style:none; padding:11px 13px; font-size:12.5px; font-weight:900; color:var(--ink2); display:flex; align-items:center; gap:7px;}
+  details.box>summary::-webkit-details-marker{display:none;}
+  details.box[open]>summary{border-bottom:1px solid var(--line); background:#fbfcfe;}
+  details.box .in{padding:11px 13px;}
+  .toast{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:60; background:#111827; color:#fff;
+    font-size:12.5px; font-weight:800; padding:10px 16px; border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,.24);
+    opacity:0; pointer-events:none; transition:opacity .18s; max-width:88vw; text-align:center;}
+  .toast.on{opacity:1;}
+  .spin{display:inline-block; width:11px; height:11px; border:2px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%; animation:sp .7s linear infinite; vertical-align:-1px;}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hide{display:none !important;}
+  footer{max-width:820px; margin:14px auto 0; padding:0 12px; font-size:11px; font-weight:700; color:#94a3b8; text-align:center; line-height:1.6;}
+  .ex{font-size:12px; font-weight:700; color:#7c2d12; background:#fff7ed; border:1px dashed #fed7aa; border-radius:9px; padding:8px 10px; margin-top:7px; line-height:1.6;}
+  .ex b{color:#9a3412;}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="row1">
+    <h1>☎ 통화 후 손님 조건 기록</h1>
+    <div class="sp">
+      <button type="button" class="hbtn solid" id="btnNew">＋ 새로 적기</button>
+      <button type="button" class="hbtn" id="btnWatchTop">🔔 감시</button>
+    </div>
+  </div>
+  <div class="state">
+    <span id="stConn"><span class="dot off"></span>확인 중…</span>
+    <span id="stLast"></span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="card">
+    <h2><span class="n">1</span> 한 줄로 적기 <span class="sub">말로 해도 됩니다</span></h2>
+    <p class="lead">통화 끝나고 들은 그대로 적으세요. 이름·연락처·동네·평수·층·보증금·월세를 알아서 나눕니다.</p>
+    <textarea class="f" id="noteText" placeholder="예) 김사장 010-1234-5678 가좌동 80평 1층 보3000 월280"></textarea>
+    <div class="rowbtn">
+      <button type="button" class="btn" id="btnMic">🎤 말로 적기</button>
+      <button type="button" class="btn pri" id="btnParse">📄 읽기</button>
+    </div>
+    <p class="ex">이렇게 적어도 읽습니다 — <b>구내식당 010-8880-7440 원창동 40평 내외 1층 보증 5000 월 300 급함</b> · <b>261210 석남동 50평 문의 010-1234-5678 매매 8억</b> · <b>거성산업 2층 010-5232-6476 송현동 100~150평</b></p>
+  </section>
+
+  <section class="card" id="formCard">
+    <h2><span class="n">2</span> 확인하고 저장 <span class="sub" id="formSub">읽은 내용을 고칠 수 있습니다</span></h2>
+    <div id="parseOut"><div class="empty">위 칸에 한 줄 적고 [📄 읽기]를 누르면 여기에 나옵니다. (4칸만 채워도 저장됩니다)</div></div>
+  </section>
+
+  <section class="card" id="afterCard" hidden>
+    <h2><span class="n">3</span> 저장한 손님에게 맞는 지금 매물 <span class="sub" id="afterSub"></span></h2>
+    <div id="afterOut"></div>
+  </section>
+
+  <details class="box">
+    <summary>📋 오늘 적어 둔 기록 <span id="recentN" style="color:#94a3b8;font-weight:800;">0건</span></summary>
+    <div class="in" id="recentList"></div>
+    <p class="note">이 브라우저에만 남는 기록입니다. 장부 저장은 위에서 합니다.</p>
+  </details>
+
+  <details class="box" id="cfgBox">
+    <summary>⚙ 손님 장부 연결</summary>
+    <div class="in">
+      <div class="grid2">
+        <div><label class="f" for="cCustUrl">손님 장부 웹앱 주소</label><input class="f" id="cCustUrl" placeholder="https://script.google.com/macros/s/…/exec"></div>
+        <div><label class="f" for="cCustPw">비밀번호</label><input class="f" id="cCustPw" type="password" placeholder="비밀번호"></div>
+      </div>
+      <div class="rowbtn"><button type="button" class="btn pri" id="btnSaveCfg">저장</button></div>
+      <p class="note">[👥 손님 리마인드]에 이미 넣어 두었다면 그대로 잡혀 있습니다. 주소·비밀번호는 이 브라우저 안에만 저장합니다.</p>
+    </div>
+  </details>
+
+</div>
+
+<footer>우리부동산 사장님 작업실 · 통화 후 손님 조건 기록</footer>
+<div class="toast" id="toast"></div>
+
+<script src="./watch-core.js"></script>
+<script>
+(function(){
+  var W = window.WATCH;
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = W.esc;
+  var cur = null;   /* 지금 저장할 손님 조건 */
+  var micBtn = null;
+
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('on'); }, 3400);
+  }
+  function paintConn(){
+    var c = W.cfg();
+    var on = !!(c.custUrl && c.custPw);
+    $('stConn').innerHTML = '<span class="dot' + (on ? '' : ' off') + '"></span>' + (on ? '손님 장부 연결됨' : '장부 연결 전 — [⚙ 손님 장부 연결]');
+    var props = W.propsCacheInfo();
+    $('stLast').textContent = props ? ('내 매물 ' + props.n + '건') : '';
+    $('cCustUrl').value = c.custUrl;
+    $('cCustPw').value = c.custPw;
+  }
+
+  /* ───────── 읽기 ───────── */
+  var FIELDS = [
+    { k:'name', label:'이름(업체)', ph:'예: 김사장', type:'text' },
+    { k:'phone', label:'연락처', ph:'010-0000-0000', type:'tel' },
+    { k:'dong', label:'동네', ph:'예: 가좌동', type:'text' },
+    { k:'areaMin', label:'평수', ph:'예: 80', type:'text' },
+    { k:'floor', label:'층', ph:'예: 지상 1층', type:'text' },
+    { k:'dep', label:'보증금(만원)', ph:'예: 3000', type:'text' },
+    { k:'rent', label:'월세(만원)', ph:'예: 280', type:'text' }
+  ];
+  function parseNow(){
+    var t = $('noteText').value;
+    if(!W.trim(t)){ toast('적은 내용이 없습니다'); return; }
+    var p = W.parseCallNote(t);
+    cur = p;
+    renderForm(p);
+    $('formCard').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function renderForm(p){
+    var missing = [];
+    if(!p.name) missing.push('이름');
+    if(!p.phone) missing.push('연락처');
+    if(!p.dong) missing.push('동네');
+    if(!p.areaMin) missing.push('평수');
+    var out = $('parseOut');
+    var html = '<div class="banner pri">읽었습니다 — <b>' + esc(p.name || '이름?') + '</b> · ' + esc(p.dong || '동네?') + ' · ' +
+      esc(p.areaText || '평수?') + ' · ' + esc(p.floor || '층?') + ' · ' + esc(p.deal || '거래?') + ' · 보 ' + esc(p.dep || '-') + ' / 월 ' + esc(p.rent || '-') + '</div>';
+    html += '<div class="chips">' +
+      ['이름','연락처','동네','평수','층','보증금','월세'].map(function(n){
+        var has = (n === '이름' && p.name) || (n === '연락처' && p.phone) || (n === '동네' && p.dong) ||
+          (n === '평수' && p.areaMin) || (n === '층' && p.floor) || (n === '보증금' && p.dep) || (n === '월세' && p.rent);
+        return '<span class="k' + (has ? '' : ' miss') + '">' + n + (has ? ' ✓' : ' —') + '</span>';
+      }).join('') + '</div>';
+    html += '<div class="grid2" style="margin-top:10px;">';
+    FIELDS.forEach(function(f){
+      html += '<div><label class="f" for="f_' + f.k + '">' + f.label + '</label>' +
+        '<input class="f" id="f_' + f.k + '" data-k="' + f.k + '" type="' + f.type + '" value="' + esc(p[f.k] || '') + '" placeholder="' + esc(f.ph) + '"></div>';
+    });
+    html += '</div><div class="grid2" style="margin-top:7px;">' +
+      '<div><label class="f" for="f_deal">거래</label><select class="f" id="f_deal" data-k="deal">' +
+        '<option value="공장임대"' + (p.deal === '공장매매' ? '' : ' selected') + '>공장임대 (월세·전세)</option>' +
+        '<option value="공장매매"' + (p.deal === '공장매매' ? ' selected' : '') + '>공장매매</option>' +
+      '</select></div>' +
+      '<div><label class="f" for="f_remind">다음 연락</label><input class="f" id="f_remind" data-k="remind" type="date" value="' + esc(p.remind || '') + '"></div>' +
+      '</div>' +
+      '<div style="margin-top:7px;"><label class="f" for="f_memo">메모</label><input class="f" id="f_memo" data-k="memo" value="' + esc(p.memo || '') + '" placeholder="예: 5톤 진입, 급함"></div>';
+    html += '<div class="rowbtn"><button type="button" class="btn pri" id="btnSave">💾 손님 장부에 저장</button>' +
+      '<button type="button" class="btn" id="btnClear">지우기</button></div>';
+    if(missing.length) html += '<p class="note gold">비어 있는 칸: ' + missing.join(' · ') + ' — 손님 장부 저장에는 이름·연락처가 꼭 필요합니다.</p>';
+    out.innerHTML = html;
+    Array.prototype.forEach.call(out.querySelectorAll('[data-k]'), function(inp){
+      inp.addEventListener('input', function(){ cur[inp.getAttribute('data-k')] = inp.value; });
+      inp.addEventListener('change', function(){ cur[inp.getAttribute('data-k')] = inp.value; });
+    });
+    $('btnSave').addEventListener('click', save);
+    $('btnClear').addEventListener('click', clearAll);
+  }
+
+  /* ───────── 저장 ───────── */
+  function save(){
+    if(!cur) return;
+    var p = cur;
+    if(!W.trim(p.name)){ toast('이름(업체명)을 넣어 주세요'); $('f_name').focus(); return; }
+    if(!W.trim(p.phone)){ toast('연락처를 넣어 주세요'); $('f_phone').focus(); return; }
+    var c = W.cfg();
+    if(!c.custUrl || !c.custPw){
+      toast('먼저 [⚙ 손님 장부 연결]에 주소·비밀번호를 넣어 주세요');
+      $('cfgBox').open = true;
+      return;
+    }
+    var btn = $('btnSave');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span> 저장 중';
+    var memo = W.trim([W.trim(p.memo), p.areaText ? ('평수 ' + p.areaText) : ''].filter(Boolean).join(' · '));
+    var payload = {
+      action:'add', pw:c.custPw,
+      name:W.trim(p.name), phone:W.trim(p.phone),
+      deal:p.deal || '공장임대', region:W.trim(p.dong) || '전체(인천서구)',
+      floor:W.trim(p.floor), minArea:W.trim(p.areaMin), deposit:W.trim(p.dep), rent:W.trim(p.rent),
+      memo:memo, remind:W.trim(p.remind), status:'📞 콜백대기(리마인드)'
+    };
+    W.apiWrite(c.custUrl, payload).then(function(res){
+      btn.disabled = false;
+      btn.innerHTML = '💾 손님 장부에 저장';
+      toast('✅ ' + p.name + ' 손님을 장부에 저장했습니다' + (res && res.row ? (' (' + res.row + '행)') : ''));
+      remember(p, res && res.row);
+      W.fetchCustomers(true).catch(function(){});
+      paintRecent();
+      showMatches(p);
+    }).catch(function(e){
+      btn.disabled = false;
+      btn.innerHTML = '💾 손님 장부에 저장';
+      toast('저장하지 못했습니다 — ' + ((e && e.message) || '인터넷·주소를 확인해 주세요'));
+      $('afterCard').hidden = false;
+      $('afterOut').innerHTML = '<div class="banner bad">저장하지 못했습니다: ' + esc((e && e.message) || '연결 확인') +
+        '<br>장부 웹앱 주소와 비밀번호를 [⚙ 손님 장부 연결]에서 확인해 주세요.</div>';
+    });
+  }
+  function remember(p, row){
+    try {
+      var cur2 = JSON.parse(localStorage.getItem(W.LS.recentCall) || '[]') || [];
+      cur2.unshift({ at:Date.now(), name:p.name, phone:p.phone, dong:p.dong, area:p.areaText || p.areaMin, floor:p.floor, dep:p.dep, rent:p.rent, deal:p.deal, row:row || 0 });
+      localStorage.setItem(W.LS.recentCall, JSON.stringify(cur2.slice(0, 20)));
+    } catch(e){}
+  }
+  function paintRecent(){
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem(W.LS.recentCall) || '[]') || []; } catch(e){}
+    $('recentN').textContent = list.length + '건';
+    $('recentList').innerHTML = list.length ? list.map(function(x){
+      var d = new Date(x.at);
+      return '<div class="recent"><b>' + esc(x.name) + '</b> ' + esc(x.dong || '') + ' ' + esc(x.area || '') + ' ' + esc(x.floor || '') +
+        (x.dep ? (' · 보 ' + esc(x.dep) + ' / 월 ' + esc(x.rent || '-')) : '') +
+        '<span class="t">' + (d.getMonth()+1) + '/' + d.getDate() + ' ' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2) + '</span></div>';
+    }).join('') : '<div class="empty">아직 없습니다.</div>';
+  }
+
+  /* ───────── 저장 뒤: 맞는 매물 ───────── */
+  function showMatches(p){
+    $('afterCard').hidden = false;
+    $('afterSub').textContent = p.name + ' 님';
+    $('afterOut').innerHTML = '<div class="banner">맞는 매물을 찾는 중…</div>';
+    var cust = {
+      row:0, '고객명':p.name, '연락처':p.phone, '선호권역':p.dong || '전체',
+      '희망층수':p.floor || '', '최소평수':p.areaMin || '', '최대예산_보증금':p.dep || '',
+      '최대월세':p.rent || '', '희망거래':p.deal || '공장임대', '상세메모':p.memo || '', '진행상태':''
+    };
+    W.fetchProps(true).then(function(props){
+      var m = W.matchForCustomer(cust, props, 6);
+      $('afterOut').innerHTML = '<div class="banner pri">조건에 맞는 지금 매물 <b>' + m.length + '건</b>' +
+        (m.length ? '' : ' — 새 물건이 나오면 [🔔 새 물건 감시]에서 알려 드립니다') + '</div>' +
+        m.map(function(x){
+          var pr = x.p;
+          var why = x.m.badges.map(function(b){ return '<i>' + esc(b) + '</i>'; }).join('') +
+            x.m.warn.map(function(b){ return '<i class="w">' + esc(b) + '</i>'; }).join('');
+          return '<div class="pc"><div class="who"><b>' + esc(pr.title) + '</b><span>' + esc(W.propLine(pr)) + '</span>' +
+            '<div class="why">' + why + '</div></div>' +
+            '<a class="goto" href="./studio.html#match" target="_top">매칭↗</a></div>';
+        }).join('');
+      $('afterCard').scrollIntoView({ behavior:'smooth', block:'start' });
+    }).catch(function(e){
+      $('afterOut').innerHTML = '<div class="banner">매물 장부를 읽지 못했습니다 — ' + esc((e && e.message) || '연결 확인') + '</div>';
+    });
+  }
+
+  function clearAll(){
+    $('noteText').value = '';
+    cur = null;
+    $('parseOut').innerHTML = '<div class="empty">위 칸에 한 줄 적고 [📄 읽기]를 누르면 여기에 나옵니다. (4칸만 채워도 저장됩니다)</div>';
+    $('afterCard').hidden = true;
+    $('formSub').textContent = '읽은 내용을 고칠 수 있습니다';
+  }
+
+  /* ───────── 말로 적기 ───────── */
+  function wireMic(){
+    micBtn = $('btnMic');
+    micBtn.addEventListener('click', function(){
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!SR){ toast('이 브라우저는 말로 적기를 지원하지 않습니다 — 크롬에서 열어 주세요'); return; }
+      if(micBtn._rec){ try { micBtn._rec.stop(); } catch(e){} micBtn._rec = null; micBtn.textContent = '🎤 말로 적기'; return; }
+      try {
+        var rec = new SR();
+        rec.lang = 'ko-KR';
+        rec.interimResults = true;
+        rec.continuous = false;
+        micBtn.textContent = '🎙 듣는 중… (누르면 멈춤)';
+        rec.onresult = function(e){
+          var t = '';
+          for(var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+          $('noteText').value = t;
+        };
+        rec.onerror = function(){ toast('말을 알아듣지 못했습니다 — 다시 눌러 주세요'); micBtn.textContent = '🎤 말로 적기'; micBtn._rec = null; };
+        rec.onend = function(){
+          micBtn.textContent = '🎤 말로 적기';
+          micBtn._rec = null;
+          if(W.trim($('noteText').value)) parseNow();
+        };
+        micBtn._rec = rec;
+        rec.start();
+      } catch(e){ toast('말로 적기를 켜지 못했습니다'); micBtn.textContent = '🎤 말로 적기'; }
+    });
+  }
+
+  /* ───────── 연결 ───────── */
+  function wire(){
+    $('btnParse').addEventListener('click', parseNow);
+    $('noteText').addEventListener('keydown', function(e){
+      if(e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); parseNow(); }
+    });
+    $('btnNew').addEventListener('click', clearAll);
+    $('btnWatchTop').addEventListener('click', function(){ location.href = './watch.html'; });
+    $('btnSaveCfg').addEventListener('click', function(){
+      W.saveCfg({ custUrl:$('cCustUrl').value, custPw:$('cCustPw').value });
+      paintConn();
+      toast('연결을 저장했습니다');
+      W.fetchCustomers(true).then(function(){ toast('손님 장부를 읽었습니다'); }).catch(function(e){ toast('연결하지 못했습니다 — ' + ((e && e.message) || '주소 확인')); });
+    });
+    wireMic();
+    paintConn();
+    paintRecent();
+  }
+
+  wire();
+  /* 손님 장부가 연결돼 있으면 조용히 최신으로 */
+  if(W.cfg().custUrl) W.fetchCustomers(true).catch(function(){});
+  /* 감시 화면에서 넘겨준 조건이 있으면 바로 채우기 */
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if(!d || d.type !== 'studio:prefill' || !d.payload) return;
+    var p = d.payload;
+    if(p.text){ $('noteText').value = p.text; parseNow(); }
+  });
+
+  window.__callnote = {
+    parse:function(t){ $('noteText').value = t; parseNow(); return cur; },
+    get cur(){ return cur; },
+    set cur(v){ cur = v; },
+    save:save, showMatches:showMatches
+  };
+})();
+</script>
+</body>
+</html>
