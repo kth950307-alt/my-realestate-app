@@ -638,6 +638,11 @@
     $('watchPane').classList.toggle('hide', state.mode !== 'watch');
     $('ledgerPane').classList.toggle('hide', state.mode !== 'ledger');
     $('resTitle').textContent = state.mode === 'ledger' ? '📒 장부에 없는 물건' : '지금 확인';
+    if(state.mode === 'ledger'){
+      $('resSub').textContent = (L.ledCount || 0) + '건 장부 기준';
+    } else if(state.d){
+      $('resSub').textContent = state.d.first ? '처음 기준 잡기' : (state.d.total + '건 대조');
+    }
   }
   function setMode(m){
     state.mode = (m === 'ledger') ? 'ledger' : 'watch';
