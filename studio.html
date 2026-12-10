@@ -735,11 +735,11 @@
     if(!box) return;
     var cnt = [0,0,0,0,0];
     for(var i = 0; i < dueCache.length; i++) cnt[areaOf(dueCache[i]).band]++;
-    var html = '<button type="button" data-cb="all" class="' + (cpBand === 'all' ? 'on' : '') + '">전체<span class="n">' + dueCache.length + '</span></button>';
+    var html = '<button type="button" data-cb="all" class="' + (cpBand === 'all' ? 'on' : '') + '">전체 <span class="n">' + dueCache.length + '</span></button>';
     for(var j = 0; j < CBANDS.length; j++){
       var on = String(cpBand) === String(j);
       html += '<button type="button" data-cb="' + j + '" class="' + (on ? 'on ' : '') + (cnt[j] ? '' : 'zero') + '">' +
-        CBANDS[j].label + '<span class="n">' + cnt[j] + '</span></button>';
+        CBANDS[j].label + ' <span class="n">' + cnt[j] + '</span></button>';
     }
     box.innerHTML = html;
     var hint = document.getElementById('cpAreaHint');
@@ -780,11 +780,14 @@
     paintCpChips(view);
     if(sub){
       var bits = [];
-      bits.push(n ? (n + '명') : '0명');
-      if(cpArea > 0) bits.push('물건 ' + cpArea + '평 ±20평');
-      else if(cpBand !== 'all') bits.push(CBANDS[Number(cpBand)].label);
-      if(cpArea > 0 || cpBand !== 'all') bits.push('→ ' + view.length + '명');
-      if(dueMetaText) bits.push(dueMetaText);
+      if(cpArea > 0){
+        bits.push('물건 ' + cpArea + '평 ±20평 → ' + view.length + '명');
+      } else if(cpBand !== 'all'){
+        bits.push(CBANDS[Number(cpBand)].label + ' → ' + view.length + '명');
+      } else {
+        bits.push(dueMetaText || (n ? (n + '명') : '0명'));
+      }
+      if((cpArea > 0 || cpBand !== 'all') && dueMetaText) bits.push(dueMetaText);
       sub.textContent = bits.join(' · ');
     }
     if(!box) return;
