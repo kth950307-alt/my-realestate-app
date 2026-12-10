@@ -92,7 +92,7 @@
       if(eok && !man){
         var rest = s.split('억')[1] || '';
         var m2 = rest.match(/([\d.,]+)/);
-        var rv = m2 ? parseFloat(m2[1].replace(/,/g, '')) : 0;
+        var rv = (m2 && rest.indexOf('억') < 0) ? parseFloat(m2[1].replace(/,/g, '')) : 0;
         if(rv && rv < 10000) total += rv;
       }
       return isFinite(total) ? Math.round(total) : 0;
@@ -112,7 +112,7 @@
     var o = { dep: 0, rent: 0, sale: 0, kind: kind };
     if(!raw) return o;
     if(kind === '매매'){
-      var saleSrc = raw.replace(/^(매매가|매매|가격|금액)\s*:?\s*/, '').split(/[\/·]/)[0];
+      var saleSrc = raw.replace(/^(매매가|매매|가격|금액)\s*:?\s*/, '').split(/[\/·]/)[0].split(/[~\-–]/)[0];
       o.sale = wonToMan(saleSrc);
       o.dep = o.sale;
       return o;
