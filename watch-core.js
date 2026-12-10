@@ -546,8 +546,8 @@
   function baseCount(){ var b = baseInfo(); return b && b.items ? Object.keys(b.items).length : 0; }
   function commitBase(items){
     var snap = snapOf(items);
-    setJSON(LS.base, { at: Date.now(), day: todayStr(), items: snap });
-    return Object.keys(snap).length;
+    var ok = setJSON(LS.base, { at: Date.now(), day: todayStr(), items: snap });
+    return ok ? Object.keys(snap).length : -1;
   }
   function resetBase(){ try { localStorage.removeItem(LS.base); } catch(e){} }
 
@@ -879,7 +879,7 @@
     /* 연락처 앞에서 사람/업체 이름을 잡는 쪽이 더 정확할 때 */
     if(ph){
       var pre = trim(raw.slice(0, raw.indexOf(ph[0])).replace(/[,·\/]+$/, ''));
-      if(out.floor) pre = trim(pre.replace(out.floor, ' '));
+      pre = pre.replace(/(지상|지하|[Bb])?\s*\d{1,2}\s*층/g, ' ');
       if(dong) pre = trim(pre.replace(dong, ' '));
       pre = trim(pre.replace(/\s+/g, ' '));
       if(pre && pre.length <= 20 && !/\d{2,}/.test(pre) && name.indexOf(pre) < 0){ name = pre; }

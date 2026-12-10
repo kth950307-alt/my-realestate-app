@@ -326,7 +326,7 @@
 <footer>우리부동산 사장님 작업실 · 새 물건 감시</footer>
 <div class="toast" id="toast"></div>
 
-<script src="./watch-core.js?v=20261210b"></script>
+<script src="./watch-core.js?v=20261210c"></script>
 <script>
 (function(){
   var W = window.WATCH;
@@ -774,7 +774,8 @@
   function commit(){
     var d = state.d;
     if(!d) return;
-    var n = W.commitBase(allItems(d.props, d.rows));
+    var n = W.commitBase(W.allItems(d.props, d.rows));
+    if(n < 0){ toast('기준을 저장하지 못했습니다 — 브라우저 저장 공간이 부족합니다'); return; }
     toast('✅ 지금 물건 ' + n + '건으로 기준을 맞췄습니다');
     try { if(window.parent && window.parent !== window) window.parent.postMessage({ type:'studio:watch', n:0 }, '*'); } catch(e){}
     doScan(false);
