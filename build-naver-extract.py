@@ -367,7 +367,7 @@ tail = '''<script type="text/plain" id="bmksrc">
     setTimeout(function(){ btn.textContent = old; }, 2200);
   }
 
-  var bSend = document.getElementById('btnSend');
+    var bSend = document.getElementById('btnSend');
   var bCsv = document.getElementById('btnCsv2');
   var bClr = document.getElementById('btnPasteClear');
   if (box) box.addEventListener('input', function(){ clearTimeout(box.__t); box.__t = setTimeout(parseAll, 250); });
@@ -381,7 +381,14 @@ tail = '''<script type="text/plain" id="bmksrc">
       stat.textContent = '✅ 임장 지도로 보냈습니다 — 새로 ' + r.added + '건' + (r.dup ? (' · 이미 있던 ' + r.dup + '건') : '') +
         ' · 지도에 모두 ' + r.total + '건. 잠시 뒤 지도 화면이 열립니다.';
     }
-    setTimeout(function(){ location.href = 'csv-organizer.html'; }, 700);
+    var inStudio = false;
+    try { inStudio = !!(window.parent && window.parent !== window); } catch(e){}
+    setTimeout(function(){
+      if (inStudio) {
+        try { window.parent.postMessage({ type:'studio:goto', key:'csv' }, location.origin || '*'); return; } catch(e){}
+      }
+      location.href = 'csv-organizer.html';
+    }, 700);
   });
   if (bCsv) bCsv.addEventListener('click', function(){
     parseAll();
