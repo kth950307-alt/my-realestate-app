@@ -4433,7 +4433,7 @@
                     : (pos ? '이 조건에 지도에 뜰 매물이 없습니다' : '지도에 뜰 매물이 없습니다');
     $('mapNote').textContent = txt
       + (noPos ? (' · 위치정보 없음 ' + noPos + '건') : '')
-      + (shown ? ' · 청록색 임대 / 주황색 매매' : '');
+      + (shown ? (mapOrderOn ? ' · 🧭 동선 1→' + shown + '번 순서 표시' : ' · 청록색 임대 / 주황색 매매') : '');
   }
 
   /* 같은 자리에 여러 건이면 정보가 많은 줄을 대표로 */
@@ -4471,6 +4471,7 @@
       b.textContent = mapOrderOn ? '🧭 동선 순서 켜짐' : '🧭 동선 순서로 보기';
     }
     if (mapOrderLayer) { try { mapView.removeLayer(mapOrderLayer); } catch(e){} mapOrderLayer = null; }
+    if (!mapView) { try { ensureMap(); } catch(e){} }
     if (mapView) renderMap({ keepView: true });
     if (mapOrderOn) toast('지도에 보이는 매물을 1번부터 가까운 순서로 잇었습니다 · 1번은 북쪽에서 출발');
     else toast('동선 순서를 꺼습니다');

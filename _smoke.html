@@ -89,9 +89,38 @@ async function run(){
       ' · 탭배지 ' + (remindN ? (remindN.hidden ? '(숨김)' : remindN.textContent) : '없음'),
       !!callN && !!noti);
 
+  /* 6. 임장 지도 — 동선 순서 켜기: 번호 핀·연결선 */
+  var d3 = f3.contentDocument;
+  var ob = d3.getElementById('btnMapOrder');
+  if (ob){
+    ob.click();
+    await wait(2500);
+    var ords = d3.querySelectorAll('.pm .ord').length;
+    var line = d3.querySelectorAll('path.leaflet-interactive').length;
+    var note = (d3.getElementById('mapNote') || {}).textContent || '';
+    log('csv-organizer 동선순서: 번호핀 ' + ords + ' · 선(path) ' + line + ' · 지도문구 "' + note.slice(0, 60) + '"', ords > 0 && /동선/.test(note));
+  } else log('csv-organizer 동선버튼 없음', false);
+
+  /* 7. 작업실 콜백 판 — 전화 걸기 링크 */
+  if (callN && !callN.hidden){
+    d5.getElementById('btnCall').click();
+    await wait(1200);
+    var items = d5.querySelectorAll('#cpList .cp-item').length;
+    var tels = d5.querySelectorAll('#cpList a[href^="tel:"]').length;
+    log('studio 콜백판: ' + items + '명 · 전화링크 ' + tels, items > 0);
+  }
+
+  /* 8. 서류 요약기 — ?jibun= 자동 채움 */
+  var f6 = mk('doc-summary.html?jibun=' + encodeURIComponent('석남동 650-103') + '&from=W-261130-1740');
+  await until(function(){ return f6.contentDocument && f6.contentDocument.getElementById('jbInput'); }, 15000);
+  await wait(1200);
+  var d6 = f6.contentDocument;
+  var card = d6.getElementById('jbCard'), inp = d6.getElementById('jbInput'), frm = d6.getElementById('jbFrom');
+  log('doc-summary: 카드 ' + (card && !card.hidden ? '보임' : '숨김') + ' · 지번칸 "' + (inp ? inp.value : '') +
+      '" · 안내 "' + (frm ? frm.textContent : '') + '"', !!card && !card.hidden && inp && inp.value.indexOf('650-103') >= 0);
+
   log('점검 끝 ' + new Date().toTimeString().slice(0,8));
   document.title = 'DONE';
-}
-run();
+}run();
 </script>
 </body></html>
