@@ -580,6 +580,7 @@
   function allItems(props, rows){
     var list = [];
     var seen = {};
+    var byDong = {};
     (props || []).forEach(function(p){
       var n = p.key ? p : normLedgerProp(p);
       if(n.hidden) return;
@@ -587,6 +588,7 @@
       seen[n.key] = 1;
       if(n.id) seen['N-' + n.id] = 1;
       list.push(n);
+      (byDong[n.dong || ''] = byDong[n.dong || ''] || []).push(n);
     });
     (rows || []).forEach(function(r){
       var n = r.key ? r : normCsvRow(r);
@@ -594,14 +596,16 @@
       if(seen[n.key]) return;
       if(n.id && seen['N-' + n.id]) return;
       /* 이미 있는 물건(장부·다른 중개사 중복)이면 새로 넣지 않고 숫자만 올린다 */
-      for(var i = 0; i < list.length; i++){
-        if(sameProperty(n, list[i])){
-          list[i].dups = (list[i].dups || 1) + 1;
-          if(n.url && !list[i].url) list[i].url = n.url;
+      var cand = byDong[n.dong || ''] || [];
+      for(var i = 0; i < cand.length; i++){
+        if(sameProperty(n, cand[i])){
+          cand[i].dups = (cand[i].dups || 1) + 1;
+          if(n.url && !cand[i].url) cand[i].url = n.url;
           return;
         }
       }
       list.push(n);
+      (byDong[n.dong || ''] = byDong[n.dong || ''] || []).push(n);
     });
     return list;
   }
