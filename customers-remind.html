@@ -336,6 +336,84 @@
     .c-line .cond{font-size:11.8px;}
     .c-actions button{font-size:11px; padding:6px 1px;}
     .c-actions{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .ab-quick .hint{display:none;}
+  }
+
+  /* ───────── 찾는 평수 구간 · 물건 평수 매칭 ───────── */
+  .areabar{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin-bottom:10px;}
+  .ab-quick{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
+  .ab-quick .k{font-size:12.5px; font-weight:900; color:var(--ink2); white-space:nowrap;}
+  .ab-quick input{width:100px; padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:9px; background:#f8fafc;
+    font-family:inherit; font-size:15px; font-weight:900; text-align:center; color:var(--ink); font-variant-numeric:tabular-nums;}
+  .ab-quick input:focus{outline:none; border-color:var(--royal); background:#fff; box-shadow:0 0 0 3px rgba(37,99,235,.10);}
+  .ab-quick .hint{font-size:11.5px; font-weight:700; color:var(--muted); flex:1 1 140px; min-width:0; line-height:1.4;}
+  .ab-quick .clr{font-family:inherit; font-size:11.5px; font-weight:900; color:#b91c1c; background:#fee2e2;
+    border:1px solid #fecaca; border-radius:999px; padding:5px 10px; cursor:pointer;}
+  .bandchips{display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:2px;}
+  .bandchips::-webkit-scrollbar{display:none;}
+  .bandchips button{flex:none; display:inline-flex; align-items:center; gap:5px; font-family:inherit; font-size:12.5px;
+    font-weight:800; padding:7px 12px; border-radius:999px; border:1.5px solid #d3dbe6; background:#fff; color:#334155;
+    cursor:pointer; white-space:nowrap;}
+  .bandchips button .n{font-size:11px; font-weight:900; background:#eef2f7; color:#475569; border-radius:999px;
+    padding:1px 7px; font-variant-numeric:tabular-nums;}
+  .bandchips button.active{background:linear-gradient(135deg,#0e7490,#155e75); color:#fff; border-color:#155e75;}
+  .bandchips button.active .n{background:rgba(255,255,255,.24); color:#fff;}
+  .bandchips button.zero{opacity:.5;}
+  .badge.ar{background:#ecfeff; color:#0e7490;}
+
+  .propbox{background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:14px; padding:10px 12px; margin-bottom:10px;}
+  .pb-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .pb-head b{font-size:13.5px; font-weight:900; color:#0f766e; letter-spacing:-.3px;}
+  .pb-head .rng{font-size:11.5px; font-weight:800; color:#0d9488;}
+  .pb-head .clr{margin-left:auto; font-family:inherit; font-size:11.5px; font-weight:900; color:#0f766e;
+    background:#ccfbf1; border:1px solid #99f6e4; border-radius:999px; padding:5px 10px; cursor:pointer;}
+  .pb-list{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .pb-pill{display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid #99f6e4;
+    border-radius:999px; padding:4px 5px 4px 11px; font-size:12.3px; font-weight:900; color:#0f172a; max-width:100%;}
+  .pb-pill .nm{max-width:12em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .pb-pill .ar{font-size:11px; font-weight:900; color:#0e7490; background:#ecfeff; border-radius:999px; padding:1px 7px; white-space:nowrap;}
+  .pb-pill .tel{flex:none; text-decoration:none; font-size:11.5px; font-weight:900; color:#fff; background:#0d9488;
+    border-radius:999px; padding:5px 10px; white-space:nowrap;}
+  .pb-empty{font-size:12px; font-weight:700; color:#0f766e; margin-top:6px; line-height:1.5;}
+
+  /* ───────── 전화 시간 알림 ───────── */
+  .notibox{background:#fff; border:2px solid #fde68a; border-radius:16px; padding:12px 14px; margin-bottom:12px;}
+  .notibox.hidden{display:none;}
+  .notibox h2{margin:0 0 4px; font-size:15px; font-weight:900; color:#92400e;}
+  .notibox .sub{margin:0 0 10px; font-size:12px; color:var(--muted); font-weight:600; line-height:1.55;}
+  .nt-times{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;}
+  .nt-times span{font-size:12.5px; font-weight:900; color:#92400e; background:#fffbeb; border:1px solid #fde68a;
+    border-radius:999px; padding:4px 10px; font-variant-numeric:tabular-nums;}
+  .nt-actions{display:flex; gap:6px; flex-wrap:wrap;}
+
+  .callpop{position:fixed; left:50%; bottom:16px; transform:translateX(-50%); width:min(94vw,520px); z-index:95;
+    background:#fff; border:2px solid #f97316; border-radius:18px; box-shadow:0 18px 40px rgba(15,23,42,.28); padding:12px 14px;}
+  .callpop.hidden{display:none;}
+  .callpop .cphead{display:flex; align-items:center; gap:8px;}
+  .callpop .cphead b{font-size:15px; font-weight:900; color:#9a3412;}
+  .callpop .cphead button{margin-left:auto; border:0; background:transparent; font-size:16px; font-weight:900; color:#b45309; cursor:pointer;}
+  .callpop .cpsub{font-size:12px; font-weight:800; color:#b45309; margin-top:3px; line-height:1.5;}
+  .callpop .cplist{margin-top:8px; max-height:38vh; overflow:auto;}
+  .cprow{display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px dashed #fde3c4;}
+  .cprow:last-child{border-bottom:0;}
+  .cprow .nm{flex:1; min-width:0; font-size:13.5px; font-weight:900; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .cprow .ar{flex:none; font-size:11px; font-weight:900; color:#0e7490; background:#ecfeff; border-radius:999px; padding:2px 8px; white-space:nowrap;}
+  .cprow a.tel{flex:none; text-decoration:none; font-size:12.5px; font-weight:900; color:#fff; background:#ea580c; border-radius:10px; padding:7px 12px;}
+  .callpop .cpfoot{margin-top:10px; display:flex; gap:6px;}
+
+  @media (min-width:768px){
+    .areabar{padding:14px 18px; border-radius:16px; margin-bottom:14px;}
+    .ab-quick .k{font-size:14px;}
+    .ab-quick input{width:124px; font-size:17px; padding:10px 12px; border-radius:10px;}
+    .ab-quick .hint{font-size:12.5px;}
+    .bandchips{gap:8px;}
+    .bandchips button{font-size:14px; padding:9px 16px;}
+    .bandchips button .n{font-size:12px; padding:2px 9px;}
+    .propbox{padding:14px 18px; border-radius:16px;}
+    .pb-head b{font-size:15.5px;}
+    .pb-pill{font-size:13.5px; padding:6px 7px 6px 13px;}
+    .cprow .nm{font-size:15px;}
+    .notibox{padding:16px 20px;}
   }
 </style>
 </head>
@@ -353,6 +431,7 @@
     <div class="top-actions">
       <a class="btn big-open" id="btnBigOpen" href="customers-remind.html" target="_blank" rel="noopener" hidden
          title="PC 큰 화면으로 새 창에서 열기">🖥️ <span class="label">새 창으로 크게 보기</span></a>
+      <button type="button" class="btn" id="btnNotiOpen" title="전화 시간 알림 설정"><span>🔔</span><span class="label">알림</span></button>
       <button type="button" class="btn" id="btnRefresh"><span>↻</span><span class="label">새로고침</span></button>
       <button type="button" class="btn primary" id="btnSetup"><span>⚙</span><span class="label">연결 설정</span></button>
     </div>
@@ -413,6 +492,28 @@
     <div class="stat"><div class="k">전체 손님</div><div class="v" id="statAll">-</div></div>
   </section>
 
+  <section class="areabar" id="areaBar">
+    <div class="ab-quick">
+      <span class="k">🏭 나온 물건 평수</span>
+      <input id="propArea" inputmode="numeric" autocomplete="off" placeholder="예: 79" aria-label="나온 물건 평수">
+      <span class="hint" id="propHint">숫자를 넣으면 그 평수 ±20평을 찾는 손님만 추려서 보여 줍니다</span>
+      <button type="button" class="clr" id="propClear" hidden>✕ 해제</button>
+    </div>
+    <div class="bandchips" id="bandChips" role="group" aria-label="찾는 평수 구간"></div>
+  </section>
+
+  <section class="notibox hidden" id="notiPanel">
+    <h2>🔔 전화 시간 알림</h2>
+    <p class="sub">작업실 <b>☎ 오늘 콜백</b>과 같은 설정을 씁니다. 이 화면을 열어 둔 동안 정한 시각에 브라우저 알림·알림음·화면 팝업으로 알려 드리고, 팝업에서 바로 전화를 걸 수 있습니다.</p>
+    <div class="nt-times" id="ntTimes"></div>
+    <div class="nt-actions">
+      <button type="button" class="btn primary" id="btnNotiOn">🔔 알림 켜기</button>
+      <button type="button" class="btn" id="btnNotiCustom">🕘 시각 직접 지정</button>
+      <button type="button" class="btn" id="btnNotiTest">🔊 테스트 알림</button>
+    </div>
+    <div class="note" id="notiNote" style="margin-top:10px;"></div>
+  </section>
+
   <div class="searchbar" id="searchBar">
     <span class="ic" aria-hidden="true">🔍</span>
     <input type="search" id="qSearch" autocomplete="off" placeholder="이름 · 전화 · 동네 · 업종 검색 (예: 석남 / 8392 / 금속)">
@@ -433,6 +534,14 @@
   </div>
 
   <section id="listSection">
+    <section class="propbox" id="propBox" hidden>
+      <div class="pb-head">
+        <b id="pbTitle">🏭 물건 평수</b>
+        <span class="rng" id="pbRange"></span>
+        <button type="button" class="clr" id="pbClose">✕ 해제</button>
+      </div>
+      <div class="pb-list" id="pbList"></div>
+    </section>
     <div class="c-list" id="allList"></div>
   </section>
 
@@ -485,6 +594,13 @@
   </details>
 </div>
 
+<div class="callpop hidden" id="callPopup" hidden>
+  <div class="cphead"><b>☎ 지금 전화할 시간!</b><button type="button" id="cpopX" aria-label="닫기">✕</button></div>
+  <div class="cpsub" id="cpopSub"></div>
+  <div class="cplist" id="cpopList"></div>
+  <div class="cpfoot"><button type="button" class="btn primary" id="cpopGo">손님 리마인드에서 전체 보기</button></div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -498,7 +614,8 @@
     url: "", pw: "", connected: false,
     customers: [], properties: [],
     filter: "active", q: "", busy: false, lastLoaded: "",
-    matchCache: {}, moreCache: {}, moreOpen: {}, memoOpen: {}, filterPicked: false
+    matchCache: {}, moreCache: {}, moreOpen: {}, memoOpen: {}, filterPicked: false,
+    areaCache: {}, areaBand: "all", propArea: ""
   };
   var gsSource = "";
 
@@ -514,7 +631,12 @@
     filters: $("filters"), toast: $("toast"), gsCode: $("gsCode"),
     lockedNote: $("lockedNote"), guideBox: $("guideBox"),
     searchBar: $("searchBar"), qSearch: $("qSearch"), qHint: $("qHint"), qClear: $("qClear"),
-    newBox: $("newBox"), btnBigOpen: $("btnBigOpen")
+    newBox: $("newBox"), btnBigOpen: $("btnBigOpen"),
+    bandChips: $("bandChips"), propArea: $("propArea"), propHint: $("propHint"), propClear: $("propClear"),
+    propBox: $("propBox"), pbTitle: $("pbTitle"), pbRange: $("pbRange"), pbList: $("pbList"), pbClose: $("pbClose"),
+    btnNotiOpen: $("btnNotiOpen"), notiPanel: $("notiPanel"), ntTimes: $("ntTimes"),
+    btnNotiOn: $("btnNotiOn"), btnNotiCustom: $("btnNotiCustom"), btnNotiTest: $("btnNotiTest"), notiNote: $("notiNote"),
+    callPopup: $("callPopup"), cpopSub: $("cpopSub"), cpopList: $("cpopList"), cpopX: $("cpopX"), cpopGo: $("cpopGo")
   };
 
   /* ---------- 작은 도우미 ---------- */
@@ -700,6 +822,7 @@
       state.connected = true;
       state.customers = (data.customers || []).slice();
       state.matchCache = {};
+      state.areaCache = {};
       state.moreCache = {};
       state.moreOpen = {};
       state.memoOpen = {};
@@ -907,6 +1030,140 @@
     return state.matchCache[key];
   }
   function visibleMatches(c){ return cachedMatch(c); }
+
+  /* ---------- 찾는 평수 구간 (손님 카드·칩·알림 공통) ----------
+     손님이 찾는 평수는 ① 시트의 '최소평수' ② 이름·면적·조건·메모에 적힌 '80~100평' '100평 내외'에서 잡습니다.
+     구간은 경계값이 아래 구간에 들어가도록 나눠, 한 손님은 꼭 한 구간에만 섭니다(배지 합계 = 전체).
+     · 50평 이하 ≤50 / 50~100평 ≤100 / 100~200평 ≤200 / 200평 이상 / 기타(평수 미확인) */
+  var BANDS = [
+    { key: "b50",  label: "50평 이하",  short: "50평↓",    hi: 50 },
+    { key: "b100", label: "50~100평",   short: "50~100평",  hi: 100 },
+    { key: "b200", label: "100~200평",  short: "100~200평", hi: 200 },
+    { key: "b300", label: "200평 이상", short: "200평↑",   hi: Infinity },
+    { key: "none", label: "기타/미지정", short: "기타",     hi: null }
+  ];
+  var AREA_CUE = /(희망|원함|원하|구함|구하|찾|필요|필수|내외|정도|이상|이하|미만|문의|급구)/;
+
+  function bandOf(v){
+    if(!(v > 0)) return 4;
+    if(v <= 50) return 0;
+    if(v <= 100) return 1;
+    if(v <= 200) return 2;
+    return 3;
+  }
+  /* '80~100평' '200-300평' '2-30평' */
+  function areaRangeIn(text){
+    var m = String(text == null ? "" : text).match(/(\d{1,4}(?:\.\d+)?)\s*(?:~|-|–|—|부터|에서)\s*(\d{1,4}(?:\.\d+)?)\s*평/);
+    if(!m) return null;
+    var a = parseFloat(m[1]), b = parseFloat(m[2]);
+    if(!(a > 0) || !(b >= a) || b > 3000) return null;
+    return { a: a, b: b };
+  }
+  /* '100평 내외' '150평 사무동 필수' — 뒤 10자 안에 희망·원함·내외 같은 말이 있을 때만 (메모의 매물 평수를 손님 조건으로 안 읽게) */
+  function areaSingleIn(text){
+    var re = /(\d{1,4}(?:\.\d+)?)\s*평([^0-9]{0,10})/g, m;
+    while((m = re.exec(String(text == null ? "" : text)))){
+      var v = parseFloat(m[1]);
+      if(!(v > 0) || v > 3000) continue;
+      var tail = m[2] || "";
+      if(!AREA_CUE.test(tail)) continue;
+      var mod = (tail.match(/(내외|정도|이상|이하|미만)/) || [""])[0];
+      return { v: v, mod: mod };
+    }
+    return null;
+  }
+  function areaFromParts(minArea, head, memo){
+    var rg = areaRangeIn(head) || areaRangeIn(memo);
+    if(rg){
+      var v = minArea > 0 ? Math.min(Math.max(minArea, rg.a), rg.b) : (rg.a + rg.b) / 2;
+      return { lo: rg.a, hi: rg.b, v: v, label: commaNum(rg.a) + "~" + commaNum(rg.b) + "평", band: bandOf(v) };
+    }
+    if(minArea > 0){
+      var mod = "";
+      var mm = String(head + "  " + memo).match(/(\d{1,4})\s*평\s*(내외|정도|이상|이하|미만)/);
+      if(mm && Math.abs(parseFloat(mm[1]) - minArea) < 0.5) mod = mm[2];
+      return {
+        lo: (mod === "이하" || mod === "미만") ? 0 : minArea,
+        hi: mod === "이상" ? null : minArea,
+        v: minArea, label: commaNum(minArea) + "평" + (mod ? " " + mod : ""), band: bandOf(minArea)
+      };
+    }
+    var st = areaSingleIn(head) || areaSingleIn(memo);
+    if(st){
+      return {
+        lo: (st.mod === "이하" || st.mod === "미만") ? 0 : st.v,
+        hi: st.mod === "이상" ? null : st.v,
+        v: st.v, label: commaNum(st.v) + "평" + (st.mod ? " " + st.mod : ""), band: bandOf(st.v)
+      };
+    }
+    return { lo: null, hi: null, v: 0, label: "", band: 4 };
+  }
+  function areaOf(c){
+    var key = String(c.row);
+    if(state.areaCache[key]) return state.areaCache[key];
+    var info = areaFromParts(
+      num(c["최소평수"]),
+      [c["고객명"], c["면적"], c["평수"], c["조건"]].join("  "),
+      String(c["상세메모"] || "")
+    );
+    state.areaCache[key] = info;
+    return info;
+  }
+  /* 그 평수에서 얼마나 떨어져 있는지(평) — 범위 안이면 0 */
+  function areaGap(info, p){
+    if(!info || !(info.v > 0) || !(p > 0)) return -1;
+    var lo = (info.lo == null) ? info.v : info.lo;
+    var hi = (info.hi == null) ? info.v : info.hi;
+    if(p < lo) return lo - p;
+    if(p > hi) return p - hi;
+    return 0;
+  }
+  function propMatches(c, p){
+    var g = areaGap(areaOf(c), p);
+    return g >= 0 && g <= 20;
+  }
+
+  function paintBands(cnt, total){
+    if(!el.bandChips) return;
+    var html = '<button type="button" data-band="all" class="' + (state.areaBand === "all" ? "active" : "") +
+      '">전체 <span class="n">' + total + '</span></button>';
+    for(var i = 0; i < BANDS.length; i++){
+      var on = String(state.areaBand) === String(i);
+      html += '<button type="button" data-band="' + i + '" class="' + (on ? "active " : "") + (cnt[i] ? "" : "zero") +
+        '">' + esc(BANDS[i].label) + ' <span class="n">' + cnt[i] + '</span></button>';
+    }
+    el.bandChips.innerHTML = html;
+  }
+
+  function paintPropBox(p, list){
+    if(!el.propBox) return;
+    if(!(p > 0)){
+      el.propBox.hidden = true;
+      el.bandChips.hidden = false;
+      el.filters.hidden = false;
+      el.propClear.hidden = true;
+      return;
+    }
+    el.propBox.hidden = false;
+    el.bandChips.hidden = true;
+    el.filters.hidden = true;
+    el.propClear.hidden = false;
+    el.pbTitle.textContent = "🏭 " + commaNum(p) + "평 물건 → ±20평 손님 " + list.length + "명";
+    el.pbRange.textContent = "(" + commaNum(Math.max(0, Math.round(p - 20))) + "~" + commaNum(Math.round(p + 20)) + "평을 찾는 손님)";
+    if(!list.length){
+      el.pbList.innerHTML = '<div class="pb-empty">이 평수(±20평)를 찾는 손님이 없습니다. 다른 평수를 넣거나 [✕ 해제]로 전체를 보세요.</div>';
+      return;
+    }
+    var html = "";
+    for(var i = 0; i < list.length && i < 8; i++){
+      var c = list[i], ai = areaOf(c), ph = digits(c["연락처"]);
+      html += '<span class="pb-pill"><span class="nm">' + esc(customerName(c)) + '</span>' +
+        '<span class="ar">' + esc(ai.label || "평수 미확인") + '</span>' +
+        (ph ? '<a class="tel" href="tel:' + esc(ph) + '">📞 전화</a>' : '') + '</span>';
+    }
+    if(list.length > 8) html += '<div class="pb-empty">앞의 8명만 — 아래 카드에서 전부 보세요.</div>';
+    el.pbList.innerHTML = html;
+  }
 
   /* ---------- 검색 ---------- */
   function norm(s){ return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, ""); }
@@ -1148,6 +1405,8 @@
     html += '<span class="c-date-lg" title="등록일">' + regLabelFull(c) + '</span>';
     html += '<span class="c-name" title="' + esc(c["고객명"] || "") + '">' + esc(c["고객명"] || "(이름 없음)") + '</span>';
     if(hot) html += '<span class="badge hot">🔥 급구</span>';
+    var ai = areaOf(c);
+    if(ai.v > 0) html += '<span class="badge ar" title="손님이 찾는 평수">' + esc(ai.label) + '</span>';
     html += statusBadge(st);
     html += ddayBadge(diff);
     if(c["최근통화일"]) html += '<span class="c-last">통화 ' + esc(String(c["최근통화일"]).slice(5)) + '</span>';
@@ -1186,9 +1445,11 @@
     return html;
   }
 
-  function emptyText(searching, f){
+  function emptyText(searching, f, propP){
+    if(propP > 0) return commaNum(propP) + "평 ±20평을 찾는 손님이 없습니다.<br>[✕ 해제]를 눌러 전체 손님을 보세요.";
     if(searching) return "‘" + esc(state.q) + "’에 맞는 손님이 없습니다.";
     if(!state.customers.length) return "아직 불러온 손님이 없습니다. 연결 설정을 확인하거나 [➕ 신규 손님 빠른 등록]으로 추가해 보세요.";
+    if(state.areaBand !== "all") return "‘" + esc(BANDS[Number(state.areaBand)].label) + "’ 구간에 맞는 손님이 없습니다.<br>[전체]를 눌러 다른 구간을 보세요.";
     if(f === "due") return "오늘 연락할 손님이 없습니다 👍<br>다른 탭에서 직접 골라 전화해도 됩니다.";
     if(f === "recent") return "최근 7일 안에 등록된 손님이 없습니다.";
     if(f === "done") return "계약완료로 정리한 손님이 아직 없습니다.";
@@ -1228,22 +1489,47 @@
     el.qHint.textContent = searching ? (base.length + "명 찾음") : "";
     el.newBox.hidden = searching;
 
+    /* 물건 평수 → ±20평을 찾는 손님만 추려서 */
+    var propP = Number(state.propArea) || 0;
+    var propList = [];
+    if(propP > 0){
+      propList = base.filter(function(c){ return propMatches(c, propP); });
+      propList.sort(function(a, b){
+        var ga = areaGap(areaOf(a), propP), gb = areaGap(areaOf(b), propP);
+        if(ga !== gb) return ga - gb;
+        return regSort(a, b);
+      });
+    }
+
+    /* 찾는 평수 구간 칩 (지금 보이는 목록 기준) */
+    var bandCnt = [0, 0, 0, 0, 0];
+    for(var bi = 0; bi < base.length; bi++) bandCnt[areaOf(base[bi]).band]++;
+    paintBands(bandCnt, base.length);
+
     var f = state.filter;
-    var list = base.filter(function(c){
-      if(searching) return true;              // 검색 중에는 고른 탭과 상관없이 전체에서 찾는다
-      if(f === "due") return isDue(c);
-      if(f === "active") return isActive(c);
-      if(f === "recent") return isRecent7(c);
-      if(f === "done") return isDone(c);
-      if(f === "hold") return isHold(c);
-      return true;
-    });
+    var bandIdx = state.areaBand === "all" ? -1 : Number(state.areaBand);
+    var list;
+    if(propP > 0){
+      list = propList;
+    } else {
+      list = base.filter(function(c){
+        if(bandIdx >= 0 && areaOf(c).band !== bandIdx) return false;
+        if(searching) return true;              // 검색 중에는 고른 탭과 상관없이 전체에서 찾는다
+        if(f === "due") return isDue(c);
+        if(f === "active") return isActive(c);
+        if(f === "recent") return isRecent7(c);
+        if(f === "done") return isDone(c);
+        if(f === "hold") return isHold(c);
+        return true;
+      });
+    }
+    paintPropBox(propP, propList);
 
     /* 오늘 연락 탭은 매물까지 펼친 상태로(PC 큰 화면) */
-    var openOnPc = wide && !searching && f === "due";
+    var openOnPc = wide && !searching && propP <= 0 && f === "due";
     el.allList.innerHTML = list.length
-      ? list.map(function(c){ return cardHtml(c, { due: !searching && f === "due" && isDue(c), open: openOnPc }); }).join("")
-      : '<div class="empty">' + emptyText(searching, f) + '</div>';
+      ? list.map(function(c){ return cardHtml(c, { due: propP <= 0 && !searching && f === "due" && isDue(c), open: openOnPc }); }).join("")
+      : '<div class="empty">' + emptyText(searching, f, propP) + '</div>';
 
     var btns = el.filters.querySelectorAll("button");
     for(var i = 0; i < btns.length; i++){
@@ -1401,6 +1687,126 @@
     document.body.removeChild(ta);
   }
 
+  /* ---------- 전화 시간 알림 (작업실 studio.html 과 같은 설정을 쓴다) ---------- */
+  var LS_NOTI = "woori.studio.noti.v1";
+  var LS_NOTI_FIRED = "woori.studio.noti.fired.v1";
+  var DEFAULT_TIMES = ["09:00", "14:00", "18:00"];
+
+  function notiCfg(){
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(LS_NOTI) || "null"); } catch(e){}
+    if(!o || typeof o !== "object") o = { on: false, times: DEFAULT_TIMES.slice() };
+    if(!o.times || !o.times.length) o.times = DEFAULT_TIMES.slice();
+    return o;
+  }
+  function saveNoti(o){
+    try { localStorage.setItem(LS_NOTI, JSON.stringify(o)); } catch(e){}
+    paintNoti();
+  }
+  function paintNoti(){
+    var o = notiCfg();
+    if(el.btnNotiOn){
+      el.btnNotiOn.textContent = o.on ? "🔔 알림 켜짐 (끄기)" : "🔔 알림 켜기";
+      el.btnNotiOn.classList.toggle("primary", !!o.on);
+    }
+    if(el.btnNotiOpen){
+      el.btnNotiOpen.classList.toggle("primary", !!o.on);
+      var lb = el.btnNotiOpen.querySelector(".label");
+      if(lb) lb.textContent = o.on ? "알림 켜짐" : "알림";
+    }
+    if(el.ntTimes){
+      el.ntTimes.innerHTML = o.times.map(function(t){ return "<span>" + esc(t) + "</span>"; }).join("");
+    }
+    if(el.notiNote){
+      var sup = ("Notification" in window) ? Notification.permission : "none";
+      var msg = o.on
+        ? "지금 켜져 있습니다 — " + o.times.join(" · ") + " 에 브라우저 알림 + 알림음 + 화면 팝업으로 알려 드립니다."
+        : "꺼져 있습니다. 켜면 " + o.times.join(" · ") + " 에 알려 드립니다.";
+      if(sup === "denied") msg += " 브라우저가 알림을 막아 두었습니다 — 주소창 왼쪽 자물쇠에서 ‘알림 허용’으로 바꾸어 주세요.";
+      if(sup === "default" && o.on) msg += " (브라우저 알림 허용을 누르면 알림 창으로도 띄웁니다 — 화면 팝업·소리는 항상 나갑니다.)";
+      msg += " 앱을 완전히 끈 상태는 피클 정기 알림(09:00·18:00)이 맡습니다.";
+      el.notiNote.textContent = msg;
+    }
+  }
+  function beep(){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      var ac = new AC();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.value = 880;
+      g.gain.value = 0.001;
+      o.connect(g); g.connect(ac.destination);
+      o.start();
+      g.gain.exponentialRampToValueAtTime(0.18, ac.currentTime + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.7);
+      o.stop(ac.currentTime + 0.75);
+      setTimeout(function(){ try { ac.close(); } catch(e){} }, 1200);
+    } catch(e){}
+  }
+  function dueList(){
+    return state.customers.slice().sort(regSort).filter(isDue);
+  }
+  function bandText(list){
+    var cnt = [0, 0, 0, 0, 0];
+    for(var i = 0; i < list.length; i++) cnt[areaOf(list[i]).band]++;
+    var parts = [];
+    for(var j = 0; j < BANDS.length; j++) if(cnt[j]) parts.push(BANDS[j].short + " " + cnt[j]);
+    return parts.join(" / ");
+  }
+  function openCallPopup(){
+    var list = dueList();
+    if(el.cpopSub){
+      el.cpopSub.textContent = list.length
+        ? ("오늘 콜백 " + list.length + "명 — " + bandText(list))
+        : "오늘 콜백 없음";
+    }
+    if(el.cpopList){
+      el.cpopList.innerHTML = list.length
+        ? list.slice(0, 6).map(function(c){
+            var ai = areaOf(c), ph = digits(c["연락처"]);
+            return '<div class="cprow"><span class="nm">' + esc(customerName(c)) + '</span>' +
+              '<span class="ar">' + esc(ai.label || "평수 미확인") + '</span>' +
+              (ph ? '<a class="tel" href="tel:' + esc(ph) + '">📞 전화</a>' : '') + '</div>';
+          }).join("") + (list.length > 6 ? '<div class="pb-empty">앞의 6명만 — [전체 보기]로 모두 보세요.</div>' : "")
+        : '<div class="pb-empty">오늘 연락할 손님이 없습니다. 새 손님은 아래 목록에서 확인하세요.</div>';
+    }
+    if(el.callPopup){ el.callPopup.hidden = false; el.callPopup.classList.remove("hidden"); }
+  }
+  function fireCallNoti(slot){
+    var list = dueList();
+    var n = list.length;
+    var title = n ? ("☎ 지금 전화할 시간! 오늘 콜백 " + n + "명") : "☎ 지금 전화할 시간!";
+    var body = n
+      ? (bandText(list) + " — " + list.slice(0, 3).map(customerName).join(", ") + (n > 3 ? " 외 " + (n - 3) + "명" : ""))
+      : "오늘 연락할 손님은 없습니다 — 새 손님을 확인해 보세요.";
+    beep();
+    try {
+      if("Notification" in window && Notification.permission === "granted"){
+        var nn = new Notification(title, { body: body, tag: "woori-call-" + slot, renotify: true });
+        nn.onclick = function(){ try { window.focus(); } catch(e){} openCallPopup(); nn.close(); };
+      }
+    } catch(e){}
+    openCallPopup();
+    toast(title + " — " + body);
+  }
+  function notiTick(){
+    var o = notiCfg();
+    if(!o.on) return;
+    var d = new Date();
+    var hhmm = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    if(o.times.indexOf(hhmm) < 0) return;
+    var day = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    var fired = {};
+    try { fired = JSON.parse(localStorage.getItem(LS_NOTI_FIRED) || "{}") || {}; } catch(e){}
+    var k = day + " " + hhmm;
+    if(fired[k]) return;
+    fired[k] = 1;
+    Object.keys(fired).forEach(function(x){ if(x.indexOf(day) < 0) delete fired[x]; });
+    try { localStorage.setItem(LS_NOTI_FIRED, JSON.stringify(fired)); } catch(e){}
+    fireCallNoti(hhmm);
+  }
+
   /* ---------- 이벤트 ---------- */
   $("btnSetup").addEventListener("click", function(){
     el.setupPanel.classList.toggle("hidden");
@@ -1435,7 +1841,7 @@
       localStorage.removeItem(LS_REMEMBER);
     } catch(e){}
     state.url = ""; state.pw = ""; state.customers = []; state.properties = [];
-    state.matchCache = {}; state.moreCache = {}; state.moreOpen = {}; state.memoOpen = {};
+    state.matchCache = {}; state.moreCache = {}; state.moreOpen = {}; state.memoOpen = {}; state.areaCache = {};
     el.cfgUrl.value = ""; el.cfgPw.value = "";
     setConn("off", "연결을 해제했습니다");
     el.connTime.textContent = "";
@@ -1464,6 +1870,81 @@
     state.filter = b.dataset.filter;
     state.filterPicked = true;
     render();
+  });
+
+  /* 찾는 평수 구간 칩 */
+  el.bandChips.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-band]");
+    if(!b) return;
+    state.areaBand = b.dataset.band;
+    render();
+  });
+
+  /* 나온 물건 평수 → ±20평 손님 */
+  var propTimer = 0;
+  el.propArea.addEventListener("input", function(){
+    clearTimeout(propTimer);
+    var v = el.propArea.value;
+    propTimer = setTimeout(function(){
+      state.propArea = String(v == null ? "" : v).replace(/[^0-9.]/g, "");
+      el.propClear.hidden = !state.propArea;
+      render();
+    }, 150);
+  });
+  function clearProp(){
+    el.propArea.value = "";
+    state.propArea = "";
+    el.propClear.hidden = true;
+    render();
+  }
+  el.propClear.addEventListener("click", clearProp);
+  el.pbClose.addEventListener("click", clearProp);
+
+  /* 전화 시간 알림 */
+  el.btnNotiOpen.addEventListener("click", function(){
+    el.notiPanel.classList.toggle("hidden");
+    if(!el.notiPanel.classList.contains("hidden")) paintNoti();
+  });
+  el.btnNotiOn.addEventListener("click", function(){
+    var o = notiCfg();
+    if(o.on){ o.on = false; saveNoti(o); toast("전화 시간 알림을 껐습니다"); return; }
+    o.on = true;
+    if(!o.times || !o.times.length) o.times = DEFAULT_TIMES.slice();
+    saveNoti(o);
+    try {
+      if("Notification" in window && Notification.permission === "default"){
+        var pr = Notification.requestPermission(function(){ paintNoti(); });
+        if(pr && pr.then) pr.then(function(){ paintNoti(); }, function(){ paintNoti(); });
+      }
+    } catch(e){}
+    toast("전화 시간 알림을 켰습니다 — " + o.times.join(" · "));
+  });
+  el.btnNotiCustom.addEventListener("click", function(){
+    var o = notiCfg();
+    var v = window.prompt("알림 받을 시각을 적어 주세요.\n24시간 기준, 쉼표로 여러 개 (예: 09:00,14:00,18:00)", o.times.join(","));
+    if(v === null) return;
+    var list = String(v).split(/[,;\s]+/).map(function(x){
+      var m = String(x).match(/^(\d{1,2})[:시]?(\d{2})?$/);
+      if(!m) return "";
+      var hh = Math.min(23, parseInt(m[1], 10));
+      var mm = Math.min(59, parseInt(m[2] || "0", 10));
+      return ("0" + hh).slice(-2) + ":" + ("0" + mm).slice(-2);
+    }).filter(Boolean);
+    if(!list.length){ toast("시각을 읽지 못했습니다 — 예: 09:00,14:00,18:00", true); return; }
+    o.times = list;
+    saveNoti(o);
+    toast("알림 시각을 " + list.join(" · ") + " 로 바꿨습니다");
+  });
+  el.btnNotiTest.addEventListener("click", function(){ fireCallNoti("test"); });
+  el.cpopX.addEventListener("click", function(){ el.callPopup.hidden = true; el.callPopup.classList.add("hidden"); });
+  el.cpopGo.addEventListener("click", function(){
+    el.callPopup.hidden = true; el.callPopup.classList.add("hidden");
+    clearProp();
+    state.areaBand = "all";
+    state.filter = "due";
+    state.filterPicked = true;
+    render();
+    try { window.scrollTo(0, 0); } catch(e){}
   });
 
   /* 검색 */
@@ -1580,6 +2061,8 @@
 
   loadConfig();
   render();
+  paintNoti();
+  setInterval(notiTick, 20000);
   if(state.url && state.pw){
     if(state.pw) el.cfgPw.value = state.pw;
     loadCustomers(false).then(loadProperties);
@@ -1590,7 +2073,11 @@
   }
 
   /* 확인용 (개발) */
-  window.__cust = { state: state, render: render, regSort: regSort, matchQuery: matchQuery, isRecent7: isRecent7 };
+  window.__cust = {
+    state: state, render: render, regSort: regSort, matchQuery: matchQuery, isRecent7: isRecent7,
+    areaOf: areaOf, bandOf: bandOf, propMatches: propMatches, dueList: dueList, bandText: bandText,
+    fireCallNoti: fireCallNoti, notiCfg: notiCfg, BANDS: BANDS
+  };
 })();
 </script>
 </body>
