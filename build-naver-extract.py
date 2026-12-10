@@ -14,7 +14,7 @@ html = (repo / 'naver-extract.html').read_text(encoding='utf-8')
 code = (repo / '_bmk.js').read_text(encoding='utf-8').strip()
 
 VER = 'v4'
-TAG = '우리부동산 김소장 전용 도구 · v4 (2026.12.10 · 동네 53곳·휴대폰 붙여넣기판)'
+TAG = '우리부동산 김소장 전용 도구 · v4 (2026.12.10 · 동네 52곳·휴대폰 붙여넣기판)'
 
 # 1) title tag
 html = re.sub(r'<div class="tag">.*?</div>',
