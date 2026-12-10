@@ -285,7 +285,7 @@
         <button type="button" class="btn sm" id="lgReset" hidden>↺ 전체 동네로</button>
       </div>
       <div id="lgItems"></div>
-      <p class="note">이 목록은 <b>내 매물장부(시트 properties)</b>와만 비교합니다 — <b>[✅ 확인했습니다]</b>를 눌러도 줄지 않습니다. 줄을 누르면 설명과 맞는 손님이 열립니다.</p>
+      <p class="note">이 목록은 <b>내 매물장부(시트 properties)</b>와만 비교합니다 — <b>[✅ 확인했습니다]</b>를 눌러도 줄지 않습니다. 줄을 누르면 설명과 맞는 손님이 열립니다. <b>👥 숫자는 평수·예산·동네를 하나라도 적은 손님만</b> 셉니다(조건을 안 적은 손님은 모든 물건에 붙어서 뺐습니다).</p>
     </div>
   </section>
 
@@ -660,11 +660,25 @@
       ? ('내 장부 ' + (L.ledCount || 0) + '건에 없는 물건 · ' + dongs.slice(0, 4).map(function(k){ return k + ' ' + L.byDong[k]; }).join(' · '))
       : (L.total ? '지금 추출 자료는 모두 내 장부에 있는 물건입니다' : '추출 자료를 먼저 넣어 주세요');
   }
+  /* 조건(평수·예산·동네)을 하나라도 적은 손님만 '맞는 손님'으로 센다 —
+     조건을 하나도 안 적은 손님은 어떤 임대 매물에도 붙어 숫자를 부푼다. */
+  function custSpecific(c){
+    if(!c) return false;
+    try{ if(W.custArea(c).known) return true; }catch(e){}
+    if(W.num(c['최대예산_보증금']) > 0 || W.num(c['최대월세']) > 0) return true;
+    var dp = W.dongPref(c['선호권역']);
+    return !!(dp && dp.dong && !dp.any);
+  }
+  function custHits(it){
+    var custs = W.cachedCustomers();
+    if(!custs) return null;
+    return W.matchForProp(it, custs).filter(function(x){ return custSpecific(x.c); });
+  }
   function custCountOf(it){
     if(it._cn !== undefined) return it._cn;
-    var custs = W.cachedCustomers();
-    if(!custs) return -1;
-    it._cn = W.matchForProp(it, custs).length;
+    var hits = custHits(it);
+    if(hits === null) return -1;
+    it._cn = hits.length;
     return it._cn;
   }
   function ledgerList(){
@@ -707,8 +721,8 @@
     all.forEach(function(it){
       var cn = custCountOf(it);
       var names = '';
-      if(custs && cn > 0){
-        names = W.matchForProp(it, custs).map(function(x){ return W.custName(x.c); }).slice(0, 20).join(', ');
+      if(cn > 0){
+        names = (custHits(it) || []).map(function(x){ return W.custName(x.c); }).slice(0, 20).join(', ');
       }
       rows.push([
         it.dong || '', it.trade || '', it.floor || '', it.area || '', it.priceText || '',
