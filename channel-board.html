@@ -326,7 +326,7 @@ const T = {HOME:0, DONG:1, AREA:2, DEAL:3, PRICE:4, FLOOR:5, DN:6, DNS:7, NVN:8,
    ══════════════════════════════════════════════════════════════════ */
 const LS_URL = 'wreal_prop_url', LS_PW = 'wreal_prop_pw';
 const LS_MEMO = 'woori.channel.memo.v1';     /* 매물번호 → {dn, dns, nvn} : 당근·네이버 노출 기록 */
-const LS_CACHE = 'woori.channel.rows.v2';    /* 마지막으로 받은 표 (빠른 열기용) */
+const LS_CACHE = 'woori.channel.rows.v3';    /* 마지막으로 받은 표 (빠른 열기용) */
 const PUBLIC_SHEET = '1OofGenPy_CCWUz4GVNrmUPEOXkEcaCoQxEoAiMLQS5w';
 
 const state = {tab:'all', q:'', sort:'id', rows:[], src:'', ts:0, loading:false, err:''};
@@ -430,9 +430,10 @@ function rowOf(p, memo){
   const area = num(p.전용평수!=null?p.전용평수:p.area);
   const floor = String(p.해당층수||p.floor||'').trim();
   const mem = memo[id] || {};
-  const dn = open ? (mem.dn||'') : (mem.dn||''), dns = mem.dns||'', nvn = mem.nvn||'';
+  const dn = mem.dn || '', dns = mem.dns || '', nvn = mem.nvn || '';
   const kind = String(p.용도||p.kind||'공장');
-  return [ id, dong, area, deal, price, floor, id, dn, dns, nvn,
+  /* 열 순서는 예전 표와 맞춥니다: HOME(매물번호) · 동 · 평수 · 거래 · 금액 · 층 · 당근번호 · 당근상태 · 네이버번호 · 네이버가격 · 태그 · 종류 · 보증금 · 월세 */
+  return [ id, dong, area, deal, price, floor, dn, dns, nvn, (open ? '1' : ''),
     tagOf(open, dn, dns, nvn), kind, dep, rent ];
 }
 
@@ -572,12 +573,13 @@ function refresh(manual){
 /* ───────── 요약 숫자 (이제 표에서 직접 셉니다) ───────── */
 function renderSummary(){
   const rows = state.rows;
-  const pub = rows.filter(r => r[T.TAG] !== 'held' && r[T.TAG] !== 'danger');
-  const pubN = rows.filter(r => r[T.TAG] !== 'held').length;
+  const pubN = rows.filter(r => r[T.TAG] !== 'held' && r[T.TAG] !== 'danger').length;
   const held = rows.filter(r => r[T.TAG] === 'held').length;
   const dn = rows.filter(r => r[T.DN] || r[T.DNS]).length;
   const nv = rows.filter(r => r[T.NVN]).length;
   const danger = rows.filter(r => r[T.TAG] === 'danger').length;
+  const dangerDn = rows.filter(r => r[T.TAG] === 'danger' && (r[T.DN] || r[T.DNS])).length;
+  const dangerNv = rows.filter(r => r[T.TAG] === 'danger' && r[T.NVN]).length;
   const T2 = document.querySelectorAll('.summary .card');
   const set = (i, v, sub) => {
     const c = T2[i];
@@ -587,18 +589,16 @@ function renderSummary(){
     if(se && sub != null) se.innerHTML = sub;
   };
   set(0, pubN, '손님 홈페이지에 나가는 매물 <b>' + pubN + '건</b> · 장부에만 보관 <b>' + held + '건</b>');
-  set(1, dn, '홈페이지에 없는 매물 <b>' + rows.filter(r => !r[T.DN] && r[T.TAG]==='danger' && (r[T.DN]||r[T.DNS])).length + '건</b> · 숨김·거래완료로 남은 곳 포함');
-  set(2, nv, '부동산뱅크 → 네이버 노출 기준 · 홈페이지에 없는 매물 <b>' + rows.filter(r => !r[T.NVN] && r[T.TAG]==='danger').length + '건</b>');
-  set(3, danger, '홈페이지엔 없는데 당근·네이버에 아직 나가 있는 매물 — 계약완료·삭제 의심');
+  set(1, dn, '이 화면에 적어 둔 당근 노출 <b>' + dn + '건</b> · 숨김·거래완료 포함');
+  set(2, nv, '부동산뱅크 → 네이버 노출 <b>' + nv + '건</b> (이 화면에 적어 둔 값)');
+  set(3, danger, '홈페이지엔 없는데 당근 <b>' + dangerDn + '건</b>·네이버 <b>' + dangerNv + '건</b> — 계약완료·삭제 의심');
 
-  const tabs = { all: rows.length, danger: danger, none: 0, held: held, daangn: 0, naver: 0, all3: 0 };
-  rows.forEach(r => { const t = r[T.TAG]; if(tabs[t] != null) tabs[t]++; });
-  Object.keys(tabs).forEach(k => {
+  const cnt = { all: rows.length, danger: 0, none: 0, held: 0, daangn: 0, naver: 0, all3: 0, other: 0 };
+  rows.forEach(r => { const t = r[T.TAG]; if(cnt[t] == null) cnt[t] = 0; cnt[t]++; });
+  Object.keys(cnt).forEach(k => {
     const b = document.querySelector('.tab[data-tab="' + k + '"] .n');
-    if(b) b.textContent = tabs[k];
+    if(b) b.textContent = cnt[k];
   });
-  const cntAll = document.querySelector('.tab[data-tab="all"] .n');
-  if(cntAll) cntAll.textContent = rows.length;
 }
 
 /* ───────── 필터·정렬·그리기 ───────── */
@@ -754,7 +754,7 @@ function editChannel(id, kind){
     row[T.DN] = memo[id].dn || '';
     row[T.DNS] = memo[id].dns || '';
     row[T.NVN] = memo[id].nvn || '';
-    row[T.TAG] = tagOf(row[T.TAG] !== 'held', row[T.DN], row[T.DNS], row[T.NVN]);
+    row[T.TAG] = tagOf(row[9] === '1', row[T.DN], row[T.DNS], row[T.NVN]);
     writeCache();
     renderSummary();
   }
