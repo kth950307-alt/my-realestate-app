@@ -551,19 +551,23 @@
   }
   function resetBase(){ try { localStorage.removeItem(LS.base); } catch(e){} }
 
-  /* 같은 물건인가 — 지번이 같거나 (동네·평수·층이 같으면) 같은 물건으로 본다.
-     네이버에는 같은 물건이 중개사별로 여러 번 올라옵니다. */
+  /* 같은 물건인가 — 확실할 때만 합칩니다.
+     · 지번을 양쪽 다 알면 지번이 같을 때만
+     · 지번을 모르면 (동네·평수·층·값·거래가 모두 같을 때)만
+     너무 넓게 합치면 새 물건을 놓히므로 보수적으로 봅니다. */
   function sameProperty(a, b){
     if(!a || !b) return false;
     var ja = trim(a.jibun).replace(/\s+/g, ''), jb = trim(b.jibun).replace(/\s+/g, '');
-    if(ja && jb && ja === jb) return true;
+    if(ja && jb) return ja === jb;
+    if(ja || jb) return false;
     if(!a.dong || !b.dong || a.dong !== b.dong) return false;
     if(!(a.area > 0) || !(b.area > 0)) return false;
-    var tol = Math.max(3, Math.min(a.area, b.area) * 0.05);
-    if(Math.abs(a.area - b.area) > tol) return false;
+    if(Math.abs(a.area - b.area) > Math.max(1, a.area * 0.02)) return false;
     var fa = floorOf(a.floor), fb = floorOf(b.floor);
     if(fa.known && fb.known && !fa.whole && !fb.whole && (fa.n !== fb.n || !!fa.under !== !!fb.under)) return false;
-    return true;
+    if(a.trade !== b.trade) return false;
+    if(a.trade === '매매') return a.sale > 0 && a.sale === b.sale;
+    return a.dep > 0 && a.dep === b.dep && a.rent === b.rent;
   }
   /* 지금 물건들 (장부 + 추출 저장분)
      · 같은 물건이 양쪽에 있으면 장부(내 물건)를 남기고 dups 로 몇 곳인지 센다 */
