@@ -899,14 +899,18 @@
     out.dep = dep ? String(dep) : '';
     out.rent = rent ? String(rent) : '';
 
-    /* 남은 글자 → 이름(앞 두 낱말) + 메모 */
-    var STOP = /^(급함|급해요|급구|급매|문의|필수|바로|이번주|내외|정도|가능|협의)$/;
+    /* 남은 글자 → 이름(앞 낱말) + 메모 — '급함·문의' 같은 말이 나오면 이름은 거기서 끊는다 */
+    var STOP = /^(급함|급해요|급구|급매|문의|필수|바로|이번주|내외|정도|가능|협의|니다|함)$/;
     var left = trim(rest.replace(/[,·\/]+/g, ' ').replace(/\s+/g, ' '));
     var toks = left ? left.split(' ') : [];
-    var nameToks = [], restToks = [];
+    var nameToks = [], restToks = [], stopped = false;
     for(var t = 0; t < toks.length; t++){
-      if(nameToks.length < 2 && !STOP.test(toks[t])) nameToks.push(toks[t]);
-      else restToks.push(toks[t]);
+      var tk = toks[t];
+      if(!stopped && STOP.test(tk)){ stopped = true; restToks.push(tk); continue; }
+      if(!stopped && /^\d/.test(tk) && !/^\d{6}$/.test(tk)){ restToks.push(tk); continue; }
+      if(!stopped && nameToks.length < 3){ nameToks.push(tk); continue; }
+      stopped = true;
+      restToks.push(tk);
     }
     var name = trim(nameToks.join(' '));
     var memo = trim(restToks.join(' '));
