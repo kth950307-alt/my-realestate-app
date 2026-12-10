@@ -67,6 +67,33 @@
   .chip{border:1px solid #cfd9d2;background:#fff;border-radius:999px;padding:8px 14px;font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer}
   .chip:hover{border-color:var(--green);color:var(--green-d)}
   .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+
+  /* ── 동네 그룹(권역별) ── */
+  .dgrp{margin-top:14px}
+  .dgh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;color:var(--green-d);letter-spacing:-.3px;margin:0 0 2px}
+  .dgh .n2{font-size:11.5px;font-weight:800;color:#6b7a72;background:#eef4f1;border-radius:999px;padding:2px 8px}
+  .dgrp .chips{margin:6px 0 2px;gap:7px}
+  .dgrp .chip{font-size:14.5px;padding:7px 12px}
+  .chipmode{display:inline-flex;border:1px solid #cfd9d2;border-radius:999px;overflow:hidden;background:#fff;margin-top:6px}
+  .chipmode button{border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:800;padding:7px 12px;color:#5b6a62;cursor:pointer}
+  .chipmode button.on{background:var(--green);color:#fff}
+
+  /* ── 휴대폰 붙여넣기 칸 ── */
+  .pastebox{width:100%;min-height:132px;margin-top:10px;font-size:15px;line-height:1.5;font-family:inherit;
+    border:1.5px solid #cfd9d2;border-radius:12px;padding:12px;background:#fbfdfc;color:var(--ink);resize:vertical}
+  .pastebox:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(11,122,67,.12)}
+  .pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pbstat{font-size:14px;font-weight:800;color:#5b6a62;margin-top:10px;line-height:1.5}
+  .pbstat.ok{color:var(--green-d)}
+  .pbstat.warn{color:#b45309}
+  .pblist{margin-top:8px}
+  .pbrow{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#33413a;
+    border:1px solid #e3ece7;background:#fbfdfc;border-radius:10px;padding:8px 11px;margin-bottom:6px}
+  .pbrow b{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#eef4f1;color:var(--green-d);
+    display:flex;align-items:center;justify-content:center;font-size:12px}
+  .pbrow span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pbrow a{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--green-d);text-decoration:none;border-bottom:1px dotted #9dc4b2}
+  .pbmore{font-size:12.5px;color:#6b7a72;margin-top:2px}
   .note{font-size:14.5px;color:var(--sub);margin:8px 0 0}
   .warn{background:#fff8e6;border:1px solid #f0e0ae;border-radius:12px;padding:13px 16px;font-size:15.5px;margin:14px 0 0}
   details{margin-top:12px}
@@ -79,7 +106,7 @@
 <body>
 <header>
   <div class="in">
-    <div class="tag">우리부동산 김소장 전용 도구 · v3 (2026.12.01 · 동·좌표·중복 정리판)</div>
+    <div class="tag">우리부동산 김소장 전용 도구 · v4 (2026.12.10 · 동네 53곳·휴대폰 붙여넣기판)</div>
     <h1>네이버 부동산 매물, 버튼 한 번에 뽑기</h1>
     <p>지도에 뜬 공장·창고 매물을 엑셀(CSV) 파일로 받아서 트레비 톡에 올리는 버튼입니다.</p>
   </div>
@@ -91,21 +118,38 @@
     <h2><span class="n">1</span>버튼 설치 (딱 한 번만)</h2>
     <p class="lead">아래 초록색 버튼을 <b>마우스로 꾹 잡은 채</b> 화면 맨 위로 끌어다 놓으면 끝입니다.</p>
 
-    <a class="drop" id="bmk" href="#" draggable="true">📌 네이버 매물 추출 v3</a>
-    <p class="drophint">▲ 이 <b>v3 버튼</b>을 마우스로 잡아서, 화면 맨 위 <b>즐겨찾기(북마크) 바</b>에 끌어다 놓으세요</p>
+    <a class="drop" id="bmk" href="#" draggable="true">📌 네이버 매물 추출 v4</a>
+    <p class="drophint">▲ 이 <b>v4 버튼</b>을 마우스로 잡아서, 화면 맨 위 <b>즐겨찾기(북마크) 바</b>에 끌어다 놓으세요</p>
     <div class="warn">
-      <b>예전에 받은 버튼이 이미 있다면</b>, 그 버튼을 <b>오른쪽 클릭 → 삭제</b>로 지운 뒤 이 v3 버튼을 새로 끌어다 놓아 주세요. 예전 버튼은 동네 이름·좌표를 잘못 읽습니다.
+      <b>예전에 받은 버튼이 이미 있다면</b>, 그 버튼을 <b>오른쪽 클릭 → 삭제</b>로 지운 뒤 이 v4 버튼을 새로 끌어다 놓아 주세요. 예전 버튼은 동네 이름·좌표를 잘못 읽습니다.
     </div>
 
     <div class="tip">
       <b>즐겨찾기 바가 안 보인다면?</b> 키보드에서 <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">B</span> 를 같이 누르면 나타납니다.
       (크롬 기준 · 한글 자판이어도 그대로 눌러 주세요)
     </div>
-    <p class="note">설치 후 즐겨찾기 바에 <b>📌 네이버 매물 추출 v3</b> 라는 버튼이 하나 생깁니다. 그게 매일 쓰는 버튼입니다.</p>
+    <p class="note">설치 후 즐겨찾기 바에 <b>📌 네이버 매물 추출 v4</b> 라는 버튼이 하나 생깁니다. 그게 매일 쓰는 버튼입니다. <b>휴대폰에서는</b> 아래 <b>② 휴대폰에서 바로</b> 칸에 링크를 붙여넣는 방법이 더 빠릅니다.</p>
+  </div>
+
+  <div class="card" id="mcard">
+    <h2><span class="n">2</span>휴대폰에서 바로 — 링크·글 붙여넣기</h2>
+    <p class="lead">현장에서 네이버 부동산 <b>앱·웹</b>으로 보던 매물을 <b>[공유 → 링크 복사]</b>한 뒤 여기에 붙여넣으세요. 매물번호·동·거래·가격·평수·층을 읽어 한 줄로 만들고, <b>[📊 임장 지도로 보내기]</b> 한 번이면 지도·목록·동선표에 바로 뜨게 합니다. <b>여러 개를 줄바꿈으로</b> 붙여도 됩니다.</p>
+    <textarea id="pasteBox" class="pastebox" spellcheck="false" placeholder="예)&#10;https://m.land.naver.com/article/info/2659378568&#10;https://fin.land.naver.com/articles/2659726318&#10;석남동 650-103 공장 매매 32억 대지 419평 · 1층 · OO공인중개사사무소"></textarea>
+    <div class="pbtns">
+      <button type="button" class="btn pri" id="btnSend">📊 임장 지도로 보내기</button>
+      <button type="button" class="btn" id="btnCsv2">📥 CSV로 받기</button>
+      <button type="button" class="btn" id="btnPasteClear">지우기</button>
+    </div>
+    <div class="pbstat" id="pbStat">붙여넣으면 여기에 몇 건인지 보입니다.</div>
+    <div class="pblist" id="pbList"></div>
+    <p class="note">보낸 매물은 <b>임장 지도(CSV 엑셀 정리)</b>의 저장분에 합쳐집니다 — 원래 있던 매물은 그대로 두고 같은 매물번호는 한 번만 들어갑니다. 같은 브라우저(같은 휴대폰)에서 열어야 이어집니다.</p>
+    <div class="tip">
+      <b>네이버 부동산 앱에서 링크 복사하는 법</b> — 매물 화면 오른쪽 위 <b>공유(↗)</b> → <b>링크 복사</b> → 이 칸에 붙여넣기. 앱에 공유 버튼이 없으면 주소창의 주소를 길게 눌러 복사해도 됩니다.
+    </div>
   </div>
 
   <div class="card">
-    <h2><span class="n">2</span>쓰는 순서 (3단계)</h2>
+    <h2><span class="n">3</span>PC에서 쓰는 순서 (북마크 버튼)</h2>
     <p class="lead">설치한 다음부터는 이 순서만 반복하면 됩니다.</p>
     <ol class="steps">
       <li>
@@ -133,7 +177,7 @@
   </div>
 
   <div class="card">
-    <h2><span class="n">3</span>파일에 담기는 칸</h2>
+    <h2><span class="n">4</span>파일에 담기는 칸</h2>
     <p class="lead">엑셀에서 그대로 열립니다. (한글 안 깨짐)</p>
     <table>
       <tr><th>매물번호</th><td>네이버 매물 고유번호</td></tr>
@@ -156,25 +200,121 @@
   </div>
 
   <div class="card">
-    <h2><span class="n">4</span>지역 바로가기</h2>
-    <p class="lead">먼저 <b>공장·창고 지도</b>를 열고, 아래 동네 이름을 눌러 복사한 뒤 왼쪽 위 돋보기에 붙여넣고 Enter 하세요.</p>
+    <h2><span class="n">5</span>지역 바로가기 — 동네 53곳</h2>
+    <p class="lead">동네를 <b>한 번</b> 누르면 그 동네의 <b>공장·창고 지도</b>가 새 탭에 바로 열립니다(매매·전세·월세 전부). 이름도 같이 복사되니 지도 검색창에 붙여넣어도 됩니다.</p>
     <div class="btns">
       <a class="btn pri" href="https://fin.land.naver.com/map?realEstateTypes=E02&tradeTypes=A1-B1-B2" target="_blank" rel="noopener">공장·창고 전체(매매·전세·월세) 열기 ↗</a>
       <a class="btn" href="https://fin.land.naver.com/map?realEstateTypes=E02&tradeTypes=A1" target="_blank" rel="noopener">매매만 보기 ↗</a>
       <a class="btn" href="https://fin.land.naver.com/map?realEstateTypes=E02&tradeTypes=B1-B2" target="_blank" rel="noopener">전세·월세만 보기 ↗</a>
     </div>
-    <div class="chips" id="chips">
-      <button class="chip" data-dong="인천 서구 석남동">석남동</button>
-      <button class="chip" data-dong="인천 서구 가좌동">가좌동</button>
-      <button class="chip" data-dong="인천 서구 원창동">원창동</button>
-      <button class="chip" data-dong="인천 서구 도화동">도화동</button>
-      <button class="chip" data-dong="인천 서구 송현동">송현동</button>
-      <button class="chip" data-dong="인천 서구 송림동">송림동</button>
-      <button class="chip" data-dong="인천 남동구 주안동">주안동</button>
-      <button class="chip" data-dong="인천 서구 청라동">청라동</button>
-      <button class="chip" data-dong="인천 서구 경서동">경서동</button>
+    <div class="chipmode" id="chipMode" role="group" aria-label="동네 칩 동작">
+      <button type="button" data-mode="open" class="on">누르면 바로 열기</button>
+      <button type="button" data-mode="copy">이름만 복사</button>
     </div>
-    <p class="note" id="chipnote">동네 이름을 누르면 복사됩니다. 복사한 이름을 검색창에 붙여넣고 Enter.</p>
+    <p class="note" id="chipnote">동네를 누르면 그 동네 공장·창고 지도가 새 탭에 열리고, 이름도 같이 복사됩니다.</p>
+
+    <div id="chips">
+      <div class="dgrp">
+        <div class="dgh">🏭 서해구 <span class="n2">옛 서구 · 14곳</span></div>
+        <div class="chips">
+          <button class="chip" data-dong="인천 서구 석남동">석남동</button>
+          <button class="chip" data-dong="인천 서구 가좌동">가좌동</button>
+          <button class="chip" data-dong="인천 서구 원창동">원창동</button>
+          <button class="chip" data-dong="인천 서구 경서동">경서동</button>
+          <button class="chip" data-dong="인천 서구 청라동">청라동</button>
+          <button class="chip" data-dong="인천 서구 오류동">오류동</button>
+          <button class="chip" data-dong="인천 서구 왕길동">왕길동</button>
+          <button class="chip" data-dong="인천 서구 금곡동">금곡동</button>
+          <button class="chip" data-dong="인천 서구 백석동">백석동</button>
+          <button class="chip" data-dong="인천 서구 검암동">검암동</button>
+          <button class="chip" data-dong="인천 서구 마전동">마전동</button>
+          <button class="chip" data-dong="인천 서구 당하동">당하동</button>
+          <button class="chip" data-dong="인천 서구 원당동">원당동</button>
+          <button class="chip" data-dong="인천 서구 불로동">불로동</button>
+        </div>
+      </div>
+
+      <div class="dgrp">
+        <div class="dgh">🏭 미추홀구 <span class="n2">3곳</span></div>
+        <div class="chips">
+          <button class="chip" data-dong="인천 미추홀구 도화동">도화동</button>
+          <button class="chip" data-dong="인천 미추홀구 주안동">주안동</button>
+          <button class="chip" data-dong="인천 미추홀구 숭의동">숭의동</button>
+        </div>
+      </div>
+
+      <div class="dgrp">
+        <div class="dgh">🚢 동구 · 중구 <span class="n2">항만·북항 배후 · 8곳</span></div>
+        <div class="chips">
+          <button class="chip" data-dong="인천 동구 송현동">송현동</button>
+          <button class="chip" data-dong="인천 동구 송림동">송림동</button>
+          <button class="chip" data-dong="인천 동구 만석동">만석동</button>
+          <button class="chip" data-dong="인천 동구 화수동">화수동</button>
+          <button class="chip" data-dong="인천 동구 창영동">창영동</button>
+          <button class="chip" data-dong="인천 중구 신흥동">신흥동</button>
+          <button class="chip" data-dong="인천 중구 항동">항동</button>
+          <button class="chip" data-dong="인천 중구 북성동">북성동</button>
+        </div>
+      </div>
+
+      <div class="dgrp">
+        <div class="dgh">🏭 남동공단(남동구) <span class="n2">6곳</span></div>
+        <div class="chips">
+          <button class="chip" data-dong="인천 남동구 논현동">논현동</button>
+          <button class="chip" data-dong="인천 남동구 고잔동">고잔동</button>
+          <button class="chip" data-dong="인천 남동구 남촌동">남촌동</button>
+          <button class="chip" data-dong="인천 남동구 간석동">간석동</button>
+          <button class="chip" data-dong="인천 남동구 도림동">도림동</button>
+          <button class="chip" data-dong="인천 남동구 수산동">수산동</button>
+        </div>
+      </div>
+
+      <div class="dgrp">
+        <div class="dgh">🏭 부평구 <span class="n2">6곳</span></div>
+        <div class="chips">
+          <button class="chip" data-dong="인천 부평구 청천동">청천동</button>
+          <button class="chip" data-dong="인천 부평구 갈산동">갈산동</button>
+          <button class="chip" data-dong="인천 부평구 부개동">부개동</button>
+          <button class="chip" data-dong="인천 부평구 산곡동">산곡동</button>
+          <button class="chip" data-dong="인천 부평구 삼산동">삼산동</button>
+          <button class="chip" data-dong="인천 부평구 일신동">일신동</button>
+        </div>
+      </div>
+
+      <div class="dgrp">
+        <div class="dgh">🏭 계양구 <span class="n2">4곳</span></div>
+        <div class="chips">
+          <button class="chip" data-dong="인천 계양구 서운동">서운동</button>
+          <button class="chip" data-dong="인천 계양구 작전동">작전동</button>
+          <button class="chip" data-dong="인천 계양구 효성동">효성동</button>
+          <button class="chip" data-dong="인천 계양구 계산동">계산동</button>
+        </div>
+      </div>
+
+      <div class="dgrp">
+        <div class="dgh">🏭 부천 <span class="n2">6곳</span></div>
+        <div class="chips">
+          <button class="chip" data-dong="부천시 오정동">오정동</button>
+          <button class="chip" data-dong="부천시 삼정동">삼정동</button>
+          <button class="chip" data-dong="부천시 내동">내동</button>
+          <button class="chip" data-dong="부천시 도당동">도당동</button>
+          <button class="chip" data-dong="부천시 고강동">고강동</button>
+          <button class="chip" data-dong="부천시 원종동">원종동</button>
+        </div>
+      </div>
+
+      <div class="dgrp">
+        <div class="dgh">🏭 김포 <span class="n2">5곳</span></div>
+        <div class="chips">
+          <button class="chip" data-dong="김포시 양촌읍">양촌읍</button>
+          <button class="chip" data-dong="김포시 학운리">학운리</button>
+          <button class="chip" data-dong="김포시 대곶면">대곶면</button>
+          <button class="chip" data-dong="김포시 고촌읍">고촌읍</button>
+          <button class="chip" data-dong="김포시 통진읍">통진읍</button>
+        </div>
+      </div>
+    </div>
+    <p class="note">동네 칸은 <b>네이버 부동산 공장·창고</b> 기준입니다. 없는 동네는 위 <b>[공장·창고 전체 열기]</b>로 들어가 지도에서 직접 옮겨 가면 됩니다.</p>
   </div>
 
   <div class="card">
@@ -182,16 +322,16 @@
     <table>
       <tr><th>“좌표 없음 · 직접 입력” 이라고 나와요</th><td>네이버가 그 매물의 위치정보(위도·경도)를 아예 주지 않는 매물입니다. 전체의 10% 정도가 그렇고, 고장이 아니라 네이버에 그 매물 위치값이 없는 것입니다. 그 줄은 옆의 🏠 버튼으로 네이버 매물을 열어 <b>지번 칸에 직접</b> 적어 주세요.</td></tr>
       <tr><th>“목록을 찾지 못했어요”</th><td>지도 아래 <b>[매물 N개]</b>를 먼저 눌러 왼쪽 목록을 띄운 뒤, 즐겨찾기 버튼을 다시 누르세요.</td></tr>
-      <tr><th>예전 버튼이 안 먹어요</th><td>네이버가 화면을 새로 바꿔서 예전 버튼은 동작하지 않습니다. 즐겨찾기 바의 예전 버튼을 <b>오른쪽 클릭 → 삭제</b>하고, 위 <b>v3 초록 버튼</b>을 다시 끌어다 놓으세요.</td></tr>
+      <tr><th>휴대폰에서는?</th><td><b>위 ② 휴대폰에서 바로</b> 칸에 네이버 부동산 앱에서 복사한 링크를 붙여넣는 방법을 쓰세요. 북마크 버튼은 <b>PC 크롬</b>에서 쓰는 도구입니다.</td></tr>
+      <tr><th>붙여넣었는데 동·가격이 비어요</th><td>네이버 앱 화면에서 <b>글자</b>를 같이 복사해 붙여넣으면 읽습니다. 링크만 넣으면 매물번호·원문 주소만 들어가고, 동·가격은 지도에서 채우면 됩니다.</td></tr>
+      <tr><th>“임장 지도로 보냈습니다” 했는데 안 보여요</th><td>임장 지도 화면이 열리면 목록이 저장분으로 다시 그려집니다. 그래도 안 보이면 그 화면에서 <b>[↻ 다시 읽기]</b>를 한 번 눌러 주세요. (같은 브라우저에서만 이어집니다)</td></tr>
       <tr><th>파일이 어디 갔지?</th><td>크롬 오른쪽 위 <b>⬇ (내려받기)</b> 목록에 있습니다. 파일 이름은 <b>naver_listings_날짜_시간.csv</b> 입니다.</td></tr>
-      <tr><th>휴대폰에서 열었는데</th><td>이 버튼은 <b>PC 크롬</b>에서 쓰는 도구입니다. 휴대폰에서는 네이버 부동산 앱을 보시면 됩니다.</td></tr>
-      <tr><th>숫자가 0건이야</th><td>필터가 <b>공장/창고</b>인지, 동네가 맞는지 확인하세요.</td></tr>
     </table>
 
     <details>
       <summary>버튼을 끌어다 놓았는데 안 되면 (수동 설치)</summary>
       <p class="note">① 크롬에서 아무 페이지나 북마크에 추가(<span class="kbd">Ctrl</span> + <span class="kbd">D</span>) → ② 그 북마크를 오른쪽 클릭 → <b>수정</b> → ③ 아래 코드를 복사해 <b>URL</b> 칸에 통째로 붙여넣기 → ④ 이름을 “네이버 매물 추출”로 저장.</p>
-      <button class="btn" id="copybtn">코드 복사하기</button>
+      <button class="btn" data-copybmk data-label="코드 복사하기" id="copybtn">코드 복사하기</button>
       <textarea id="codebox" readonly></textarea>
     </details>
   </div>
@@ -467,11 +607,56 @@
 
   var seen = {}, order = [], seenDup = {}, dupMerged = 0, mergedIds = {};
 
-  /* 같은 자리 · 같은 물건인지 판단하는 열쇄 (중개사만 다르게 여러 번 올린 매물) */
+  /* 같은 자리 · 같은 물건인지 판단하는 열쇄 (중개사만 다르게 여러 번 올린 매물)
+     사이트마다 표기만 다른 값(층 '1F'·'지상1층'·'1/-층', 면적 '198.3'·'198.30', 가격 '1,800만/180만'·'1,800/180')을
+     같은 값으로 맞춰 비교한다. */
+  function numOf(v) {
+    var s = String(v == null ? '' : v).replace(/,/g, '').trim();
+    if (!s) { return ''; }
+    var n = Number(s.replace(/[^\d.]/g, ''));
+    return (isFinite(n) && n) ? String(n) : '';
+  }
+  function areaKeyOf(v) {          /* ㎡ — 1㎡ 단위로 반올림해 소수점 표기 차이를 흡수 */
+    var n = numOf(v);
+    return n ? String(Math.round(Number(n))) : '';
+  }
+  function floorKeyOf(v) {         /* '1F' · '지상1층' · '1/-층' → '1', 'B1' → 'B1', '단독' → 'D' */
+    var s = String(v || '').trim();
+    if (!s) { return ''; }
+    if (/단독|건물\s*전체|전체/.test(s)) { return 'D'; }
+    var bm = s.match(/^B\s*(\d+)/i) || s.match(/지하\s*(\d+)/);
+    if (bm) { return 'B' + Number(bm[1]); }
+    if (/지하/i.test(s)) { return 'B'; }
+    var m = s.match(/(\d+)/);
+    return m ? String(Number(m[1])) : '';
+  }
+  function wonMan(v) {             /* '9억 5,000만' · '1,800만' · '180' → 만원 숫자 */
+    var s = String(v == null ? '' : v).replace(/\uC6D0/g, '').replace(/\s/g, '');
+    if (!s) { return 0; }
+    var eok = s.match(/([\d.,]+)\uC5B5/), man = s.match(/([\d.,]+)\uB9CC/);
+    var t = 0;
+    if (eok) { t += parseFloat(eok[1].replace(/,/g, '')) * 10000; }
+    if (man) { t += parseFloat(man[1].replace(/,/g, '')); }
+    if (!eok && !man) { var n = s.match(/([\d.,]+)/); if (n) { t = parseFloat(n[1].replace(/,/g, '')); } }
+    return (isFinite(t) && t) ? Math.round(t) : 0;
+  }
+  function priceKeyOf(v) {         /* '1,800만/180만' 과 '1,800/180' 을 같은 값으로 */
+    var p = String(v || '').replace(/^(매매|전세|월세|단기)\s*/, '');
+    var bits = p.split('/');
+    if (bits.length >= 2) { return wonMan(bits[0]) + '/' + wonMan(bits[1]); }
+    return String(wonMan(p));
+  }
+  function tradeKeyOf(v) {
+    var s = String(v == null ? '' : v);
+    var m = s.match(/(매매|전세|월세|단기)/);
+    return m ? m[1] : s.trim();
+  }
+
   function dedupeKeyOf(d) {
-    var tail = '|' + d.trade + '|' + d.price + '|' + d.land + '|' + d.floorArea + '|' + d.floor;
+    var tail = '|' + tradeKeyOf(d.trade) + '|' + priceKeyOf(d.price)
+             + '|' + areaKeyOf(d.land) + '|' + areaKeyOf(d.floorArea) + '|' + floorKeyOf(d.floor);
     if (d.lat && d.lng) {
-      return 'C|' + Number(d.lat).toFixed(5) + ',' + Number(d.lng).toFixed(5) + tail;
+      return 'C|' + Number(d.lat).toFixed(4) + ',' + Number(d.lng).toFixed(4) + tail;
     }
     if (d.dong && d.sub) { return 'T|' + d.dong + '|' + d.sub + tail; }
     return '';
@@ -503,6 +688,9 @@
         if (!rep.desc && d.desc) { rep.desc = d.desc; }
         if (!rep.owner && d.owner) { rep.owner = d.owner; }
         if (!rep.addr && d.addr) { rep.addr = d.addr; }
+        if (!rep.floor && d.floor) { rep.floor = d.floor; }
+        if (!rep.price && d.price) { rep.price = d.price; }
+        rep.same = (rep.same || 1) + 1;      /* 몇 곳이 올렸는지 */
         if (k && !mergedIds[k]) { mergedIds[k] = 1; dupMerged++; }
         return;
       }
@@ -629,34 +817,326 @@
     e.preventDefault();
     alert('여기서 그냥 누르면 동작하지 않아요.\n\n이 초록 버튼을 마우스로 잡아서 화면 맨 위 즐겨찾기(북마크) 바에 끌어다 놓아 주세요.');
   });
-  var cbtn = document.getElementById('copybtn');
-  cbtn.addEventListener('click', function(){
-    box.select();
-    var done = function(){
-      cbtn.textContent = '복사됐습니다 ✓';
-      setTimeout(function(){ cbtn.textContent = '코드 복사하기'; }, 2500);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(done, function(){ document.execCommand('copy'); done(); });
-    } else {
-      document.execCommand('copy'); done();
-    }
+
+  /* ── 북마크릿 코드 1탭 복사 (PC는 즐겨찾기 수정, 휴대폰은 붙여넣기용) ── */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copybmk]'), function(cbtn){
+    cbtn.addEventListener('click', function(){
+      box.select();
+      var done = function(){
+        cbtn.textContent = '복사됐습니다 ✓';
+        setTimeout(function(){ cbtn.textContent = cbtn.getAttribute('data-label') || '북마크릿 코드 복사'; }, 2500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, function(){ try{ document.execCommand('copy'); }catch(e){} done(); });
+      } else { try{ document.execCommand('copy'); }catch(e){} done(); }
+    });
   });
+
+  /* ── 동네 칩: 누르면 그 동네 공장·창고 지도가 새 탭에 열리고 이름도 복사 ── */
+  var MAPBASE = 'https://fin.land.naver.com/map?realEstateTypes=E02&tradeTypes=A1-B1-B2&query=';
+  var chipMode = 'open';
   var note = document.getElementById('chipnote');
-  document.getElementById('chips').addEventListener('click', function(e){
+  function copyName(t){
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t);
+      else { var ta = document.createElement('textarea'); ta.value = t; ta.style.cssText='position:fixed;left:-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    } catch(e){}
+  }
+  var seg = document.getElementById('chipMode');
+  if (seg) seg.addEventListener('click', function(e){
+    var b = e.target.closest('[data-mode]');
+    if (!b) return;
+    chipMode = b.getAttribute('data-mode');
+    Array.prototype.forEach.call(seg.querySelectorAll('[data-mode]'), function(x){ x.classList.toggle('on', x === b); });
+    if (note) note.textContent = chipMode === 'open'
+      ? '동네를 누르면 그 동네 공장·창고 지도가 새 탭에 열리고, 이름도 같이 복사됩니다.'
+      : '동네를 누르면 이름만 복사됩니다. 네이버 지도 검색창에 붙여넣고 Enter 하세요.';
+  });
+  var chips = document.getElementById('chips');
+  if (chips) chips.addEventListener('click', function(e){
     var b = e.target.closest('.chip');
     if (!b) return;
     var t = b.getAttribute('data-dong');
-    var say = function(ok){
-      note.textContent = ok ? ('“' + t + '” 복사됐습니다. 네이버 부동산 검색창에 붙여넣고 Enter 하세요.') : ('“' + t + '” 를 검색창에 직접 입력해 주세요.');
-      if (ok) note.classList.add('ok');
-      b.classList.add('on');
-      setTimeout(function(){ b.classList.remove('on'); }, 1200);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(function(){ say(true); }, function(){ say(false); });
-    } else { say(false); }
+    copyName(t);
+    b.classList.add('on');
+    setTimeout(function(){ b.classList.remove('on'); }, 1200);
+    if (chipMode === 'open') {
+      window.open(MAPBASE + encodeURIComponent(t), '_blank', 'noopener');
+      if (note) note.textContent = '“' + t + '” 공장·창고 지도를 열었습니다 · 이름도 복사해 두었습니다(검색창에 붙여넣기).';
+    } else {
+      if (note) note.textContent = '“' + t + '” 복사됐습니다. 네이버 부동산 검색창에 붙여넣고 Enter 하세요.';
+    }
   });
+
+  /* ══════════ ② 휴대폰에서 바로 — 링크·글 붙여넣기 → 임장 지도 ══════════
+     네이버 부동산 앱/웹에서 [공유 → 링크 복사]한 주소, 화면 글자, CSV, JSON 무엇이든
+     붙여넣으면 매물번호·동·거래·가격·평수·층을 읽어 한 줄로 만든다.
+     [📊 임장 지도로 보내기]는 csv-organizer 가 쓰는 저장칸(woori.csvorg.rows.v2)에
+     매물을 합쳐 넣고 그 화면을 연다. (같은 브라우저·같은 주소에서만 이어진다) */
+  var LS_ROWS = 'woori.csvorg.rows.v2';
+  var HEAD = ['매물번호','거래구분','가격','동','주소','매물명','용도','사용승인(연차)','대지면적(㎡)','연면적(㎡)','층','중개사','구분','확인일','중복등록','소유자','설명','위도','경도','지도링크','매물URL'];
+  var box = document.getElementById('pasteBox');
+  var stat = document.getElementById('pbStat');
+  var list = document.getElementById('pbList');
+  var parsed = [];
+
+  function trim(v){ return String(v == null ? '' : v).replace(/\s+$/,'').replace(/^\s+/,''); }
+  function wonMan(s){
+    s = String(s || '').replace(/\s/g, '');
+    var m = s.match(/^([\d,.]+)억(?:([\d,]+)만?)?/);
+    if (m) {
+      var eok = parseFloat(m[1].replace(/,/g,'')) || 0;
+      var man = m[2] ? parseFloat(m[2].replace(/,/g,'')) : 0;
+      return String(Math.round(eok * 10000 + man));
+    }
+    var m2 = s.match(/^([\d,]+)만?/);
+    return m2 ? String(Math.round(parseFloat(m2[1].replace(/,/g,'')) || 0)) : '';
+  }
+  function idFromUrl(u){
+    if (!u) return '';
+    var m = String(u).match(/articles?\/(\d{6,})/) || String(u).match(/[?&]articleNo=(\d{6,})/) || String(u).match(/article\/info\/(\d{6,})/);
+    return m ? m[1] : '';
+  }
+  function areaM2ToPyeong(v){ var n = parseFloat(String(v).replace(/,/g,'')); return isFinite(n) && n > 0 ? String(Math.round(n / 3.305785 * 10) / 10) : ''; }
+
+  /* 글자 한 덩어리 → 매물 한 줄 */
+  function parseBlock(text){
+    var raw = String(text || '');
+    var urls = raw.match(/https?:\/\/[^\s"'<>]+/g) || [];
+    var body = raw.replace(/https?:\/\/[^\s"'<>]+/g, ' ').replace(/[ \t]+/g, ' ');
+    var bodyFlat = body.replace(/\n+/g, ' · ');
+    var d = { url: urls[0] || '', id: idFromUrl(urls[0] || '') };
+
+    var tm = bodyFlat.match(/(매매|전세|월세|단기임대)/);
+    d.trade = tm ? tm[1] : '';
+
+    /* 가격: "매매 46억", "월세 2,500/250", "보증금 3,000 / 월 250" */
+    var pm = bodyFlat.match(/(매매|전세|월세)\s*([\d,.]+\s*억(?:\s*[\d,]+\s*만?)?(?:\s*[\d,]+\s*원)?)/);
+    if (pm && pm[2]) d.price = pm[1] + ' ' + trim(pm[2]);
+    if (!d.price) {
+      var m2 = bodyFlat.match(/([\d,]{2,})\s*\/\s*([\d,]{1,})/);
+      if (m2) d.price = m2[1] + '/' + m2[2];
+    }
+
+    /* 동: "석남동 650-103" 처럼 지번이 붙은 형태를 먼저 */
+    var jm = bodyFlat.match(/([가-힣]{1,5}(?:동|리))\s*(\d{1,4}(?:-\d{1,4})?)/);
+    if (jm) { d.dong = jm[1]; d.jibun = jm[1] + ' ' + jm[2]; }
+    if (!d.dong) { var dm = bodyFlat.match(/([가-힣]{1,5}(?:동|리))/); d.dong = dm ? dm[1] : ''; }
+
+    /* 평수: "439.4평" 또는 "대지 439.4㎡" */
+    var py = bodyFlat.match(/([\d,.]+)\s*평/);
+    if (py) d.areaPyeong = trim(py[1]);
+    var lm = bodyFlat.match(/대지\s*(?:면적)?\s*([\d,.]+)\s*(?:㎡|m2|제곱미터)/);
+    if (lm) d.land = trim(lm[1]);
+    var fm = bodyFlat.match(/(?:연면적|건물|전용)\s*([\d,.]+)\s*(?:㎡|m2|제곱미터)/);
+    if (fm) d.floorArea = trim(fm[1]);
+
+    var fl = bodyFlat.match(/(지상|지하)?\s*(\d{1,2})\s*층/);
+    if (fl) d.floor = (fl[1] || '') + fl[2] + '층';
+
+    var br = bodyFlat.match(/([가-힣A-Za-z0-9()\s]{2,22}(?:공인중개사사무소|부동산|중개법인))/);
+    if (br) d.broker = trim(br[1]).slice(0, 30);
+
+    var desc = body.split(/\n+/).map(trim).filter(function(l){ return l && l.length > 12; })
+      .sort(function(a, b){ return b.length - a.length; })[0] || '';
+    d.desc = desc.slice(0, 160);
+
+    d.use = /창고/.test(bodyFlat) ? (d.trade === '매매' ? '창고' : '창고') : (/공장/.test(bodyFlat) ? '공장' : '');
+    d.kind = d.use;
+    d.name = [d.dong, d.use].filter(Boolean).join(' ');
+    if (!d.dong && !d.id) return null;
+    return d;
+  }
+
+  function csvSplit(s){
+    var rows = [], row = [], cur = '', q = false;
+    s = String(s).replace(/^\uFEFF/, '');
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (q) {
+        if (ch === '"') { if (s[i+1] === '"') { cur += '"'; i++; } else { q = false; } }
+        else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (ch !== '\r') cur += ch;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+
+  function parseAll(){
+    var txt = box ? box.value : '';
+    var out = [];
+    if (!trim(txt)) { parsed = []; paint(); return []; }
+
+    /* ① 북마크릿 JSON 결과를 붙여넣은 경우 */
+    var t = trim(txt);
+    if (t.charAt(0) === '{' && t.indexOf('"rows"') >= 0) {
+      try {
+        var o = JSON.parse(t);
+        (o.rows || []).forEach(function(r){ out.push(fromObj(r)); });
+        parsed = out; paint(); return out;
+      } catch(e){}
+    }
+    /* ② CSV(추출 파일 내용)를 붙여넣은 경우 */
+    if (t.indexOf('매물번호,거래구분') >= 0) {
+      var rows = csvSplit(t).filter(function(r){ return r.length > 3; });
+      var head = rows.shift() || [];
+      var ix = {};
+      HEAD.forEach(function(h, i){ ix[h] = i; });
+      rows.forEach(function(r){
+        out.push(fromObj({
+          id: r[ix['매물번호']] || '', trade: r[ix['거래구분']], price: r[ix['가격']],
+          dong: r[ix['동']], addr: r[ix['주소']], name: r[ix['매물명']], use: r[ix['용도']],
+          built: r[ix['사용승인(연차)']], land: r[ix['대지면적(㎡)']], floorArea: r[ix['연면적(㎡)']],
+          floor: r[ix['층']], broker: r[ix['중개사']], kind: r[ix['구분']], date: r[ix['확인일']],
+          dup: r[ix['중복등록']], naverOwner: r[ix['소유자']], desc: r[ix['설명']],
+          lat: r[ix['위도']], lng: r[ix['경도']], mapUrl: r[ix['지도링크']], url: r[ix['매물URL']]
+        }));
+      });
+      parsed = out; paint(); return out;
+    }
+    /* ③ 그 밖: 줄/빈 줄 단위로 잘라 한 덩어리씩 */
+    txt.split(/\n{2,}/).map(trim).filter(Boolean).forEach(function(block){
+      if (block.indexOf('http') < 0 && block.split(/\n/).length === 1 && block.length < 6) return;
+      var row = parseBlock(block);
+      if (row) out.push(fromObj(row));
+    });
+    parsed = out; paint(); return out;
+  }
+
+  function fromObj(r){
+    var id = trim(r.id || '');
+    var dong = trim(r.dong || '');
+    var trade = trim(r.trade || '');
+    var price = trim(r.price || '');
+    var land = trim(r.land || '');
+    var floorArea = trim(r.floorArea || '');
+    var py = trim(r.areaPyeong || '');
+    if (!py && land) py = areaM2ToPyeong(land);
+    if (!py && floorArea) py = areaM2ToPyeong(floorArea);
+    return {
+      id: id, trade: trade, price: price, dong: dong, addr: trim(r.addr || ''),
+      name: trim(r.name || ''), use: trim(r.use || r.kind || ''), built: trim(r.built || ''),
+      land: land, floorArea: floorArea, floor: trim(r.floor || ''), broker: trim(r.broker || ''),
+      kind: trim(r.kind || ''), date: trim(r.date || ''), dup: trim(r.dup || ''),
+      naverOwner: trim(r.naverOwner || ''), desc: trim(r.desc || ''),
+      lat: trim(r.lat || ''), lng: trim(r.lng || ''), mapUrl: trim(r.mapUrl || ''), url: trim(r.url || ''),
+      jibun: trim(r.jibun || ''), py: py
+    };
+  }
+
+  function rowLabel(d){
+    var bits = [d.dong || '동 미확인'];
+    if (d.trade) bits.push(d.trade);
+    if (d.price) bits.push(d.price);
+    if (d.py) bits.push(d.py + '평');
+    if (!d.id) bits.push('번호 없음');
+    return bits.join(' · ');
+  }
+  function paint(){
+    if (!stat) return;
+    if (!parsed.length) {
+      stat.textContent = box && trim(box.value) ? '읽지 못했습니다 — 네이버 매물 링크(주소)를 한 줄씩 넣어 보세요.' : '붙여넣으면 여기에 몇 건인지 보입니다.';
+      stat.className = 'pbstat' + (box && trim(box.value) ? ' warn' : '');
+      if (list) list.innerHTML = '';
+      return;
+    }
+    var noId = parsed.filter(function(d){ return !d.id; }).length;
+    stat.className = 'pbstat ok';
+    stat.textContent = '✅ ' + parsed.length + '건을 읽었습니다' + (noId ? (' · 그중 ' + noId + '건은 매물번호가 없어 지도에서 지번을 채워야 합니다') : '');
+    if (!list) return;
+    list.innerHTML = parsed.slice(0, 30).map(function(d, i){
+      return '<div class="pbrow"><b>' + (i + 1) + '</b><span>' + esc(rowLabel(d)) + '</span>' +
+        (d.url ? '<a href="' + esc(d.url) + '" target="_blank" rel="noopener">원문</a>' : '') + '</div>';
+    }).join('') + (parsed.length > 30 ? '<div class="pbmore">앞의 30건만 보여 줍니다 (전부 보냅니다)</div>' : '');
+  }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+
+  /* csv-organizer 저장칸에 합치기 */
+  function toOrgRow(d){
+    var key = d.id || ('X-' + [d.dong, d.name, d.price, d.land, d.floorArea, d.floor].join('|'));
+    return {
+      key: key, id: d.id, trade: d.trade, price: d.price, dong: d.dong, addr: d.addr,
+      name: d.name, use: d.use, built: d.built, land: d.land, floorArea: d.floorArea,
+      floor: d.floor, broker: d.broker, kind: d.kind || d.use, date: d.date || '', dup: d.dup,
+      naverOwner: d.naverOwner, desc: d.desc, lat: d.lat, lng: d.lng, mapUrl: d.mapUrl, url: d.url,
+      jibun: d.jibun, road: '', bname: '', orig: [], mergedFrom: 0,
+      ownerName: '', ownerPhone: '', fixDep: '', fixRent: '', visit: '', memo: '', geo: '',
+      ownerRow: false, hidden: false, addedAt: Date.now()
+    };
+  }
+  function storeRows(){
+    var cur = null;
+    try { cur = JSON.parse(localStorage.getItem(LS_ROWS) || 'null'); } catch(e){}
+    if (!cur || !cur.rows) cur = { rows: [], ownerAll: '', autoMerged: false };
+    var have = {};
+    cur.rows.forEach(function(r){ if (r && r.key) have[r.key] = 1; });
+    var added = 0, dup = 0;
+    parsed.forEach(function(d){
+      var row = toOrgRow(d);
+      if (have[row.key]) { dup++; return; }
+      have[row.key] = 1;
+      cur.rows.push(row);
+      added++;
+    });
+    try { localStorage.setItem(LS_ROWS, JSON.stringify(cur)); }
+    catch(e){ return { ok: false, msg: '브라우저 저장 공간이 부족합니다 — CSV로 받아서 올려 주세요' }; }
+    return { ok: true, added: added, dup: dup, total: cur.rows.length };
+  }
+
+  function csvText(){
+    function cell(v){ v = v == null ? '' : String(v); return /[",\n\r]/.test(v) ? '"' + v.split('"').join('""') + '"' : v; }
+    var lines = [HEAD.join(',')];
+    parsed.forEach(function(d){
+      lines.push([d.id, d.trade, d.price, d.dong, d.addr, d.name, d.use, d.built, d.land, d.floorArea,
+        d.floor, d.broker, d.kind, d.date, d.dup, d.naverOwner, d.desc, d.lat, d.lng, d.mapUrl, d.url].map(cell).join(','));
+    });
+    return lines.join('\r\n');
+  }
+
+  function flash(btn, msg){
+    if (!btn) return;
+    var old = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function(){ btn.textContent = old; }, 2200);
+  }
+
+  var bSend = document.getElementById('btnSend');
+  var bCsv = document.getElementById('btnCsv2');
+  var bClr = document.getElementById('btnPasteClear');
+  if (box) box.addEventListener('input', function(){ clearTimeout(box.__t); box.__t = setTimeout(parseAll, 250); });
+  if (bSend) bSend.addEventListener('click', function(){
+    parseAll();
+    if (!parsed.length) { if (stat) { stat.textContent = '먼저 링크나 글자를 붙여넣어 주세요.'; stat.className = 'pbstat warn'; } return; }
+    var r = storeRows();
+    if (!r.ok) { if (stat) { stat.textContent = r.msg; stat.className = 'pbstat warn'; } return; }
+    if (stat) {
+      stat.className = 'pbstat ok';
+      stat.textContent = '✅ 임장 지도로 보냈습니다 — 새로 ' + r.added + '건' + (r.dup ? (' · 이미 있던 ' + r.dup + '건') : '') +
+        ' · 지도에 모두 ' + r.total + '건. 잠시 뒤 지도 화면이 열립니다.';
+    }
+    setTimeout(function(){ location.href = 'csv-organizer.html'; }, 700);
+  });
+  if (bCsv) bCsv.addEventListener('click', function(){
+    parseAll();
+    if (!parsed.length) { if (stat) { stat.textContent = '먼저 링크나 글자를 붙여넣어 주세요.'; stat.className = 'pbstat warn'; } return; }
+    var blob = new Blob(['\ufeff' + csvText()], { type: 'text/csv;charset=utf-8;' });
+    var a2 = document.createElement('a');
+    a2.href = URL.createObjectURL(blob);
+    a2.download = 'naver_paste_' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '.csv';
+    document.body.appendChild(a2); a2.click(); a2.remove();
+    flash(bCsv, '📥 내려받았습니다');
+  });
+  if (bClr) bClr.addEventListener('click', function(){
+    if (box) box.value = '';
+    parsed = []; paint();
+    if (stat) { stat.textContent = '지웠습니다.'; stat.className = 'pbstat'; }
+    if (list) list.innerHTML = '';
+  });
+
+  paint();
 })();
 </script>
 </body>

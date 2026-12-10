@@ -207,6 +207,29 @@
   .pm-dot.v-hold{background:#f59e0b;}
   .pm-dot.v-none{background:#e2e8f0;}
 
+  /* 임장 동선 순서 — 마커에 1·2·3… 번호 */
+  .pm .ord{display:inline-flex; align-items:center; justify-content:center; min-width:17px; height:17px; margin-right:4px;
+    border-radius:999px; background:#12294d; color:#fff; font-size:10.5px; font-weight:900; padding:0 4px; vertical-align:1px;}
+  .pm.tourpm{border-color:#12294d; box-shadow:0 2px 9px rgba(18,41,77,.34);}
+  .pm.tourpm.s1{border-color:#b91c1c; box-shadow:0 3px 12px rgba(185,28,28,.45), 0 0 0 3px rgba(185,28,28,.16);}
+  .pm.tourpm.s1 .ord{background:#b91c1c;}
+
+  /* ── 동네 빠른 선택 칩 · 지도 동선 버튼 ── */
+  #dongChips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch; padding-bottom:2px; gap:6px;}
+  #dongChips::-webkit-scrollbar{display:none;}
+  #dongChips .fchip{flex:0 0 auto;}
+  #dongChips .fchip .n{display:inline-block; margin-left:4px; font-size:10.5px; color:#94a3b8;}
+  #dongChips .fchip.on .n{color:#dbeafe;}
+  .mapbar .segbtn.ord{background:#eef2ff; border:1px solid #c7d2fe; color:#3730a3; font-weight:900;
+    font-family:inherit; font-size:12.5px; padding:8px 11px; border-radius:9px; cursor:pointer;}
+  .mapbar .segbtn.ord[aria-pressed="true"]{background:#12294d; border-color:#12294d; color:#fff;}
+  .pop .lnks button.doc{background:#eef2ff; border-color:#c7d2fe; color:#3730a3;}
+  .pop .lnks button.doc:hover{background:#e0e7ff;}
+  .mcard .mdoc{flex:0 0 auto; border:1px solid #c7d2fe; background:#eef2ff; color:#3730a3; font-family:inherit;
+    font-size:11px; font-weight:900; padding:5px 7px; border-radius:8px; cursor:pointer; line-height:1;}
+  .mcard .mdoc:hover{background:#e0e7ff;}
+
   /* 현장 메모 · 10초 매물등록 보내기 */
   .mcard{display:block; padding:9px 11px;}
   .mline{display:flex; gap:8px; align-items:center;}
@@ -708,6 +731,7 @@
         <button type="button" class="segbtn" data-layer="vw">🇰🇷 브이월드</button>
       </div>
       <span class="grow"></span>
+      <button type="button" class="segbtn ord" id="btnMapOrder" aria-pressed="false" title="지금 지도에 뜬 매물을 가까운 순서(1→2→3…)로 잇고 지도에 번호·연결선을 그립니다">🧭 동선 순서로 보기</button>
       <label for="chkPoi"><input type="checkbox" id="chkPoi" checked> 🏢 주변 업체·건물명</label>
     </div>
     <div class="pmsg" id="poiNote" style="margin-top:6px;"></div>
@@ -747,6 +771,12 @@
           <button type="button" class="fchip fl" data-fl="f1">1층<b id="flc-f1">0</b></button>
           <button type="button" class="fchip fl" data-fl="f2up">2층↑<b id="flc-f2up">0</b></button>
           <button type="button" class="fchip fl" data-fl="stand">단독(통건물)<b id="flc-stand">0</b></button>
+        </div>
+      </div>
+      <div class="vrow">
+        <span class="vlbl">동네 빠른 선택</span>
+        <div class="vrow dongchips" id="dongChips" role="group" aria-label="동네 빠른 선택 칩">
+          <button type="button" class="fchip dong on" data-dong="">전체<b id="dc-all">0</b></button>
         </div>
       </div>
       <div class="vrow">
@@ -2743,6 +2773,28 @@
     if (sel.__html !== html) { sel.innerHTML = html; sel.__html = html; }
     if (dongMode && names.indexOf(dongMode) < 0) dongMode = '';   // 목록에서 사라진 동은 자동으로 풀기
     sel.value = dongMode || '';
+    renderDongChips(counts);
+  }
+
+  /* 동네 빠른 선택 칩 — 누르면 그 동만 지도·목록에 (건수 많은 순 12개 + 전체) */
+  function renderDongChips(counts){
+    var box = $('dongChips');
+    if (!box) return;
+    counts = counts || {};
+    var all = 0, i;
+    for (i in counts) if (counts.hasOwnProperty(i)) all += counts[i];
+    var names = Object.keys(counts).sort(function(a, b){
+      return (counts[b] - counts[a]) || a.localeCompare(b, 'ko');
+    });
+    var shown = names.slice(0, 12);
+    /* 지금 고른 동은 잘리지 않고 항상 보이게 */
+    if (dongMode && shown.indexOf(dongMode) < 0) shown.push(dongMode);
+    var html = '<button type="button" class="fchip dong' + (dongMode ? '' : ' on') + '" data-dong="">전체<b class="n">' + all + '</b></button>';
+    html += shown.map(function(d){
+      return '<button type="button" class="fchip dong' + (dongMode === d ? ' on' : '') + '" data-dong="' + escHtml(d) + '" title="' + escHtml(d) + ' 매물만 지도·목록에 보기">' +
+        escHtml(d) + '<b class="n">' + (counts[d] || 0) + '</b></button>';
+    }).join('');
+    if (box.__html !== html) { box.innerHTML = html; box.__html = html; }
   }
 
   function syncKwUI(){
@@ -3306,16 +3358,18 @@
     return 'etc';
   }
 
-  function bubbleIcon(r, count, zoom){
+  function bubbleIcon(r, count, zoom, ord){
     var z = zoom || (mapView ? mapView.getZoom() : 16);
     var dot = '<i class="pm-dot ' + visitClass(visitOf(r)) + '"></i>';
     var kind = markerKind(r);
+    var or = ord ? ('<b class="ord">' + ord + '</b>') : '';
+    var tourCls = ord ? (' tourpm' + (ord === 1 ? ' s1' : '')) : '';
     /* 축소해서 볼 때는 글자가 겹치므로 동그란 점으로만 */
     if (z < 16) {
-      var inner = (count && count > 1) ? ('<b>' + count + '</b>') : dot;
+      var inner = ord ? or : ((count && count > 1) ? ('<b>' + count + '</b>') : dot);
       return L.divIcon({
         className: 'pm-wrap',
-        html: '<div class="pm pms pm-' + kind + '" data-k="' + escHtml(r.key) + '">' + inner + '</div>',
+        html: '<div class="pm pms pm-' + kind + tourCls + '" data-k="' + escHtml(r.key) + '">' + inner + '</div>',
         iconSize: [0, 0],
         iconAnchor: [0, 0]
       });
@@ -3331,7 +3385,7 @@
     }
     return L.divIcon({
       className: 'pm-wrap',
-      html: '<div class="pm pm-' + kind + '" data-k="' + escHtml(r.key) + '">' + lab + dot + escHtml(shortPrice(r)) + cnt + '</div>',
+      html: '<div class="pm pm-' + kind + tourCls + '" data-k="' + escHtml(r.key) + '">' + lab + or + dot + escHtml(shortPrice(r)) + cnt + '</div>',
       iconSize: [0, 0],
       iconAnchor: [0, 0]
     });
@@ -3502,7 +3556,7 @@
       var rep = repOfGroup(g.rows);
       g.rep = rep;
       var gmk = markerByKey[g.rows[0].key];
-      if (gmk) { try { gmk.setIcon(bubbleIcon(rep, g.rows.length)); } catch(e){} }
+      if (gmk) { try { gmk.setIcon(bubbleIcon(rep, g.rows.length, null, g.ord || 0)); } catch(e){} }
     }
   }
 
@@ -3652,6 +3706,34 @@
     catch(e){ toast('브라우저 저장 공간이 부족해 넘기지 못했습니다'); return; }
     toast('🚀 10초 매물등록 화면으로 넘깁니다');
     setTimeout(function(){ location.href = 'studio.html#property'; }, 350);
+  }
+
+  /* ───────── 📄 소유자·서류 확인 (지번을 건축물대장·등기부 요약기로 넘긴다) ───────── */
+  function openDocFor(r){
+    var jibun = text(r.jibun) || text(r.addr) || '';
+    if (!jibun) { toast('이 매물은 지번이 없습니다 — 지도를 확대해 지번을 먼저 채워 주세요'); return; }
+    saveStateNow();
+    var payload = {
+      jibun: jibun,
+      from: text(r.id) || ('CSV ' + shortJibun(r)),
+      dong: text(r.dong) || dongOf(r),
+      name: text(r.name) || text(r.bname) || ''
+    };
+    var inStudio = false;
+    try { inStudio = !!(window.parent && window.parent !== window); } catch(e){}
+    if (inStudio) {
+      var target = (location.origin && location.origin !== 'null') ? location.origin : '*';
+      try {
+        window.parent.postMessage({ type: 'studio:goto', key: 'doc', payload: payload }, target);
+        toast('📄 서류 요약기로 지번을 넘깁니다 — ' + jibun);
+        return;
+      } catch(e){}
+    }
+    var q = '?jibun=' + encodeURIComponent(jibun)
+          + (payload.from ? '&from=' + encodeURIComponent(payload.from) : '')
+          + (payload.dong ? '&dong=' + encodeURIComponent(payload.dong) : '');
+    toast('📄 서류 요약기 새 탭으로 — ' + jibun);
+    setTimeout(function(){ window.open('doc-summary.html' + q, '_blank', 'noopener'); }, 120);
   }
 
   /* ───────── 🚗 오늘의 임장 동선표 (담기 → 가까운 순 정렬 → 현장 처리) ───────── */
@@ -4164,6 +4246,15 @@
       cb.addEventListener('click', function(){ copyText(text(r.jibun)); });
       lnks.appendChild(cb);
     }
+    if (text(r.jibun) || text(r.addr)) {
+      var dcb = document.createElement('button');
+      dcb.type = 'button';
+      dcb.className = 'doc';
+      dcb.textContent = '📄 소유자·서류 확인';
+      dcb.title = '이 지번으로 건축물대장·등기부 요약기를 바로 열어 소유자·위반건축물·근저당을 확인합니다';
+      dcb.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); openDocFor(r); });
+      lnks.appendChild(dcb);
+    }
     wrap.appendChild(lnks);
     return wrap;
   }
@@ -4214,6 +4305,14 @@
       cb.textContent = '📋 지번 복사';
       cb.addEventListener('click', function(){ copyText(text(r.jibun)); });
       lnks.appendChild(cb);
+    }
+    if (text(r.jibun) || text(r.addr)) {
+      var dcb2 = document.createElement('button');
+      dcb2.type = 'button';
+      dcb2.className = 'doc';
+      dcb2.textContent = '📄 소유자·서류 확인';
+      dcb2.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); openDocFor(r); });
+      lnks.appendChild(dcb2);
     }
     if (lnks.childNodes.length) box.appendChild(lnks);
     return box;
@@ -4344,6 +4443,39 @@
     return rep;
   }
 
+  /* ── 🧭 지도 동선 순서 (보이는 매물을 가까운 순 1→2→3… 로) ── */
+  var mapOrderOn = false, mapOrderLayer = null;
+
+  /* 구역(핀) 묶음을 가장 가까운 곳부터 — 1번은 북쪽(위)에서 가장 먼저 오는 곳 */
+  function groupOrder(gs){
+    if (!gs.length) return [];
+    var rest = gs.slice();
+    rest.sort(function(a, b){ return (b.lat - a.lat) || (a.lng - b.lng); });
+    var out = [rest.shift()];
+    while (rest.length) {
+      var cur = out[out.length - 1], bi = 0, bd = Infinity;
+      for (var i = 0; i < rest.length; i++) {
+        var d = kmBetween(cur, rest[i]);
+        if (d < bd) { bd = d; bi = i; }
+      }
+      out.push(rest.splice(bi, 1)[0]);
+    }
+    return out;
+  }
+
+  function setMapOrder(on){
+    mapOrderOn = !!on;
+    var b = $('btnMapOrder');
+    if (b) {
+      b.setAttribute('aria-pressed', mapOrderOn ? 'true' : 'false');
+      b.textContent = mapOrderOn ? '🧭 동선 순서 켜짐' : '🧭 동선 순서로 보기';
+    }
+    if (mapOrderLayer) { try { mapView.removeLayer(mapOrderLayer); } catch(e){} mapOrderLayer = null; }
+    if (mapView) renderMap({ keepView: true });
+    if (mapOrderOn) toast('지도에 보이는 매물을 1번부터 가까운 순서로 잇었습니다 · 1번은 북쪽에서 출발');
+    else toast('동선 순서를 꺼습니다');
+  }
+
   function renderMap(opts){
     opts = opts || {};
     if (!mapView) return;
@@ -4355,6 +4487,7 @@
     }
 
     if (mapLayer) { try { mapView.removeLayer(mapLayer); } catch(e){} mapLayer = null; }
+    if (mapOrderLayer) { try { mapView.removeLayer(mapOrderLayer); } catch(e){} mapOrderLayer = null; }
     mapMarkers = [];
     markerByKey = {};
     markerEntries = {};
@@ -4374,8 +4507,7 @@
     });
 
     var layer;
-    if (typeof L !== 'undefined' && L.markerClusterGroup) {
-      layer = L.markerClusterGroup({
+    if (typeof L !== 'undefined' && L.markerClusterGroup) {      layer = L.markerClusterGroup({
         showCoverageOnHover: false,
         spiderfyOnMaxZoom: true,
         removeOutsideVisibleBounds: true,
@@ -4387,14 +4519,24 @@
       layer = L.layerGroup();
     }
 
+    var ordByCk = {}, linePts = [];
+    if (mapOrderOn) {
+      var seq = groupOrder(order.map(function(ck){ return groups[ck]; }));
+      seq.forEach(function(g, i){
+        ordByCk[g.lat.toFixed(5) + ',' + g.lng.toFixed(5)] = i + 1;
+        linePts.push([g.lat, g.lng]);
+      });
+    }
+
     var pts = [];
     order.forEach(function(ck){
       var g = groups[ck];
       sortRows(g.rows);
       var rep = repOfGroup(g.rows);
       g.rep = rep;
+      g.ord = ordByCk[ck] || 0;
       var mk = L.marker([g.lat, g.lng], {
-        icon: bubbleIcon(rep, g.rows.length),
+        icon: bubbleIcon(rep, g.rows.length, null, g.ord),
         riseOnHover: true,
         title: shortJibun(rep) + (g.rows.length > 1 ? (' · ' + g.rows.length + '건') : '') + ' · ' + priceLabel(rep),
         pmKind: markerKind(rep),
@@ -4417,6 +4559,16 @@
 
     mapView.addLayer(layer);
     mapLayer = layer;
+    /* 1→2→3… 연결선 (동선 순서 켰을 때만) */
+    if (mapOrderOn && linePts.length > 1) {
+      try {
+        mapOrderLayer = L.polyline(linePts, {
+          color: '#12294d', weight: 3, opacity: .72, dashArray: '7 6', lineJoin: 'round', interactive: false
+        });
+        mapView.addLayer(mapOrderLayer);
+        if (mapOrderLayer.bringToBack) mapOrderLayer.bringToBack();
+      } catch(e){ mapOrderLayer = null; }
+    }
     if (pts.length && !opts.keepView && (!mapFitted || opts.fit)) {
       try { mapView.fitBounds(L.latLngBounds(pts).pad(0.08)); mapFitted = true; } catch(e){}
     }
@@ -4539,6 +4691,16 @@
     send.title = '10초 매물등록으로 보내기';
     send.addEventListener('click', function(ev){ ev.stopPropagation(); sendToProperty(r); });
     l3.appendChild(send);
+
+    if (text(r.jibun) || text(r.addr)) {
+      var docBtn = document.createElement('button');
+      docBtn.type = 'button';
+      docBtn.className = 'mdoc';
+      docBtn.textContent = '📄 서류';
+      docBtn.title = '이 지번으로 건축물대장·등기부 요약기 열기 (소유자·위반건축물·근저당)';
+      docBtn.addEventListener('click', function(ev){ ev.stopPropagation(); openDocFor(r); });
+      l3.appendChild(docBtn);
+    }
 
     var ms = document.createElement('span');
     ms.className = 'memosum';
@@ -5100,6 +5262,12 @@
     });
     var dongViewSel = $('dongView');
     if (dongViewSel) dongViewSel.addEventListener('change', function(){ setDongMode(dongViewSel.value); });
+    var dongChipBox = $('dongChips');
+    if (dongChipBox) dongChipBox.addEventListener('click', function(e){
+      var b = e.target.closest('.fchip[data-dong]');
+      if (!b) return;
+      setDongMode(b.dataset.dong || '');
+    });
     var kwInp = $('kwSearch');
     if (kwInp) {
       kwInp.addEventListener('input', function(){ kwQuery = kwInp.value || ''; syncKwUI(); queueViewFilter(); });
@@ -5202,6 +5370,8 @@
     if (btnTour) btnTour.addEventListener('click', openTour);
     var btnMapTour = $('btnMapTour');
     if (btnMapTour) btnMapTour.addEventListener('click', openTour);
+    var btnOrder = $('btnMapOrder');
+    if (btnOrder) btnOrder.addEventListener('click', function(){ setMapOrder(!mapOrderOn); });
     var tourSort = $('tourSort');
     if (tourSort) tourSort.addEventListener('click', sortTourNow);
     var tourCopy = $('tourCopy');

@@ -169,6 +169,31 @@
     table.sum td{padding:5px 4px;}
     .act{flex:1 1 100%;}
   }
+
+  /* ───── 지번 확인 띠 (작업실 임장 지도 → 서류 요약) ───── */
+  .jbcard{margin-top:12px; border:1px solid var(--blue-line); background:linear-gradient(180deg,#f8fbff,#fff);}
+  .jbhead{display:flex; align-items:center; gap:10px; margin-bottom:9px;}
+  .jbhead .jbi{width:34px; height:34px; border-radius:10px; background:var(--blue-soft); display:flex; align-items:center; justify-content:center; font-size:17px; flex:0 0 auto;}
+  .jbhead .jbtx{min-width:0;}
+  .jbhead .jbtx b{display:block; font-size:14px; color:var(--navy); letter-spacing:-.4px;}
+  .jbhead .jbtx small{display:block; font-size:11.5px; color:var(--muted); font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .jbmatch{margin-left:auto; font-size:11.5px; font-weight:900; border-radius:999px; padding:4px 10px; white-space:nowrap;}
+  .jbmatch.ok{background:#ecfdf5; border:1px solid #a7f3d0; color:#047857;}
+  .jbmatch.no{background:#fef2f2; border:1px solid #fecaca; color:#b3261e;}
+  .jbrow{display:flex; gap:7px;}
+  .jbrow input{flex:1 1 auto; min-width:0; font-family:inherit; font-size:15px; font-weight:800; letter-spacing:-.3px;
+    padding:12px 13px; border:1.5px solid var(--blue-line); border-radius:11px; background:#fff; color:var(--ink);}
+  .jbrow input:focus{outline:none; border-color:var(--royal); box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  .jbbtn{font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.3px; padding:11px 12px;
+    border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--ink2); cursor:pointer; white-space:nowrap;}
+  .jbbtn:hover{background:#f1f6ff; border-color:#c3d3ee; color:var(--navy);}
+  .jbbtn.gov{background:#eff6ff; border-color:var(--blue-line); color:var(--royal-dark);}
+  .jbbtn.reg{background:#f5f3ff; border-color:#ddd6fe; color:#5b21b6;}
+  .jbbtns{display:flex; gap:7px; flex-wrap:wrap; margin-top:8px;}
+  .jbtip{margin:9px 0 0; font-size:11.8px; font-weight:600; color:var(--muted); line-height:1.55;}
+  @media (max-width:520px){
+    .jbbtns .jbbtn{flex:1 1 46%;}
+  }
 </style>
 </head>
 <body>
@@ -179,6 +204,28 @@
     <h1>🏗️ 건축물대장·등기부 요약기</h1>
     <p>정부24 <b>건축물대장</b>·대법원 <b>등기부등본</b> PDF를 끌어다 놓으면 소재지·용도·면적·사용승인일·<b>위반건축물</b>·<b>근저당</b>까지 표 한 장으로 정리합니다. 요약은 <b>손님 카톡 브리핑</b>으로 복사하거나 <b>매물 10초 등록·계약 확인서</b>로 그대로 넘길 수 있어요.</p>
   </header>
+
+  <!-- ⓪ 임장 지도에서 지번을 들고 들어옴 (csv-organizer → [📄 소유자·서류 확인]) -->
+  <section class="card jbcard" id="jbCard" hidden>
+    <div class="jbhead">
+      <span class="jbi" aria-hidden="true">📄</span>
+      <div class="jbtx">
+        <b>이 지번 서류 확인</b>
+        <small id="jbFrom">임장 지도에서 넘어왔습니다</small>
+      </div>
+      <span class="jbmatch" id="jbMatch" hidden></span>
+    </div>
+    <div class="jbrow">
+      <input type="text" id="jbInput" placeholder="지번 (예: 석남동 650-103)" autocomplete="off" spellcheck="false" aria-label="확인할 지번">
+      <button type="button" class="jbbtn" id="jbCopy">📋 복사</button>
+    </div>
+    <div class="jbbtns">
+      <button type="button" class="jbbtn gov" id="jbGov">🏛 정부24 건축물대장</button>
+      <button type="button" class="jbbtn reg" id="jbIros">📜 인터넷등기소</button>
+      <button type="button" class="jbbtn" id="jbNaver">🗺 네이버 지도</button>
+    </div>
+    <p class="jbtip">지번은 자동으로 복사됩니다. 정부24·인터넷등기소가 열리면 <b>검색창에 붙여넣기</b>만 하면 됩니다. 받은 PDF를 아래에 올리면 <b>소재지와 이 지번이 맞는지</b>도 표시합니다.</p>
+  </section>
 
   <!-- ① 서류 넣기 -->
   <section class="card">
@@ -848,6 +895,8 @@
     }
 
     renderResult();
+    /* 지번을 들고 들어왔으면, 방금 읽은 서류 소지지와 맞는지 표시 */
+    try { if($("jbCard") && !$("jbCard").hidden && $("jbInput").value.trim()) jbCompare($("jbInput").value); } catch(e){}
     var rc = $("resultCard");
     rc.hidden = false;
     try { rc.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
@@ -1338,13 +1387,116 @@
     showToast("등기부 샘플을 넣었습니다", "[⚡ 10초 요약하기]를 눌러 보세요.");
   });
 
+  /* ══════ ⓪ 지번으로 바로 서류 확인 (임장 지도 csv-organizer → doc-summary.html?jibun=… ) ══════ */
+  var jbWanted = "";
+
+  function jbNormal(s){
+    return String(s == null ? "" : s)
+      .replace(/인천(광역시)?/g, "").replace(/[가-힣]+구\s*/g, "")
+      .replace(/\(주\)|[()]/g, " ").replace(/[\s,]/g, "").trim();
+  }
+  function jbCardShow(jibun, from, match){
+    var card = $("jbCard");
+    if(!card || !jibun) return;
+    card.hidden = false;
+    $("jbInput").value = jibun;
+    var f = $("jbFrom");
+    if(f) f.textContent = from || "지번 자동 입력 · 아래에 서류를 넣으세요";
+    if(match) jbCompare(jibun);
+  }
+  function jbCompare(jibun){
+    var badge = $("jbMatch");
+    if(!badge) return;
+    var want = jbNormal(jibun || ($("jbInput") && $("jbInput").value));
+    if(!want){ badge.hidden = true; return; }
+    var got = jbNormal((S.build && S.build.addr) || (S.reg && S.reg.addr) || "");
+    if(!got){ badge.hidden = true; return; }
+    /* 동 + 번지 숫자만 (예: 석남동650-103 → 650-103) */
+    var wNum = (want.match(/(\d{1,4}(?:-\d{1,4})?)/) || [])[1] || "";
+    var gNum = (got.match(/(\d{1,4}(?:-\d{1,4})?)/) || [])[1] || "";
+    var wDong = (want.match(/([가-힣]+\d*동|\S+리)/) || [])[1] || "";
+    var gDong = (got.match(/([가-힣]+\d*동|\S+리)/) || [])[1] || "";
+    var ok = (wNum && gNum && wNum === gNum) && (!wDong || !gDong || wDong === gDong);
+    badge.hidden = false;
+    badge.className = "jbmatch " + (ok ? "ok" : "no");
+    badge.textContent = ok ? "✓ 지번 일치" : "⚠ 지번 다름";
+    badge.title = ok ? ("서류 소지지: " + got) : ("서류 소지지: " + got + " — 다른 물건인지 확인하세요");
+  }
+  function jbCopyText(t, msg){
+    t = String(t || "").trim();
+    if(!t) return;
+    try {
+      if(navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t); }
+      else {
+        var ta = document.createElement("textarea");
+        ta.value = t; ta.style.cssText = "position:fixed;left:-9999px";
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      }
+    } catch(e){}
+    showToast(msg || ("지번을 복사했습니다 — " + t + "\n검색창에 붙여넣으세요"));
+  }
+  function jbOpen(url, label){
+    var jibun = ($("jbInput") && $("jbInput").value) || jbWanted;
+    jbCopyText(jibun, label + " — 지번을 복사했습니다. 검색창에 붙여넣으세요.");
+    try { window.open(url, "_blank", "noopener"); } catch(e){ location.href = url; }
+  }
+
+  (function initJb(){
+    var q = {};
+    String(location.search || "").replace(/^\?/, "").split("&").forEach(function(kv){
+      if(!kv) return;
+      var i = kv.indexOf("=");
+      var k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i));
+      var v = decodeURIComponent(i < 0 ? "" : kv.slice(i + 1).replace(/\+/g, " "));
+      q[k] = v;
+    });
+    jbWanted = (q.jibun || "").trim();
+    var from = [];
+    if(q.from) from.push("매물번호 " + q.from);
+    if(q.dong) from.push(q.dong);
+    if(q.name) from.push(q.name);
+    if(jbWanted){
+      var card = $("jbCard");
+      card.hidden = false;
+      $("jbInput").value = jbWanted;
+      if(from.length) $("jbFrom").textContent = "임장 지도에서 넘어옴 · " + from.join(" · ");
+      /* 주소창의 지번은 지운다 — 새로고침해도 다시 안 뜨게 */
+      try {
+        if(history.replaceState) history.replaceState(null, "", location.pathname + (location.hash || ""));
+      } catch(e){}
+    } else {
+      /* 지번 없이라도링 들어왔을 땐 고정 띠는 숨지고, 입력할 수 있게만 */
+    }
+
+    var cp = $("jbCopy"); if(cp) cp.addEventListener("click", function(){ jbCopyText($("jbInput").value, null); });
+    var gv = $("jbGov"); if(gv) gv.addEventListener("click", function(){ jbOpen("https://www.gov24.go.kr", "정부24"); });
+    var ir = $("jbIros"); if(ir) ir.addEventListener("click", function(){ jbOpen("https://www.iros.go.kr/PMainJ.jsp", "인터넷등기소"); });
+    var nv = $("jbNaver"); if(nv) nv.addEventListener("click", function(){
+      var jibun = $("jbInput").value.trim();
+      if(!jibun){ showToast("지번을 먼저 넣어 주세요", null, true); return; }
+      window.open("https://map.naver.com/p/search/" + encodeURIComponent(jibun), "_blank", "noopener");
+    });
+    var inp = $("jbInput");
+    if(inp) inp.addEventListener("change", function(){ if(inp.value.trim() && (S.build || S.reg)) jbCompare(inp.value); });
+  })();
+
   $("btnRun").addEventListener("click", runSummary);
 
-  /* 다른 도구(작업실)에서 이 화면으로 값을 보낼 때 — 지금은 받을 값 없음 */
+  /* 다른 도구(작업실)에서 이 화면으로 값을 보낼 때 — 지번 또는 서류 글자를 받습니다 */
   window.addEventListener("message", function(e){
     if(location.origin !== "null" && e.origin && e.origin !== location.origin) return;
     var d = e.data;
-    if(d && d.type === "studio:prefill" && d.key === "doc" && d.payload && d.payload.text){
+    if(!d || d.type !== "studio:prefill" || d.key !== "doc" || !d.payload) return;
+    if(d.payload.jibun){
+      var from = [];
+      if(d.payload.from) from.push("매물번호 " + d.payload.from);
+      if(d.payload.dong) from.push(d.payload.dong);
+      if(d.payload.name) from.push(d.payload.name);
+      jbCardShow(String(d.payload.jibun), from.length ? ("임장 지도에서 넘어옴 · " + from.join(" · ")) : "", false);
+      try { $("jbCard").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(err){}
+      showToast("지번을 채웠습니다 — " + d.payload.jibun, "서류 PDF를 올리면 이 지번과 맞는지 표시합니다");
+    }
+    if(d.payload.text){
       $("pasteText").value = String(d.payload.text);
       srcMode = "text";
       $("panePdf").hidden = true;
