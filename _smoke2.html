@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>작업실 자체 점검 2</title>
+<style>body{font:13px/1.5 -apple-system,sans-serif;margin:12px;background:#0f172a;color:#e2e8f0}
+pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace}
+iframe{position:fixed; left:-4000px; top:0; width:1100px; height:760px; border:0; opacity:.02}
+</style></head><body>
+<h3>지도·현황판 집중 점검</h3>
+<pre id="out">시작…</pre>
+<script>
+var out = document.getElementById('out');
+function log(s, ok){ out.innerHTML += '\n' + (ok === undefined ? '' : (ok ? '[OK] ' : '[NG] ')) + s; }
+function mk(src){
+  var f = document.createElement('iframe');
+  f.src = src + (src.indexOf('?') >= 0 ? '&' : '?') + '_smoke=' + Date.now();
+  document.body.appendChild(f);
+  return f;
+}
+function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function until(fn, ms){
+  var t0 = Date.now();
+  return new Promise(function(res){
+    (function loop(){
+      var v = null;
+      try { v = fn(); } catch(e){}
+      if (v) return res(v);
+      if (Date.now() - t0 > ms) return res(null);
+      setTimeout(loop, 250);
+    })();
+  });
+}
+async function run(){
+  /* 채널 현황판 — 실제로 표가 채워질 때까지 기다린다 */
+  var f2 = mk('channel-board.html');
+  await until(function(){ return f2.contentDocument && f2.contentDocument.getElementById('tbody'); }, 15000);
+  var done = await until(function(){
+    var d = f2.contentDocument;
+    return (d && d.querySelectorAll('#tbody tr').length > 50) ? true : null;
+  }, 30000);
+  var d2 = f2.contentDocument;
+  var stamp = d2.getElementById('stamp').textContent;
+  var rows = d2.querySelectorAll('#tbody tr').length;
+  var sum = [].map.call(d2.querySelectorAll('.summary .card .v'), function(e){ return e.textContent; }).join(' / ');
+  log('channel-board: ' + (done ? '' : '(시간 초과) ') + '배지 "' + stamp + '" · ' + rows + '행 · 요약 ' + sum,
+      !!done && /기준/.test(stamp));
+
+  /* 임장 지도 — 지도가 실제로 그려진 뒤 동선 순서 */
+  var f3 = mk('csv-organizer.html');
+  await until(function(){ return f3.contentDocument && f3.contentDocument.getElementById('btnMapOrder'); }, 20000);
+  var painted = await until(function(){
+    var d = f3.contentDocument;
+    return (d && d.querySelectorAll('.pm-wrap').length > 3) ? true : null;
+  }, 25000);
+  var d3 = f3.contentDocument;
+  var before = d3.querySelectorAll('.pm-wrap').length;
+  log('csv-organizer 지도 핀: ' + before + '개 (그리기 ' + (painted ? '성공' : '실패') + ')', !!painted);
+  d3.getElementById('btnMapOrder').click();
+  await wait(3000);
+  var ords = d3.querySelectorAll('.pm .ord').length;
+  var paths = d3.querySelectorAll('svg path').length;
+  var note = (d3.getElementById('mapNote') || {}).textContent || '';
+  var first = d3.querySelector('.pm .ord');
+  log('동선 순서: 번호핀 ' + ords + ' · 선 ' + paths + ' · 첫번호 ' + (first ? first.textContent : '-') + ' · "' + note.slice(0, 70) + '"',
+      ords > 3 && paths > 0);
+
+  /* 동네 칩으로 한 동만 보기 */
+  var chips = d3.querySelectorAll('#dongChips .fchip');
+  var pick = null;
+  for (var i = 1; i < chips.length; i++) { if (chips[i].getAttribute('data-dong')) { pick = chips[i]; break; } }
+  if (pick){
+    pick.click();
+    await wait(2200);
+    var after = d3.querySelectorAll('.pm-wrap').length;
+    var note2 = (d3.getElementById('mapNote') || {}).textContent || '';
+    log('동네칩 "' + pick.getAttribute('data-dong') + '" → 지도 핀 ' + after + '개 · "' + note2.slice(0, 50) + '"', after > 0 && after < before);
+  }
+
+  log('점검 끝 ' + new Date().toTimeString().slice(0,8));
+  document.title = 'DONE';
+}
+run();
+</script>
+</body></html>
