@@ -24,6 +24,11 @@ try{
     if(cur && !localStorage.getItem('woori.csvorg.rows.v2.bak')) localStorage.setItem('woori.csvorg.rows.v2.bak', cur);
     localStorage.setItem('woori.csvorg.rows.v2', JSON.stringify({ rows: [], ownerAll:'', autoMerged:false }));
   }
+  if(q.indexOf('clean') >= 0){
+    try{ localStorage.removeItem('woori.csvorg.rows.v2.bak'); }catch(e){}
+    document.getElementById('s').textContent = '점검 찌꺼기 정리 완료';
+    return;
+  }
   if(q.indexOf('restore') >= 0){
     var bak = localStorage.getItem('woori.csvorg.rows.v2.bak');
     if(bak){ localStorage.setItem('woori.csvorg.rows.v2', bak); localStorage.removeItem('woori.csvorg.rows.v2.bak'); }
