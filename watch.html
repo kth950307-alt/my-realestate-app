@@ -447,6 +447,7 @@
     }
     if(it.src === 'ledger') tags += '<span class="tag mine">📒 내 장부</span>';
     else if(!inLedger(it, props)) tags += '<span class="tag nol">📒 장부에 없음</span>';
+    if(it.dups > 1) tags += '<span class="tag nol">같은 물건 ' + it.dups + '곳</span>';
     var link = it.url ? '<a class="imine on" href="' + esc(it.url) + '" target="_blank" rel="noopener">네이버 ↗</a>' : '<span class="imine">' + (it.src === 'ledger' ? '내 물건' : '자료') + '</span>';
     return '<div class="item ' + cls + '" data-idx="' + idx + '">' +
       '<div class="ihead">' +
@@ -500,13 +501,29 @@
         : (d.first ? '기준을 잡으면 다음 확인부터 달라진 물건을 보여 드립니다.' : '새 물건·가격 변동이 없습니다.')) + '</div>';
       return;
     }
-    box.innerHTML = shown.map(function(it, i){ return itemHtml(it, d.props, i); }).join('');
+    /* 동네별로 몇 건인지 */
+    var byDong = {}, dongOrder = [];
+    shown.forEach(function(it){
+      var k = it.dong || '동네 미상';
+      if(!byDong[k]){ byDong[k] = 0; dongOrder.push(k); }
+      byDong[k]++;
+    });
+    var sumHtml = '<div class="mini" style="margin:0 0 7px;">' + dongOrder.map(function(k){ return esc(k) + ' <b>' + byDong[k] + '</b>'; }).join(' · ') + '</div>';
+
+    var LIMIT = state.limit || 24;
+    var page = shown.slice(0, LIMIT);
+    box.innerHTML = sumHtml + page.map(function(it, i){ return itemHtml(it, d.props, i); }).join('') +
+      (shown.length > LIMIT
+        ? '<div class="rowbtn"><button type="button" class="btn" id="btnMoreItems">남은 ' + (shown.length - LIMIT) + '건 더 보기</button></div>'
+        : '');
+    var moreBtn = $('btnMoreItems');
+    if(moreBtn) moreBtn.addEventListener('click', function(){ state.limit = LIMIT + 40; renderResult(); });
     Array.prototype.forEach.call(box.querySelectorAll('.ihead'), function(h){
       h.addEventListener('click', function(){
         var item = h.parentNode;
         var body = item.querySelector('.ibody');
         var idx = item.getAttribute('data-idx');
-        var it = shown[Number(idx)];
+        var it = page[Number(idx)];
         if(body.classList.contains('hide')){
           body.classList.remove('hide');
           paintItemCustomers(it, $('mt' + idx));
@@ -747,6 +764,7 @@
     $('resLead').textContent = '장부와 저장분을 맞춰 보는 중…';
     W.scan({ force: !!force }).then(function(d){
       state.d = d;
+      state.limit = 24;
       state.busy = false;
       b.disabled = false;
       b.innerHTML = '<span class="em">🔍</span> 지금 확인';

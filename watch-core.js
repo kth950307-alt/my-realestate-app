@@ -295,7 +295,7 @@
     }
     if(!/^[NX]/.test(key)) key = 'N-' + key;
     var where = (trim(r.jibun) || trim(r.road) || trim(r.addr) || [trim(r.dong), trim(r.name)].filter(Boolean).join(' ')).replace(/^(인천광역시|인천)\s+/, '');
-    var title = [trim(r.dong), trim(r.name), area ? (round1(area) + '평') : ''].filter(Boolean).join(' ');
+    var title = [trim(r.jibun) || trim(r.dong), trim(r.name), area ? (round1(area) + '평') : ''].filter(Boolean).join(' ');
     return {
       key: 'N-' + (id || key.replace(/^N-/, '')),
       src: 'extract',
@@ -551,22 +551,46 @@
   }
   function resetBase(){ try { localStorage.removeItem(LS.base); } catch(e){} }
 
-  /* 지금 물건들 (장부 + 추출 저장분) — 같은 매물이 양쪽에 있으면 장부를 남긴다 */
+  /* 같은 물건인가 — 지번이 같거나 (동네·평수·층이 같으면) 같은 물건으로 본다.
+     네이버에는 같은 물건이 중개사별로 여러 번 올라옵니다. */
+  function sameProperty(a, b){
+    if(!a || !b) return false;
+    var ja = trim(a.jibun).replace(/\s+/g, ''), jb = trim(b.jibun).replace(/\s+/g, '');
+    if(ja && jb && ja === jb) return true;
+    if(!a.dong || !b.dong || a.dong !== b.dong) return false;
+    if(!(a.area > 0) || !(b.area > 0)) return false;
+    var tol = Math.max(3, Math.min(a.area, b.area) * 0.05);
+    if(Math.abs(a.area - b.area) > tol) return false;
+    var fa = floorOf(a.floor), fb = floorOf(b.floor);
+    if(fa.known && fb.known && !fa.whole && !fb.whole && (fa.n !== fb.n || !!fa.under !== !!fb.under)) return false;
+    return true;
+  }
+  /* 지금 물건들 (장부 + 추출 저장분)
+     · 같은 물건이 양쪽에 있으면 장부(내 물건)를 남기고 dups 로 몇 곳인지 센다 */
   function allItems(props, rows){
     var list = [];
     var seen = {};
     (props || []).forEach(function(p){
       var n = p.key ? p : normLedgerProp(p);
       if(n.hidden) return;
-      list.push(n); seen[n.key] = 1;
+      if(seen[n.key]) return;
+      seen[n.key] = 1;
       if(n.id) seen['N-' + n.id] = 1;
+      list.push(n);
     });
     (rows || []).forEach(function(r){
       var n = r.key ? r : normCsvRow(r);
       if(!n || n.hidden) return;
       if(seen[n.key]) return;
       if(n.id && seen['N-' + n.id]) return;
-      if(n.jibun && seen['B-' + n.jibun + '|' + n.floor]) return;
+      /* 이미 있는 물건(장부·다른 중개사 중복)이면 새로 넣지 않고 숫자만 올린다 */
+      for(var i = 0; i < list.length; i++){
+        if(sameProperty(n, list[i])){
+          list[i].dups = (list[i].dups || 1) + 1;
+          if(n.url && !list[i].url) list[i].url = n.url;
+          return;
+        }
+      }
       list.push(n);
     });
     return list;
