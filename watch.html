@@ -281,6 +281,7 @@
       <div class="chips" id="lgDongs" style="margin:2px 0 8px;"></div>
       <div class="rowbtn" style="margin:0 0 9px;">
         <button type="button" class="btn sm" id="lgNear">📋 가격만 다른 내 물건도 보기</button>
+        <button type="button" class="btn sm" id="lgSave">📥 지금 목록 엑셀(CSV)로 저장</button>
         <button type="button" class="btn sm" id="lgReset" hidden>↺ 전체 동네로</button>
       </div>
       <div id="lgItems"></div>
@@ -692,6 +693,49 @@
         '<div id="lt' + idx + '"></div></div>' +
     '</div>';
   }
+  function exportLedger(){
+    var all = ledgerList();
+    if(!all.length){ toast('저장할 물건이 없습니다'); return; }
+    all.sort(function(a, b){
+      var ca = custCountOf(a), cb = custCountOf(b);
+      if(ca !== cb) return cb - ca;
+      return (b.area || 0) - (a.area || 0);
+    });
+    var custs = W.cachedCustomers();
+    var head = ['동', '거래', '층', '평수', '가격', '설명', '확인일', '중복', '맞는손님수', '맞는손님', '내 장부 비슷한 물건', '네이버 링크'];
+    var rows = [head];
+    all.forEach(function(it){
+      var cn = custCountOf(it);
+      var names = '';
+      if(custs && cn > 0){
+        names = W.matchForProp(it, custs).map(function(x){ return W.custName(x.c); }).slice(0, 20).join(', ');
+      }
+      rows.push([
+        it.dong || '', it.trade || '', it.floor || '', it.area || '', it.priceText || '',
+        txt1(it.memo || ''), it.at || '', (it.dups > 1 ? it.dups + '곳' : ''),
+        (cn > 0 ? cn : ''), names,
+        (it.grade === 'B' && it.near) ? ((it.near.title || '') + ' · ' + (it.near.priceText || '')) : '',
+        it.url || ''
+      ]);
+    });
+    var csv = '\ufeff' + rows.map(function(r){
+      return r.map(function(v){
+        v = (v === null || v === undefined) ? '' : String(v);
+        return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      }).join(',');
+    }).join('\r\n');
+    try{
+      var blob = new Blob([csv], { type:'text/csv;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '장부에_없는_물건_' + W.todayStr().replace(/-/g, '') + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try{ URL.revokeObjectURL(a.href); a.remove(); }catch(e){} }, 1200);
+      toast(all.length + '건을 CSV로 저장했습니다');
+    }catch(e){ toast('저장하지 못했습니다 — 브라우저 다운로드를 확인해 주세요'); }
+  }
+  function txt1(s){ return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
   function renderLedger(){
     var L = ledgerDist();
     var all = ledgerList();
@@ -1040,11 +1084,11 @@
       state.lgLimit = 30;
       renderLedger();
     });
-    $('lgNear').addEventListener('click', function(){
-      state.lgWithNear = !state.lgWithNear;
+    $('lgNear').addEventListener('click', function(){      state.lgWithNear = !state.lgWithNear;
       state.lgLimit = 30;
       renderLedger();
     });
+    $('lgSave').addEventListener('click', exportLedger);
     $('lgReset').addEventListener('click', function(){
       state.lgDong = '';
       state.lgLimit = 30;
