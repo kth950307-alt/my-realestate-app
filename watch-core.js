@@ -295,7 +295,10 @@
     }
     if(!/^[NX]/.test(key)) key = 'N-' + key;
     var where = (trim(r.jibun) || trim(r.road) || trim(r.addr) || [trim(r.dong), trim(r.name)].filter(Boolean).join(' ')).replace(/^(인천광역시|인천)\s+/, '');
-    var title = [trim(r.jibun) || trim(r.dong), trim(r.name), area ? (round1(area) + '평') : ''].filter(Boolean).join(' ');
+    /* 지번은 숫자가 있어야 진짜 지번 — '석남동 공장' 같은 글자는 지번이 아니다 */
+    var rawJib = trim(r.jibun);
+    var realJib = /\d/.test(rawJib.replace(/\s+/g, '')) ? rawJib : '';
+    var title = [realJib || trim(r.dong), trim(r.name), area ? (round1(area) + '평') : ''].filter(Boolean).join(' ');
     return {
       key: 'N-' + (id || key.replace(/^N-/, '')),
       src: 'extract',
@@ -312,7 +315,8 @@
       priceText: trim(r.price),
       title: title || where || '이름 없는 매물',
       memo: trim(r.desc).replace(/\s+/g, ' ').slice(0, 120),
-      jibun: trim(r.jibun) || where,
+      jibun: realJib,
+      addrText: where,
       url: trim(r.url),
       open: true,
       at: trim(r.date) || '',
@@ -558,6 +562,8 @@
   function sameProperty(a, b){
     if(!a || !b) return false;
     var ja = trim(a.jibun).replace(/\s+/g, ''), jb = trim(b.jibun).replace(/\s+/g, '');
+    if(!/\d/.test(ja)) ja = '';
+    if(!/\d/.test(jb)) jb = '';
     if(ja && jb) return ja === jb;
     if(ja || jb) return false;
     if(!a.dong || !b.dong || a.dong !== b.dong) return false;
