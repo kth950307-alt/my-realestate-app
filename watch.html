@@ -245,12 +245,12 @@
     <h2><span class="n">3</span> 📞 지금 전화할 손님 <span class="sub" id="callSub"></span></h2>
     <p class="lead">새로 잡힌 물건(관심 동네)에 조건이 맞는 손님만 골랐습니다 — 평수 ±20평·동네·층·예산을 보고, 맞는 이유를 배지로 답니다.</p>
     <div id="callList"></div>
-    <p class="note">통화 끝나면 <b>아래 ④ 한 줄 기록</b>에 적어 두면 장부에 바로 들어갑니다. 손님 명단은 [👥 손님 리마인드]와 같은 장부를 씁니다.</p>
+    <p class="note">통화 끝나면 <b>아래 ⑤ 한 줄 기록</b>에 적어 두면 장부에 바로 들어갑니다. 손님 명단은 [👥 손님 리마인드]와 같은 장부를 씁니다.</p>
   </section>
 
   <!-- ③-2 물건 조건 직접 넣기 -->
   <section class="card">
-    <h2><span class="n">3</span> 물건 조건 직접 넣기 <span class="sub">방금 들은 물건으로 손님 찾기</span></h2>
+    <h2><span class="n">4</span> 물건 조건 직접 넣기 <span class="sub">방금 들은 물건으로 손님 찾기</span></h2>
     <p class="lead">전화로 새 물건을 들었을 때, 조건만 넣으면 지금 전화할 손님이 바로 나옵니다.</p>
     <div class="grid2">
       <div><label class="f" for="qDong">동네</label><input class="f" id="qDong" list="dongList" placeholder="예: 석남동"></div>
@@ -267,10 +267,10 @@
     <datalist id="dongList"></datalist>
   </section>
 
-  <!-- ④ 통화 후 한 줄 기록 -->
+  <!-- ⑤ 통화 후 한 줄 기록 -->
   <section class="card" id="noteCard">
-    <h2><span class="n">4</span> ☎ 통화 끝나면 한 줄로 적기 <span class="sub">장부에 바로 저장</span></h2>
-    <p class="lead">예) <b>김사장 010-1234-5678 가좌동 80평 1층 보3000 월280</b> — 이름·연락처·동네·평수·층·돈을 알아서 나눠 읽습니다.</p>
+    <h2><span class="n">5</span> ☎ 통화 끝나면 한 줄로 적기 <span class="sub">장부에 바로 저장</span></h2>
+    <p class="lead">예) <b>김사장 010-1234-5678 가좌동 80평 1층 보3000 월280</b> — 이름·연락처·동네·평수·층·돈을 알아서 나눠 읽습니다. <b>연락처·평수·층·예산만 넣어도 저장됩니다.</b></p>
     <textarea class="f" id="noteText" placeholder="통화 끝나고 그대로 적으세요.&#10;김사장 010-1234-5678 가좌동 80평 1층 보3000 월280"></textarea>
     <div class="rowbtn">
       <button type="button" class="btn" id="btnMic">🎤 말로 적기</button>
@@ -326,7 +326,7 @@
 <footer>우리부동산 사장님 작업실 · 새 물건 감시</footer>
 <div class="toast" id="toast"></div>
 
-<script src="./watch-core.js?v=20261210g"></script>
+<script src="./watch-core.js?v=20261210h"></script>
 <script>
 (function(){
   var W = window.WATCH;
@@ -348,6 +348,12 @@
     return e;
   }
   var esc = W.esc;
+  /* 이름을 안 적었으면 'YYMMDD 동네 평수 문의' 로 만든다 (사장님 장부 이름 방식) */
+  function autoName(p){
+    var d = new Date();
+    var ymd = String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    return ymd + ' ' + [p.dong, (p.areaMin ? p.areaMin + '평' : ''), '문의'].filter(Boolean).join(' ');
+  }
 
   /* ───────── 머리 상태 ───────── */
   function paintState(){
@@ -479,6 +485,13 @@
       '<div class="tile same"><b>' + Math.max(0, d.same) + '</b><span>그대로</span></div>';
 
     var bn = '';
+    if(!d.total){
+      $('resLead').innerHTML = '아직 볼 물건이 없습니다 — <b>[⚙ 장부·알림 연결]</b>에 손님 장부 주소를 넣거나, 아래 <b>[감시 자료 넣기]</b>에 네이버 추출 CSV를 넣어 주세요.';
+      $('tiles').innerHTML = '<div class="empty" style="grid-column:1/-1;">장부 0건 · 추출 0건</div>';
+      $('banner').innerHTML = '';
+      $('items').innerHTML = '';
+      return;
+    }
     if(d.first){
       $('resLead').innerHTML = '아직 기준이 없습니다 — 지금 있는 물건 <b>' + d.total + '건</b>으로 기준을 잡습니다. 다음 확인부터 새 물건과 가격 변동만 잡힙니다.';
       bn = '<div class="banner pri">이번 확인으로 기준을 잡습니다.<div class="b"><button type="button" class="btn sm ok" id="bCommit">기준 잡기</button></div></div>';
@@ -680,8 +693,8 @@
   function saveNote(){
     if(!parsed) return;
     var p = parsed;
-    if(!W.trim(p.name)){ toast('이름을 넣어 주세요'); return; }
     if(!W.trim(p.phone)){ toast('연락처를 넣어 주세요'); return; }
+    if(!W.trim(p.name)) p.name = autoName(p);
     var c = W.cfg();
     if(!c.custUrl || !c.custPw){ toast('먼저 [⚙ 장부 연결]에서 손님 장부를 연결해 주세요'); $('cfgBox').open = true; return; }
     var btn = $('btnSaveNote');
@@ -705,8 +718,7 @@
       toast('저장하지 못했습니다 — ' + (e && e.message ? e.message : '연결을 확인해 주세요'));
     });
   }
-  function rememberSave(p, row){
-    try {
+  function rememberSave(p, row){    try {
       var cur = JSON.parse(localStorage.getItem(W.LS.recentCall) || '[]') || [];
       cur.unshift({ at:Date.now(), name:p.name, phone:p.phone, dong:p.dong, area:p.areaText, floor:p.floor, dep:p.dep, rent:p.rent, deal:p.deal, row:row || 0 });
       localStorage.setItem(W.LS.recentCall, JSON.stringify(cur.slice(0, 20)));
