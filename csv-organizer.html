@@ -641,7 +641,7 @@
   <!-- 3. 지번 자동 채우기 -->
   <section class="card">
     <h2><span class="n">3</span>지번 자동 채우기</h2>
-    <p class="lead">CSV에 담긴 위도·경도를 실제 주소로 바꿔 <b>건물지번</b> 칸을 채웁니다. 한 번 찾은 곳은 기억해 두었다가 다음에 다시 쓰지 않습니다. 카카오 키를 넣어 두면 <b>동까지만 된 매물도 번지까지</b> 다시 채웁니다.</p>
+    <p class="lead">CSV에 담긴 위도·경도를 실제 주소로 바꿔 <b>건물지번</b> 칸을 채웁니다. 한 번 찾은 곳은 기억해 두었다가 다음에 다시 쓰지 않습니다. 카카오 키를 넣어 두면 <b>동까지만 된 매물도 번지까지</b> 다시 채웁니다. 주소는 <b>동·번지와 대로·공단·사거리·IC·역</b>처럼 위치를 잡아 주는 굵직한 것만 남기고, 편의점·식당·부동산 같은 <b>작은 상가·가게 이름은 지웁니다</b>.</p>
     <div class="row">
       <button class="btn green" id="btnGeo">🏠 지번 자동 채우기</button>
       <button class="btn" id="btnGeoStop" style="display:none">■ 멈추기</button>
@@ -860,7 +860,7 @@
           <tr>
             <th style="width:92px;">거래</th>
             <th style="width:210px;">가격</th>
-            <th style="width:250px;">건물지번 (수정 가능)</th>
+            <th style="width:250px;">건물지번 (수정 가능 · 굵직한 위치만)</th>
             <th style="width:120px;">소유자명</th>
             <th>매물명 · 동</th>
             <th style="width:150px;">중개사</th>
@@ -1038,6 +1038,7 @@
   /* ───────── 저장/불러오기 ───────── */
   function loadState(){
     fieldNotes = loadJSON(LS_NOTES, {}) || {};
+    migrateNoteKeys();          /* 상가 이름이 붙어 있던 옛 수첩 열쇠를 다듬은 주소로 옮김 */
     loadTour();
     var saved = loadJSON(LS_ROWS, null);
     if (saved && saved.rows && saved.rows.length !== undefined) {
@@ -1068,6 +1069,64 @@
     return text(v).replace(/\s*변동[가-힣]*\s*내역\s*보기/g, '').replace(/\s*내역\s*보기/g, '').trim();
   }
 
+  /* ───────── 주소 다듬기 ─────────
+     카카오 역지오코딩의 건물명(road_address.building_name)에는 편의점·식당·부동산처럼
+     1층 소형 점포 이름까지 들어온다. 주소 칸이 그것들로 지저분해지지 않도록
+     동·번지·대로·공단·사거리·IC·역처럼 위치를 잡아 주는 '굵직한 것'만 남기고
+     작은 상가·가게 이름은 지운다. 번지·동 앞부분은 절대 건드리지 않는다. */
+  var BIG_SPOT = /(산업단지|산단|공단|테크노파크|테크노밸리|지식산업센터|지식산업센타|물류단지|물류센터|유통단지|배송센터|사거리|오거리|삼거리|교차로|로터리|나들목|인터체인지|분기점|대교|교량|터미널|공항|항만|부두|국제도시|신도시|시티|타운|대학교|시장|공원|지구|블록|대로|IC|JC)/;
+
+  function isBigSpot(tok){
+    var t = text(tok).replace(/[()\[\]{}·,]/g, '');
+    if (!t || t.length > 16) return false;
+    if (/^\d+(-\d+)?$/.test(t)) return false;
+    return BIG_SPOT.test(t) || /(역|로|길)$/.test(t);
+  }
+
+  /* 건물명·업체명에서 굵직한 이름만 남긴다 (없으면 빈 값) */
+  function coarsePlace(s){
+    var raw = text(s);
+    if (!raw) return '';
+    var toks = raw.replace(/[()\[\]{}]/g, ' ').replace(/\s+/g, ' ').trim().split(' ');
+    var keep = [];
+    toks.forEach(function(t){
+      if (!t) return;
+      if (isBigSpot(t) && keep.indexOf(t) < 0) keep.push(t);
+    });
+    return keep.join(' ').trim();
+  }
+
+  /* 주소에서 번지 뒤에 붙은 상가·가게 이름을 지운다 */
+  function coarseAddress(s){
+    var raw = text(s);
+    if (!raw) return '';
+    var cleaned = raw.replace(/\s*-\s*/g, '-')
+      .replace(/[,;:·ㆍ、]/g, ' ')                       /* 쉼표 나열은 칸 나누기로 */
+      .replace(/\(([^)]*)\)/g, function(m, inner){
+        var keep = String(inner).replace(/[^가-힣A-Za-z0-9\- ]/g, ' ').split(/\s+/).filter(function(p){
+          return !!p && (/^\d+(-\d+)?$/.test(p) || isBigSpot(p));
+        });
+        return keep.length ? (' ' + keep.join(' ') + ' ') : ' ';
+      })
+      .replace(/\[[^\]]*\]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    var toks = cleaned.split(' ');
+    var anchor = -1;
+    for (var i = 0; i < toks.length; i++){
+      var t = toks[i].replace(/[.,]+$/, '');                            /* 끝에 붙은 마침표·쉼표는 때고 본다 */
+      if (/^\d+(-\d+)?(번지)?$/.test(t)) anchor = i;                        /* 123 · 123-4 · 123-4번지 */
+      else if (/^산?\d+(-\d+)?(번지)?$/.test(t)) anchor = i;                 /* 산123-4 */
+      else if (/^[가-힣]{1,8}(동|읍|면|리)$/.test(t)) anchor = i;            /* 가좌동 · 사강리 */
+      else if (/^[가-힣]{1,6}\d{0,2}(동|읍|면)\d?가$/.test(t)) anchor = i;      /* 양평동6가 */
+    }
+    if (anchor < 0) return cleaned;
+    var keep = toks.slice(0, anchor + 1);
+    for (var j = anchor + 1; j < toks.length; j++){
+      if (isBigSpot(toks[j].replace(/[.,]+$/, ''))) keep.push(toks[j]);
+    }
+    return keep.join(' ').replace(/\s+/g, ' ').trim();
+  }
+
   function normalizeRow(r){
     var o = {
       key: text(r.key),
@@ -1075,7 +1134,7 @@
       trade: text(r.trade),
       price: cleanPrice(r.price),
       dong: text(r.dong),
-      addr: text(r.addr),
+      addr: coarseAddress(r.addr),        /* CSV 주소에 섞인 상가·가게 이름은 지운다 */
       name: text(r.name),
       use: text(r.use),
       built: text(r.built),
@@ -1092,9 +1151,9 @@
       lng: text(r.lng),
       mapUrl: text(r.mapUrl),
       url: text(r.url),
-      jibun: text(r.jibun),
-      road: text(r.road),
-      bname: text(r.bname),             /* 카카오가 알려 준 건물명 (있으면 핀·말풍선에 표시) */
+      jibun: coarseAddress(r.jibun),      /* 번지 뒤 상가·가게 이름 제거, 굵직한 위치만 */
+      road: coarseAddress(r.road),
+      bname: coarsePlace(r.bname),        /* 카카오 건물명 — 공단·사거리·역 같은 굵직한 것만 (핀·말풍선) */
       orig: (Object.prototype.toString.call(r.orig) === '[object Array]') ? r.orig : [],   /* 같은 물건으로 묶인 원본(중개사별) 목록 */
       mergedFrom: Number(r.mergedFrom) || 0,   /* 몇 개가 한 줄로 묶였는지 */
       ownerName: text(r.ownerName),
@@ -2198,9 +2257,11 @@
       return lookupOne(r, mode, key).then(function(res){
         done++;
         if (res && res.status === 'ok') {
-          r.jibun = res.jibun || '';
-          if (res.road) r.road = res.road;
-          if (res.bname && !text(r.bname)) r.bname = res.bname;   /* 건물명(있으면 지도에 같이 보임) */
+          r.jibun = coarseAddress(res.jibun || '');
+          if (res.road) r.road = coarseAddress(res.road);
+          /* 카카오 건물명은 공단·사거리·역 같은 굵직한 것만 남긴다 (작은 상가는 버림) */
+          var bn = coarsePlace(res.bname);
+          if (bn && !text(r.bname)) r.bname = bn;
           r.geo = mode === 'kakao' ? '카카오' : '자동';
           ok++;
         } else if (res && res.status === 'no_coord') {
@@ -2283,6 +2344,21 @@
     var ck = cacheKeyOf(r);
     if (ck) return '@' + ck;      // 동까지만 있는 지번으로 묶으면 동네 전체가 한 수첩이 되므로 좌표를 쓴다
     return '';
+  }
+
+  /* 예전에 긴 주소(상가 이름 붙은)로 적어 둔 현장 수첩 열쇠를 다듬은 주소 열쇠로 옮긴다 */
+  function migrateNoteKeys(){
+    var out = {}, moved = 0;
+    Object.keys(fieldNotes || {}).forEach(function(k){
+      var nk = (k.charAt(0) === '@') ? k : coarseAddress(k);
+      if (!nk) nk = k;
+      var src = fieldNotes[k] || {};
+      if (!out[nk]) out[nk] = {};
+      if (nk !== k) moved++;
+      Object.keys(src).forEach(function(f){ if (!text(out[nk][f]) && text(src[f])) out[nk][f] = src[f]; });
+    });
+    fieldNotes = out;
+    if (moved) saveJSON(LS_NOTES, fieldNotes);
   }
 
   function saveFieldNote(r){
@@ -3377,7 +3453,7 @@
     var cnt = (count && count > 1) ? ('<span class="pmcnt">' + count + '</span>') : '';
     var lab = '';
     if (z >= 17) {
-      var lb = text(r.bname) || shortJibun(r);
+      var lb = coarsePlace(r.bname) || shortJibun(r);
       if (lb) {
         if (lb.length > 13) lb = lb.slice(0, 12) + '…';
         lab = '<span class="pmlab">' + escHtml(lb) + '</span>';
@@ -3919,7 +3995,7 @@
     if (nm) bits.push(nm);
     var use = text(r.use);
     if (use && use !== nm) bits.push(use);
-    if (text(r.bname) && text(r.bname) !== nm) bits.push('🏢 ' + text(r.bname));
+    if (text(coarsePlace(r.bname)) && coarsePlace(r.bname) !== nm) bits.push('📍 ' + coarsePlace(r.bname));
     var d = text(r.desc).replace(/\s+/g, ' ').trim();
     var out = bits.join(' · ');
     if (d) out += (out ? ' — ' : '') + (d.length > 70 ? d.slice(0, 70) + '…' : d);
@@ -4146,12 +4222,24 @@
     jb.textContent = text(r.jibun) || ((text(r.addr) || text(r.dong)) ? (text(r.addr) || text(r.dong)) + ' (번지 없음)' : '지번 미확인');
     wrap.appendChild(jb);
 
-    if (text(r.bname)) {
+    /* 큰 길(도로명)은 위치 잡아 주는 굵직한 정보라 같이 보여 준다 */
+    var rd = text(r.road);
+    if (rd && rd !== text(r.jibun)) {
+      var rl = document.createElement('div');
+      rl.className = 'cond';
+      rl.style.marginTop = '2px';
+      rl.style.color = '#64748b';
+      rl.textContent = '🛣 ' + rd;
+      wrap.appendChild(rl);
+    }
+
+    var bigName = coarsePlace(r.bname);
+    if (bigName) {
       var bn = document.createElement('div');
       bn.className = 'cond';
       bn.style.marginTop = '2px';
       bn.style.fontWeight = '800';
-      bn.textContent = '🏢 건물명 ' + text(r.bname);
+      bn.textContent = '📍 ' + bigName + ' 일대';
       wrap.appendChild(bn);
     }
 
@@ -4649,10 +4737,11 @@
       l2.appendChild(ow);
     }
     if (!hasPos) l2.appendChild(chipEl('위치 없음'));
-    if (text(r.bname) && text(r.bname) !== text(r.name)) {
+    var bigName = coarsePlace(r.bname);
+    if (bigName && bigName !== text(r.name)) {
       var bnc = document.createElement('span');
       bnc.className = 'own';
-      bnc.textContent = '🏢 ' + text(r.bname);
+      bnc.textContent = '📍 ' + bigName;
       l2.appendChild(bnc);
     }
     el.appendChild(l2);
@@ -4867,6 +4956,18 @@
       updateStats();
       saveState();
       saveFieldNote(r);
+    });
+    /* 손으로 적은 주소도 작은 상가·가게 이름은 빼고 굵직한 위치만 남긴다 */
+    inJ.addEventListener('change', function(){
+      var c = coarseAddress(inJ.value);
+      if (c !== text(inJ.value)) {
+        inJ.value = c;
+        r.jibun = c;
+        saveStateNow();
+        saveFieldNote(r);
+        renderSideList();
+        updateStats();
+      }
     });
     if (r.geo === '좌표없음' && text(r.addr)) {
       inJ.title = '네이버가 이 매물의 위치정보(좌표)를 주지 않습니다. 주소: ' + r.addr + ' — 지번을 직접 적어 주세요.';
