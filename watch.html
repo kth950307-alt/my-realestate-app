@@ -97,6 +97,24 @@
   .chip .n{font-size:10.5px; font-weight:900; margin-left:4px; opacity:.8;}
 
   /* ── 결과 요약 ── */
+  .modes{display:flex; gap:6px; margin:2px 0 9px; flex-wrap:wrap;}
+  .mode{
+    font-family:inherit; font-size:12.5px; font-weight:900; padding:8px 12px; border-radius:10px;
+    border:1px solid #d7e2f2; background:#fff; color:#40506a; cursor:pointer; letter-spacing:-.2px;
+  }
+  .mode.on{background:linear-gradient(140deg,#1e3a8a,#1d4ed8); border-color:#1d4ed8; color:#fff; box-shadow:0 3px 10px rgba(30,58,138,.18);}
+  .mode .n{font-size:10.5px; font-weight:900; margin-left:5px; opacity:.85;}
+  .mode.led.on{background:linear-gradient(140deg,#7c3aed,#5b21b6); border-color:#6d28d9; box-shadow:0 3px 10px rgba(109,40,217,.2);}
+  .ledgerStrip{
+    display:flex; align-items:center; gap:10px; width:100%; text-align:left; cursor:pointer; font-family:inherit;
+    border:1px solid #ddd6fe; background:#f5f3ff; border-radius:12px; padding:9px 12px; margin:0 0 9px;
+  }
+  .ledgerStrip:hover{background:#ede9fe;}
+  .ledgerStrip b{font-size:20px; font-weight:900; color:#6d28d9; letter-spacing:-1px; font-variant-numeric:tabular-nums;}
+  .ledgerStrip .t{flex:1 1 auto; min-width:0;}
+  .ledgerStrip .t span{display:block; font-size:11.5px; font-weight:800; color:#5b21b6; margin-top:1px;}
+  .ledgerStrip .t u{text-decoration:none; font-size:12.5px; font-weight:900; color:#4c1d95;}
+  .ledgerStrip .go{flex:0 0 auto; font-size:11.5px; font-weight:900; color:#6d28d9; background:#fff; border:1px solid #ddd6fe; padding:7px 10px; border-radius:8px;}
   .tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:7px; margin:4px 0 10px;}
   @media (max-width:520px){ .tiles{grid-template-columns:repeat(2, minmax(0,1fr));} }
   .tile{
@@ -109,6 +127,8 @@
   .tile.up{border-color:#fecaca; background:var(--hot-soft);} .tile.up b{color:#b91c1c;}
   .tile.same b{color:#475569;}
   .tile.zero b{color:#cbd5e1;}
+  .tile.led{border-color:#ddd6fe; background:#f5f3ff;} .tile.led b{color:#6d28d9;}
+  .tiles.t3{grid-template-columns:repeat(3, minmax(0,1fr));}
 
   /* ── 물건 한 줄 ── */
   .item{border:1px solid var(--line); border-radius:12px; margin-bottom:7px; overflow:hidden; background:#fff;}
@@ -128,6 +148,8 @@
   .tag.up{background:var(--hot-soft); color:#b91c1c; border-color:#fecaca;}
   .tag.nol{background:#f8fafc; color:#64748b; border-color:#e2e8f0;}
   .tag.mine{background:#f5f3ff; color:#6d28d9; border-color:#ddd6fe;}
+  .tag.cust{background:#f0f9ff; color:#0369a1; border-color:#bae6fd;}
+  .tag.near{background:#fff7ed; color:#c2410c; border-color:#fed7aa;}
   .tag.hot{background:#fff7ed; color:#c2410c; border-color:#fed7aa;}
   .imine{flex:0 0 auto; font-size:11px; font-weight:900; padding:5px 9px; border-radius:8px; background:#f1f5f9; color:#475569; white-space:nowrap;}
   .imine.on{background:#ecfeff; color:#0e7490;}
@@ -228,15 +250,41 @@
 
   <!-- ② 확인 결과 -->
   <section class="card" id="resCard">
-    <h2><span class="n">2</span> 지금 확인 <span class="sub" id="resSub"></span></h2>
-    <p class="lead" id="resLead">네이버 매물 추출 저장분과 내 장부를 마지막으로 확인한 상태와 맞춰 봅니다.</p>
-    <div class="tiles" id="tiles"></div>
-    <div id="banner"></div>
-    <div id="items"></div>
-    <div class="rowbtn" id="resBtns">
-      <button type="button" class="btn ok" id="btnCommit">✅ 확인했습니다 (기준 맞추기)</button>
-      <button type="button" class="btn" id="btnMore">관심 동네 밖도 보기</button>
-      <button type="button" class="btn" id="btnGone">내려간 물건</button>
+    <h2><span class="n">2</span> <span id="resTitle">지금 확인</span> <span class="sub" id="resSub"></span></h2>
+    <div class="modes" id="modes">
+      <button type="button" class="mode on" data-mode="watch" id="mWatch"><span class="em">🔔</span> 새 물건·가격 변동</button>
+      <button type="button" class="mode led" data-mode="ledger" id="mLedger">📒 장부에 없는 물건 <span class="n" id="mLedgerN">0</span></button>
+    </div>
+
+    <!-- ②-1 감시 (기준선 기준) -->
+    <div id="watchPane">
+      <button type="button" class="ledgerStrip" id="ledgerStrip">
+        <b id="lsN">0</b>
+        <span class="t"><u>내 장부에 없는 물건</u><span id="lsSub">추출 자료 전체를 내 매물장부와 맞춰 봅니다</span></span>
+        <span class="go">바로 보기 →</span>
+      </button>
+      <p class="lead" id="resLead">네이버 매물 추출 저장분과 내 장부를 마지막으로 확인한 상태와 맞춰 봅니다.</p>
+      <div class="tiles" id="tiles"></div>
+      <div id="banner"></div>
+      <div id="items"></div>
+      <div class="rowbtn" id="resBtns">
+        <button type="button" class="btn ok" id="btnCommit">✅ 확인했습니다 (기준 맞추기)</button>
+        <button type="button" class="btn" id="btnMore">관심 동네 밖도 보기</button>
+        <button type="button" class="btn" id="btnGone">내려간 물건</button>
+      </div>
+    </div>
+
+    <!-- ②-2 장부에 없는 물건 (기준선과 무관) -->
+    <div id="ledgerPane" class="hide">
+      <p class="lead" id="lgLead">추출 자료를 내 매물장부와 맞춰 봅니다.</p>
+      <div class="tiles t3" id="lgTiles"></div>
+      <div class="chips" id="lgDongs" style="margin:2px 0 8px;"></div>
+      <div class="rowbtn" style="margin:0 0 9px;">
+        <button type="button" class="btn sm" id="lgNear">📋 가격만 다른 내 물건도 보기</button>
+        <button type="button" class="btn sm" id="lgReset" hidden>↺ 전체 동네로</button>
+      </div>
+      <div id="lgItems"></div>
+      <p class="note">이 목록은 <b>내 매물장부(시트 properties)</b>와만 비교합니다 — <b>[✅ 확인했습니다]</b>를 눌러도 줄지 않습니다. 줄을 누르면 설명과 맞는 손님이 열립니다.</p>
     </div>
   </section>
 
@@ -326,13 +374,15 @@
 <footer>우리부동산 사장님 작업실 · 새 물건 감시</footer>
 <div class="toast" id="toast"></div>
 
-<script src="./watch-core.js?v=20261210i"></script>
+<script src="./watch-core.js?v=20261210j"></script>
 <script>
 (function(){
   var W = window.WATCH;
   var $ = function(id){ return document.getElementById(id); };
   var state = {
-    d:null, busy:false, showOutside:false, showGone:false, lastSig:'', notiOn:false
+    d:null, busy:false, showOutside:false, showGone:false, lastSig:'', notiOn:false,
+    mode:'watch',      /* watch = 새 물건·가격 변동 / ledger = 📒 장부에 없는 물건 */
+    lgDong:'', lgWithNear:false, lgLimit:30
   };
   function toast(msg){
     var t = $('toast');
@@ -576,6 +626,129 @@
     '</div>';
   }
 
+  /* ───────── ②-2 📒 장부에 없는 물건 (기준선과 무관) ───────── */
+  function ledgerDist(){
+    return (state.d && state.d.ledger) || { miss:[], near:[], have:[], total:0, ledCount:0, byDong:{} };
+  }
+  function paintModes(){
+    var L = ledgerDist();
+    $('mLedgerN').textContent = L.miss.length;
+    $('mWatch').classList.toggle('on', state.mode === 'watch');
+    $('mLedger').classList.toggle('on', state.mode === 'ledger');
+    $('watchPane').classList.toggle('hide', state.mode !== 'watch');
+    $('ledgerPane').classList.toggle('hide', state.mode !== 'ledger');
+    $('resTitle').textContent = state.mode === 'ledger' ? '📒 장부에 없는 물건' : '지금 확인';
+  }
+  function setMode(m){
+    state.mode = (m === 'ledger') ? 'ledger' : 'watch';
+    state.lgLimit = 30;
+    paintModes();
+    if(state.mode === 'ledger' && state.d) renderLedger();
+  }
+  function paintLedgerStrip(){
+    var L = ledgerDist();
+    $('lsN').textContent = L.miss.length;
+    var dongs = Object.keys(L.byDong || {}).filter(function(k){ return L.byDong[k] > 0; });
+    dongs.sort(function(a, b){ return L.byDong[b] - L.byDong[a]; });
+    $('lsSub').textContent = L.miss.length
+      ? ('내 장부 ' + (L.ledCount || 0) + '건에 없는 물건 · ' + dongs.slice(0, 4).map(function(k){ return k + ' ' + L.byDong[k]; }).join(' · '))
+      : (L.total ? '지금 추출 자료는 모두 내 장부에 있는 물건입니다' : '추출 자료를 먼저 넣어 주세요');
+  }
+  function custCountOf(it){
+    if(it._cn !== undefined) return it._cn;
+    var custs = W.cachedCustomers();
+    if(!custs) return -1;
+    it._cn = W.matchForProp(it, custs).length;
+    return it._cn;
+  }
+  function ledgerList(){
+    var L = ledgerDist();
+    var arr = L.miss.slice();
+    if(state.lgWithNear) arr = arr.concat(L.near);
+    if(state.lgDong) arr = arr.filter(function(it){ return (it.dong || '동네 미상') === state.lgDong; });
+    return arr;
+  }
+  function ledgerItemHtml(it, idx){
+    var tags = '';
+    if(it.grade === 'B') tags += '<span class="tag near">📋 내 장부에 비슷한 물건</span>';
+    else tags += '<span class="tag mine">📒 장부에 없음</span>';
+    if(it.dups > 1) tags += '<span class="tag nol">같은 물건 ' + it.dups + '곳</span>';
+    var cn = custCountOf(it);
+    if(cn > 0) tags += '<span class="tag cust">👥 손님 ' + cn + '명</span>';
+    if(it.at) tags += '<span class="tag nol">' + esc(it.at) + ' 확인</span>';
+    var link = it.url ? '<a class="imine on" href="' + esc(it.url) + '" target="_blank" rel="noopener">네이버 ↗</a>' : '<span class="imine">자료</span>';
+    var nearTxt = (it.grade === 'B' && it.near)
+      ? '<div class="mini" style="margin-bottom:6px; color:#c2410c;">내 장부 비슷한 물건 — ' + esc(it.near.title || W.propLine(it.near)) + ' · ' + esc(W.propLine(it.near)) + '</div>'
+      : '';
+    return '<div class="item ' + (it.grade === 'B' ? 'up' : 'new') + '" data-idx="' + idx + '">' +
+      '<div class="ihead"><div class="t"><b>' + esc(it.title || W.propLine(it)) + '</b>' +
+        '<span>' + esc(W.propLine(it)) + '</span><div class="tags">' + tags + '</div></div>' + link + '</div>' +
+      '<div class="ibody hide">' + nearTxt + (it.memo ? '<div class="memo">' + esc(it.memo) + '</div>' : '') +
+        '<div id="lt' + idx + '"></div></div>' +
+    '</div>';
+  }
+  function renderLedger(){
+    var L = ledgerDist();
+    var all = ledgerList();
+    var sum = L.miss.length + (state.lgWithNear ? L.near.length : 0);
+    $('lgLead').innerHTML = L.total
+      ? ('지금 쌓인 추출 자료 <b>' + L.total.toLocaleString() + '건</b> 중 내 장부(' + (L.ledCount || 0) + '건)에 <b>없는 물건 ' + L.miss.length + '건</b>' +
+         (state.lgWithNear ? (' + 가격만 다른 비슷한 물건 ' + L.near.length + '건') : '') +
+         ' — [✅ 확인했습니다] 기준과 상관없이 항상 같은 결과입니다.')
+      : '아직 추출 자료가 없습니다 — 아래 <b>[📥 감시 자료 넣기]</b>에서 네이버 추출 CSV를 넣어 주세요.';
+    var sale = 0, rent = 0, withCust = 0;
+    all.forEach(function(it){ if(it.trade === '매매') sale++; else rent++; if(custCountOf(it) > 0) withCust++; });
+    $('lgTiles').innerHTML =
+      '<div class="tile led"><b>' + sum + '</b><span>' + (state.lgWithNear ? '없음+비슷함' : '내 장부에 없음') + '</span></div>' +
+      '<div class="tile down' + (rent ? '' : ' zero') + '"><b>' + rent + '</b><span>임대</span></div>' +
+      '<div class="tile up' + (sale ? '' : ' zero') + '"><b>' + sale + '</b><span>매매</span></div>';
+    var byDong = {};
+    all.forEach(function(it){ var k = it.dong || '동네 미상'; byDong[k] = (byDong[k] || 0) + 1; });
+    var keys = Object.keys(byDong).sort(function(a, b){ return byDong[b] - byDong[a]; });
+    $('lgDongs').innerHTML =
+      '<button type="button" class="chip' + (state.lgDong ? '' : ' on') + '" data-dong="">전체 <span class="n">' + all.length + '</span></button>' +
+      keys.map(function(k){
+        return '<button type="button" class="chip' + (state.lgDong === k ? ' on' : '') + '" data-dong="' + esc(k) + '">' + esc(k) +
+          ' <span class="n">' + byDong[k] + '</span></button>';
+      }).join('') +
+      (withCust ? '<span class="mini" style="align-self:center; margin-left:2px;">손님 붙는 물건 ' + withCust + '건</span>' : '');
+    $('lgReset').hidden = !state.lgDong;
+    $('lgNear').textContent = state.lgWithNear
+      ? '📋 비슷한 내 물건 빼기'
+      : ('📋 가격만 다른 내 물건도 보기 (' + L.near.length + ')');
+    var box = $('lgItems');
+    if(!all.length){
+      box.innerHTML = '<div class="empty">' + (L.total
+        ? '이 동네 추출 자료는 모두 내 장부에 있는 물건입니다 — 다른 동네를 눌러 보세요.'
+        : '먼저 추출 자료를 넣어 주세요.') + '</div>';
+      return;
+    }
+    all.sort(function(a, b){
+      var ca = custCountOf(a), cb = custCountOf(b);
+      if(ca !== cb) return cb - ca;
+      return (b.area || 0) - (a.area || 0);
+    });
+    var page = all.slice(0, state.lgLimit);
+    box.innerHTML = page.map(ledgerItemHtml).join('') +
+      (all.length > page.length
+        ? '<div class="rowbtn"><button type="button" class="btn" id="lgMore">남은 ' + (all.length - page.length) + '건 더 보기</button></div>'
+        : '');
+    var more = $('lgMore');
+    if(more) more.addEventListener('click', function(){ state.lgLimit += 40; renderLedger(); });
+    Array.prototype.forEach.call(box.querySelectorAll('.ihead'), function(h){
+      h.addEventListener('click', function(){
+        var item = h.parentNode;
+        var body = item.querySelector('.ibody');
+        var idx = Number(item.getAttribute('data-idx'));
+        var it = page[idx];
+        if(body.classList.contains('hide')){
+          body.classList.remove('hide');
+          paintItemCustomers(it, $('lt' + idx));
+        } else body.classList.add('hide');
+      });
+    });
+  }
+
   /* ───────── ③ 지금 전화할 손님 ───────── */
   function renderCallList(){
     var d = state.d;
@@ -813,6 +986,9 @@
   function renderAll(){
     renderResult();
     renderCallList();
+    paintModes();
+    paintLedgerStrip();
+    if(state.mode === 'ledger') renderLedger();
   }
 
   /* ───────── 설정 ───────── */
@@ -849,6 +1025,26 @@
         : '<div class="empty">지난 확인 때보다 없어진 물건이 없습니다.</div>';
     });
     $('btnCommit').addEventListener('click', commit);
+    $('mWatch').addEventListener('click', function(){ setMode('watch'); });
+    $('mLedger').addEventListener('click', function(){ setMode('ledger'); });
+    $('ledgerStrip').addEventListener('click', function(){ setMode('ledger'); });
+    $('lgDongs').addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('button[data-dong]');
+      if(!b) return;
+      state.lgDong = b.getAttribute('data-dong') || '';
+      state.lgLimit = 30;
+      renderLedger();
+    });
+    $('lgNear').addEventListener('click', function(){
+      state.lgWithNear = !state.lgWithNear;
+      state.lgLimit = 30;
+      renderLedger();
+    });
+    $('lgReset').addEventListener('click', function(){
+      state.lgDong = '';
+      state.lgLimit = 30;
+      renderLedger();
+    });
 
     $('btnCond').addEventListener('click', renderCond);
 
@@ -931,7 +1127,11 @@
   paintCfg();
   paintState();
   wire();
-  if(W.cfg().custUrl) W.fetchCustomers(true).catch(function(){});
+  paintModes();
+  if(W.cfg().custUrl) W.fetchCustomers(true).then(function(){
+    paintLedgerStrip();
+    if(state.mode === 'ledger') renderLedger();
+  }).catch(function(){});
   doScan(false);
   setInterval(function(){ doScan(false); }, 10 * 60 * 1000);
 

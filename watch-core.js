@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════
    우리부동산 사장님 작업실 — 🔔 새 물건 감시 · 손님 자동 매칭 공통 두뇌
    ───────────────────────────────────────────────────────────────────
-   · watch.html  : 관심 동네 · 새 물건/가격 변동 · 지금 전화할 손님
+   · watch.html  : 관심 동네 · 새 물건/가격 변동 · 📒 장부에 없는 물건 · 지금 전화할 손님
    · call-note.html : 통화 후 손님 조건 한 줄 기록
    · studio.html : 탭 배지(새 물건 N) — 열어 둔 동안 조용히 확인
 
@@ -9,6 +9,8 @@
    · 네이버 매물 추출 저장분  localStorage 'woori.csvorg.rows.v2' (임장 지도·추출기와 같은 칸)
    · 내 장부 매물  웹앱 action=list   (3초 매물 매칭과 같은 주소 'wreal_prop_url')
    · 손님 장부    웹앱 action=customers (손님 리마인드와 같은 주소 'wr_cfg_url')
+   · 장부 대조(ledgerBuckets) : 쌓인 추출 자료 전체를 내 장부와 맞춰 '내 장부에 없음'만 따로 뽑는다
+     — [✅ 확인했습니다] 기준선과 무관하게 항상 같은 결과. 판정은 지번 또는 평수·층·가격으로만.
 
    ※ 이 파일은 화면이 아니라 계산만 합니다. 저장은 브라우저(localStorage)에만.
    ═══════════════════════════════════════════════════════════════════ */
@@ -247,6 +249,31 @@
     return { known:true, under:under, n:n, text:(under ? '지하 ' : '지상 ') + n + '층' };
   }
 
+  /* ───────── 그 칸 평수 (연면적이 건물 전체인 지산·집합공장 대비)
+     설명문에 적힌 '2층 140' · '전용 26' 이 실제 임대/매매하는 칸의 평수다. */
+  function unitAreaOf(m2, desc, floorText){
+    var d = txt(desc);
+    var fm = txt(floorText).match(/(\d{1,2})\s*층/);
+    var want = fm ? fm[1] : '';
+    var best = 0, m;
+    var re = /(\d{1,2})\s*층\s*(\d{1,4}(?:\.\d+)?)\s*(㎡|m2|평|p)?/g;
+    while((m = re.exec(d))){
+      var v = parseFloat(m[2]), unit = m[3] || '';
+      if(unit === '㎡' || unit === 'm2') v = v / 3.3058;
+      if(!(v >= 3 && v <= 3000)) continue;
+      if(want && m[1] === want) return round1(v);
+      if(!best) best = v;
+    }
+    if(best) return round1(best);
+    var u = d.match(/전용\s*(\d{1,4}(?:\.\d+)?)\s*(㎡|m2)?/);
+    if(u){
+      var uv = parseFloat(u[1]);
+      if(u[2]) uv = uv / 3.3058;
+      if(uv >= 3 && uv <= 3000) return round1(uv);
+    }
+    return round1((num(m2) || 0) / 3.3058);
+  }
+
   /* ───────── 물건 → 표준 모양 ───────── */
   /* 장부 매물 (웹앱 action=list / properties) */
   function normLedgerProp(p){
@@ -287,7 +314,7 @@
     var pp = priceParse(r.price, r.trade);
     var dep = num(r.fixDep) || pp.dep;
     var rent = num(r.fixRent) || pp.rent;
-    var area = num(r.floorArea) ? round1(num(r.floorArea) / 3.3058) : (num(r.land) ? round1(num(r.land) / 3.3058) : 0);
+    var area = unitAreaOf(num(r.floorArea) || num(r.land), r.desc, r.floor);
     var key = trim(r.key);
     var id = trim(r.id);
     if(!key){
@@ -662,6 +689,94 @@
     return out;
   }
 
+  /* ═════════ 내 장부에 있는 물건인가 (장부 대조) ═════════
+     A 확실히 내 장부에 있음 : 지번 일치, 또는 (평수 ±3%·층 일치·가격 일치)
+     B 비슷한 내 물건 있음   : 평수·층은 맞는데 가격이 다르거나 그 반대
+     C 내 장부에 없음        : 어디에도 안 걸림 */
+  function jibunClean(v){
+    var s = trim(v).replace(/\s+/g, '');
+    return /\d/.test(s) ? s : '';
+  }
+  function floorCompat(a, b){
+    var fa = floorOf(a), fb = floorOf(b);
+    if(fa.whole || fb.whole) return true;
+    if(!fa.known || !fb.known) return true;
+    return fa.n === fb.n && !!fa.under === !!fb.under;
+  }
+  function ledgerHit(p, it){
+    if(!p || !it) return '';
+    if(p.src !== 'ledger' || p.hidden) return '';
+    if(p.trade !== it.trade) return '';
+    var ja = jibunClean(p.jibun), jb = jibunClean(it.jibun);
+    if(ja && jb && ja === jb) return 'A';
+    if(!floorCompat(p.floor, it.floor)) return '';
+    var samePrice = p.trade === '매매'
+      ? (p.sale > 0 && it.sale > 0 && p.sale === it.sale)
+      : (p.dep > 0 && it.dep > 0 && p.dep === it.dep && p.rent === it.rent);
+    var gap = (p.area > 0 && it.area > 0) ? Math.abs(p.area - it.area) : -1;
+    if(samePrice && (gap < 0 || gap <= Math.max(2, p.area * 0.03))) return 'A';
+    if(gap >= 0 && gap <= Math.max(3, p.area * 0.05)) return 'B';
+    if(samePrice) return 'B';
+    return '';
+  }
+  /* 중복(다른 중개사 같은 물건) 합치기 — 장부 대조용이라 평수 5%까지 본다 */
+  function dupSame(a, b){
+    if(!a || !b) return false;
+    if(a.dong !== b.dong || a.trade !== b.trade) return false;
+    if(!floorCompat(a.floor, b.floor)) return false;
+    if(a.trade === '매매'){
+      if(!(a.sale > 0) || a.sale !== b.sale) return false;
+    } else if(a.dep !== b.dep || a.rent !== b.rent || !(a.dep > 0)) return false;
+    if(a.area > 0 && b.area > 0){
+      if(Math.abs(a.area - b.area) > Math.max(1, a.area * 0.05)) return false;
+    }
+    return true;
+  }
+  /* 지금 쌓인 추출 자료 전체를 내 장부와 맞춰 본다 (감시 기준과 무관) */
+  function ledgerBuckets(props, rows){
+    var out = { have:[], near:[], miss:[], total:0, ledCount:0, byDong:{} };
+    var led = [], ledByDong = {};
+    (props || []).forEach(function(p){
+      var n = p && p.key ? p : normLedgerProp(p || {});
+      if(!n || n.src !== 'ledger' || n.hidden) return;
+      led.push(n);
+      (ledByDong[n.dong || ''] = ledByDong[n.dong || ''] || []).push(n);
+    });
+    out.ledCount = led.length;
+    var uniq = [], seenKey = {}, byDongRow = {};
+    (rows || []).forEach(function(r){
+      var n = r && r.key ? r : normCsvRow(r);
+      if(!n || n.hidden || n.src !== 'extract') return;
+      if(seenKey[n.key]) return;
+      seenKey[n.key] = 1;
+      var bucket = byDongRow[n.dong || ''] || (byDongRow[n.dong || ''] = []);
+      for(var i = 0; i < bucket.length; i++){
+        if(dupSame(n, bucket[i])){ bucket[i].dups = (bucket[i].dups || 1) + 1; return; }
+      }
+      bucket.push(n);
+      uniq.push(n);
+    });
+    out.total = uniq.length;
+    uniq.forEach(function(it){
+      var grade = '', near = null, cand = ledByDong[it.dong || ''] || [];
+      for(var i = 0; i < cand.length; i++){
+        var m = ledgerHit(cand[i], it);
+        if(m === 'A'){ grade = 'A'; near = cand[i]; break; }
+        if(m === 'B'){ grade = 'B'; near = cand[i]; }
+      }
+      it.grade = grade || 'C';
+      it.near = near;
+      if(it.grade === 'A') out.have.push(it);
+      else if(it.grade === 'B') out.near.push(it);
+      else {
+        out.miss.push(it);
+        var k = it.dong || '동네 미상';
+        out.byDong[k] = (out.byDong[k] || 0) + 1;
+      }
+    });
+    return out;
+  }
+
   /* ───────── 손님 ↔ 물건 맞춰 보기 ───────── */
   function activeCustomer(c){
     var st = txt(c && c['진행상태']);
@@ -973,6 +1088,7 @@
       var d = diff(props, rows);
       d.props = props;
       d.rows = rows;
+      d.ledger = ledgerBuckets(props, rows);
       d.interest = interestDongs();
       d.freshInWatch = d.fresh.filter(inInterest).length + (d.up.concat(d.down)).filter(inInterest).length;
       return d;
@@ -980,6 +1096,7 @@
       var d = diff(propsCacheNow(), rows);
       d.props = propsCacheNow();
       d.rows = rows;
+      d.ledger = ledgerBuckets(propsCacheNow(), rows);
       d.interest = interestDongs();
       d.freshInWatch = d.fresh.filter(inInterest).length + (d.up.concat(d.down)).filter(inInterest).length;
       d.error = (e && e.message) || '장부를 읽지 못했습니다';
@@ -1018,6 +1135,7 @@
     extractRows: extractRows, extractCount: extractCount, mergeCsv: mergeCsv,
     interestDongs: interestDongs, setInterestDongs: setInterestDongs, inInterest: inInterest,
     allItems: allItems, diff: diff, commitBase: commitBase, resetBase: resetBase, baseInfo: baseInfo, baseCount: baseCount,
+    ledgerBuckets: ledgerBuckets, ledgerHit: ledgerHit, unitAreaOf: unitAreaOf,
     matchCustomer: matchCustomer, matchForProp: matchForProp, matchForCustomer: matchForCustomer,
     custArea: custArea, custLine: custLine, custName: custName, custPhone: custPhone, propLine: propLine,
     areaText: areaText, moneyText: moneyText, priceLabel: priceLabel, dongOf: dongOf, dongPref: dongPref,
