@@ -54,6 +54,18 @@
   .dot.on{background:var(--green); box-shadow:0 0 0 3px rgba(5,150,105,.15);}
   .dot.err{background:var(--danger); box-shadow:0 0 0 3px rgba(179,38,30,.12);}
   .conn .sp{margin-left:auto; font-weight:600; color:var(--muted);}
+  /* 저장해 둔 장부로 바로 뜨고, 뒤에서 조용히 최신으로 맞추는 상태 배지 */
+  .swr{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:900; letter-spacing:-.2px;
+    border-radius:999px; padding:4px 10px; border:1px solid var(--blue-line); background:var(--blue-soft); color:var(--royal-dark);
+    white-space:nowrap; cursor:pointer; font-family:inherit;}
+  .swr::before{content:"⚡"; font-size:11px;}
+  .swr.fresh{background:#ecfdf5; border-color:var(--green-line); color:#047857;}
+  .swr.fresh::before{content:"✓";}
+  .swr.syncing{background:#fffbeb; border-color:#fde68a; color:#92400e; animation:swrPulse 1.2s ease-in-out infinite;}
+  .swr.syncing::before{content:"↻"; display:inline-block;}
+  .swr.err{background:#fef2f2; border-color:var(--danger-line); color:var(--danger);}
+  .swr.err::before{content:"!";}
+  @keyframes swrPulse{0%,100%{opacity:1;} 50%{opacity:.55;}}
 
   /* ───── 연결 설정 ───── */
   .setup{background:#fff; border:2px solid var(--blue-line); border-radius:16px; padding:14px 16px; margin-bottom:12px;}
@@ -366,6 +378,7 @@
   <div class="conn" id="conn">
     <span class="dot" id="connDot"></span>
     <span id="connText">장부에 연결하지 않았습니다</span>
+    <button type="button" class="swr" id="swrBadge" hidden title="눌러서 장부를 지금 새로 불러옵니다">캐시 즉시 로드</button>
     <span class="sp" id="connTime"></span>
   </div>
 
@@ -505,6 +518,7 @@
   var el = {
     connDot:$("connDot"), connText:$("connText"), connTime:$("connTime"), conn:$("conn"),
     setup:$("setup"), cfgUrl:$("cfgUrl"), cfgPw:$("cfgPw"), cfgRemember:$("cfgRemember"), btnConnect:$("btnConnect"),
+    swrBadge:$("swrBadge"),
     btnCfg:$("btnCfg"), btnReload:$("btnReload"), btnGoReg:$("btnGoReg"),
     dealChips:$("dealChips"), floorChips:$("floorChips"), areaInput:$("areaInput"),
     areaPresets:$("areaPresets"), tolChips:$("tolChips"), regionChips:$("regionChips"),
@@ -528,7 +542,8 @@
     sel:{}, expanded:{},
     photos:{}, photoState:"",
     includePriv:false,
-    limitExact:40, limitSim:40
+    limitExact:40, limitSim:40,
+    cacheTs:0, photoTs:0, fromCache:false, bg:false
   };
 
   /* ══════════ 도우미 ══════════ */
@@ -733,10 +748,11 @@
       (folder ? '<span>' + esc(folder) + '</span>' : '') + '</span></div>';
   }
   function loadPhotos(){
-    if(PHOTO_STARTED || state.photoState === "ready") return;
-    if(!state.props) return;
+    if(PHOTO_STARTED || !state.props) return;
+    if(state.photoState === "fail") return;
     PHOTO_STARTED = true;
-    state.photoState = "loading";
+    var cached = Object.keys(state.photos || {}).length > 0;
+    if(!cached) state.photoState = "loading";   /* 저장된 사진이 있으면 그대로 보여 주며 조용히 받는다 */
     window.__wrMatchPhotos = function(res){
       try{
         var table = (res && res.table) || {};
@@ -756,14 +772,16 @@
         });
         state.photos = map;
         state.photoState = "ready";
+        state.photoTs = Date.now();
+        writeCacheSoon();
       } catch(e){
-        state.photoState = "fail";
+        state.photoState = cached ? "ready" : "fail";
       }
       if(state.props) render();
     };
     var s = document.createElement("script");
     s.src = PHOTO_SRC + "&t=" + Date.now();
-    s.onerror = function(){ state.photoState = "fail"; if(state.props) render(); };
+    s.onerror = function(){ state.photoState = cached ? "ready" : "fail"; if(state.props) render(); };
     document.body.appendChild(s);
   }
 
@@ -954,6 +972,62 @@
     el.connTime.textContent = time || "";
   }
 
+  /* ══════════ 저장해 둔 장부 (바로 뜨고 → 뒤에서 조용훼 최신화) ══════════
+     통화 중에 3초를 기다리지 않게, 지난번에 받은 장부를 이 브라우저에 저장해 두고
+     화면을 열면 0초에 그걸로 먼저 보여 준다. 동시에 뒤에서 장부를 다시 받아 와서
+     고른 조건·검색을 그대로 둔 채 숫자만 촉 바꿔 준다. (Stale-While-Revalidate) */
+  var LS_CACHE = "wreal_match_cache_v1";
+  var CACHE_MAX_AGE = 1000 * 60 * 60 * 24 * 14;   /* 14일 넘은 저장분은 버림 */
+
+  function readCache(){
+    try {
+      var raw = localStorage.getItem(LS_CACHE);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(!o || !o.props || !o.props.length) return null;
+      if(o.u && state.url && o.u !== state.url) return null;   /* 다른 장부 주소면 버림 */
+      if(o.ts && (Date.now() - o.ts) > CACHE_MAX_AGE) return null;
+      return o;
+    } catch(e){ return null; }
+  }
+  function writeCache(){
+    if(!state.props || !state.props.length) return;
+    try {
+      localStorage.setItem(LS_CACHE, JSON.stringify({
+        v:1, u:state.url, ts:state.cacheTs || Date.now(),
+        photos:state.photos || {}, pts:state.photoTs || 0,
+        props:state.props
+      }));
+    } catch(e){
+      /* 저장 공간이 부족하면 사진 목록부터 빼고 한 번 더 */
+      try {
+        localStorage.setItem(LS_CACHE, JSON.stringify({
+          v:1, u:state.url, ts:state.cacheTs || Date.now(), props:state.props
+        }));
+      } catch(e2){ /* 저장을 포기해도 화면은 그대로 동작한다 */ }
+    }
+  }
+  function writeCacheSoon(){
+    clearTimeout(writeCacheSoon._t);
+    writeCacheSoon._t = setTimeout(writeCache, 400);
+  }
+  function clockText(ts){
+    var d = new Date(ts || Date.now());
+    return pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function setSwr(kind, text){
+    if(!el.swrBadge) return;
+    el.swrBadge.hidden = false;
+    el.swrBadge.className = "swr" + (kind ? " " + kind : "");
+    el.swrBadge.textContent = text;
+  }
+  function showCacheBadge(){
+    if(state.fromCache && state.cacheTs){
+      var age = Math.round((Date.now() - state.cacheTs) / 60000);
+      setSwr("syncing", "저장분 " + clockText(state.cacheTs) + (age >= 1 ? " · " + (age < 60 ? age + "분 전" : Math.round(age/60) + "시간 전") : "") + " · 최신화 중…");
+    }
+  }
+
   function qs(o){
     var out = [];
     for(var k in o) if(o[k] !== undefined && o[k] !== null) out.push(encodeURIComponent(k) + "=" + encodeURIComponent(o[k]));
@@ -987,31 +1061,52 @@
     });
   }
 
-  function load(manual){
+  function load(manual, opts){
+    opts = opts || {};
+    var bg = !!opts.bg;
     if(!state.url){ openSetup(); return; }
     if(!state.pw){ openSetup("비밀번호를 한 번만 넣어 주세요."); return; }
     if(state.loading) return;
     state.loading = true;
     el.btnReload.disabled = true;
-    if(!state.props) renderLoading();
-    setConn("", "장부 불러오는 중…", "");
+    if(!state.props){ renderLoading(); setConn("", "장부 불러오는 중…", ""); }
+    else {
+      /* 저장해 둔 장부로 이미 화면이 뜼 상태 — 뒤에서 조용히 새로 받는다 */
+      if(bg) setSwr("syncing", (state.fromCache ? "저장분 " + clockText(state.cacheTs) + " · 최신화 중…" : "최신화 중…"));
+      else setConn("on", "장부 다시 받는 중…", stampNow());
+    }
     apiList().then(function(d){
       state.props = (d.properties || []).filter(function(p){ return p && (p.매물번호 || p.매물제목); });
       state.err = "";
-      state.expanded = {};
+      state.cacheTs = Date.now();
+      state.fromCache = false;
+      if(!bg) state.expanded = {};
       closeSetup();
       setConn("on", "연결됨 · 매물 " + state.props.length.toLocaleString() + "건", stampNow());
+      setSwr("fresh", "방금 최신화됨 (" + clockText(state.cacheTs) + ")");
       buildFilterCounts();
       render();
+      writeCacheSoon();
+      /* 사진은 저장해 둔 게 있고 15분 안이면 그대로, 아니면 뒤에서 다시 */
+      if(!state.photoTs || (Date.now() - state.photoTs) > 900000){
+        PHOTO_STARTED = false;
+        if(!Object.keys(state.photos || {}).length) state.photoState = "";
+      }
       if(manual) toast("장부 " + state.props.length.toLocaleString() + "건을 다시 불러왔습니다");
     }).catch(function(e){
       state.err = e.message || "연결하지 못했습니다";
-      setConn("err", state.err, "");
-      if(/비밀번호/.test(state.err)){ state.pw = ""; openSetup(state.err); }
       if(state.props && state.props.length){
-        toast(state.err + " — 지난번 장부로 보여 드립니다", true);
+        /* 이미 보여 주는 장부가 있으면 그건 그대로 두고, 배지만 알려 준다 */
+        setConn("on", "연결됨 · 매물 " + state.props.length.toLocaleString() + "건 (저장본)", stampNow());
+        setSwr("err", "최신화 실패 · 저장분으로 보는 중");
+        toast(state.err + " — 저장해 둔 장부로 보여 드립니다", true);
         render();
-      } else renderError();
+      } else {
+        setConn("err", state.err, "");
+        setSwr("err", "장부를 못 받았습니다");
+        if(/비밀번호/.test(state.err)){ state.pw = ""; openSetup(state.err); }
+        renderError();
+      }
     }).then(function(){
       state.loading = false;
       el.btnReload.disabled = false;
@@ -1933,6 +2028,11 @@
     if(el.setup.hidden) openSetup();
     else closeSetup();
   });
+  el.swrBadge.addEventListener("click", function(){
+    if(state.loading) return;
+    toast("장부를 지금 새로 받아옵니다…");
+    load(true, { bg: !!(state.props && state.props.length) });
+  });
   el.btnReload.addEventListener("click", function(){ load(true); });
   el.btnReset.addEventListener("click", function(){ resetAll(); toast("조건을 처음으로 돌렸습니다"); });
   el.btnGoReg.addEventListener("click", function(){
@@ -2001,8 +2101,25 @@
   syncChips();
   renderCsv();
   nvSync();
-  if(state.url && state.pw) load(false);
-  else {
+  if(state.url && state.pw){
+    /* ① 저장해 둔 장부가 있으면 0초에 바로 띄운다 */
+    var saved = readCache();
+    if(saved){
+      state.props = saved.props;
+      state.cacheTs = saved.ts || Date.now();
+      state.fromCache = true;
+      state.photos = saved.photos || {};
+      state.photoTs = saved.pts || 0;
+      state.photoState = Object.keys(state.photos).length ? "ready" : "";
+      buildFilterCounts();
+      render();
+      showCacheBadge();
+      /* ② 뒤에서 최신 장부를 받아 온다 (고른 조건은 그대로) */
+      setTimeout(function(){ load(false, { bg:true }); }, 30);
+    } else {
+      load(false);
+    }
+  } else {
     el.condText.textContent = "장부에 연결해 주세요";
     el.results.innerHTML = '<div class="empty"><span class="big">🔌</span>' +
       "먼저 장부에 연결하면 매물 486건을 3초 만에 찾을 수 있습니다.<br>" +
