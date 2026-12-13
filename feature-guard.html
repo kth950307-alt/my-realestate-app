@@ -662,9 +662,6 @@
     }else if(pw >= 100){
       para.push('계약전력이 넉넉해 제조·보관 어느 쪽으로도 쓰기 좋습니다.');
     }
-    if(S.tags.hoist || S.tags.dock){
-      para.push('호이스트와 도크가 갖춰져 있어 물류 작업이 수월합니다.');
-    }
     if(S.tags.now) para.push('현재 바로 입주가 가능합니다.');
     else if(S.tags.newbuild) para.push('신축급 상태로 별도 보수 없이 사용하실 수 있습니다.');
     if(!para.length) para.push('실사용 위주로 깔끔하게 관리된 공장입니다.');

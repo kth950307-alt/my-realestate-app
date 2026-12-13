@@ -263,7 +263,7 @@
       label:'청약·공공임대',
       keywords:['청약','공공임대','분양','모집','공고','행복주택','LH','SH','당첨','경쟁률','무주택','특별공급','신혼','예비입주자'],
       hooks:[
-        function(t, n){ return n ? ('경쟁률 ' + n + '. 이번 청약, 그냥 넘기면 다음 기회는 몇 년 뒤입니다.') : '청약 통장, 아직도 그냥 두고 계세요?'; },
+        function(t, f){ return f.race ? ('경쟁률 ' + f.race + '. 이번 청약, 그냥 넘기면 다음 기회는 몇 년 뒤입니다.') : '청약 통장, 아직도 그냥 두고 계세요?'; },
         function(){ return '이번 공고, 조건 하나 때문에 당첨이 갈립니다.'; },
         function(t){ return (shortTitle(t) || '이번 청약') + ' — 신청 전에 딱 3가지만 보세요.'; }
       ],
@@ -276,7 +276,7 @@
       label:'부동산 뉴스',
       keywords:['부동산','집값','전세','월세','금리','대출','재개발','재건축','신도시','공급','정책','시장','거래','가격'],
       hooks:[
-        function(t, n){ return n ? (n + ', 이 숫자 남 일이 아닙니다.') : '이 뉴스, 그냥 흘려보내면 나중에 후회합니다.'; },
+        function(t, f){ return f.fig ? (f.fig + ', 이 숫자 남 일이 아닙니다.') : '이 뉴스, 그냥 흘려보내면 나중에 후회합니다.'; },
         function(){ return '부동산 판이 또 바뀝니다. 핵심만 정리했습니다.'; },
         function(t){ return (shortTitle(t) || '오늘 부동산 뉴스') + ' — 결론부터 말씀드립니다.'; }
       ],
@@ -336,9 +336,10 @@
       if(/^[▶●■◆※]/.test(l) && l.length < 8) return;
       var clean = l.replace(/^[>*\-•·○●◦\d]{0,3}[).\s]*/, '').trim();
       if(!clean || clean.length < 12) return;
-      var parts = clean.match(/[^.!?。]+[.!?。]?/g) || [clean];
+      var guarded = clean.replace(/([0-9])\.([0-9])/g, '$1\u0001$2');
+      var parts = guarded.match(/[^.!?。]+[.!?。]?/g) || [guarded];
       parts.forEach(function(p){
-        p = trim(p);
+        p = trim(p).replace(/\u0001/g, '.');
         if(p.length < 12) return;
         if(SKIP.test(p) && p.length < 60) return;
         if(/^#/.test(p)) return;
@@ -380,11 +381,16 @@
     m = String(text || '').match(/([0-9][0-9,.]*)/);
     return m ? m[1] : '';
   }
+  function figOf(text){
+    var race = (String(text || '').match(/([0-9][0-9,.]*)\s*대\s*1/) || [])[0] || '';
+    return { race: trim(race).replace(/\s+/g, ' '), fig: keyFigure(text) };
+  }
   function dongsIn(text){
-    var out = [], m, re = /([가-힣]{2,4}동)/g, seen = {};
+    var out = [], m, seen = {};
+    var re = /([가-힣]{2,4}동)(?=[\s,.)\]!?]|$|에서|으로|에|은|는|이|가|의|도|과|와|~)/g;
     while((m = re.exec(text))){
       var d = m[1];
-      if(/^(공장동|창고동|건물동|그동|이동|저동|해당동|전동)$/.test(d)) continue;
+      if(/^(공장동|창고동|건물동|그동|이동|저동|해당동|전동|아파트동|우리부동산)$/.test(d)) continue;
       if(seen[d]) continue;
       seen[d] = 1; out.push(d);
     }
@@ -394,7 +400,8 @@
   /* ═══════════ 스레드 ═══════════ */
   function buildThreads(title, body, c, hIdx){
     var catC = CATS[c];
-    var hook = catC.hooks[hIdx % catC.hooks.length](title, keyFigure(title + ' ' + body));
+    var figs = figOf(title + ' ' + body);
+    var hook = catC.hooks[hIdx % catC.hooks.length](title, figs);
     var sums = pickSentences(body, c, 4);
     var bullets = sums.map(function(s){ return '· ' + cut(s, 78); });
     var close = catC.closing;
@@ -416,8 +423,9 @@
     var catC = CATS[c];
     var igHook = catC.igHooks[hIdx % catC.igHooks.length];
     var sums = pickSentences(body, c, 5);
-    var hookLine = igHook + (trim(title) ? ('\n' + cut(shortTitle(title), 34)) : '');
-    var bullets = sums.map(function(s){ return '· ' + cut(s, 90); }).join('\n');
+    var sub = sums.length ? cut(sums[0], 48) : cut(trim(title), 40);
+    var hookLine = igHook + (sub ? ('\n' + sub) : '');
+    var bullets = sums.slice(1).map(function(s){ return '· ' + cut(s, 90); }).join('\n');
     var link = trim($('link').value);
     var tags = buildTags(title, body, c);
     var out = hookLine + '\n\n' + (bullets || '· ' + cut(body, 90)) +
