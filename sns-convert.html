@@ -324,7 +324,7 @@
   /* ═══════════ 원고 읽기 ═══════════ */
   function rawLines(text){
     return String(text || '').replace(/\r/g, '').split('\n')
-      .map(function(l){ return l.replace(/\*\*|__|>/g, '').replace(/^#+\s*/, '').trim(); })
+      .map(function(l){ return l.replace(/\*\*|__|>/g, '').replace(/^#{1,6}\s+/, '').trim(); })
       .filter(Boolean);
   }
   var SKIP = /(안녕하세요|반갑습니다|이웃님|공감|댓글|서이추|맞구독|정보 얻어|김소장입니다|총평|해시태그|구독|알림 설정|블로그 시작|오늘도|방문해|읽어 주|봐 주)/;
@@ -340,6 +340,8 @@
       var parts = guarded.match(/[^.!?。]+[.!?。]?/g) || [guarded];
       parts.forEach(function(p){
         p = trim(p).replace(/\u0001/g, '.');
+        /* 문장 끝에 붙은 해시태그는 뺀다 */
+        p = trim(p.replace(/\s*#[^\s#]+(?:\s+#[^\s#]+)*\s*$/, ''));
         if(p.length < 12) return;
         if(SKIP.test(p) && p.length < 60) return;
         if(/^#/.test(p)) return;
