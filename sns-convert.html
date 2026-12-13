@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>✨ 블로그 원고 → 스레드·인스타 10초 변환 — 우리부동산 작업실</title>
+<meta name="description" content="완성된 블로그 제목·원고를 붙여넣고 카테고리를 고르면 스레드용 3단 훅 포스트(500자)와 인스타그램 본문·해시태그(15~20개)를 10초 만에 만들어 주는 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#123c33; --green:#059669; --green-d:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --ink:#1e293b; --ink2:#475569; --muted:#64748b; --line:#e2e8f0; --bg:#f5f8f7; --card:#fff;
+    --warn:#b45309; --warn-soft:#fffbeb; --warn-line:#fde68a;
+    --bad:#b3261e; --bad-soft:#fef2f2; --bad-line:#fecaca;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%; padding-bottom:34px;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 12px;}
+
+  .head{
+    position:sticky; top:0; z-index:20; color:#fff;
+    background:linear-gradient(140deg,#0b3b31,#047857 80%);
+    padding:12px 14px 13px; box-shadow:0 6px 20px rgba(4,120,87,.20);
+  }
+  .head .row1{display:flex; align-items:center; gap:9px;}
+  .head h1{margin:0; font-size:17px; font-weight:900; letter-spacing:-.6px; min-width:0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .head .sp{margin-left:auto; display:flex; gap:6px;}
+  .hbtn{font-family:inherit; font-size:12px; font-weight:900; padding:8px 11px; border-radius:9px;
+    border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.14); color:#fff; cursor:pointer; white-space:nowrap;}
+  .hbtn.solid{background:#fff; color:var(--green-d); border-color:#fff;}
+  .head .sub{margin-top:6px; font-size:11.5px; font-weight:700; color:#c7f5e4; line-height:1.5;}
+  @media (max-width:520px){
+    .head h1{font-size:13.5px;}
+    .head .row1{gap:7px;}
+    .hbtn{padding:7px 9px; font-size:11px;}
+  }
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:13px 14px; margin-top:11px;
+    box-shadow:0 2px 10px rgba(15,23,42,.035);}
+  .card>h2{margin:0 0 3px; font-size:14.5px; font-weight:900; letter-spacing:-.4px; color:var(--navy);
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .card>h2 .n{flex:0 0 auto; width:21px; height:21px; border-radius:7px; background:var(--green-soft); color:var(--green-d);
+    display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:900;}
+  .card>h2 .sub{font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:0;}
+  .lead{font-size:12.5px; font-weight:600; color:var(--muted); margin:5px 0 10px; line-height:1.55;}
+  .lead b{color:var(--ink2);}
+
+  label.f{display:block; font-size:11.5px; font-weight:900; color:var(--ink2); margin:0 0 3px;}
+  label.f .opt{font-weight:700; color:#94a3b8; font-size:10.5px;}
+  input.f{width:100%; font-family:inherit; font-size:14px; font-weight:800; color:var(--ink);
+    border:1.5px solid #d6e6e0; border-radius:10px; padding:10px 11px; background:#fff;}
+  input.f:focus{outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(5,150,105,.12);}
+  textarea.f{width:100%; font-family:inherit; font-size:14px; font-weight:600; line-height:1.65; color:var(--ink);
+    border:1.5px solid #d6e6e0; border-radius:11px; padding:11px 12px; background:#fff; resize:vertical;}
+  textarea.f:focus{outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(5,150,105,.12);}
+  #body{min-height:210px;}
+
+  .cats{display:flex; gap:6px; flex-wrap:wrap; margin-top:7px;}
+  .cat{font-family:inherit; font-size:12.5px; font-weight:900; padding:9px 13px; border-radius:999px;
+    border:1.5px solid #dbe4e0; background:#fff; color:#4b5b58; cursor:pointer; white-space:nowrap;}
+  .cat:hover{border-color:#9fd8c4; color:var(--green-d);}
+  .cat[aria-pressed="true"]{background:linear-gradient(140deg,#10b981,#047857); border-color:#047857; color:#fff;
+    box-shadow:0 3px 10px rgba(5,150,105,.22);}
+
+  .btn{font-family:inherit; font-size:12.5px; font-weight:800; padding:9px 13px; border-radius:10px;
+    border:1px solid var(--line); background:#fff; color:var(--ink2); cursor:pointer; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:5px;}
+  .btn:hover{background:#f8fafc; border-color:#cbd5e1;}
+  .btn.pri{background:linear-gradient(140deg,#10b981,#047857); border-color:#047857; color:#fff;
+    box-shadow:0 4px 12px rgba(5,150,105,.22);}
+  .btn.pri:hover{background:linear-gradient(140deg,#0ea77a,#036c4f);}
+  .btn.copy{background:#eefaf5; border-color:#bdebd9; color:#047857;}
+  .btn.ghost{background:#f8fafc;}
+  .rowbtn{display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;}
+
+  .out{display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-top:11px;}
+  @media (max-width:860px){ .out{grid-template-columns:1fr;} }
+
+  .pane{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:13px 14px;
+    box-shadow:0 2px 10px rgba(15,23,42,.035); display:flex; flex-direction:column; min-width:0;}
+  .pane>h3{margin:0; font-size:14px; font-weight:900; letter-spacing:-.4px; color:var(--navy);
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .pane>h3 .em{font-size:16px;}
+  .pane>h3 .sub{font-size:11px; font-weight:700; color:var(--muted); letter-spacing:0;}
+  .pane .note{font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.55; margin:5px 0 8px;}
+  .outbox{flex:1 1 auto; width:100%; min-height:250px; font-family:inherit; font-size:13.8px; font-weight:600;
+    line-height:1.72; color:var(--ink); border:1.5px solid #d6e6e0; border-radius:11px; padding:12px;
+    background:#fcfefd; resize:vertical;}
+  .outbox:focus{outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(5,150,105,.10);}
+  .outbox.mono{font-variant-numeric:tabular-nums;}
+
+  .meter{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px;}
+  .count{font-size:12.5px; font-weight:900; color:var(--ink2); background:#f1f5f4; border:1px solid var(--line);
+    border-radius:999px; padding:5px 11px; font-variant-numeric:tabular-nums;}
+  .count b{font-size:14px;}
+  .count.warn{background:var(--warn-soft); border-color:var(--warn-line); color:var(--warn);}
+  .count.bad{background:var(--bad-soft); border-color:var(--bad-line); color:var(--bad);}
+  .tagline{font-size:11px; font-weight:800; color:#94a3b8;}
+
+  .banner{display:flex; align-items:center; gap:8px; border:1px solid var(--line); background:#f8fafc;
+    border-radius:11px; padding:10px 12px; margin-top:9px; font-size:12.5px; font-weight:800; color:var(--ink2);
+    line-height:1.5; flex-wrap:wrap;}
+  .banner.ok{border-color:var(--green-line); background:var(--green-soft); color:#047857;}
+  .banner.warn{border-color:var(--warn-line); background:var(--warn-soft); color:#92400e;}
+
+  .toast{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:60; background:#111827; color:#fff;
+    font-size:12.5px; font-weight:800; padding:10px 16px; border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,.24);
+    opacity:0; pointer-events:none; transition:opacity .18s; max-width:88vw; text-align:center;}
+  .toast.on{opacity:1;}
+  .ex{font-size:11.5px; font-weight:700; color:#475569; background:#f8fafc; border:1px dashed #d6e6e0;
+    border-radius:9px; padding:8px 10px; margin-top:8px; line-height:1.6;}
+  footer{max-width:1120px; margin:14px auto 0; padding:0 12px; font-size:11px; font-weight:700; color:#94a3b8; text-align:center; line-height:1.6;}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="row1">
+    <h1>✨ 블로그 원고 → 스레드·인스타 10초 변환</h1>
+    <div class="sp">
+      <button type="button" class="hbtn solid" id="btnConvert">⚡ 10초 변환</button>
+      <button type="button" class="hbtn" id="btnReset">새로 쓰기</button>
+    </div>
+  </div>
+  <div class="sub">완성된 원고를 붙여넣고 카테고리만 고르면 <b>스레드 3단 훅 포스트(500자)</b>와 <b>인스타 본문·해시태그(15~20개)</b>가 한 번에 나옵니다.</div>
+</header>
+
+<div class="wrap">
+
+  <section class="card">
+    <h2><span class="n">1</span> 원고 넣기 <span class="sub">제목만 넣어도, 원고 전체를 넣어도 됩니다</span></h2>
+    <p class="lead">네이버 블로그에 올린(올릴) 원고를 그대로 붙여넣으세요. 인삿말·해시태그·이미지 표시는 알아서 걸러 냅니다.</p>
+
+    <label class="f" for="title">제목</label>
+    <input class="f" id="title" placeholder="예: 반포 124㎡ 분양가 확정 — 청약 전에 꼭 봐야 할 3가지" autocomplete="off">
+
+    <div style="margin-top:8px;">
+      <label class="f" for="link">블로그 링크 <span class="opt">(넣으면 마무리에 붙습니다)</span></label>
+      <input class="f" id="link" placeholder="https://blog.naver.com/..." autocomplete="off">
+    </div>
+
+    <div class="mt8" style="margin-top:8px;">
+      <label class="f" for="body">원고 본문</label>
+      <textarea class="f" id="body" spellcheck="false" placeholder="여기에 블로그 원고를 붙여넣으세요.&#10;예) 안녕하세요, 인천 공장 전문 우리부동산 김소장입니다.&#10;이번 반포 124㎡ 분양가가 9,768만 원으로 확정됐습니다..."></textarea>
+    </div>
+
+    <div style="margin-top:8px;">
+      <label class="f">카테고리</label>
+      <div class="cats" id="cats" role="group" aria-label="원고 카테고리">
+        <button type="button" class="cat" data-cat="cheongyak" aria-pressed="true">🏠 청약·공공임대</button>
+        <button type="button" class="cat" data-cat="news" aria-pressed="false">📰 부동산 뉴스</button>
+        <button type="button" class="cat" data-cat="food" aria-pressed="false">🍜 맛집·체험단</button>
+        <button type="button" class="cat" data-cat="factory" aria-pressed="false">🏭 공장·창고</button>
+      </div>
+    </div>
+
+    <div class="rowbtn">
+      <button type="button" class="btn pri" id="btnConvert2">⚡ 10초 변환</button>
+      <button type="button" class="btn" id="btnPasteClear">원고 지우기</button>
+    </div>
+    <p class="ex">이렇게 하시면 됩니다 — ① 원고 붙여넣기 → ② 카테고리 고르기 → ③ [⚡ 10초 변환] → ④ 스레드·인스타 각각 <b>📋 복사</b>해서 붙여넣기</p>
+  </section>
+
+  <div class="out">
+    <section class="pane">
+      <h3><span class="em">🧵</span> 스레드 훅 포스트 <span class="sub">500자 이내 · 3단 구성</span></h3>
+      <p class="note">첫 줄 후킹 → 핵심 요약 3줄 → 블로그 유도 마무리. 그대로 스레드에 붙여넣으세요.</p>
+      <textarea class="outbox" id="threads" spellcheck="false" placeholder="[⚡ 10초 변환]을 누르면 여기에 나옵니다."></textarea>
+      <div class="meter">
+        <span class="count" id="thCount"><b>0</b> / 500자</span>
+        <span class="tagline" id="thParts">후킹 · 요약 · 마무리</span>
+      </div>
+      <div id="thWarn"></div>
+      <div class="rowbtn">
+        <button type="button" class="btn copy" id="btnCopyTh">📋 스레드 복사</button>
+        <button type="button" class="btn" id="btnHook">🔁 다른 훅</button>
+      </div>
+    </section>
+
+    <section class="pane">
+      <h3><span class="em">📸</span> 인스타 본문 &amp; 해시태그 <span class="sub">카드뉴스 첫 장 캡션</span></h3>
+      <p class="note">첫 장 훅 → 줄바꿈 정리한 요약 → 저장·공유 유도 → 해시태그 15~20개.</p>
+      <textarea class="outbox" id="insta" spellcheck="false" placeholder="[⚡ 10초 변환]을 누르면 여기에 나옵니다."></textarea>
+      <div class="meter">
+        <span class="count" id="igCount"><b>0</b>자</span>
+        <span class="tagline" id="igTagsN">해시태그 0개</span>
+      </div>
+      <div class="rowbtn">
+        <button type="button" class="btn copy" id="btnCopyIg">📋 인스타 복사</button>
+        <button type="button" class="btn" id="btnCopyTags">#️⃣ 해시태그만 복사</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2><span class="n">2</span> 마음에 안 들면 <span class="sub">한 번에 다시 뽑기</span></h2>
+    <p class="lead">훅이 마음에 안 들면 <b>🔁 다른 훅</b>을 누르세요. 카테고리를 바꾸면 문장 고르는 기준과 해시태그가 함께 바뀝니다. 나온 글은 그대로 고쳐 쓰셔도 됩니다.</p>
+    <div class="banner ok">💡 <b>스레드</b>는 첫 두 줄에서 승부가 납니다. <b>인스타</b>는 저장·공유를 부르는 마무리가 있어야 노출이 늘어납니다.</div>
+    <p class="note">※ 나온 문장은 원고에서 뽑아 정리한 것입니다. 숫자·일정은 꼭 원고와 대조해서 확인하세요. 공장·매물 글은 공개 범위(동 이름까지만)를 한 번 더 보세요 — [🏷️ 매물특징·유출 차단]에서 1초 검사할 수 있습니다.</p>
+  </section>
+
+</div>
+
+<footer>우리부동산 사장님 작업실 · 블로그 원고 → 스레드·인스타 10초 변환</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  function trim(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m];
+  }); }
+  function len(s){ return Array.from(String(s || '')).length; }
+  function cut(s, n){
+    var a = Array.from(String(s || ''));
+    if(a.length <= n) return String(s || '');
+    return a.slice(0, n).join('').replace(/[ ,·.]+$/, '') + '…';
+  }
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('on'); }, 3200);
+  }
+  function copyText(text){
+    if(!trim(text)){ toast('복사할 내용이 없습니다'); return; }
+    var done = function(){ toast('📋 복사했습니다 — 붙여넣기 하세요'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ if(fallbackCopy(text)) done(); });
+      return;
+    }
+    if(fallbackCopy(text)) done();
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  /* ═══════════ 카테고리 설정 ═══════════ */
+  var CATS = {
+    cheongyak: {
+      label:'청약·공공임대',
+      keywords:['청약','공공임대','분양','모집','공고','행복주택','LH','SH','당첨','경쟁률','무주택','특별공급','신혼','예비입주자'],
+      hooks:[
+        function(t, n){ return n ? ('경쟁률 ' + n + '. 이번 청약, 그냥 넘기면 다음 기회는 몇 년 뒤입니다.') : '청약 통장, 아직도 그냥 두고 계세요?'; },
+        function(){ return '이번 공고, 조건 하나 때문에 당첨이 갈립니다.'; },
+        function(t){ return (shortTitle(t) || '이번 청약') + ' — 신청 전에 딱 3가지만 보세요.'; }
+      ],
+      igHooks:['이번 청약, 이 한 줄만 보세요','청약 전에 꼭 확인할 것','이 공고, 조건이 핵심입니다'],
+      closing:'신청 일정·자격 헷갈리시면 댓글 주세요. 자세한 내용은 블로그에 정리해 두었습니다.',
+      igCta:'자격·일정·서류까지 블로그에 정리해 두었습니다. 프로필 링크에서 확인하세요.',
+      tags:['청약','청약통장','공공임대','행복주택','LH청약','SH청약','분양','내집마련','무주택자','특별공급','신혼부부청약','청약일정','당첨전략','청약정보','부동산정보','인천부동산']
+    },
+    news: {
+      label:'부동산 뉴스',
+      keywords:['부동산','집값','전세','월세','금리','대출','재개발','재건축','신도시','공급','정책','시장','거래','가격'],
+      hooks:[
+        function(t, n){ return n ? (n + ', 이 숫자 남 일이 아닙니다.') : '이 뉴스, 그냥 흘려보내면 나중에 후회합니다.'; },
+        function(){ return '부동산 판이 또 바뀝니다. 핵심만 정리했습니다.'; },
+        function(t){ return (shortTitle(t) || '오늘 부동산 뉴스') + ' — 결론부터 말씀드립니다.'; }
+      ],
+      igHooks:['부동산 뉴스, 핵심만','이번 발표, 이렇게 보세요','집값 판이 바뀝니다'],
+      closing:'전체 내용은 블로그에 정리했습니다. 프로필에서 확인하세요.',
+      igCta:'자세한 내용과 숫자 해설은 블로그에 정리했습니다. 프로필 링크 확인!',
+      tags:['부동산뉴스','부동산시장','집값','전세','월세','부동산정책','금리','대출','재개발','재건축','신도시','공급','부동산투자','부동산정보','인천부동산','오늘의뉴스']
+    },
+    food: {
+      label:'맛집·체험단',
+      keywords:['맛집','메뉴','웨이팅','주차','가격','리뷰','체험단','내돈내산','분위기','추천','예약','영업시간'],
+      hooks:[
+        function(){ return '여기, 줄 길어지기 전에 가야 합니다.'; },
+        function(t){ return (shortTitle(t) || '이 집') + ' — 저장해 두세요. 후회 없습니다.'; },
+        function(){ return '인천에서 이 조합은 처음 봤습니다.'; }
+      ],
+      igHooks:['여기, 저장 필수','줄 서기 전에 가세요','인천 숨은 맛집'],
+      closing:'메뉴·주차·웨이팅까지 블로그에 정리했습니다. 프로필에서 확인하세요.',
+      igCta:'메뉴·가격·주차까지 블로그에 정리했습니다. 프로필 링크 확인!',
+      tags:['맛집','맛집추천','인천맛집','부천맛집','청라맛집','숨은맛집','신상맛집','맛스타그램','먹스타그램','데이트맛집','가족외식','웨이팅맛집','맛집리뷰','체험단','내돈내산','오늘뭐먹지']
+    },
+    factory: {
+      label:'공장·창고',
+      keywords:['공장','창고','임대','매매','평','층','전력','층고','호이스트','도크','차량','입주','공단','물류'],
+      hooks:[
+        function(){ return '이 조건이면 문의부터 오릅니다.'; },
+        function(t){ return (shortTitle(t) || '이 공장') + ' — 사장님, 이건 먼저 보셔야 합니다.'; },
+        function(){ return '평수·층·전력, 딱 맞는 공장입니다.'; }
+      ],
+      igHooks:['이 조건, 실화입니다','공장 구하는 사장님 필독','평수·층·전력 다 맞습니다'],
+      closing:'평수·층·조건 상세는 블로그에서 확인하실 수 있습니다. 문의 환영합니다.',
+      igCta:'평수·층·전력·입주 조건은 블로그에 정리했습니다. 프로필 링크에서 확인하세요.',
+      tags:['공장임대','창고임대','공장매매','인천공장','공장이전','사업장이전','물류창고','지식산업센터','공장전문','제조업','공단','임대문의','부동산','인천부동산','우리부동산','김소장']
+    }
+  };
+  var cat = 'cheongyak', hookIdx = 0, lastThreads = '', lastInsta = '', lastTags = '';
+
+  function shortTitle(t){
+    var s = trim(t).replace(/^\[[^\]]*\]\s*/, '').replace(/\[[^\]]*\]/g, ' ').trim();
+    s = s.split(/\s*[—–\-|:]\s*/)[0];
+    s = trim(s);
+    return s.length > 20 ? cut(s, 20) : s;
+  }
+
+  /* ═══════════ 원고 읽기 ═══════════ */
+  function rawLines(text){
+    return String(text || '').replace(/\r/g, '').split('\n')
+      .map(function(l){ return l.replace(/\*\*|__|>/g, '').replace(/^#+\s*/, '').trim(); })
+      .filter(Boolean);
+  }
+  var SKIP = /(안녕하세요|반갑습니다|이웃님|공감|댓글|서이추|맞구독|정보 얻어|김소장입니다|총평|해시태그|구독|알림 설정|블로그 시작|오늘도|방문해|읽어 주|봐 주)/;
+  function sentList(text){
+    var out = [];
+    rawLines(text).forEach(function(l){
+      if(/^-{3,}$/.test(l) || /^[|\s]+$/.test(l)) return;
+      if(/^#/.test(l)) return;
+      if(/^[▶●■◆※]/.test(l) && l.length < 8) return;
+      var clean = l.replace(/^[>*\-•·○●◦\d]{0,3}[).\s]*/, '').trim();
+      if(!clean || clean.length < 12) return;
+      var parts = clean.match(/[^.!?。]+[.!?。]?/g) || [clean];
+      parts.forEach(function(p){
+        p = trim(p);
+        if(p.length < 12) return;
+        if(SKIP.test(p) && p.length < 60) return;
+        if(/^#/.test(p)) return;
+        out.push(p);
+      });
+    });
+    return out;
+  }
+  function scoreOf(s, c){
+    var sc = 0;
+    var nums = s.match(/[0-9][0-9,.]*\s*(?:억|만|원|평|㎡|세대|가구|대|%|명|개|곳|층|년|월|일|㎡)?/g);
+    if(nums) sc += Math.min(6, nums.length * 2);
+    if(/%/.test(s)) sc += 2;
+    if(/(원|평|세대|가구|경쟁률|대 1|분양가|금리|억|만 원)/.test(s)) sc += 2;
+    CATS[c].keywords.forEach(function(k){ if(s.indexOf(k) >= 0) sc += 2; });
+    if(/(전망|예정|발표|공고|모집|신청|마감|가능|필요|유리|추천|주의|조건|대비|비교|정리)/.test(s)) sc += 1;
+    if(s.length > 110) sc -= 1;
+    return sc;
+  }
+  function pickSentences(text, c, n){
+    var list = sentList(text);
+    if(!list.length) return [];
+    var ranked = list.map(function(s, i){ return { s:s, i:i, sc:scoreOf(s, c) }; })
+      .sort(function(a, b){ return b.sc - a.sc || a.i - b.i; });
+    var chosen = [];
+    var seen = {};
+    for(var k = 0; k < ranked.length && chosen.length < n; k++){
+      var key = ranked[k].s.replace(/\s/g, '').slice(0, 18);
+      if(seen[key]) continue;
+      seen[key] = 1;
+      chosen.push(ranked[k]);
+    }
+    chosen.sort(function(a, b){ return a.i - b.i; });
+    return chosen.map(function(x){ return x.s; });
+  }
+  function keyFigure(text){
+    var m = String(text || '').match(/([0-9][0-9,.]*\s*(?:대 1|%|억|만 원|만원|평|세대|가구|명))/);
+    if(m) return trim(m[1]).replace(/\s+/g, ' ');
+    m = String(text || '').match(/([0-9][0-9,.]*)/);
+    return m ? m[1] : '';
+  }
+  function dongsIn(text){
+    var out = [], m, re = /([가-힣]{2,4}동)/g, seen = {};
+    while((m = re.exec(text))){
+      var d = m[1];
+      if(/^(공장동|창고동|건물동|그동|이동|저동|해당동|전동)$/.test(d)) continue;
+      if(seen[d]) continue;
+      seen[d] = 1; out.push(d);
+    }
+    return out;
+  }
+
+  /* ═══════════ 스레드 ═══════════ */
+  function buildThreads(title, body, c, hIdx){
+    var catC = CATS[c];
+    var hook = catC.hooks[hIdx % catC.hooks.length](title, keyFigure(title + ' ' + body));
+    var sums = pickSentences(body, c, 4);
+    var bullets = sums.map(function(s){ return '· ' + cut(s, 78); });
+    var close = catC.closing;
+    var link = trim($('link').value);
+    var out = hook + (bullets.length ? ('\n\n' + bullets.join('\n')) : '') + '\n\n' + close + (link ? '\n' + link : '');
+    /* 500자 넘으면 요약 줄부터 덜어 낸다 */
+    while(len(out) > 500 && bullets.length > 2){
+      bullets.pop();
+      out = hook + (bullets.length ? ('\n\n' + bullets.join('\n')) : '') + '\n\n' + close + (link ? '\n' + link : '');
+    }
+    if(len(out) > 500){
+      var keep = 500 - len(hook) - 2;
+      out = hook + '\n\n' + cut(bullets.join('\n'), Math.max(40, keep)) + '\n\n' + cut(close, 80);
+      while(len(out) > 500) out = cut(out, len(out) - 1);
+    }
+    return out;
+  }
+  function buildInsta(title, body, c, hIdx){
+    var catC = CATS[c];
+    var igHook = catC.igHooks[hIdx % catC.igHooks.length];
+    var sums = pickSentences(body, c, 5);
+    var hookLine = igHook + (trim(title) ? ('\n' + cut(shortTitle(title), 34)) : '');
+    var bullets = sums.map(function(s){ return '· ' + cut(s, 90); }).join('\n');
+    var link = trim($('link').value);
+    var tags = buildTags(title, body, c);
+    var out = hookLine + '\n\n' + (bullets || '· ' + cut(body, 90)) +
+      '\n\n📌 저장해 두고 천천히 보세요.\n이웃에게 공유해 주시면 큰 힘이 됩니다.' +
+      '\n\n' + catC.igCta + (link ? '\n' + link : '') +
+      '\n\n' + tags.join(' ');
+    return { text:out, tags:tags };
+  }
+
+  /* ═══════════ 해시태그 ═══════════ */
+  function normTag(t){
+    return '#' + String(t || '').replace(/^#/, '').replace(/[^0-9A-Za-z가-힣]/g, '');
+  }
+  function buildTags(title, body, c){
+    var base = CATS[c].tags.slice();
+    var extra = [];
+    dongsIn(title + ' ' + body).slice(0, 3).forEach(function(d){ extra.push(d); });
+    var complex = (title + ' ' + body).match(/[가-힣A-Za-z0-9]{2,12}(?:자이|힐스테이트|푸르지오|더샵|래미안|아이파크|롯데캐슬|한신더휴|호반|위브|센트라우스|테크노파크|지식산업센터)/g) || [];
+    complex.slice(0, 3).forEach(function(x){ extra.push(x); });
+    if(c === 'food'){
+      var nm = shortTitle(title).replace(/맛집|후기|리뷰|추천/g, '').trim();
+      if(nm && nm.length >= 2 && nm.length <= 10) extra.unshift(nm);
+    }
+    if(c === 'factory'){
+      var areaM = String(body).match(/([0-9]{2,4})\s*평/);
+      var area = trim(areaM ? areaM[1] : '');
+      if(area) extra.push(area + '평공장');
+    }
+    var out = [], seen = {};
+    var push = function(x){
+      var t = normTag(x);
+      if(!t || t === '#' || seen[t] || t.length > 14) return;
+      seen[t] = 1; out.push(t);
+    };
+    extra.forEach(push);
+    base.forEach(push);
+    /* 15~20개로 맞춘다 */
+    if(out.length > 20) out = out.slice(0, 20);
+    while(out.length < 15 && base.length){
+      var more = base[out.length % base.length];
+      push(more + '추천');
+      if(out.length >= 15) break;
+      push(more + '정보');
+      if(out.length >= 20) break;
+      base = base.slice(1);
+    }
+    return out;
+  }
+
+  /* ═══════════ 화면 ═══════════ */
+  function paintTh(){
+    var v = $('threads').value;
+    var n = len(v);
+    var c = $('thCount');
+    c.className = 'count' + (n > 500 ? ' bad' : (n > 460 ? ' warn' : ''));
+    c.innerHTML = '<b>' + n + '</b> / 500자';
+    var lines = v.split('\n').filter(function(l){ return trim(l); }).length;
+    $('thParts').textContent = lines ? ('줄 ' + lines + '개 · 3단 구성') : '후킹 · 요약 · 마무리';
+    $('thWarn').innerHTML = n > 500
+      ? '<div class="banner" style="border-color:#fecaca;background:#fef2f2;color:#b3261e;">500자를 넘었습니다 — 스레드에 그대로 올라가지 않습니다. 줄을 덜어 내세요.</div>'
+      : '';
+  }
+  function paintIg(){
+    var v = $('insta').value;
+    var n = len(v);
+    var c = $('igCount');
+    c.className = 'count' + (n > 2200 ? ' bad' : (n > 2000 ? ' warn' : ''));
+    c.innerHTML = '<b>' + n + '</b>자';
+    var tags = (v.match(/#[^\s#]+/g) || []);
+    $('igTagsN').textContent = '해시태그 ' + tags.length + '개' + (tags.length >= 15 && tags.length <= 20 ? ' ✓' : '');
+  }
+  function showResult(){
+    $('threads').value = lastThreads;
+    $('insta').value = lastInsta;
+    paintTh(); paintIg();
+  }
+  function convert(){
+    var title = trim($('title').value);
+    var body = $('body').value;
+    if(!trim(title) && !trim(body)){ toast('제목이나 원고를 먼저 넣어 주세요'); $('title').focus(); return; }
+    if(!trim(body)) body = title;
+    lastThreads = buildThreads(title, body, cat, hookIdx);
+    var ig = buildInsta(title, body, cat, hookIdx);
+    lastInsta = ig.text; lastTags = ig.tags.join(' ');
+    showResult();
+    save();
+    toast('⚡ 스레드·인스타를 만들었습니다 — 마음에 안 들면 [🔁 다른 훅]');
+  }
+  var LS = 'woori.snsconvert.v1';
+  function save(){
+    try{
+      localStorage.setItem(LS, JSON.stringify({ title:$('title').value, body:$('body').value, link:$('link').value, cat:cat, hookIdx:hookIdx }));
+    }catch(e){}
+  }
+  function load(){
+    var o = null;
+    try{ o = JSON.parse(localStorage.getItem(LS) || 'null'); }catch(e){}
+    if(!o || typeof o !== 'object') return false;
+    $('title').value = o.title || '';
+    $('body').value = o.body || '';
+    $('link').value = o.link || '';
+    if(o.cat && CATS[o.cat]){ cat = o.cat; paintCats(); }
+    hookIdx = o.hookIdx || 0;
+    return !!(trim(o.title) || trim(o.body));
+  }
+  function paintCats(){
+    Array.prototype.forEach.call(document.querySelectorAll('#cats .cat'), function(b){
+      b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false');
+    });
+  }
+  function wire(){
+    var had = load();
+    paintCats();
+
+    $('cats').addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('.cat');
+      if(!b) return;
+      cat = b.dataset.cat;
+      hookIdx = 0;
+      paintCats(); save();
+      if(trim($('title').value) || trim($('body').value)) convert();
+    });
+
+    $('btnConvert').addEventListener('click', convert);
+    $('btnConvert2').addEventListener('click', convert);
+    $('btnHook').addEventListener('click', function(){
+      if(!lastThreads){ convert(); if(!lastThreads) return; }
+      hookIdx++;
+      if(trim($('title').value) || trim($('body').value)) convert();
+    });
+    $('btnCopyTh').addEventListener('click', function(){ copyText($('threads').value); });
+    $('btnCopyIg').addEventListener('click', function(){ copyText($('insta').value); });
+    $('btnCopyTags').addEventListener('click', function(){
+      var tags = (($('insta').value || lastInsta).match(/#[^\s#]+/g) || []).join(' ');
+      copyText(tags);
+    });
+    $('threads').addEventListener('input', paintTh);
+    $('insta').addEventListener('input', paintIg);
+    ['title','body','link'].forEach(function(id){
+      $(id).addEventListener('input', save);
+    });
+    $('btnPasteClear').addEventListener('click', function(){
+      $('body').value = ''; save();
+      toast('원고를 지웠습니다');
+    });
+    $('btnReset').addEventListener('click', function(){
+      $('title').value = ''; $('body').value = ''; $('link').value = '';
+      lastThreads = lastInsta = ''; hookIdx = 0;
+      $('threads').value = ''; $('insta').value = '';
+      paintTh(); paintIg(); save();
+      toast('새로 시작합니다');
+    });
+
+    /* 작업실 다른 화면이 원고를 넘겨준 경우 */
+    window.addEventListener('message', function(e){
+      var d = e.data;
+      if(!d || d.type !== 'studio:prefill' || !d.payload) return;
+      if(d.payload.title) $('title').value = d.payload.title;
+      if(d.payload.body) $('body').value = d.payload.body;
+      convert();
+    });
+
+    if(had){
+      lastThreads = buildThreads(trim($('title').value), trim($('body').value) || trim($('title').value), cat, hookIdx);
+      var ig = buildInsta(trim($('title').value), trim($('body').value) || trim($('title').value), cat, hookIdx);
+      lastInsta = ig.text; lastTags = ig.tags.join(' ');
+      showResult();
+    }else{
+      paintTh(); paintIg();
+    }
+  }
+
+  wire();
+
+  /* 확인용 (배포 점검) */
+  window.__snsconvert = {
+    convert:convert,
+    set:function(t, b, c){ $('title').value = t; $('body').value = b; if(c && CATS[c]){ cat = c; paintCats(); } convert(); },
+    get cat(){ return cat; },
+    tags:function(){ return lastTags.split(' ').filter(Boolean); }
+  };
+})();
+</script>
+</body>
+</html>

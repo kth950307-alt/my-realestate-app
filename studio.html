@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>우리부동산 사장님 작업실</title>
-<meta name="description" content="공개 홈페이지·매물 10초 등록·새 물건 감시·통화 후 조건 기록·3초 매물 매칭·건축물대장·등기부 10초 요약·채널별 현황판·썸네일 만들기·포레스트 슬라이드·블로그 표 이미지·사진 워터마크·글 정리·홈판 제목 점검·매물 추출·계약 특약·계약 확인서·계약·잔금 D-7 관리판·손님 리마인드·취득세 계산기·분양 체크리스트·분할 배치 도면기를 한 화면에서 바로 쓰는 우리부동산 업무 도구 모음">
+<meta name="description" content="공개 홈페이지·매물 10초 등록·새 물건 감시·통화 후 조건 기록·매물특징 38자·주소 유출 차단·스레드·인스타 변환·3초 매물 매칭·건축물대장·등기부 10초 요약·채널별 현황판·썸네일 만들기·포레스트 슬라이드·블로그 표 이미지·사진 워터마크·글 정리·홈판 제목 점검·매물 추출·계약 특약·계약 확인서·계약·잔금 D-7 관리판·손님 리마인드·취득세 계산기·분양 체크리스트·분할 배치 도면기를 한 화면에서 바로 쓰는 우리부동산 업무 도구 모음">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -269,10 +269,10 @@
 <div class="groupbar" role="group" aria-label="업무 구분 선택">
   <div class="gswitch">
     <button type="button" class="gbtn" data-group="factory" aria-pressed="true">
-      <span class="ico" aria-hidden="true">🏭</span><span class="nm">공장 업무</span><span class="cnt">16개</span>
+      <span class="ico" aria-hidden="true">🏭</span><span class="nm">공장 업무</span><span class="cnt">17개</span>
     </button>
     <button type="button" class="gbtn" data-group="blog" aria-pressed="false">
-      <span class="ico" aria-hidden="true">✍️</span><span class="nm">블로그 업무</span><span class="cnt">6개</span>
+      <span class="ico" aria-hidden="true">✍️</span><span class="nm">블로그 업무</span><span class="cnt">7개</span>
     </button>
   </div>
 </div>
@@ -294,6 +294,9 @@
     </button>
     <button type="button" class="tab" role="tab" data-group="factory" data-key="channel" data-src="./channel-board.html">
       <span class="em">📊</span><span class="txt">채널별 현황판</span>
+    </button>
+    <button type="button" class="tab" role="tab" data-group="factory" data-key="safe" data-src="./feature-guard.html?v=20261213a">
+      <span class="em">🏷️</span><span class="txt">매물특징·유출 차단</span>
     </button>
     <button type="button" class="tab" role="tab" data-group="factory" data-key="remind" data-src="./customers-remind.html">
       <span class="em">👥</span><span class="txt">손님 리마인드</span><b class="tabn" id="remindN" hidden>0</b>
@@ -349,6 +352,9 @@
     </button>
     <button type="button" class="tab" role="tab" data-group="blog" data-key="title" data-src="./title-check.html" hidden>
       <span class="em">🎯</span><span class="txt">홈판 제목 점검</span>
+    </button>
+    <button type="button" class="tab" role="tab" data-group="blog" data-key="sns" data-src="./sns-convert.html?v=20261213a" hidden>
+      <span class="em">✨</span><span class="txt">스레드·인스타 변환</span>
     </button>
   </div>
 </nav>
@@ -519,9 +525,9 @@
     currentGroup = g;
 
     tabs.forEach(function(t){ t.hidden = (t.dataset.group !== g); });
-    /* 14개 = 7칸씩 2줄, 6개 = 6칸 1줄 (모바일은 CSS에서 3칸) */
+    /* 탭 수에 맞춰 줄을 고르게 나눈다 — 16개 = 8칸 2줄, 17개 = 6칸 3줄(마지막 줄 5개), 6개 = 6칸 1줄 (모바일은 CSS에서 3칸) */
     var shown = tabsOf(g).length;
-    tabsEl.style.setProperty('--cols', String(Math.max(1, Math.min(8, shown))));
+    tabsEl.style.setProperty('--cols', String(colsFor(shown)));
     gbtns.forEach(function(b){
       b.setAttribute('aria-pressed', b.dataset.group === g ? 'true' : 'false');
     });
@@ -530,6 +536,17 @@
     var target = (key && groupOf(key) === g) ? key : rememberKeyOf(g);
     if (!target) return;
     activate(target, opts);
+  }
+
+  /* 탭을 몇 칸씩 놓을지 — 마지막 줄에 빈칸이 가장 적게 남는 칸 수 */
+  function colsFor(n){
+    var max = Math.min(8, Math.max(1, n));
+    var best = max, bestEmpty = 99;
+    for(var c = max; c >= 3; c--){
+      var empty = (n % c === 0) ? 0 : (c - n % c);
+      if(empty < bestEmpty){ bestEmpty = empty; best = c; }
+    }
+    return best;
   }
 
   function visibleTabList(){

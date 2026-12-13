@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>🏷️ 매물특징 38자 & 주소·상호 유출 차단 — 우리부동산 작업실</title>
+<meta name="description" content="매물 스펙만 넣으면 부동산뱅크 38자 매물특징과 당근·홈페이지 공개용 설명글이 나오고, 지번·도로명·호실·법인명·전화번호가 섞였는지 1초에 걸러 주는 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#1e3a8a; --royal:#2563eb; --royal-d:#1d4ed8; --blue-soft:#eff6ff; --blue-line:#bfdbfe;
+    --ink:#1e293b; --ink2:#475569; --muted:#64748b; --line:#e2e8f0; --bg:#f6f8fc; --card:#fff;
+    --ok:#059669; --ok-soft:#ecfdf5; --ok-line:#a7f3d0;
+    --bad:#b3261e; --bad-soft:#fef2f2; --bad-line:#fecaca;
+    --warn:#b45309; --warn-soft:#fffbeb; --warn-line:#fde68a;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%; padding-bottom:34px;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:940px; margin:0 auto; padding:0 12px;}
+
+  .head{
+    position:sticky; top:0; z-index:20; color:#fff;
+    background:linear-gradient(140deg,#0f2b63,#1d4ed8 78%);
+    padding:12px 14px 13px; box-shadow:0 6px 20px rgba(15,43,99,.20);
+  }
+  .head .row1{display:flex; align-items:center; gap:9px;}
+  .head h1{margin:0; font-size:17px; font-weight:900; letter-spacing:-.6px; min-width:0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .head .sp{margin-left:auto; display:flex; gap:6px;}
+  .hbtn{font-family:inherit; font-size:12px; font-weight:900; padding:8px 11px; border-radius:9px;
+    border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.14); color:#fff; cursor:pointer; white-space:nowrap;}
+  .hbtn.solid{background:#fff; color:var(--royal-d); border-color:#fff;}
+  .head .sub{margin-top:6px; font-size:11.5px; font-weight:700; color:#c7dbff; line-height:1.5;}
+  @media (max-width:520px){
+    .head h1{font-size:14.5px;}
+    .head .row1{gap:7px;}
+    .hbtn{padding:7px 9px; font-size:11px;}
+  }
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:13px 14px; margin-top:11px;
+    box-shadow:0 2px 10px rgba(15,23,42,.035);}
+  .card>h2{margin:0 0 3px; font-size:14.5px; font-weight:900; letter-spacing:-.4px; color:var(--navy);
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .card>h2 .n{flex:0 0 auto; width:21px; height:21px; border-radius:7px; background:var(--blue-soft); color:var(--royal-d);
+    display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:900;}
+  .card>h2 .sub{font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:0;}
+  .lead{font-size:12.5px; font-weight:600; color:var(--muted); margin:5px 0 10px; line-height:1.55;}
+  .lead b{color:var(--ink2);}
+
+  label.f{display:block; font-size:11.5px; font-weight:900; color:var(--ink2); margin:0 0 3px;}
+  label.f .opt{font-weight:700; color:#94a3b8; font-size:10.5px;}
+  input.f, select.f{width:100%; font-family:inherit; font-size:13.5px; font-weight:800; color:var(--ink);
+    border:1.5px solid #d7e2f2; border-radius:10px; padding:9px 10px; background:#fff;}
+  input.f:focus, select.f:focus{outline:none; border-color:var(--royal); box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  textarea.f{width:100%; font-family:inherit; font-size:14.5px; font-weight:700; line-height:1.62; color:var(--ink);
+    border:1.5px solid #d7e2f2; border-radius:11px; padding:11px 12px; background:#fff; resize:vertical;}
+  textarea.f:focus{outline:none; border-color:var(--royal); box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  #feat{min-height:86px; font-size:16px;}
+  #desc{min-height:250px;}
+  #paste{min-height:130px;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;}
+  .grid4{display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px;}
+  .mt8{margin-top:8px;}
+  @media (max-width:620px){
+    .grid3{grid-template-columns:1fr 1fr;}
+    .grid4{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:430px){ .grid2{grid-template-columns:1fr;} }
+
+  .seg{display:flex; gap:6px;}
+  .seg button{flex:1 1 0; font-family:inherit; font-size:13px; font-weight:900; padding:9px 6px; border-radius:10px;
+    border:1.5px solid #d7e2f2; background:#fff; color:var(--ink2); cursor:pointer;}
+  .seg button[aria-pressed="true"]{background:linear-gradient(140deg,#3B82F6,#1D4ED8); border-color:#1D4ED8; color:#fff;
+    box-shadow:0 3px 10px rgba(37,99,235,.22);}
+
+  .chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:7px;}
+  .chip{font-family:inherit; font-size:12px; font-weight:800; padding:7px 11px; border-radius:999px;
+    border:1.5px solid #dbe4f2; background:#fff; color:#4b5b73; cursor:pointer; white-space:nowrap;}
+  .chip:hover{border-color:#b9cdf0; color:var(--royal-d);}
+  .chip[aria-pressed="true"]{background:#e8f1ff; border-color:#7aa7f5; color:#1d4ed8; box-shadow:0 0 0 2px rgba(37,99,235,.08);}
+
+  .btn{font-family:inherit; font-size:12.5px; font-weight:800; padding:9px 13px; border-radius:10px;
+    border:1px solid var(--line); background:#fff; color:var(--ink2); cursor:pointer; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:5px;}
+  .btn:hover{background:#f8fafc; border-color:#cbd5e1;}
+  .btn.pri{background:linear-gradient(140deg,#3B82F6,#1D4ED8); border-color:#1D4ED8; color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.22);}
+  .btn.pri:hover{background:linear-gradient(140deg,#2f74e8,#1a45c2);}
+  .btn.ghost{background:#f8fafc;}
+  .btn.copy{background:#eef6ff; border-color:#cfe0ff; color:#1d4ed8;}
+  .rowbtn{display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;}
+
+  .countbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px;}
+  .count{font-size:12.5px; font-weight:900; color:var(--ink2); background:#f1f5f9; border:1px solid var(--line);
+    border-radius:999px; padding:5px 11px; font-variant-numeric:tabular-nums;}
+  .count b{font-size:14px;}
+  .count.warn{background:var(--warn-soft); border-color:var(--warn-line); color:var(--warn);}
+  .count.bad{background:var(--bad-soft); border-color:var(--bad-line); color:var(--bad);}
+  .rules{display:flex; gap:5px; flex-wrap:wrap;}
+  .rule{font-size:11px; font-weight:900; border-radius:999px; padding:4px 9px; border:1px solid var(--line);
+    background:#f8fafc; color:#94a3b8; white-space:nowrap;}
+  .rule.ok{background:var(--ok-soft); border-color:var(--ok-line); color:#047857;}
+  .rule.no{background:var(--bad-soft); border-color:var(--bad-line); color:#b91c1c;}
+
+  .banner{display:flex; align-items:center; gap:8px; border:1px solid var(--line); background:#f8fafc;
+    border-radius:11px; padding:10px 12px; margin-top:9px; font-size:12.5px; font-weight:800; color:var(--ink2);
+    line-height:1.5; flex-wrap:wrap;}
+  .banner.ok{border-color:var(--ok-line); background:var(--ok-soft); color:#047857;}
+  .banner.bad{border-color:var(--bad-line); background:var(--bad-soft); color:#b3261e;}
+  .banner.warn{border-color:var(--warn-line); background:var(--warn-soft); color:#92400e;}
+  .banner .n{font-size:15px; font-weight:900;}
+
+  .preview{border:1px dashed #d7e2f2; border-radius:11px; padding:11px 12px; margin-top:9px; background:#fdfefe;
+    font-size:12.8px; font-weight:600; line-height:1.75; color:var(--ink2); white-space:pre-wrap; word-break:break-word;}
+  .preview:empty{display:none;}
+  mark.hit{background:#fde68a; color:#78350f; border-radius:3px; padding:0 2px; font-weight:900;
+    box-shadow:inset 0 -2px 0 #f59e0b;}
+  mark.hit.corp{background:#fecaca; color:#7f1d1d; box-shadow:inset 0 -2px 0 #ef4444;}
+  mark.hit.phone{background:#ddd6fe; color:#4c1d95; box-shadow:inset 0 -2px 0 #8b5cf6;}
+
+  .found{display:flex; gap:5px; flex-wrap:wrap; margin-top:8px;}
+  .found .f{font-size:11.5px; font-weight:800; border-radius:8px; padding:4px 8px; background:#fff;
+    border:1px solid var(--bad-line); color:#b3261e; white-space:nowrap;}
+  .found .f b{font-weight:900;}
+
+  .note{font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.55; margin:9px 0 0;}
+  .note b{color:var(--ink2);}
+  .ex{font-size:11.5px; font-weight:700; color:#475569; background:#f8fafc; border:1px dashed #d7e2f2;
+    border-radius:9px; padding:8px 10px; margin-top:8px; line-height:1.6;}
+
+  .toast{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:60; background:#111827; color:#fff;
+    font-size:12.5px; font-weight:800; padding:10px 16px; border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,.24);
+    opacity:0; pointer-events:none; transition:opacity .18s; max-width:88vw; text-align:center;}
+  .toast.on{opacity:1;}
+  footer{max-width:940px; margin:14px auto 0; padding:0 12px; font-size:11px; font-weight:700; color:#94a3b8; text-align:center; line-height:1.6;}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="row1">
+    <h1>🏷️ 매물특징 38자 &amp; 유출 차단</h1>
+    <div class="sp">
+      <button type="button" class="hbtn solid" id="btnMake">✨ 문구 만들기</button>
+      <button type="button" class="hbtn" id="btnReset">새로 쓰기</button>
+    </div>
+  </div>
+  <div class="sub">매물 스펙만 넣으면 <b>부동산뱅크 38자 매물특징</b>과 <b>당근·홈페이지 공개글</b>이 나오고, 지번·호실·법인명·전화번호가 섞였는지 1초에 걸러 드립니다.</div>
+</header>
+
+<div class="wrap">
+
+  <section class="card">
+    <h2><span class="n">1</span> 매물 스펙 <span class="sub">아는 것만 넣으셔도 됩니다</span></h2>
+    <p class="lead">동네·평수·거래조건을 넣고, 해당되는 특징을 눌러 주세요. 숫자는 38자 문구에서 알아서 빼 드립니다.</p>
+
+    <div class="grid3">
+      <div>
+        <label class="f" for="iDong">동네</label>
+        <input class="f" id="iDong" list="dongList" placeholder="예: 가좌동" autocomplete="off">
+        <datalist id="dongList">
+          <option value="석남동"><option value="가좌동"><option value="원창동"><option value="도화동"><option value="송현동">
+          <option value="송림동"><option value="주안동"><option value="청라동"><option value="경서동"><option value="청천동">
+          <option value="고잔동"><option value="논현동"><option value="오류동"><option value="왕길동"><option value="백석동">
+          <option value="검암동"><option value="마전동"><option value="당하동"><option value="원당동"><option value="갈산동">
+          <option value="산곡동"><option value="부개동"><option value="삼산동"><option value="숭의동"><option value="만석동">
+        </datalist>
+      </div>
+      <div>
+        <label class="f" for="iArea">평수 <span class="opt">(평)</span></label>
+        <input class="f" id="iArea" inputmode="decimal" placeholder="예: 80" autocomplete="off">
+      </div>
+      <div>
+        <label class="f" for="iFloor">층</label>
+        <select class="f" id="iFloor">
+          <option value="">고르기</option>
+          <option value="지하">지하</option>
+          <option value="1층">1층</option>
+          <option value="2층">2층</option>
+          <option value="3층">3층</option>
+          <option value="4층 이상">4층 이상</option>
+          <option value="옥탑">옥탑</option>
+          <option value="단독건물">단독건물 전체</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid2 mt8">
+      <div>
+        <label class="f">거래</label>
+        <div class="seg" role="group" aria-label="거래 종류">
+          <button type="button" id="segLease" aria-pressed="true">임대</button>
+          <button type="button" id="segSale" aria-pressed="false">매매</button>
+        </div>
+      </div>
+      <div id="leaseBox">
+        <div class="grid2">
+          <div><label class="f" for="iDep">보증금 <span class="opt">(만원)</span></label>
+            <input class="f" id="iDep" inputmode="numeric" placeholder="예: 3000" autocomplete="off"></div>
+          <div><label class="f" for="iRent">월세 <span class="opt">(만원)</span></label>
+            <input class="f" id="iRent" inputmode="numeric" placeholder="예: 280" autocomplete="off"></div>
+        </div>
+      </div>
+      <div id="saleBox" hidden>
+        <label class="f" for="iPrice">매매가 <span class="opt">(만원 · 억으로 적어도 됩니다)</span></label>
+        <input class="f" id="iPrice" placeholder="예: 16억 또는 160000" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="grid3 mt8">
+      <div>
+        <label class="f" for="iPower">계약전력 <span class="opt">(kW)</span></label>
+        <input class="f" id="iPower" inputmode="numeric" placeholder="예: 100" autocomplete="off">
+      </div>
+      <div>
+        <label class="f" for="iHeight">층고 <span class="opt">(m)</span></label>
+        <input class="f" id="iHeight" inputmode="decimal" placeholder="예: 6" autocomplete="off">
+      </div>
+      <div>
+        <label class="f" for="iVehicle">차량 진입</label>
+        <select class="f" id="iVehicle">
+          <option value="">고르기</option>
+          <option value="1t">승용·1톤</option>
+          <option value="5t">5톤</option>
+          <option value="8t">8톤</option>
+          <option value="trailer">트레일러</option>
+          <option value="none">진입 어려움</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mt8">
+      <label class="f">특징 <span class="opt">(해당되는 것만 누르기)</span></label>
+      <div class="chips" id="tagBox">
+        <button type="button" class="chip" data-tag="corner" aria-pressed="false">대로변·코너</button>
+        <button type="button" class="chip" data-tag="steel" aria-pressed="false">단독·철골조</button>
+        <button type="button" class="chip" data-tag="newbuild" aria-pressed="false">신축·리모델링</button>
+        <button type="button" class="chip" data-tag="now" aria-pressed="false">즉시 입주</button>
+        <button type="button" class="chip" data-tag="hoist" aria-pressed="false">호이스트</button>
+        <button type="button" class="chip" data-tag="dock" aria-pressed="false">도크</button>
+        <button type="button" class="chip" data-tag="parking" aria-pressed="false">주차 넉넉</button>
+        <button type="button" class="chip" data-tag="station" aria-pressed="false">역세권</button>
+        <button type="button" class="chip" data-tag="office" aria-pressed="false">사무실·화장실</button>
+        <button type="button" class="chip" data-tag="heat" aria-pressed="false">냉난방</button>
+        <button type="button" class="chip" data-tag="water" aria-pressed="false">급배수</button>
+        <button type="button" class="chip" data-tag="yard" aria-pressed="false">야적 공간</button>
+        <button type="button" class="chip" data-tag="dust" aria-pressed="false">집진설비</button>
+      </div>
+    </div>
+
+    <div class="mt8">
+      <label class="f" for="iMemo">그 밖의 특징 <span class="opt">(쉼표로 구분 · 숫자는 38자 문구에서 빠집니다)</span></label>
+      <input class="f" id="iMemo" placeholder="예: 3상 전원, 집진시설 완비, 화물엘리베이터" autocomplete="off">
+    </div>
+
+    <div class="rowbtn">
+      <button type="button" class="btn pri" id="btnMake2">✨ 문구 만들기</button>
+      <button type="button" class="btn ghost" id="btnClearForm">칸 비우기</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span> 부동산뱅크 38자 매물특징 <span class="sub">공백 포함 38자 · 평수·숫자 금지</span></h2>
+    <p class="lead">그대로 복사해 부동산뱅크 <b>매물특징</b> 칸에 붙여넣으시면 됩니다. 마음에 안 들면 <b>다른 문구</b>를 눌러 보세요.</p>
+    <textarea class="f" id="feat" spellcheck="false" placeholder="위에 스펙을 넣고 [✨ 문구 만들기]를 누르면 여기에 나옵니다."></textarea>
+    <div class="countbar">
+      <span class="count" id="featCount"><b>0</b> / 38자</span>
+      <div class="rules">
+        <span class="rule" id="rLen">38자 이내</span>
+        <span class="rule" id="rNum">숫자 없음</span>
+        <span class="rule" id="rPyung">평·㎡ 없음</span>
+      </div>
+    </div>
+    <div id="featWarn"></div>
+    <div class="rowbtn">
+      <button type="button" class="btn" id="btnVariant">🔁 다른 문구</button>
+      <button type="button" class="btn" id="btnSanitize">🧹 숫자·평수 지우기</button>
+      <button type="button" class="btn copy" id="btnCopyFeat">📋 복사</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span> 당근·홈페이지 공개 설명글 <span class="sub">주소·상호는 자동 점검</span></h2>
+    <p class="lead">동네 이름과 스펙만으로 만든 공개용 글입니다. 아래에서 <b>지번·도로명·호실·법인명·전화번호</b>가 섞였는지 바로 확인하고, 섞였으면 <b>한 번에 가릴 수</b> 있습니다.</p>
+    <textarea class="f" id="desc" spellcheck="false" placeholder="위에 스펙을 넣고 [✨ 문구 만들기]를 누르면 여기에 나옵니다."></textarea>
+    <div id="descCheck"></div>
+    <div class="rowbtn">
+      <button type="button" class="btn" id="btnMaskDesc">🛡 자동 가리기</button>
+      <button type="button" class="btn copy" id="btnCopyDesc">📋 복사</button>
+      <button type="button" class="btn ghost" id="btnCopyMasked">🛡 가린 글로 복사</button>
+    </div>
+    <p class="note">공개글에는 <b>동 이름까지만</b> 쓰는 게 원칙입니다. 정확한 위치는 “문의 주시면 안내”로 두고, 지번·도로명·호실·건물주 성함·소유 법인명은 넣지 않습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">4</span> 붙여넣어 1초 검사 <span class="sub">이미 쓴 글도 바로 점검</span></h2>
+    <p class="lead">당근·홈페이지·문자에 보낼 글을 그대로 붙여넣으면, 올리기 전에 민감한 주소·상호·번호를 찾아 드립니다.</p>
+    <textarea class="f" id="paste" spellcheck="false" placeholder="예) 인천 서구 가좌동 289-18 (주)대성산업 2동 201호, 건물주 김○○ 010-1234-5678"></textarea>
+    <div id="pasteCheck"></div>
+    <div class="rowbtn">
+      <button type="button" class="btn" id="btnMaskPaste">🛡 자동 가리기</button>
+      <button type="button" class="btn copy" id="btnCopyPasteMasked">🛡 가린 글로 복사</button>
+      <button type="button" class="btn ghost" id="btnClearPaste">지우기</button>
+    </div>
+    <p class="note">허용 번호 — 내 사무실·직통 번호(<b>032-582-6200 · 032-576-2600 · 010-2660-8276 · 010-4762-9119</b>)는 공개해도 되는 번호라 걸리지 않습니다.</p>
+  </section>
+
+</div>
+
+<footer>우리부동산 사장님 작업실 · 매물특징 38자 &amp; 주소·상호 유출 차단</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  function trim(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m];
+  }); }
+  function num(v){ var m = String(v == null ? '' : v).replace(/,/g, '').match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : 0; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function won(n){ /* 만원 → 3,000만 원 / 16억 원 */
+    n = Math.round(n);
+    if(!(n > 0)) return '';
+    if(n >= 10000){
+      var eok = Math.floor(n / 10000), man = n % 10000;
+      return eok + '억' + (man ? ' ' + fmt(man) + '만' : '') + ' 원';
+    }
+    return fmt(n) + '만 원';
+  }
+  function parseMoney(v){
+    var s = String(v == null ? '' : v).replace(/\s/g, '').replace(/,/g, '');
+    if(!s) return 0;
+    var eok = s.match(/(\d+(?:\.\d+)?)억/);
+    if(eok){
+      var rest = s.replace(/(\d+(?:\.\d+)?)억/, '').replace(/,/g, '');
+      var man = rest.match(/(\d+(?:\.\d+)?)만/);
+      return Math.round(parseFloat(eok[1]) * 10000 + (man ? parseFloat(man[1]) : (rest.match(/^\d+$/) ? parseFloat(rest) : 0)));
+    }
+    var n = num(s);
+    return n;
+  }
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('on'); }, 3200);
+  }
+  function copyText(text){
+    if(!trim(text)){ toast('복사할 내용이 없습니다'); return false; }
+    var done = function(){ toast('📋 복사했습니다 — 붙여넣기 하세요'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text) && done(); });
+      return true;
+    }
+    fallbackCopy(text); done(); return true;
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  /* ═══════════ 1. 스펙 ═══════════ */
+  var LS = 'woori.featureguard.v1';
+  var S = { dong:'', area:'', floor:'', deal:'lease', dep:'', rent:'', price:'', power:'', height:'', vehicle:'', tags:{}, memo:'' };
+  var variant = 0, featManual = false, descManual = false, lastFeature = '', lastDesc = '';
+
+  function readForm(){
+    S.dong = trim($('iDong').value);
+    S.area = trim($('iArea').value);
+    S.floor = $('iFloor').value;
+    S.deal = $('segSale').getAttribute('aria-pressed') === 'true' ? 'sale' : 'lease';
+    S.dep = trim($('iDep').value);
+    S.rent = trim($('iRent').value);
+    S.price = trim($('iPrice').value);
+    S.power = trim($('iPower').value);
+    S.height = trim($('iHeight').value);
+    S.vehicle = $('iVehicle').value;
+    S.memo = trim($('iMemo').value);
+    S.tags = {};
+    Array.prototype.forEach.call(document.querySelectorAll('#tagBox .chip'), function(c){
+      if(c.getAttribute('aria-pressed') === 'true') S.tags[c.dataset.tag] = true;
+    });
+  }
+  function writeForm(){
+    $('iDong').value = S.dong || '';
+    $('iArea').value = S.area || '';
+    $('iFloor').value = S.floor || '';
+    $('iDep').value = S.dep || '';
+    $('iRent').value = S.rent || '';
+    $('iPrice').value = S.price || '';
+    $('iPower').value = S.power || '';
+    $('iHeight').value = S.height || '';
+    $('iVehicle').value = S.vehicle || '';
+    $('iMemo').value = S.memo || '';
+    var sale = S.deal === 'sale';
+    $('segSale').setAttribute('aria-pressed', sale ? 'true' : 'false');
+    $('segLease').setAttribute('aria-pressed', sale ? 'false' : 'true');
+    $('saleBox').hidden = !sale;
+    $('leaseBox').hidden = sale;
+    Array.prototype.forEach.call(document.querySelectorAll('#tagBox .chip'), function(c){
+      c.setAttribute('aria-pressed', S.tags && S.tags[c.dataset.tag] ? 'true' : 'false');
+    });
+  }
+  function save(){
+    try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){}
+  }
+  function load(){
+    var o = null;
+    try{ o = JSON.parse(localStorage.getItem(LS) || 'null'); }catch(e){}
+    if(o && typeof o === 'object'){
+      S = { dong:o.dong||'', area:o.area||'', floor:o.floor||'', deal:o.deal||'lease', dep:o.dep||'', rent:o.rent||'',
+            price:o.price||'', power:o.power||'', height:o.height||'', vehicle:o.vehicle||'', tags:o.tags||{}, memo:o.memo||'' };
+    }
+  }
+
+  /* ═══════════ 2. 38자 매물특징 만들기 ═══════════ */
+  function vehiclePhrase(v){
+    return v === 'trailer' ? '트레일러 진입'
+      : v === '8t' ? '대형화물차 진입'
+      : v === '5t' ? '화물차 진입 원활'
+      : v === '1t' ? '차량 진입 가능'
+      : v === 'none' ? '' : '';
+  }
+  function heightPhrase(m){
+    if(m >= 8) return '층고 매우 높음';
+    if(m >= 6) return '층고 넉넉';
+    if(m >= 4) return '층고 여유';
+    if(m > 0) return '층고 확보';
+    return '';
+  }
+  function powerPhrase(kw){
+    if(kw >= 300) return '대용량 전력';
+    if(kw >= 100) return '공장 전력';
+    if(kw > 0) return '전력 확보';
+    return '';
+  }
+  /* 자유 메모 → 문구 (숫자가 있는 조각은 뺀다) */
+  function memoPhrases(){
+    return String(S.memo || '').split(/[,·/、]+/).map(function(x){ return trim(x); })
+      .filter(function(x){
+        if(!x || x.length > 12) return false;
+        if(/[0-9]/.test(x)) return false;
+        if(/(평|㎡|제곱미터|kW|kw|킬로와트|미터)/.test(x)) return false;
+        if(/[일이삼사오육칠팔구십백천만]\s*(층|평|호|동|kW|미터)/.test(x)) return false;
+        return true;
+      });
+  }
+  function buildFeature(vIdx){
+    var p1 = [], p2 = [], p3 = [];
+    if(S.tags.corner) p1.push('대로변 코너');
+    var vp = vehiclePhrase(S.vehicle); if(vp) p1.push(vp);
+    if(S.tags.steel) p1.push('단독 철골조');
+    if(S.tags.newbuild) p1.push('신축급');
+    if(S.tags.now) p1.push('즉시 입주');
+
+    memoPhrases().forEach(function(x){ p2.push(x); });
+    if(S.tags.hoist) p2.push('호이스트 완비');
+    if(S.tags.dock) p2.push('도크 완비');
+    var pw = powerPhrase(num(S.power)); if(pw) p2.push(pw);
+    var ht = heightPhrase(num(S.height)); if(ht) p2.push(ht);
+    if(S.tags.dust) p2.push('집진설비');
+
+    if(S.tags.parking) p3.push('주차 넉넉');
+    if(S.tags.station) p3.push('역세권');
+    if(S.tags.office) p3.push('사무실·화장실');
+    if(S.tags.heat) p3.push('냉난방 완비');
+    if(S.tags.water) p3.push('급배수 완비');
+    if(S.tags.yard) p3.push('야적 공간');
+
+    /* 다른 문구: 각 묶음 안에서 순서를 돌린다 */
+    function rot(a, k){ if(!a.length) return a; k = k % a.length; return a.slice(k).concat(a.slice(0, k)); }
+    var k = Math.max(0, vIdx | 0);
+    p1 = rot(p1, k);
+    p2 = rot(p2, Math.floor(k / 2));
+
+    var all = p1.concat(p2, p3);
+    if(!all.length){
+      var def = ['공장·창고 임대', '조건 상담 환영'];
+      return { text: def.join(', '), extra: [] };
+    }
+    var out = '', used = 0;
+    for(var i = 0; i < all.length; i++){
+      var cand = out ? out + ', ' + all[i] : all[i];
+      if(cand.length <= 38){ out = cand; used = i + 1; }
+    }
+    if(!out) out = all[0].slice(0, 38);
+    return { text: out, extra: all.slice(used) };
+  }
+
+  /* 38자 검사 */
+  var KOR_NUM = '일이삼사오육칠팔구십백천만억';
+  function checkFeature(text){
+    var issues = [];
+    var len = Array.from(text).length;
+    if(len > 38) issues.push({ k:'len', label:'38자 초과', token:len + '자' });
+    var m;
+    var reDigit = /[0-9]+/g;
+    while((m = reDigit.exec(text))) issues.push({ k:'num', label:'숫자', token:m[0] });
+    var rePyung = /(평|㎡|제곱미터)/g;
+    while((m = rePyung.exec(text))) issues.push({ k:'pyung', label:'평·㎡', token:m[0] });
+    var reKor = new RegExp('([' + KOR_NUM + ']+)\\s*(층|평|호|동|개|미터|kW|kw)', 'g');
+    while((m = reKor.exec(text))) issues.push({ k:'num', label:'한글 숫자', token:m[0] });
+    /* 같은 자리 중복 제거 */
+    var seen = {}, out = [];
+    issues.forEach(function(x){
+      var key = x.k + '|' + x.token;
+      if(seen[key]) return;
+      seen[key] = 1; out.push(x);
+    });
+    return out;
+  }
+  function featRules(text){
+    var len = Array.from(text).length;
+    var hasNum = checkFeature(text).some(function(x){ return x.k === 'num'; });
+    var hasPyung = checkFeature(text).some(function(x){ return x.k === 'pyung'; });
+    var okLen = len > 0 && len <= 38;
+    setRule('rLen', okLen, len ? (len + '/38') : '38자 이내', !len);
+    setRule('rNum', len > 0 && !hasNum, hasNum ? '숫자 있음' : '숫자 없음', !len);
+    setRule('rPyung', len > 0 && !hasPyung, hasPyung ? '평·㎡ 있음' : '평·㎡ 없음', !len);
+    var c = $('featCount');
+    c.className = 'count' + (len > 38 ? ' bad' : (len > 34 ? ' warn' : ''));
+    $('featCount').innerHTML = '<b>' + len + '</b> / 38자' + (len > 38 ? ' — 넘었습니다' : '');
+    var issues = checkFeature(text);
+    var box = $('featWarn');
+    if(!text){
+      box.innerHTML = '';
+    }else if(issues.length){
+      box.innerHTML = '<div class="banner bad">🚫 부동산뱅크에 이대로는 못 넣습니다 — ' +
+        issues.map(function(x){
+          return x.k === 'len' ? '<b>38자가 넘습니다(' + x.token + ')</b>' : '<b>' + esc(x.token) + '</b>(' + esc(x.label) + ')';
+        }).join(' · ') + ' 를 지워 주세요.</div>';
+    }else{
+      box.innerHTML = '<div class="banner ok">✅ 38자·숫자 규칙을 모두 지켰습니다 — 그대로 복사하세요.</div>';
+    }
+    return issues;
+  }
+  function setRule(id, ok, label, neutral){
+    var el = $(id);
+    if(neutral){ el.className = 'rule'; el.textContent = label; return; }
+    el.className = 'rule ' + (ok ? 'ok' : 'no');
+    el.textContent = (ok ? '✓ ' : '✕ ') + label;
+  }
+
+  /* 숫자·평수 자동 지우기 */
+  function sanitizeFeature(text){
+    var t = String(text || '');
+    function floorWord(n){
+      var v = parseFloat(n);
+      if(isNaN(v)) return '해당 층';
+      if(v < 0) return '지하';
+      if(v === 1) return '저층';
+      if(v === 2) return '중층';
+      return '고층';
+    }
+    t = t.replace(/([0-9]+(?:\.[0-9]+)?|[일이삼사오육칠팔구십백천만억]+)\s*평/g, '');
+    t = t.replace(/[0-9]+(?:\.[0-9]+)?\s*(㎡|제곱미터)/g, '');
+    t = t.replace(/([0-9]+(?:\.[0-9]+)?)\s*(?:kW|kw|킬로와트)/g, function(_, n){
+      return parseFloat(n) >= 300 ? '대용량 전력' : (parseFloat(n) >= 100 ? '공장 전력' : '전력 확보');
+    });
+    t = t.replace(/([0-9]+(?:\.[0-9]+)?)\s*m(?![a-zA-Z가-힣])/g, '');
+    t = t.replace(/([0-9]+(?:\.[0-9]+)?)\s*미터/g, '');
+    t = t.replace(/([0-9]+(?:\.[0-9]+)?)\s*층/g, function(_, n){ return floorWord(n); });
+    t = t.replace(/([일이삼사오육칠팔구십백천만억]+)\s*층/g, function(_, n){
+      var map = { '일':1, '이':2, '삼':3, '사':4, '오':5, '육':6, '칠':7, '팔':8, '구':9, '십':10 };
+      return floorWord(map[n] != null ? map[n] : 1);
+    });
+    t = t.replace(/[0-9]+/g, '');
+    t = t.replace(/[일이삼사오육칠팔구십백천만억]+\s*(평|호|동|개|미터|kW|kw)/g, '');
+    t = t.replace(/\s*,\s*(?=,|$)/g, '').replace(/,\s*,+/g, ', ').replace(/^[\s,·]+|[\s,·]+$/g, '');
+    t = trim(t).replace(/\s+/g, ' ');
+    return t;
+  }
+
+  /* ═══════════ 3. 공개 설명글 만들기 ═══════════ */
+  function floorLabel(f){
+    if(!f) return '';
+    if(f === '지하') return '지하';
+    if(f === '단독건물') return '단독건물 전체';
+    if(f === '옥탑') return '옥탑';
+    return '지상 ' + f;
+  }
+  function nounPhrase(){
+    var bits = [];
+    if(S.tags.steel) bits.push('단독 철골조');
+    else if(S.tags.newbuild) bits.push('신축급');
+    else bits.push('단독');
+    return bits.join(' ') + ' 공장';
+  }
+  function buildDesc(){
+    var dong = S.dong || '인천 서구';
+    var area = num(S.area);
+    var floor = floorLabel(S.floor);
+    var sale = S.deal === 'sale';
+    var lines = [];
+    var title = '[' + dong + '] ' + (area ? fmt(area) + '평 ' : '') + nounPhrase() + (sale ? ' 매매' : ' 임대');
+
+    lines.push(title);
+    lines.push('');
+    lines.push('· 위치: 인천 서구 ' + dong + ' (정확한 위치는 문의 주시면 안내드립니다)');
+    var size = area ? (fmt(area) + '평 (약 ' + fmt(area * 3.3058) + '㎡)') : '문의';
+    if(floor) size += ' / ' + floor;
+    lines.push('· 규모: ' + size);
+    if(sale){
+      var price = parseMoney(S.price);
+      lines.push('· 매매가: ' + (price ? won(price) : '문의') + ' (협의 가능)');
+    }else{
+      var dep = num(S.dep), rent = num(S.rent);
+      var cond = [];
+      if(dep) cond.push('보증금 ' + won(dep));
+      if(rent) cond.push('월세 ' + won(rent));
+      lines.push('· 조건: ' + (cond.length ? cond.join(' · ') : '문의') + (rent ? ' (관리비 별도)' : ''));
+    }
+    var fac = [];
+    var pw = num(S.power); if(pw) fac.push('계약전력 ' + fmt(pw) + 'kW');
+    var ht = num(S.height); if(ht) fac.push('층고 ' + fmt(ht) + 'm');
+    if(S.tags.hoist || S.tags.dock){
+      fac.push([S.tags.hoist ? '호이스트' : '', S.tags.dock ? '도크' : ''].filter(Boolean).join('·') + ' 완비');
+    }
+    if(S.tags.dust) fac.push('집진설비');
+    if(S.tags.heat) fac.push('냉난방');
+    if(S.tags.water) fac.push('급배수');
+    if(fac.length) lines.push('· 시설: ' + fac.join(' · '));
+    var veh = vehiclePhrase(S.vehicle);
+    if(veh) lines.push('· 차량: ' + (S.vehicle === 'trailer' ? '트레일러' : S.vehicle === '8t' ? '8톤' : S.vehicle === '5t' ? '5톤' : '1톤') + ' 화물차까지 진입 가능');
+    if(S.memo) lines.push('· 기타: ' + S.memo);
+
+    lines.push('');
+    var para = [];
+    if(S.tags.corner && (S.vehicle === '8t' || S.vehicle === 'trailer')){
+      para.push('대로변 코너에 위치해 대형 화물차 진입과 상·하차가 편합니다.');
+    }else if(S.tags.corner){
+      para.push('대로변 코너에 위치해 눈에 잘 띄고 차량 접근이 편합니다.');
+    }else if(S.vehicle === '8t' || S.vehicle === 'trailer'){
+      para.push('대형 화물차 진입이 가능해 물류·적재에 편합니다.');
+    }else if(S.vehicle === '5t'){
+      para.push('화물차 진입이 원활해 상·하차가 수월합니다.');
+    }
+    if(ht >= 6){
+      para.push('층고가 높아 적재와 설비 배치에 유리합니다.');
+    }else if(pw >= 100){
+      para.push('계약전력이 넉넉해 제조·보관 어느 쪽으로도 쓰기 좋습니다.');
+    }
+    if(S.tags.hoist || S.tags.dock){
+      para.push('호이스트와 도크가 갖춰져 있어 물류 작업이 수월합니다.');
+    }
+    if(S.tags.now) para.push('현재 바로 입주가 가능합니다.');
+    else if(S.tags.newbuild) para.push('신축급 상태로 별도 보수 없이 사용하실 수 있습니다.');
+    if(!para.length) para.push('실사용 위주로 깔끔하게 관리된 공장입니다.');
+    lines.push(para.join(' '));
+
+    lines.push('');
+    var phone = sale ? '032-582-6200' : '032-576-2600';
+    lines.push('📞 문의: ' + phone + ' (우리부동산 김소장)');
+    lines.push('블로그·홈페이지에서 더 많은 인천 공장 매물을 보실 수 있습니다.');
+    return lines.join('\n');
+  }
+
+  /* ═══════════ 4. 유출 검사 엔진 ═══════════ */
+  var ALLOW_PHONES = ['0325826200', '0325762600', '01026608276', '01047629119'];
+  var RULES = [
+    { k:'jibun', label:'지번', src:'([0-9]{1,4})\\s?-\\s?([0-9]{1,4})(?![0-9])',
+      test:function(m, text, s, e){
+        if(s > 0 && /[0-9,]/.test(text[s - 1])) return false;
+        if(/^(19|20)[0-9]{2}$/.test(m[1]) && +m[2] <= 12) return false; /* 2026-12 같은 날짜 */
+        if(text[e] === '-' && /^[0-9]{1,2}/.test(text.substr(e + 1, 3))) return false;
+        return true;
+      },
+      mask:function(t){ return t.replace(/[0-9]/g, '○'); } },
+    { k:'road', label:'도로명', src:'[가-힣]{2,10}(?:로|길)\\s?[0-9]{1,4}(?:-[0-9]{1,4})?',
+      mask:function(t){ return t.replace(/^[가-힣]+/, '○○').replace(/[0-9]/g, '○'); } },
+    { k:'unit', label:'호실·동', src:'[0-9]{1,4}\\s?호|제?\\s?[0-9]{1,3}\\s?동(?![가-힣])|[A-Za-z]\\s?동(?![가-힣])|지하\\s?[0-9]\\s?층',
+      mask:function(t){ return t.replace(/[0-9]/g, '○').replace(/[A-Za-z]/g, '○'); } },
+    { k:'corp', label:'법인·상호',
+      src:'\\(주\\)\\s?[가-힣A-Za-z0-9]{1,20}|주식회사\\s?[가-힣A-Za-z0-9]{1,20}|유한회사\\s?[가-힣A-Za-z0-9]{1,20}|[가-힣]{2,8}(?:산업|테크|기업|공업|정밀|금속|화학|전자|물산|상사|엔지니어링)',
+      exclude:['지식산업','산업단지','공업단지','산업용','공업용','산업시설','산업도로','공업지역','테크노파크','테크노밸리','기업형','기업은행','테크노'],
+      mask:function(t){ return '임대인'; } },
+    { k:'owner', label:'소유자명',
+      src:'(?:소유자|건물주|임대인|성명|대표자)\\s?[:：]?\\s?([가-힣]{2,4})(?=\\s|$|[,.)님])|대표\\s?[:：]\\s?([가-힣]{2,4})(?=\\s|$|[,.)님])',
+      mask:function(t){
+        var out = t.replace(/([가-힣]{2,4})\s*$/, '○○○');
+        if(out === t) out = t.replace(/([가-힣]{2,4})(?=[,.)님\s]|$)/, '○○○');
+        return out;
+      } },
+    { k:'phone', label:'전화번호', src:'0[0-9]{1,2}[-.\\s]?[0-9]{3,4}[-.\\s]?[0-9]{4}',
+      test:function(m){
+        var digits = m[0].replace(/[^0-9]/g, '');
+        return ALLOW_PHONES.indexOf(digits) < 0;
+      },
+      mask:function(t){
+        var d = t.replace(/[^0-9]/g, '');
+        if(d.length >= 10) return d.slice(0, 3) + '-****-****';
+        return d.slice(0, 3) + '-***-****';
+      } }
+  ];
+  function audit(text){
+    var found = [];
+    RULES.forEach(function(r){
+      var re = new RegExp(r.src, 'g'), m;
+      while((m = re.exec(text))){
+        if(m[0] === ''){ re.lastIndex++; continue; }
+        var s = m.index, e = s + m[0].length, token = m[0];
+        if(r.exclude && r.exclude.some(function(w){
+          return token.indexOf(w) >= 0 || text.slice(Math.max(0, s - 2), e + 2).indexOf(w) >= 0;
+        })) continue;
+        if(r.test && !r.test(m, text, s, e)) continue;
+        found.push({ s:s, e:e, rule:r, token:token });
+      }
+    });
+    found.sort(function(a, b){ return a.s - b.s || (b.e - b.s) - (a.e - a.s); });
+    var out = [];
+    found.forEach(function(x){
+      if(out.length && x.s < out[out.length - 1].e) return;
+      out.push(x);
+    });
+    return out;
+  }
+  function highlighted(text, found){
+    if(!found.length) return esc(text);
+    var html = '', pos = 0;
+    found.forEach(function(f){
+      html += esc(text.slice(pos, f.s));
+      html += '<mark class="hit ' + (f.rule.k === 'corp' ? 'corp' : (f.rule.k === 'phone' ? 'phone' : '')) + '">' +
+        esc(text.slice(f.s, f.e)) + '</mark>';
+      pos = f.e;
+    });
+    html += esc(text.slice(pos));
+    return html;
+  }
+  function masked(text, found){
+    if(!found.length) return text;
+    var out = '', pos = 0;
+    found.forEach(function(f){
+      out += text.slice(pos, f.s) + f.rule.mask(text.slice(f.s, f.e));
+      pos = f.e;
+    });
+    return out + text.slice(pos);
+  }
+  function renderCheck(boxId, text){
+    var box = $(boxId);
+    var found = audit(text);
+    if(!trim(text)){
+      box.innerHTML = '';
+      return found;
+    }
+    var byLabel = {};
+    found.forEach(function(f){ byLabel[f.rule.label] = (byLabel[f.rule.label] || 0) + 1; });
+    var parts = Object.keys(byLabel).map(function(k){ return k + ' ' + byLabel[k]; });
+    var head = found.length
+      ? '<div class="banner bad">🚨 <span class="n">' + found.length + '건</span> — ' + esc(parts.join(' · ')) +
+        ' 이(가) 섞였습니다. [🛡 자동 가리기]로 한 번에 지우세요.</div>'
+      : '<div class="banner ok">✅ 민감정보 없음 — 이대로 올리셔도 됩니다.</div>';
+    var list = found.length ? '<div class="found">' + found.map(function(f){
+      return '<span class="f">' + esc(f.rule.label) + ' <b>' + esc(f.token) + '</b></span>';
+    }).join('') + '</div>' : '';
+    box.innerHTML = head + list + '<div class="preview">' + highlighted(text, found) + '</div>';
+    return found;
+  }
+
+  /* ═══════════ 화면 연결 ═══════════ */
+  function regenerate(){
+    readForm(); save();
+    var f = buildFeature(variant);
+    if(!featManual || !trim($('feat').value)){
+      $('feat').value = f.text;
+      featManual = false;
+      lastFeature = f.text;
+    }
+    featRules($('feat').value);
+    var d = buildDesc();
+    if(!descManual || !trim($('desc').value)){
+      $('desc').value = d;
+      descManual = false;
+      lastDesc = d;
+    }
+    renderCheck('descCheck', $('desc').value);
+  }
+  function makeNow(){
+    variant = 0;
+    featManual = false;
+    descManual = false;
+    regenerate();
+    toast('✨ 문구를 만들었습니다');
+  }
+
+  function wire(){
+    load();
+    writeForm();
+
+    ['iDong','iArea','iDep','iRent','iPrice','iPower','iHeight','iMemo'].forEach(function(id){
+      var el = $(id);
+      el.addEventListener('input', function(){
+        /* 스펙이 바뀌면 자동으로 다시 만들어 준다 (직접 고친 글이 있으면 그대로 둔다) */
+        readForm();
+        if(!featManual && !descManual){ regenerate(); }
+        else { save(); }
+      });
+    });
+    $('iFloor').addEventListener('change', function(){ readForm(); if(!featManual && !descManual) regenerate(); else save(); });
+    $('iVehicle').addEventListener('change', function(){ readForm(); if(!featManual && !descManual) regenerate(); else save(); });
+
+    $('segLease').addEventListener('click', function(){
+      $('segLease').setAttribute('aria-pressed', 'true');
+      $('segSale').setAttribute('aria-pressed', 'false');
+      $('leaseBox').hidden = false; $('saleBox').hidden = true;
+      readForm(); regenerate();
+    });
+    $('segSale').addEventListener('click', function(){
+      $('segSale').setAttribute('aria-pressed', 'true');
+      $('segLease').setAttribute('aria-pressed', 'false');
+      $('saleBox').hidden = false; $('leaseBox').hidden = true;
+      readForm(); regenerate();
+    });
+
+    $('tagBox').addEventListener('click', function(e){
+      var c = e.target.closest && e.target.closest('.chip');
+      if(!c) return;
+      c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      readForm();
+      if(!featManual && !descManual) regenerate(); else save();
+    });
+
+    $('btnMake').addEventListener('click', makeNow);
+    $('btnMake2').addEventListener('click', makeNow);
+
+    $('btnVariant').addEventListener('click', function(){
+      variant++;
+      featManual = false;
+      readForm();
+      var f = buildFeature(variant);
+      $('feat').value = f.text;
+      featRules($('feat').value);
+      toast('🔁 다른 문구로 바꿨습니다');
+    });
+
+    $('btnSanitize').addEventListener('click', function(){
+      var t = sanitizeFeature($('feat').value);
+      $('feat').value = t;
+      featManual = true;
+      featRules(t);
+      toast(t ? '🧹 숫자·평수를 지웠습니다 — 문구를 확인해 주세요' : '지울 숫자가 없어 문구가 비었습니다');
+    });
+
+    $('feat').addEventListener('input', function(){
+      featManual = true;
+      featRules($('feat').value);
+    });
+    $('desc').addEventListener('input', function(){
+      descManual = true;
+      renderCheck('descCheck', $('desc').value);
+    });
+
+    $('btnMaskDesc').addEventListener('click', function(){
+      var text = $('desc').value;
+      var found = audit(text);
+      if(!found.length){ toast('가릴 민감정보가 없습니다'); return; }
+      $('desc').value = masked(text, found);
+      descManual = true;
+      renderCheck('descCheck', $('desc').value);
+      toast('🛡 ' + found.length + '건을 가렸습니다 — 다시 확인해 보세요');
+    });
+
+    $('btnCopyFeat').addEventListener('click', function(){
+      if($('feat').value.length > 38){ toast('38자를 넘어 복사하지 않았습니다 — 먼저 줄여 주세요'); return; }
+      copyText($('feat').value);
+    });
+    $('btnCopyDesc').addEventListener('click', function(){ copyText($('desc').value); });
+    $('btnCopyMasked').addEventListener('click', function(){ copyText(masked($('desc').value, audit($('desc').value))); });
+
+    $('paste').addEventListener('input', function(){ renderCheck('pasteCheck', $('paste').value); });
+    $('btnMaskPaste').addEventListener('click', function(){
+      var text = $('paste').value;
+      var found = audit(text);
+      if(!found.length){ toast('가릴 민감정보가 없습니다'); return; }
+      $('paste').value = masked(text, found);
+      renderCheck('pasteCheck', $('paste').value);
+      toast('🛡 ' + found.length + '건을 가렸습니다');
+    });
+    $('btnCopyPasteMasked').addEventListener('click', function(){
+      copyText(masked($('paste').value, audit($('paste').value)));
+    });
+    $('btnClearPaste').addEventListener('click', function(){
+      $('paste').value = '';
+      renderCheck('pasteCheck', '');
+    });
+
+    $('btnReset').addEventListener('click', function(){
+      $('btnClearForm').click();
+    });
+    $('btnClearForm').addEventListener('click', function(){
+      S = { dong:'', area:'', floor:'', deal:'lease', dep:'', rent:'', price:'', power:'', height:'', vehicle:'', tags:{}, memo:'' };
+      writeForm();
+      featManual = false; descManual = false; variant = 0;
+      $('feat').value = ''; $('desc').value = '';
+      featRules(''); renderCheck('descCheck', '');
+      save();
+      toast('칸을 비웠습니다 — 새 매물을 넣어 보세요');
+    });
+
+    /* 처음 열 때 저장해 둔 스펙이 있으면 문구를 다시 만들어 둔다 */
+    if(S.dong || S.area || S.memo){
+      regenerate();
+    }else{
+      featRules(''); renderCheck('descCheck', '');
+    }
+  }
+
+  wire();
+
+  /* 확인용 (배포 점검) */
+  window.__featureguard = {
+    audit:audit, mask:function(t){ return masked(t, audit(t)); },
+    buildFeature:function(){ readForm(); return buildFeature(variant).text; },
+    buildDesc:function(){ readForm(); return buildDesc(); },
+    rules:checkFeature, S:function(){ return S; }
+  };
+})();
+</script>
+</body>
+</html>
