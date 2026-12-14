@@ -636,18 +636,36 @@
   function buildClusters(){
     if(!MAP) return;
     var cz = clusterZoom(); CLUS_ZOOM = cz;
-    var cell = 48, g = {}, out = [];
+    var R = 48, R2 = R * R, grid = {}, out = [];
     ORDER.forEach(function(r){
       var p = wpx(r.lat, r.lng, cz);
-      var key = Math.floor(p[0] / cell) + ':' + Math.floor(p[1] / cell);
-      var c = g[key];
-      if(!c){ c = g[key] = { n: 0, la: 0, ln: 0, cust: 0, done: 0, rows: [] }; out.push(c); }
-      c.n++; c.la += r.lat; c.ln += r.lng;
-      if(r.cnt > 0) c.cust++;
-      if(r.visit) c.done++;
-      if(c.rows.length < 80) c.rows.push(r);
+      var gx = Math.floor(p[0] / R), gy = Math.floor(p[1] / R), found = null;
+      for(var dx = -1; dx <= 1 && !found; dx++){
+        for(var dy = -1; dy <= 1 && !found; dy++){
+          var bucket = grid[(gx + dx) + ':' + (gy + dy)];
+          if(!bucket) continue;
+          for(var i = 0; i < bucket.length; i++){
+            var c = bucket[i];
+            var cp = wpx(c.lat, c.lng, cz);
+            var ddx = cp[0] - p[0], ddy = cp[1] - p[1];
+            if(ddx * ddx + ddy * ddy <= R2){ found = c; break; }
+          }
+        }
+      }
+      if(!found){
+        found = { n: 0, lat: r.lat, lng: r.lng, cust: 0, done: 0, rows: [] };
+        out.push(found);
+        var key = gx + ':' + gy;
+        (grid[key] || (grid[key] = [])).push(found);
+      }
+      var nn = found.n + 1;
+      found.lat = (found.lat * found.n + r.lat) / nn;
+      found.lng = (found.lng * found.n + r.lng) / nn;
+      found.n = nn;
+      if(r.cnt > 0) found.cust++;
+      if(r.visit) found.done++;
+      if(found.rows.length < 120) found.rows.push(r);
     });
-    out.forEach(function(c){ c.lat = c.la / c.n; c.lng = c.ln / c.n; });
     out.sort(function(a, b){ return a.n - b.n; });   /* 큰 묶음을 위에 */
     CLUS = out;
   }
