@@ -567,8 +567,13 @@
     });
     MAP.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
     window.__WALK = { get map(){ return MAP; }, state: STATE };
-    MAP.on('load', function(){ koreanLabels(); paintBaseFab(); applyBase(); scheduleDraw(); });
-    MAP.on('style.load', function(){ koreanLabels(); });
+    MAP.on('load', function(){
+      paintBaseFab(); applyBase(); scheduleDraw();
+      setTimeout(koreanLabels, 250); setTimeout(koreanLabels, 1200); setTimeout(koreanLabels, 2600);
+    });
+    MAP.on('style.load', function(){
+      setTimeout(koreanLabels, 400); setTimeout(koreanLabels, 1600);
+    });
     MAP.on('move', scheduleDraw);
     MAP.on('zoom', function(){
       if(clusterZoom() !== CLUS_ZOOM) buildClusters();
