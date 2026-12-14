@@ -487,14 +487,7 @@
       attributionControl: true
     }).setView([37.49, 126.67], 12);
 
-    cluster = L.markerClusterGroup({
-      chunkedLoading: true,
-      maxClusterRadius: 55,
-      spiderfyOnMaxZoom: true,
-      showCoverageOnHover: false,
-      removeOutsideVisibleBounds: true,
-      disableClusteringAtZoom: 18
-    });
+    cluster = makeCluster();
     map.addLayer(cluster);
 
     map.on('click', function(){ if(cur) closeSheet(); });
@@ -724,16 +717,30 @@
     return true;
   }
 
+  function makeCluster(){
+    return L.markerClusterGroup({
+      chunkedLoading: false,
+      maxClusterRadius: 55,
+      spiderfyOnMaxZoom: true,
+      showCoverageOnHover: false,
+      removeOutsideVisibleBounds: true,
+      disableClusteringAtZoom: 18
+    });
+  }
+
   function refreshMarkers(){
-    if(!cluster) return;
-    cluster.clearLayers();
-    ORDER = [];
     var add = [];
+    ORDER = [];
+    MARKERS = {};
     ROWS.forEach(function(r){
       if(!passes(r)) return;
       ORDER.push(r);
       add.push(markerFor(r));
     });
+    /* 묶음(클러스터)을 새로 만들어 끼운다 — 필터를 여러 번 눌러도 핀이 겹쳐 쌓이지 않게 */
+    if(cluster){ map.removeLayer(cluster); }
+    cluster = makeCluster();
+    map.addLayer(cluster);
     cluster.addLayers(add);
     paintHead();
   }
