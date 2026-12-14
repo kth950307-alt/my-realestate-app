@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>vector test 2</title>
+<title>vector test 3</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>html,body{margin:0;height:100%}#map{position:absolute;inset:0}#log{position:absolute;left:8px;bottom:8px;z-index:9;background:#fff;font:11px/1.4 monospace;padding:6px;max-width:70vw}</style>
 </head><body>
@@ -11,24 +11,36 @@
 var log=document.getElementById('log'); var msgs=[];
 function L2(s){ msgs.push(s); log.textContent=msgs.slice(-8).join(' | '); }
 window.addEventListener('error',function(e){ L2('ERR '+e.message); });
-var P=function(lng,lat,id,cnt,k){return {type:'Feature',geometry:{type:'Point',coordinates:[lng,lat]},properties:{id:id,cnt:cnt,k:k}}};
-var pts=[P(126.6778,37.4875,'a',3,'c'),P(126.6802,37.4875,'b',0,'p'),P(126.6830,37.4875,'c',0,'d')];
-var m=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[126.6800,37.4875],zoom:14.6,attributionControl:{compact:true}});
+var m=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[126.66,37.49],zoom:13,attributionControl:{compact:true}});
 window.__MAP=m; window.__MSGS=msgs;
-function fc(){ return {type:'FeatureCollection',features:pts}; }
-m.on('style.load',function(){ L2('style.load '+m.getStyle().layers.length);
-  /* A: 그냥 geojson */
-  m.addSource('A',{type:'geojson',data:fc()});
-  m.addLayer({id:'A-l',type:'circle',source:'A',paint:{'circle-radius':12,'circle-color':'#e11d48'}});
-  /* B: 묶기, clusterProperties 없이 */
-  m.addSource('B',{type:'geojson',data:fc(),cluster:true,clusterRadius:48,clusterMaxZoom:16});
-  m.addLayer({id:'B-l',type:'circle',source:'B',filter:['has','point_count'],paint:{'circle-radius':14,'circle-color':'#0f766e'}});
-  /* C: 묶기 + clusterProperties */
-  m.addSource('C',{type:'geojson',data:fc(),cluster:true,clusterRadius:48,clusterMaxZoom:16,
-     clusterProperties:{cust:['+',['case',['>',['get','cnt'],0],1,0]]}});
-  m.addLayer({id:'C-l',type:'circle',source:'C',filter:['has','point_count'],paint:{'circle-radius':22,'circle-color':'#7c3aed'}});
-  L2('sources '+Object.keys(m.getStyle().sources).length);
-});
 m.on('error',function(e){ L2('mapErr '+((e&&e.error&&e.error.message)||'')); });
-m.on('idle',function(){ L2('idle A'+m.querySourceFeatures('A').length+' B'+m.querySourceFeatures('B').length+' C'+m.querySourceFeatures('C').length); });
+fetch('./map-walk-data.json').then(function(r){return r.json()}).then(function(d){
+  var rows=(d.rows||[]).slice(0,300);
+  var fc={type:'FeatureCollection',features:rows.map(function(r){
+    return {type:'Feature',geometry:{type:'Point',coordinates:[r.ln,r.la]},properties:{id:r.i,k:(r.n>0?'c':'p'),cnt:Number(r.n)||0}};
+  })};
+  window.__FC=fc; L2('rows '+fc.features.length);
+  m.on('style.load',function(){ setUp(fc); });
+  if(m.isStyleLoaded()) setUp(fc);
+});
+function setUp(fc){
+  if(m.getSource('A')) return;
+  L2('setUp');
+  m.addSource('A',{type:'geojson',data:fc,cluster:true,clusterRadius:48,clusterMaxZoom:16,
+    clusterProperties:{cust:['+',['case',['>',['get','cnt'],0],1,0]]}});
+  m.addLayer({id:'A-l',type:'circle',source:'A',filter:['has','point_count'],paint:{'circle-radius':14,'circle-color':'#7c3aed'}});
+  m.addLayer({id:'A-p',type:'circle',source:'A',filter:['!',['has','point_count']],paint:{'circle-radius':6,'circle-color':'#2563eb'}});
+  m.addSource('B',{type:'geojson',data:fc,cluster:true,clusterRadius:48,clusterMaxZoom:16});
+  m.addLayer({id:'B-l',type:'circle',source:'B',filter:['has','point_count'],paint:{'circle-radius':20,'circle-color':'#0f766e','circle-opacity':.5}});
+  m.addSource('C',{type:'geojson',data:fc});
+  m.addLayer({id:'C-p',type:'circle',source:'C',paint:{'circle-radius':3,'circle-color':'#e11d48'}});
+  setTimeout(report,3000);
+}
+function report(){
+  var o={};
+  ['A','B','C'].forEach(function(k){
+    try{ o[k]=m.queryRenderedFeatures({layers:[k==='C'?'C-p':(k+'-l')]}).length; }catch(e){ o[k]='e'; }
+  });
+  L2('rendered '+JSON.stringify(o));
+}
 </script></body></html>
