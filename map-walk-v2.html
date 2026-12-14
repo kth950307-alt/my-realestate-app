@@ -828,8 +828,10 @@
 
   /* ───── 핀 누르기 ───── */
   function onMapClick(e){
+    window.__CLICKS = (window.__CLICKS || 0) + 1;
     if(!MAP) return;
     var x = e.point.x, y = e.point.y, best = null, bd = 1e9;
+    window.__LASTCLICK = { x: x, y: y, n: CLUS.length, first: CLUS[0] ? [CLUS[0].sx, CLUS[0].sy, CLUS[0].hr, CLUS[0].n] : null };
     for(var i = 0; i < CLUS.length; i++){
       var c = CLUS[i];
       if(c.sx === undefined || !c.hr) continue;
