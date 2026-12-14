@@ -514,6 +514,7 @@
   function rasterStyle(urls, attribution){
     return {
       version: 8,
+      glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
       sources: { base: { type: 'raster', tiles: urls, tileSize: 256, maxzoom: 19, attribution: attribution } },
       layers: [{ id: 'base', type: 'raster', source: 'base' }]
     };
