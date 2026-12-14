@@ -567,7 +567,8 @@
     });
     MAP.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
     window.__WALK = { get map(){ return MAP; }, state: STATE };
-    MAP.on('load', function(){ paintBaseFab(); applyBase(); scheduleDraw(); });
+    MAP.on('load', function(){ koreanLabels(); paintBaseFab(); applyBase(); scheduleDraw(); });
+    MAP.on('style.load', function(){ koreanLabels(); });
     MAP.on('move', scheduleDraw);
     MAP.on('zoom', function(){
       if(clusterZoom() !== CLUS_ZOOM) buildClusters();
@@ -602,6 +603,21 @@
       }
     }, 9000);
     initCanvas();
+  }
+
+  /* 글자는 한국어로만 — 영문 로마자 이름이 같이 뜨면 지저분해진다 */
+  function koreanLabels(){
+    try {
+      var expr = ['coalesce', ['get', 'name:nonlatin'], ['get', 'name'], ['get', 'name_en']];
+      (MAP.getStyle().layers || []).forEach(function(l){
+        if(l.type !== 'symbol') return;
+        var tf = l.layout && l.layout['text-field'];
+        if(!tf) return;
+        var s = JSON.stringify(tf);
+        if(s.indexOf('name:nonlatin') < 0) return;
+        try { MAP.setLayoutProperty(l.id, 'text-field', expr); } catch(e){}
+      });
+    } catch(e){}
   }
 
   /* ───── 캔버스 ───── */
