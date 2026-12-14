@@ -692,6 +692,7 @@
     });
     out.sort(function(a, b){ return a.n - b.n; });   /* 큰 묶음을 위에 */
     CLUS = out;
+    if(window.__WALK) window.__WALK.clus = CLUS;
   }
 
   function drawPins(){
