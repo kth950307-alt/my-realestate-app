@@ -532,6 +532,22 @@
       });
   }
 
+  /* 조건(평수·예산·동네)을 하나라도 적은 손님만 '맞는 손님'으로 센다 —
+     조건을 안 적은 손님은 어떤 물건에나 붙어 숫자를 부풀린다. (감시 화면과 같은 기준) */
+  function custSpecific(c){
+    if(!c) return false;
+    if(!window.WATCH) return false;
+    try { if(WATCH.custArea(c).known) return true; } catch(e){}
+    try {
+      if(WATCH.num(c['최대예산_보증금']) > 0 || WATCH.num(c['최대월세']) > 0) return true;
+      var dp = WATCH.dongPref(c['선호권역']);
+      return !!(dp && dp.dong && !dp.any);
+    } catch(e2){ return false; }
+  }
+  function cleanPrice(p){
+    return trim(p).replace(/\s*(변동|하락|상승|내역|보기).*$/, '').trim();
+  }
+
   function localRows(){
     var out = [];
     var raw = getJSON('woori.csvorg.rows.v2', null);
@@ -554,13 +570,15 @@
       if(!isCoord(la, ln)) return;
       var cnt = null;
       if(custs && custs.length && window.WATCH && WATCH.matchForProp){
-        try { cnt = WATCH.matchForProp(n, custs).length; } catch(e){ cnt = null; }
+        try {
+          cnt = WATCH.matchForProp(n, custs).filter(function(x){ return custSpecific(x.c); }).length;
+        } catch(e){ cnt = null; }
       }
       out.push({
         id: n.id || n.key,
         dong: n.dong || '',
         trade: n.trade || '',
-        price: n.priceText || '',
+        price: cleanPrice(r.price) || '',
         area: Number(n.area) || 0,
         floor: n.floor || '',
         use: trim(r.use),
@@ -587,7 +605,9 @@
   function buildData(bundle, mine){
     var base = (bundle.rows || []).map(function(b){
       return {
-        id: b.i, dong: b.d, trade: b.t, price: b.p, area: Number(b.a) || 0,
+        id: b.i, dong: b.d, trade: b.t,
+        price: cleanPrice(b.p),
+        area: Number(b.a) || 0,
         floor: b.f, use: b.u, desc: b.s, lat: b.la, lng: b.ln,
         url: b.i ? ('https://fin.land.naver.com/articles/' + b.i) : '',
         jibun: '', cnt: Number(b.n) || 0, date: b.c || '', src: 'base'
@@ -778,6 +798,7 @@
     if(r.area) tags.push('<span class="tg">' + esc(areaLabel(r.area)) + '평</span>');
     if(r.floor) tags.push('<span class="tg">' + esc(r.floor) + '</span>');
     if(r.date) tags.push('<span class="tg">확인 ' + esc(r.date) + '</span>');
+    if(r.id) tags.push('<span class="tg">매물번호 ' + esc(r.id) + '</span>');
     if(r.src === 'mine') tags.push('<span class="tg ok">내가 올린 자료</span>');
     if(r.visit) tags.push('<span class="tg ok">✅ 임장 완료 ' + esc(n.vAt || '') + '</span>');
     $('shTags').innerHTML = tags.join('');
@@ -1145,7 +1166,7 @@
 
       $('helpData').innerHTML = (BASE_NOTE ? esc(BASE_NOTE) + '<br>' : '')
         + '지금 지도에 <b>' + nfmt(ROWS.length) + '건</b> — 기본 자료 <b>' + nfmt((bundle.rows || []).length) + '건</b>'
-        + (mine.length ? ' + 이 폰에 올려 둔 추출 자료 <b>' + nfmt(mine.length) + '건</b>' : '')
+        + (mine.length ? ' + 이 폰에 올려 둔 추출 자료 <b>' + nfmt(mine.length) + '건</b>(겹치는 물건은 한 번만)' : '')
         + '. 손님 붙는 물건 <b>' + nfmt(ROWS.filter(function(r){ return r.cnt > 0; }).length) + '건</b>.';
 
       var noc = bundle.noCoord || [];
