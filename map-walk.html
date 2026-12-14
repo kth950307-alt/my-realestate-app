@@ -250,6 +250,7 @@
 
 <div id="fabs">
   <button class="fab follow off" id="btnFollow" type="button">🧭 따라가기<small id="followTxt">꺼짐</small></button>
+  <button class="fab" id="btnBase2" type="button" aria-label="지도 종류 바꾸기(기본·위성·상세)">🗺️</button>
   <button class="fab primary" id="btnMe" type="button" aria-label="내 위치로">📍</button>
   <button class="fab" id="btnList2" type="button" aria-label="가까운 순 목록">📋</button>
 </div>
@@ -337,6 +338,7 @@
       <li><b>건축물대장</b>은 지번을 한 번 적어 두면 <b>디스코(로그인 없이)</b>·<b>정부24</b>·<b>토지이음</b> 어디로든 지번이 복사된 채 열립니다.</li>
       <li>현장에서 확인했으면 <b>✅ 임장 완료</b>, 들은 내용은 <b>현장 메모</b>에 적어 두면 이 폰에 계속 남습니다.</li>
     </ol>
+    <p>오른쪽 아래 <b>🗺️</b> 버튼을 누를 때마다 <b>기본 지도 → 위성사진 → 상세 지도</b>로 바뀝니다. 위성사진으로 보면 공장 지봉·마당·진입로가 보입니다.</p>
 
     <h3>📍 이 지도에 뜬 물건</h3>
     <p id="helpData">—</p>
@@ -439,7 +441,7 @@
     dong: '',
     q: '',
     follow: (SET.follow === undefined) ? true : !!SET.follow,
-    base: SET.base || 'carto'
+    base: SET.base || 'osm'
   };
   function saveSet(){
     SET.radius = STATE.radius; SET.filter = STATE.filter;
@@ -456,18 +458,26 @@
   function vwKey(){
     try { return trim(localStorage.getItem(LS_VW) || ''); } catch(e){ return ''; }
   }
+  /* 기본 지도 — 오픈스트리트맵(글자 잘 보임) */
   function osmLayer(){
     return L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '지도 &copy; OpenStreetMap'
+      attribution: '지도 &copy; OpenStreetMap 기여자'
     });
   }
-  /* 기본 지도 — 무료·키 없는 밝은 지도(카르토). 글자가 잘 보이고 타일이 막힐 때가 적다. */
-  function cartoLayer(){
-    return L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', {
-      subdomains: 'abcd',
+  /* 상세 지도(HOT) — 오픈스트리트맵 재단의 다른 서버. 기본 지도가 막힐 때 대신 */
+  function hotLayer(){
+    return L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+      subdomains: 'abc',
+      maxZoom: 19,
+      attribution: '지도 &copy; OpenStreetMap 기여자 · HOT'
+    });
+  }
+  /* 위성사진 — 공장 지봉·마당·진입로를 현장에서 바로 보기 */
+  function esriLayer(){
+    return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 20,
-      attribution: '지도 &copy; OpenStreetMap · &copy; CARTO'
+      attribution: '위성사진 &copy; Esri · Maxar · Earthstar Geographics'
     });
   }
   function vwBase(){
@@ -499,29 +509,40 @@
     window.addEventListener('orientationchange', function(){ setTimeout(function(){ map.invalidateSize(); }, 320); });
 
     vwLayer = vwBase();
-    var startKind = (STATE.base === 'vw' && vwLayer) ? 'vw' : (STATE.base === 'osm' ? 'osm' : 'carto');
+    var startKind = STATE.base;
+    if(startKind === 'vw' && !vwLayer) startKind = 'osm';
+    if(['osm', 'esri', 'hot', 'vw'].indexOf(startKind) < 0) startKind = 'osm';
     baseLayer = tileFor(startKind);
     STATE.base = startKind;
     baseLayer.addTo(map);
     watchTiles();
+    paintBaseFab();
   }
 
   /* 지도 그림(타일)이 안 떠면 한 번만 다른 지도로 바꿔 준다 */
   var tileFails = 0, tileSwapped = false;
+  var BASE_NAME = { osm: '기본 지도', esri: '위성사진', hot: '상세 지도', vw: '브이월드' };
+  var BASE_ICON = { osm: '🗺️', esri: '🛰️', hot: '🏞️', vw: '🌐' };
   function tileFor(kind){
     if(kind === 'vw' && vwLayer) return vwLayer;
-    if(kind === 'osm') return osmLayer();
-    return cartoLayer();
+    if(kind === 'esri') return esriLayer();
+    if(kind === 'hot') return hotLayer();
+    return osmLayer();
+  }
+  function baseKinds(){
+    var a = ['osm', 'esri', 'hot'];
+    if(vwLayer) a.push('vw');
+    return a;
   }
   function watchTiles(){
     if(!baseLayer) return;
     tileFails = 0;
     baseLayer.on('tileerror', function(){
       tileFails++;
-      if(tileFails === 4 && !tileSwapped && STATE.base !== 'osm'){
+      if(tileFails === 5 && !tileSwapped && STATE.base !== 'hot'){
         tileSwapped = true;
-        setBase('osm');
-        toast('지도 그림이 안 떠서 기본 지도로 바꿨습니다', 2800);
+        setBase('hot');
+        toast('지도 그림이 안 떠서 다른 지도로 바꿨습니다', 2800);
       }
     });
   }
@@ -533,6 +554,17 @@
     STATE.base = kind;
     saveSet();
     watchTiles();
+    paintBaseFab();
+  }
+  function paintBaseFab(){
+    var b = $('btnBase2');
+    if(b) b.textContent = BASE_ICON[STATE.base] || '🗺️';
+  }
+  function cycleBase(){
+    var a = baseKinds(), i = a.indexOf(STATE.base);
+    var next = a[(i + 1) % a.length];
+    setBase(next);
+    toast('지도: ' + (BASE_NAME[next] || next) + ' — 한 번 더 누르면 바뀝니다', 2400);
   }
 
   /* ───── 자료 ───── */
@@ -1159,12 +1191,8 @@
   function bindHelp(){
     $('btnReload').addEventListener('click', function(){ location.reload(); });
     $('btnFit').addEventListener('click', fitAll);
-    $('btnBase').addEventListener('click', function(){
-      var next = (STATE.base === 'carto') ? 'osm' : (STATE.base === 'osm' ? (vwLayer ? 'vw' : 'carto') : 'carto');
-      setBase(next);
-      var nm = { carto: '기본(밝은 지도)', osm: '오픈스트리트맵', vw: '브이월드' };
-      toast('지도: ' + (nm[next] || next) + (next === 'vw' ? ' (CSV 정리 화면에 넣은 키 사용)' : ''));
-    });
+    $('btnBase').addEventListener('click', cycleBase);
+    $('btnBase2').addEventListener('click', cycleBase);
   }
   function fitAll(){
     var arr = ORDER.length ? ORDER : ROWS;
