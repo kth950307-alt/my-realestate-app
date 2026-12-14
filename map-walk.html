@@ -283,7 +283,6 @@
       <i><span class="dot o"></span>손님 붙는</i>
       <i><span class="dot g"></span>임장 완료</i>
       <i><span class="cl">12</span>묶인 개수</i>
-      <i id="vTag" style="color:#a3b0c2;margin-left:auto;">v2026.12.15</i>
     </div>
     <div id="gpsBar">
       <b>📍 위치를 켜 주세요</b> — 내 주변 물건만 보려면 위치 허용이 필요합니다.
@@ -404,7 +403,7 @@
       <p><b>안드로이드(크롬)</b> — 이 화면 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> → <b>추가</b>.<br>
       <b>아이폰(사파리)</b> — 아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>.</p>
       <p>한 번 놓아 두면 다음부터는 아이콘만 눌러 바로 지도가 켜집니다(주소창 없이 전체 화면).</p>
-      <p><b>새 판이 안 열리면</b> — 홈 화면 아이콘을 눌러 지운 뒤 다시 [홈 화면에 추가] 해 주세요. 화면 위 범례 줄 끝의 <b>v2026.12.15</b> 표시가 지금 판입니다.</p>
+      <p><b>새 판이 안 열리면</b> — 홈 화면 아이콘을 눌러 지운 뒤 다시 [홈 화면에 추가] 해 주세요. 화면 위 제목 바로 아래 작은 글씨 첫머리의 <b>v2026.12.15</b>가 지금 판입니다.</p>
     </div>
 
     <h3>🗺️ 현장에서 이렇게 씁니다</h3>
@@ -1250,7 +1249,7 @@
     var shown = ORDER.length;
     var cust = 0, done = 0;
     ROWS.forEach(function(r){ if(r.cnt > 0) cust++; if(r.visit) done++; });
-    var sub = '핀 ' + nfmt(shown) + ' / 전체 ' + nfmt(ROWS.length) + ' · 손님 붙는 ' + nfmt(cust);
+    var sub = 'v2026.12.15 · 핀 ' + nfmt(shown) + ' / 전체 ' + nfmt(ROWS.length) + ' · 손님 붙는 ' + nfmt(cust);
     if(done) sub += ' · 임장완료 ' + nfmt(done);
     if(me) sub += ' · 내 위치 연결';
     $('hsub').textContent = sub;
