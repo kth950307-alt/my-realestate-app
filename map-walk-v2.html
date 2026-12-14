@@ -961,20 +961,17 @@
   function roadLine(r){
     var rg = trim(r.rg) || trim(r.dong);
     var rd = trim(r.rd);
-    if(rd){
-      var nm = trim(r.bn);
-      return (rg ? rg + ' · ' : '') + rd + (r.hn ? ' ' + r.hn : '');
-    }
-    return (trim(r.dong) || '동네 미상') + ' (도로명 미확인)';
+    if(rd) return (rg ? rg + ' · ' : '') + rd + (r.hn ? ' ' + r.hn : '');
+    return (trim(r.dong) || '동네 미상') + ' · 도로명 미확인';
   }
   function addrFull(r){
     if(!r) return '';
-    var g = [];
-    if(r.dg) g.push('인천광역시 ' + r.dg); else g.push('인천광역시');
-    if(r.rg) g.push(r.rg);
-    var line = g.join(' ');
-    if(r.rd) line += ' ' + r.rd + (r.hn ? ' ' + r.hn : '');
-    return trim(line) || (trim(r.dong) || '');
+    var parts = [];
+    parts.push(r.dg ? ('인천광역시 ' + r.dg) : '인천광역시');
+    if(r.rg) parts.push(r.rg);
+    if(r.rd) parts.push(r.rd + (r.hn ? ' ' + r.hn : ''));
+    if(!r.rg && !r.rd && r.dong) parts.push(r.dong);
+    return trim(parts.join(' '));
   }
   function addrShort(r){
     if(!r) return '';
@@ -1130,7 +1127,7 @@
 
     /* 주소 */
     var full = addrFull(r);
-    $('shAddr').innerHTML = esc(full || '주소 미확인') + '<em>' + (trim(r.rd) ? '도로명 주소 (지도 위치로 자동 확인)' : '도로명 주소 미확인 — 지번을 직접 적어 주세요') + '</em>';
+    $('shAddr').innerHTML = esc(full || '주소 미확인') + '<em>' + (trim(r.rd) ? '도로명 주소 · 지도 위치로 자동 확인' : (trim(r.rg) ? '행정동까지 확인 · 도로명은 비어 있음' : '이 폰 자료에는 주소가 없습니다 — 지번을 적어 주세요')) + '</em>';
 
     /* 태그 */
     var tags = [];
@@ -1156,8 +1153,8 @@
 
     /* 건축물대장 지번 — 저장값 > 내 CSV 지번 > 지도로 찾은 도로명 주소 */
     var saved = trim(n.jibun);
-    var auto = trim(n.auto) || addrFull(r);
-    var val = saved || trim(r.jibun) || auto;
+    var auto = trim(n.auto) || (trim(r.rd) ? addrFull(r) : '');
+    var val = saved || trim(r.jibun) || auto || '';
     $('shJibun').value = val;
     $('jibunAuto').classList.toggle('on', !saved && !trim(r.jibun) && !!val);
 
