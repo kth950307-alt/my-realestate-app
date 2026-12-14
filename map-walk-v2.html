@@ -506,7 +506,7 @@
   var MAP = null, SRC = 'props', meMarker = null, selId = '';
   var me = null, meAcc = 0, watchId = null, gpsAsked = false;
   var ROWS = [], BY_ID = {}, ORDER = [], cur = null, BASE_NOTE = '';
-  var overlaysReady = false, styleRetry = 0;
+  var styleRetry = 0, baseManual = false;
 
   function vwKey(){ return lsTrim(LS_VW); }
   function kkKey(){ return lsTrim(LS_KK); }
@@ -563,9 +563,10 @@
     MAP.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
     window.__WALK = { get map(){ return MAP; }, state: STATE };
     MAP.on('style.load', function(){
-      overlaysReady = false;
-      installOverlays();
       paintBaseFab();
+      setTimeout(ensureOverlays, 60);
+      setTimeout(ensureOverlays, 700);
+      setTimeout(ensureOverlays, 1800);
     });
     MAP.on('load', function(){ paintBaseFab(); });
     MAP.on('click', onMapClick);
@@ -585,7 +586,7 @@
     });
     /* 기본 지도 그림이 9초 안에 한 장도 안 떠면 위성사진으로 자동 전환 */
     setTimeout(function(){
-      if(STATE.base !== 'base' || styleRetry >= 1 || !MAP) return;
+      if(baseManual || STATE.base !== 'base' || styleRetry >= 1 || !MAP) return;
       var ok = false;
       try { ok = MAP.areTilesLoaded() && MAP.getStyle().layers.length > 3; } catch(e){ ok = false; }
       if(!ok){
@@ -600,17 +601,20 @@
   function emptyFC(){ return { type: 'FeatureCollection', features: [] }; }
 
   /* 데이터·내 위치 레이어를 지도에 올린다(지도 종류를 바꾸면 다시 올린다) */
-  function installOverlays(){
-    if(!MAP || MAP.getSource(SRC)) { applyData(); return; }
-    try { installOverlays2(); } catch(e){
+  function ensureOverlays(){
+    if(!MAP) return;
+    try {
+      installOverlays2();
+      paintSel();
+      applyData();
+      paintMe();
+    } catch(e){
       window.__WALK_ERR = (window.__WALK_ERR || []).concat('overlay: ' + (e && e.message));
-      toast('지도 핀을 그리지 못했습니다 — 새로 고침해 주세요', 4000);
+      toast('지도 핀을 그리지 못해 다시 시도하고 있습니다', 3600);
     }
-    paintSel();
-    applyData();
   }
   function installOverlays2(){
-    MAP.addSource(SRC, {
+    if(!MAP.getSource(SRC)) MAP.addSource(SRC, {
       type: 'geojson',
       data: emptyFC(),
       cluster: true,
@@ -618,9 +622,9 @@
       clusterMaxZoom: 16,
       clusterProperties: { cust: ['+', ['case', ['>', ['get', 'cnt'], 0], 1, 0]] }
     });
-    MAP.addSource('me', { type: 'geojson', data: emptyFC() });
+    if(!MAP.getSource('me')) MAP.addSource('me', { type: 'geojson', data: emptyFC() });
 
-    MAP.addLayer({
+    if(!MAP.getLayer('cl-halo')) MAP.addLayer({
       id: 'cl-halo', type: 'circle', source: SRC, filter: ['has', 'point_count'],
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['get', 'point_count'], 2, 17, 20, 23, 100, 30, 500, 38],
@@ -628,7 +632,7 @@
         'circle-opacity': 0.18
       }
     });
-    MAP.addLayer({
+    if(!MAP.getLayer('cl-circle')) MAP.addLayer({
       id: 'cl-circle', type: 'circle', source: SRC, filter: ['has', 'point_count'],
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['get', 'point_count'], 2, 13, 20, 17, 100, 22, 500, 27],
@@ -637,7 +641,7 @@
         'circle-stroke-color': '#ffffff'
       }
     });
-    MAP.addLayer({
+    if(!MAP.getLayer('cl-count')) MAP.addLayer({
       id: 'cl-count', type: 'symbol', source: SRC, filter: ['has', 'point_count'],
       layout: {
         'text-field': ['get', 'point_count_abbreviated'],
@@ -648,7 +652,7 @@
       paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(15,23,42,.18)', 'text-halo-width': 1 }
     });
     /* 개별 매물 = 점 하나 (숫자 없음) */
-    MAP.addLayer({
+    if(!MAP.getLayer('pt')) MAP.addLayer({
       id: 'pt', type: 'circle', source: SRC, filter: ['!', ['has', 'point_count']],
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 5.5, 15, 7, 17, 8.5, 19, 9.5],
@@ -657,7 +661,7 @@
         'circle-stroke-color': '#ffffff'
       }
     });
-    MAP.addLayer({
+    if(!MAP.getLayer('pt-done')) MAP.addLayer({
       id: 'pt-done', type: 'symbol', source: SRC, filter: ['==', ['get', 'k'], 'd'],
       layout: {
         'text-field': '✓',
@@ -667,7 +671,7 @@
       },
       paint: { 'text-color': '#ffffff' }
     });
-    MAP.addLayer({
+    if(!MAP.getLayer('sel-ring')) MAP.addLayer({
       id: 'sel-ring', type: 'circle', source: SRC,
       filter: ['==', ['get', 'id'], '—'],
       paint: {
@@ -677,11 +681,10 @@
         'circle-stroke-color': '#2563eb'
       }
     });
-    MAP.addLayer({
+    if(!MAP.getLayer('me-acc')) MAP.addLayer({
       id: 'me-acc', type: 'fill', source: 'me',
       paint: { 'fill-color': '#2563eb', 'fill-opacity': 0.08 }
     });
-    overlaysReady = true;
   }
 
   function applyData(){ if(!MAP || !MAP.getSource(SRC)) return; MAP.getSource(SRC).setData(buildFC()); }
@@ -708,12 +711,16 @@
     selId = '';
     MAP.setStyle(styleFor(kind));
     paintBaseFab();
+    setTimeout(ensureOverlays, 700);
+    setTimeout(ensureOverlays, 1600);
+    setTimeout(ensureOverlays, 3000);
   }
   function paintBaseFab(){
     var b = $('btnBase2');
     if(b) b.textContent = BASE_ICON[STATE.base] || '🗺️';
   }
   function cycleBase(){
+    baseManual = true;
     var a = baseKinds(), i = a.indexOf(STATE.base);
     var next = a[(i + 1) % a.length];
     setBase(next);
