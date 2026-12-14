@@ -599,6 +599,17 @@
       }
     }, 9000);
     initCanvas();
+    /* 작업실 탭 안(iframe)처럼 칸 크기가 나중에 정해질 때도 지도·핀을 다시 맞춘다 */
+    try {
+      if(window.ResizeObserver){
+        var ro = new ResizeObserver(function(){
+          if(!MAP) return;
+          resizeCanvas();
+          MAP.resize();
+        });
+        ro.observe(document.getElementById('map'));
+      }
+    } catch(e){}
   }
 
   /* 글자는 한국어로만 — 영문 로마자 이름이 같이 뜨면 지저분해진다 */
