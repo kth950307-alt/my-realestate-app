@@ -87,8 +87,8 @@
     background:var(--navy); color:#fff; font-weight:900; font-size:12px; box-shadow:0 1px 6px rgba(15,23,42,.3);}
   .marker-cluster-medium, .marker-cluster-medium div{background:rgba(234,88,12,.22);}
   .marker-cluster-medium div{background:var(--orange);}
-  .marker-cluster-large, .marker-cluster-large div{background:rgba(190,24,93,.2);}
-  .marker-cluster-large div{background:#be185d;}
+  .marker-cluster-large, .marker-cluster-large div{background:rgba(67,56,202,.2);}
+  .marker-cluster-large div{background:#4338ca;}
 
   .me-dot{background:none; border:0;}
   .me-dot i{display:block; width:18px; height:18px; border-radius:50%; background:var(--royal);
@@ -338,7 +338,7 @@
       <li><b>건축물대장</b>은 지번을 한 번 적어 두면 <b>디스코(로그인 없이)</b>·<b>정부24</b>·<b>토지이음</b> 어디로든 지번이 복사된 채 열립니다.</li>
       <li>현장에서 확인했으면 <b>✅ 임장 완료</b>, 들은 내용은 <b>현장 메모</b>에 적어 두면 이 폰에 계속 남습니다.</li>
     </ol>
-    <p>오른쪽 아래 <b>🗺️</b> 버튼을 누를 때마다 <b>기본 지도 → 위성사진 → 상세 지도</b>로 바뀝니다. 위성사진으로 보면 공장 지봉·마당·진입로가 보입니다.</p>
+    <p>오른쪽 아래 <b>🗺️</b> 버튼을 누를 때마다 <b>기본 지도 → 위성사진 → 상세 지도</b>로 바뀝니다. 위성사진으로 보면 공장 지붕·마당·진입로가 보입니다.</p>
 
     <h3>📍 이 지도에 뜬 물건</h3>
     <p id="helpData">—</p>
@@ -473,7 +473,7 @@
       attribution: '지도 &copy; OpenStreetMap 기여자 · HOT'
     });
   }
-  /* 위성사진 — 공장 지봉·마당·진입로를 현장에서 바로 보기 */
+  /* 위성사진 — 공장 지붕·마당·진입로를 현장에서 바로 보기 */
   function esriLayer(){
     return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 20,
