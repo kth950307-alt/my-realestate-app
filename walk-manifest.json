@@ -4,7 +4,7 @@
   "description": "폰에서 내 위치를 따라가며 장부에 없는 물건 핀을 보고, 현장에서 임장 완료·메모·건축물대장 조회까지 하는 우리부동산 작업실 지도",
   "lang": "ko",
   "dir": "ltr",
-  "start_url": "./map-walk.html",
+  "start_url": "./map-walk.html?v=20261215",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

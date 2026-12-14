@@ -165,6 +165,9 @@
   .hint{font-size:10.5px; font-weight:800; color:#94a3b8; line-height:1.5; margin:7px 0 0;}
   .autoflag{display:none; font-size:10px; font-weight:900; color:#047857; margin:0 0 5px;}
   .autoflag.on{display:block;}
+  .kst{display:inline-block; margin-left:4px; padding:2px 8px; border-radius:99px; background:#e2e8f0;
+    color:#64748b; font-size:10px; font-weight:900; letter-spacing:-.2px; white-space:nowrap;}
+  .kst.on{background:#dcfce7; color:#047857;}
 
   .memo{width:100%; min-height:58px; border:1px solid var(--line); border-radius:11px; padding:10px 11px;
     font-size:13px; font-weight:700; font-family:inherit; color:var(--ink); resize:vertical; line-height:1.45;}
@@ -265,6 +268,7 @@
       <button class="chip" data-radius="500" type="button">📍 500m</button>
       <button class="chip" data-radius="1000" type="button">1km</button>
       <button class="chip" data-radius="2000" type="button">2km</button>
+      <button class="chip ghost" id="btnKey" type="button" aria-label="브이월드 지도 열쇠 넣기">🔑 열쇠</button>
     </div>
     <div class="crow" id="crowFilter">
       <button class="chip on" data-filter="all" type="button">전체</button>
@@ -279,6 +283,7 @@
       <i><span class="dot o"></span>손님 붙는</i>
       <i><span class="dot g"></span>임장 완료</i>
       <i><span class="cl">12</span>묶인 개수</i>
+      <i id="vTag" style="color:#a3b0c2;margin-left:auto;">v2026.12.15</i>
     </div>
     <div id="gpsBar">
       <b>📍 위치를 켜 주세요</b> — 내 주변 물건만 보려면 위치 허용이 필요합니다.
@@ -374,11 +379,32 @@
     <button type="button" class="cl" data-close="helpPanel">✕</button>
   </div>
   <div class="full-body help">
+    <div class="card" id="keyCard" style="margin-top:0;">
+      <h3 style="margin-top:0;">🔑 브이월드 지도 열쇠 <span class="kst" id="kstVw">아직 없음</span></h3>
+      <p>브이월드 <b>인증키</b>를 넣으면 <b>국가 공식 한국지도</b>가 바로 배경으로 뜹니다. 한 번 넣으면 이 폰에서는 다음부터 브이월드로 열립니다.</p>
+      <div class="jrow">
+        <input type="password" id="inVwKey" placeholder="브이월드 인증키 붙여넣기" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="브이월드 인증키">
+        <button type="button" id="btnVwKeySave">저장</button>
+      </div>
+      <div class="saverow">
+        <button type="button" id="btnVwKeyGo" class="pri">🌐 브이월드로 보기</button>
+        <button type="button" id="btnVwKeyClear">키 지우기</button>
+      </div>
+      <h3 style="margin-top:13px;">🗝️ 카카오 REST 열쇠 <span class="kst" id="kstKk">아직 없음</span></h3>
+      <p>카카오 REST 키를 넣으면 핀을 눌렀을 때 <b>지번(번지)·건물명</b>이 저절로 채워집니다 (없어도 지도는 그대로 씁니다).</p>
+      <div class="jrow">
+        <input type="password" id="inKkKey" placeholder="카카오 REST 키 붙여넣기" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="카카오 REST 키">
+        <button type="button" id="btnKkKeySave">저장</button>
+      </div>
+      <p class="hint">키는 <b>이 폰 브라우저(localStorage)에만</b> 저장되며, 우리 홈페이지(공개 저장소)에는 올라가지 않습니다. 브이월드 키는 <b>vworld.kr → 오픈API → 인증키 발급</b>에서 무료로 받고, 신청할 때 <b>[WMTS]</b>를 체크하고 <b>서비스 URL에 kth950307-alt.github.io</b>를 넣어 주세요.</p>
+    </div>
+
     <div class="card">
       <h3 style="margin-top:0;">📲 폰 홈 화면에 앱처럼 놓기</h3>
       <p><b>안드로이드(크롬)</b> — 이 화면 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> → <b>추가</b>.<br>
       <b>아이폰(사파리)</b> — 아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>.</p>
       <p>한 번 놓아 두면 다음부터는 아이콘만 눌러 바로 지도가 켜집니다(주소창 없이 전체 화면).</p>
+      <p><b>새 판이 안 열리면</b> — 홈 화면 아이콘을 눌러 지운 뒤 다시 [홈 화면에 추가] 해 주세요. 화면 위 범례 줄 끝의 <b>v2026.12.15</b> 표시가 지금 판입니다.</p>
     </div>
 
     <h3>🗺️ 현장에서 이렇게 씁니다</h3>
@@ -391,9 +417,10 @@
       <li>현장에서 확인했으면 <b>✅ 임장 완료</b>, 들은 내용은 <b>현장 메모</b>에 적어 두면 이 폰에 계속 남습니다.</li>
     </ol>
     <p>오른쪽 아래 <b>🗺️</b> 버튼을 누를 때마다 <b>기본 지도(한국어 벡터 지도) → 위성사진 → 브이월드(키가 있을 때)</b>로 바뀝니다. 위성사진으로 보면 공장 지붕·마당·진입로가 보입니다.</p>
+    <p><b>브이월드 지도</b>는 국가 공식 한국지도라 공장·창고 골목이 가장 읽기 쉽습니다. 화면 위 <b>🔑 열쇠</b> 칩(또는 이 안내 맨 위 칸)에 인증키를 넣으면 브이월드가 기본 지도가 됩니다.</p>
 
     <h3>📍 주소는 어떻게 채웠나</h3>
-    <p>매물 좌표로 <b>무료 도로명 조회</b>를 돌려 도로명 주소와 동(가좌3동 같은 행정동)을 넣었습니다. <b>번지(지번)</b>는 공공 지적 정보라 무료로는 받을 수 없어, 현장에서 한 번만 적어 저장하면 계속 남습니다. 카카오 REST 키나 브이월드 키를 이 브라우저에 넣어 두면 <b>지번까지 자동</b>으로 채워집니다.</p>
+    <p>매물 좌표로 <b>무료 도로명 조회</b>를 돌려 도로명 주소와 동(가좌3동 같은 행정동)을 넣었습니다. <b>번지(지번)</b>는 공공 지적 정보라 무료로는 받을 수 없어, 현장에서 한 번만 적어 저장하면 계속 남습니다. 위 <b>🔑</b> 칸에 카카오 REST 키나 브이월드 키를 넣어 두면 <b>지번까지 자동</b>으로 채워집니다.</p>
 
     <h3>📍 이 지도에 뜬 물건</h3>
     <p id="helpData">—</p>
@@ -410,6 +437,7 @@
 
     <h3>ℹ️ 안내</h3>
     <p>이 화면은 <b>사장님 폰 안에서만</b> 저장합니다. 손님 이름·연락처는 지도에 넣지 않았고, 손님은 <b>몇 명 맞는지</b> 숫자만 표시합니다.</p>
+    <p class="hint" style="text-align:center;margin-top:14px;">지금 판 <b>v2026.12.15</b> · 2026-12-15 새로 고침 (브이월드 키 입력 추가 · 홈 화면 캐시 갱신)</p>
   </div>
 </section>
 
@@ -430,6 +458,7 @@
   var LS_SET   = 'woori.walkmap.set.v1';      /* 화면 설정 */
   var LS_VW    = 'woori.csvorg.vworldkey.v1'; /* 브이월드 키(있으면 지도·지번에 사용) */
   var LS_KK    = 'woori.csvorg.kakaokey.v2';  /* 카카오 REST 키(있으면 지번·건물명 자동) */
+  var LS_KK_OLD = 'woori.csvorg.kakaokey.v1'; /* 옛 이름 — 있으면 같이 읽는다 */
 
   var $ = function(id){ return document.getElementById(id); };
   function txt(v){ return (v === null || v === undefined) ? '' : String(v); }
@@ -491,16 +520,20 @@
   }
 
   var SET = getJSON(LS_SET, {}) || {};
+  /* 키를 넣어 두었고 사장님이 지도 종류를 직접 고른 적이 없으면 브이월드를 기본으로 */
+  var DEF_BASE = SET.base || 'base';
+  if(!SET.manual && lsTrim(LS_VW)) DEF_BASE = 'vw';
   var STATE = {
     radius: Number(SET.radius) || 0,
     filter: SET.filter || 'all',
     dong: '', q: '',
     follow: (SET.follow === undefined) ? true : !!SET.follow,
-    base: SET.base || 'base'
+    base: DEF_BASE
   };
   function saveSet(){
     SET.radius = STATE.radius; SET.filter = STATE.filter;
     SET.follow = STATE.follow; SET.base = STATE.base;
+    SET.manual = !!baseManual;
     setJSON(LS_SET, SET);
   }
 
@@ -508,14 +541,14 @@
   var MAP = null, meMarker = null, selId = '';
   var me = null, meAcc = 0, watchId = null, gpsAsked = false;
   var ROWS = [], BY_ID = {}, ORDER = [], cur = null, BASE_NOTE = '';
-  var styleRetry = 0, baseManual = false;
+  var styleRetry = 0, baseManual = false, vwTileErr = 0, vwErrTold = false;
 
   /* 핀은 지도 위 캔버스에 직접 그린다(점 하나 = 매물 한 건, 숫자 = 묶인 개수) */
   var cv = null, ctx = null, DPR = 1, CW = 0, CH = 0;
   var CLUS = [], CLUS_ZOOM = -1, drawQueued = false;
 
   function vwKey(){ return lsTrim(LS_VW); }
-  function kkKey(){ return lsTrim(LS_KK); }
+  function kkKey(){ return lsTrim(LS_KK) || lsTrim(LS_KK_OLD); }
 
   function rasterStyle(urls, attribution){
     return {
@@ -578,6 +611,12 @@
     MAP.on('error', function(e){
       var msg = (e && e.error && e.error.message) || '';
       window.__WALK_ERR = (window.__WALK_ERR || []).concat('map: ' + msg + (e && e.sourceId ? ' @' + e.sourceId : ''));
+      /* 브이월드 배경 타일이 거부되면(키·도메인 문제) 기본 지도로 되돌린다 */
+      if(STATE.base === 'vw' && e && e.sourceId === 'bg-raster'){
+        vwTileErr++;
+        if(vwTileErr >= 3 && !vwErrTold){ vwErrTold = true; vwFallback(); }
+        return;
+      }
       if(styleRetry >= 1) return;
       if(/style|sprite|glyphs|Failed to fetch|NetworkError|CORS|not supported/i.test(msg) && STATE.base === 'base'){
         styleRetry++;
@@ -828,6 +867,99 @@
     toast('지도: ' + (BASE_NAME[next] || next) + ' — 한 번 더 누르면 바뀝니다', 2400);
   }
 
+  function vwFallback(){
+    toast('브이월드 지도가 안 떠서 기본 지도로 바꿨습니다 — 🔑 안내에서 키와 서비스 URL을 확인해 주세요', 6000);
+    setBase('base');
+  }
+
+  /* ───── 지도 열쇠(브이월드·카카오) ───── */
+  function maskKey(v){ return v ? '저장됨 · 끝 ' + v.slice(-4) : '아직 없음'; }
+  function paintKeyState(){
+    var vw = vwKey(), kk = kkKey();
+    var a = $('kstVw'), b = $('kstKk');
+    if(a){ a.textContent = maskKey(vw); a.classList.toggle('on', !!vw); }
+    if(b){ b.textContent = maskKey(kk); b.classList.toggle('on', !!kk); }
+    var i1 = $('inVwKey'), i2 = $('inKkKey');
+    if(i1) i1.placeholder = vw ? '저장됨 — 바꿀 때만 새 키를 붙여넣기' : '브이월드 인증키 붙여넣기';
+    if(i2) i2.placeholder = kk ? '저장됨 — 바꿀 때만 새 키를 붙여넣기' : '카카오 REST 키 붙여넣기';
+  }
+  function cleanKey(v){ return trim(v).replace(/^["'\s]+|[\"'\s]+$/g, ''); }
+  function saveKeyTo(ls, raw, label){
+    var v = cleanKey(raw);
+    if(!v){ toast(label + '를 먼저 붙여넣어 주세요'); return ''; }
+    if(/\s/.test(v)){ toast('키에 빈칸이 들어갔습니다 — 다시 복사해 붙여넣어 주세요'); return ''; }
+    try { localStorage.setItem(ls, v); } catch(e){ toast('이 브라우저에 키를 저장하지 못했습니다'); return ''; }
+    return v;
+  }
+  function vwProbeUrl(){
+    var la = 37.49, ln = 126.67, z = 12, n = Math.pow(2, z);
+    var x = Math.floor((ln + 180) / 360 * n);
+    var rad = la * Math.PI / 180;
+    var y = Math.floor((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2 * n);
+    return 'https://api.vworld.kr/req/wmts/1.0.0/' + encodeURIComponent(vwKey()) + '/Base/' + z + '/' + y + '/' + x + '.png';
+  }
+  function probeVw(cb){
+    var done = false, img = new Image();
+    var t = setTimeout(function(){ if(done) return; done = true; cb(false); }, 7000);
+    img.onload = function(){ if(done) return; done = true; clearTimeout(t); cb(true); };
+    img.onerror = function(){ if(done) return; done = true; clearTimeout(t); cb(false); };
+    try { img.src = vwProbeUrl(); } catch(e){ if(!done){ done = true; clearTimeout(t); cb(false); } }
+  }
+  function useVw(){
+    vwTileErr = 0; vwErrTold = false;
+    if(!MAP){ STATE.base = 'vw'; saveSet(); paintBaseFab(); }
+    else setBase('vw');
+  }
+  function saveVwKey(){
+    var v = saveKeyTo(LS_VW, $('inVwKey').value, '브이월드 인증키');
+    if(!v) return;
+    $('inVwKey').value = '';
+    paintKeyState();
+    useVw();
+    $('helpPanel').classList.remove('open');
+    toast('🔑 브이월드 키를 저장했습니다 — 브이월드 지도로 바꿉니다', 3200);
+    probeVw(function(ok){
+      if(ok) toast('✅ 브이월드 확인 끝 — 배경이 국가 공식 한국지도입니다', 3600);
+      else toast('키는 저장했습니다. 지도가 회색이면 vworld.kr에서 [WMTS] 신청과 서비스 URL(kth950307-alt.github.io) 등록을 확인해 주세요', 7000);
+    });
+  }
+  function clearVwKey(){
+    try { localStorage.removeItem(LS_VW); } catch(e){}
+    $('inVwKey').value = '';
+    paintKeyState();
+    if(STATE.base === 'vw'){
+      vwTileErr = 0; vwErrTold = false;
+      if(!MAP){ STATE.base = 'base'; saveSet(); paintBaseFab(); }
+      else setBase('base');
+    }
+    toast('브이월드 키를 지웠습니다 — 기본 지도로 돌아갑니다');
+  }
+  function saveKkKey(){
+    var v = saveKeyTo(LS_KK, $('inKkKey').value, '카카오 REST 키');
+    if(!v) return;
+    try { localStorage.removeItem(LS_KK_OLD); } catch(e){}
+    $('inKkKey').value = '';
+    paintKeyState();
+    toast('🗝️ 카카오 키를 저장했습니다 — 핀을 누르면 지번이 자동으로 채워집니다', 3400);
+  }
+  function goVw(){
+    if(!vwKey()){
+      toast('먼저 브이월드 인증키를 넣어 주세요');
+      var i = $('inVwKey'); if(i){ try { i.focus(); } catch(e){} }
+      return;
+    }
+    useVw();
+    $('helpPanel').classList.remove('open');
+    toast('🌐 브이월드 지도로 바꿨습니다', 2600);
+  }
+  function openKeys(){
+    paintKeyState();
+    $('helpPanel').classList.add('open');
+    var card = $('keyCard');
+    if(card && card.scrollIntoView){ try { card.scrollIntoView({ block: 'start' }); } catch(e){} }
+    setTimeout(function(){ var i = $('inVwKey'); if(i && !vwKey()){ try { i.focus(); } catch(e){} } }, 300);
+  }
+
   /* ───── 핀 누르기 ───── */
   function onMapClick(e){
     if(!MAP) return;
@@ -869,7 +1001,7 @@
   function areaM2(a){ a = Number(a) || 0; return a ? nfmt(Math.round(a * 3.3058)) + '㎡' : ''; }
 
   function loadBundle(){
-    return fetch('./map-walk-data.json?v=20261214', { cache: 'no-store' })
+    return fetch('./map-walk-data.json?v=20261215', { cache: 'no-store' })
       .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .catch(function(){
         return fetch('./map-walk-data.json').then(function(r){ return r.json(); }).catch(function(){
@@ -1434,7 +1566,7 @@
       $('listPanel').classList.remove('open');
       openSheet(r);
     });
-    $('btnHelp').addEventListener('click', function(){ $('helpPanel').classList.add('open'); });
+    $('btnHelp').addEventListener('click', function(){ paintKeyState(); $('helpPanel').classList.add('open'); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(b){
       b.addEventListener('click', function(){ $(b.dataset.close).classList.remove('open'); });
     });
@@ -1531,6 +1663,16 @@
     $('btnFit').addEventListener('click', fitAll);
     $('btnBase').addEventListener('click', cycleBase);
     $('btnBase2').addEventListener('click', cycleBase);
+    $('btnKey').addEventListener('click', openKeys);
+    $('btnVwKeySave').addEventListener('click', saveVwKey);
+    $('btnVwKeyGo').addEventListener('click', goVw);
+    $('btnVwKeyClear').addEventListener('click', clearVwKey);
+    $('btnKkKeySave').addEventListener('click', saveKkKey);
+    [['inVwKey', saveVwKey], ['inKkKey', saveKkKey]].forEach(function(pair){
+      $(pair[0]).addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){ e.preventDefault(); pair[1](); }
+      });
+    });
   }
 
   function fitTo(arr, maxZoom){
@@ -1567,6 +1709,7 @@
     }
     initMap();
     paintChips();
+    paintKeyState();
 
     loadBundle().then(function(b){
       var mine = localRows();
