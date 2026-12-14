@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>vector test 3</title>
+<title>vector test 4</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>html,body{margin:0;height:100%}#map{position:absolute;inset:0}#log{position:absolute;left:8px;bottom:8px;z-index:9;background:#fff;font:11px/1.4 monospace;padding:6px;max-width:70vw}</style>
 </head><body>
@@ -11,36 +11,39 @@
 var log=document.getElementById('log'); var msgs=[];
 function L2(s){ msgs.push(s); log.textContent=msgs.slice(-8).join(' | '); }
 window.addEventListener('error',function(e){ L2('ERR '+e.message); });
-var m=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[126.66,37.49],zoom:13,attributionControl:{compact:true}});
+var m=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[126.63,37.49],zoom:12.2,attributionControl:{compact:true}});
 window.__MAP=m; window.__MSGS=msgs;
 m.on('error',function(e){ L2('mapErr '+((e&&e.error&&e.error.message)||'')); });
+var FC=null;
 fetch('./map-walk-data.json').then(function(r){return r.json()}).then(function(d){
-  var rows=(d.rows||[]).slice(0,300);
-  var fc={type:'FeatureCollection',features:rows.map(function(r){
+  var rows=(d.rows||[]);
+  FC={type:'FeatureCollection',features:rows.map(function(r){
     return {type:'Feature',geometry:{type:'Point',coordinates:[r.ln,r.la]},properties:{id:r.i,k:(r.n>0?'c':'p'),cnt:Number(r.n)||0}};
   })};
-  window.__FC=fc; L2('rows '+fc.features.length);
-  m.on('style.load',function(){ setUp(fc); });
-  if(m.isStyleLoaded()) setUp(fc);
+  L2('rows '+FC.features.length);
+  ready();
 });
-function setUp(fc){
+function ready(){ if(FC && m.isStyleLoaded()) setUp(); else setTimeout(ready,300); }
+function setUp(){
   if(m.getSource('A')) return;
-  L2('setUp');
-  m.addSource('A',{type:'geojson',data:fc,cluster:true,clusterRadius:48,clusterMaxZoom:16,
+  /* A: 빈 채로 만들고 나중에 setData (실제 페이지와 같은 방식) */
+  m.addSource('A',{type:'geojson',data:{type:'FeatureCollection',features:[]},cluster:true,clusterRadius:48,clusterMaxZoom:16,
     clusterProperties:{cust:['+',['case',['>',['get','cnt'],0],1,0]]}});
   m.addLayer({id:'A-l',type:'circle',source:'A',filter:['has','point_count'],paint:{'circle-radius':14,'circle-color':'#7c3aed'}});
   m.addLayer({id:'A-p',type:'circle',source:'A',filter:['!',['has','point_count']],paint:{'circle-radius':6,'circle-color':'#2563eb'}});
-  m.addSource('B',{type:'geojson',data:fc,cluster:true,clusterRadius:48,clusterMaxZoom:16});
-  m.addLayer({id:'B-l',type:'circle',source:'B',filter:['has','point_count'],paint:{'circle-radius':20,'circle-color':'#0f766e','circle-opacity':.5}});
-  m.addSource('C',{type:'geojson',data:fc});
-  m.addLayer({id:'C-p',type:'circle',source:'C',paint:{'circle-radius':3,'circle-color':'#e11d48'}});
-  setTimeout(report,3000);
+  /* B: 처음부터 자료 넣기 */
+  m.addSource('B',{type:'geojson',data:FC,cluster:true,clusterRadius:48,clusterMaxZoom:16});
+  m.addLayer({id:'B-l',type:'circle',source:'B',filter:['has','point_count'],paint:{'circle-radius':22,'circle-color':'#0f766e','circle-opacity':.45}});
+  L2('sources added');
+  setTimeout(function(){ m.getSource('A').setData(FC); L2('setData A'); },800);
+  setTimeout(report,4000);
 }
 function report(){
   var o={};
-  ['A','B','C'].forEach(function(k){
-    try{ o[k]=m.queryRenderedFeatures({layers:[k==='C'?'C-p':(k+'-l')]}).length; }catch(e){ o[k]='e'; }
-  });
-  L2('rendered '+JSON.stringify(o));
+  try{ o.Aq=m.querySourceFeatures('A').length; }catch(e){o.Aq='e'}
+  try{ o.Bq=m.querySourceFeatures('B').length; }catch(e){o.Bq='e'}
+  try{ o.Arend=m.queryRenderedFeatures({layers:['A-l','A-p']}).length; }catch(e){o.Arend='e'}
+  try{ o.Brend=m.queryRenderedFeatures({layers:['B-l']}).length; }catch(e){o.Brend='e'}
+  L2('report '+JSON.stringify(o));
 }
 </script></body></html>
