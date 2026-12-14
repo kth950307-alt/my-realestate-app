@@ -637,8 +637,7 @@
       data: emptyFC(),
       cluster: true,
       clusterRadius: 48,
-      clusterMaxZoom: 16,
-      clusterProperties: { cust: ['+', ['case', ['>', ['get', 'cnt'], 0], 1, 0]] }
+      clusterMaxZoom: 16
     });
     if(!MAP.getSource('me')) MAP.addSource('me', { type: 'geojson', data: emptyFC() });
 
@@ -646,7 +645,7 @@
       id: 'cl-halo', type: 'circle', source: SRC, filter: ['has', 'point_count'],
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['get', 'point_count'], 2, 17, 20, 23, 100, 30, 500, 38],
-        'circle-color': ['case', ['>', ['get', 'cust'], 0], '#ea580c', '#1e3a8a'],
+        'circle-color': '#1e3a8a',
         'circle-opacity': 0.18
       }
     });
@@ -654,7 +653,7 @@
       id: 'cl-circle', type: 'circle', source: SRC, filter: ['has', 'point_count'],
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['get', 'point_count'], 2, 13, 20, 17, 100, 22, 500, 27],
-        'circle-color': ['case', ['>', ['get', 'cust'], 0], '#ea580c', '#1e3a8a'],
+        'circle-color': '#1e3a8a',
         'circle-stroke-width': 2.5,
         'circle-stroke-color': '#ffffff'
       }
