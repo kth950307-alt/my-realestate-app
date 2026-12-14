@@ -882,7 +882,15 @@
     if(i1) i1.placeholder = vw ? '저장됨 — 바꿀 때만 새 키를 붙여넣기' : '브이월드 인증키 붙여넣기';
     if(i2) i2.placeholder = kk ? '저장됨 — 바꿀 때만 새 키를 붙여넣기' : '카카오 REST 키 붙여넣기';
   }
-  function cleanKey(v){ return trim(v).replace(/^["'\s]+|[\"'\s]+$/g, ''); }
+  function cleanKey(v){
+    v = trim(v);
+    for(var i = 0; i < 3; i++){
+      var n = trim(v.replace(/^["']+|["']+$/g, ''));
+      if(n === v) break;
+      v = n;
+    }
+    return v;
+  }
   function saveKeyTo(ls, raw, label){
     var v = cleanKey(raw);
     if(!v){ toast(label + '를 먼저 붙여넣어 주세요'); return ''; }
