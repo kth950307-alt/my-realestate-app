@@ -550,6 +550,7 @@
     MAP = new maplibregl.Map({
       container: 'map',
       style: styleFor(start),
+      renderWorldCopies: false,
       center: [126.67, 37.49],
       zoom: 11.6,
       minZoom: 6,
@@ -559,6 +560,7 @@
       attributionControl: { compact: true }
     });
     MAP.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
+    window.__WALK = { get map(){ return MAP; }, state: STATE };
     MAP.on('style.load', function(){
       overlaysReady = false;
       installOverlays();
@@ -571,17 +573,21 @@
     });
     MAP.on('error', function(e){
       var msg = (e && e.error && e.error.message) || '';
-      if(/style|sprite|glyphs|source|Failed to fetch|NetworkError/i.test(msg) && styleRetry < 1 && STATE.base === 'base'){
+      window.__WALK_ERR = (window.__WALK_ERR || []).concat('map: ' + msg);
+      if(styleRetry >= 1) return;
+      var fatal = /style|sprite|glyphs|Failed to fetch|NetworkError|CORS|not supported/i.test(msg);
+      if(fatal && STATE.base === 'base'){
         styleRetry++;
         setBase('sat');
         toast('한국어 지도를 못 불러와 위성사진으로 열었습니다', 3200);
       }
     });
-    /* 기본 지도가 8초 안에 안 뜨면 위성사진으로 자동 전환 */
+    /* 기본 지도 그림이 9초 안에 한 장도 안 떠면 위성사진으로 자동 전환 */
     setTimeout(function(){
-      if(STATE.base !== 'base') return;
-      var st = MAP && MAP.isStyleLoaded && MAP.isStyleLoaded();
-      if(!st && styleRetry < 1){
+      if(STATE.base !== 'base' || styleRetry >= 1 || !MAP) return;
+      var ok = false;
+      try { ok = MAP.areTilesLoaded() && MAP.getStyle().layers.length > 3; } catch(e){ ok = false; }
+      if(!ok){
         styleRetry++;
         setBase('sat');
         toast('지도 그림이 안 떠서 위성사진으로 바꿨습니다', 3200);
@@ -595,6 +601,14 @@
   /* 데이터·내 위치 레이어를 지도에 올린다(지도 종류를 바꾸면 다시 올린다) */
   function installOverlays(){
     if(!MAP || MAP.getSource(SRC)) { applyData(); return; }
+    try { installOverlays2(); } catch(e){
+      window.__WALK_ERR = (window.__WALK_ERR || []).concat('overlay: ' + (e && e.message));
+      toast('지도 핀을 그리지 못했습니다 — 새로 고침해 주세요', 4000);
+    }
+    paintSel();
+    applyData();
+  }
+  function installOverlays2(){
     MAP.addSource(SRC, {
       type: 'geojson',
       data: emptyFC(),
@@ -626,7 +640,7 @@
       id: 'cl-count', type: 'symbol', source: SRC, filter: ['has', 'point_count'],
       layout: {
         'text-field': ['get', 'point_count_abbreviated'],
-        'text-font': ['Noto Sans Bold', 'Noto Sans Regular', 'Open Sans Bold', 'Arial Unicode MS Bold'],
+        'text-font': ['Noto Sans Bold', 'Noto Sans Regular'],
         'text-size': ['interpolate', ['linear'], ['get', 'point_count'], 2, 12, 100, 13, 500, 15],
         'text-allow-overlap': true
       },
@@ -646,7 +660,7 @@
       id: 'pt-done', type: 'symbol', source: SRC, filter: ['==', ['get', 'k'], 'd'],
       layout: {
         'text-field': '✓',
-        'text-font': ['Noto Sans Bold', 'Noto Sans Regular', 'Open Sans Bold', 'Arial Unicode MS Bold'],
+        'text-font': ['Noto Sans Bold', 'Noto Sans Regular'],
         'text-size': 8,
         'text-allow-overlap': true
       },
@@ -667,8 +681,6 @@
       paint: { 'fill-color': '#2563eb', 'fill-opacity': 0.08 }
     });
     overlaysReady = true;
-    paintSel();
-    applyData();
   }
 
   function applyData(){ if(!MAP || !MAP.getSource(SRC)) return; MAP.getSource(SRC).setData(buildFC()); }
