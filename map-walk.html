@@ -345,6 +345,7 @@
       <button type="button" id="btnBase">🗺 지도 종류 바꾸기</button>
       <button type="button" id="btnFit">전체 보기</button>
     </div>
+    <p style="margin-top:8px;">새로 받은 네이버 추출 CSV는 <a href="./watch.html" style="color:#1d4ed8; font-weight:900;">🔔 새 물건 감시</a> 화면에서 <b>[📄 CSV 파일 올리기]</b>로 넣으면 이 지도에도 함께 뜽니다.</p>
 
     <h3>📒 지도에 못 찍은 물건</h3>
     <p>네이버 추출 자료에 위도·경도가 없어 지도에 못 올린 물건입니다. 목록에서 가격·층으로 찾아 쓰세요.</p>
@@ -872,9 +873,9 @@
     if(addr) copyText(addr);
     if(cur && v){ setNote(cur.id, { jibun: v }); cur.jibun = v; }
     if(v && hasNumber(v)){
-      toast(label + '을 여는 중 — 지번 "' + v + '"을 복사했습니다. 검색창에 붙여넣으세요', 3600);
+      toast(label + ' 여는 중 · 지번 복사 완료 ("' + v + '") — 열린 화면 검색창에 붙여넣으세요', 3600);
     } else {
-      toast(label + '을 여는 중 — 번지까지 적어 두면 다음부터 지번이 자동으로 복사됩니다', 3600);
+      toast(label + ' 여는 중 · 번지까지 적어 두면 다음부터 지번이 자동으로 복사됩니다', 3600);
     }
   }
   function docSummaryUrl(r){
