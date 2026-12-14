@@ -616,11 +616,14 @@
       var expr = ['coalesce', ['get', 'name:nonlatin'], ['get', 'name'], ['get', 'name_en']];
       (MAP.getStyle().layers || []).forEach(function(l){
         if(l.type !== 'symbol') return;
-        var tf = l.layout && l.layout['text-field'];
+        var tf = null;
+        try { tf = MAP.getLayoutProperty(l.id, 'text-field'); } catch(e){ tf = null; }
         if(!tf) return;
         var s = JSON.stringify(tf);
         if(s.indexOf('name:nonlatin') < 0) return;
-        try { MAP.setLayoutProperty(l.id, 'text-field', expr); } catch(e){}
+        try { MAP.setLayoutProperty(l.id, 'text-field', expr); } catch(e){
+          window.__WALK_ERR = (window.__WALK_ERR || []).concat('label:' + (e && e.message));
+        }
       });
     } catch(e){}
   }
