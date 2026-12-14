@@ -345,7 +345,7 @@
       <button type="button" id="btnBase">🗺 지도 종류 바꾸기</button>
       <button type="button" id="btnFit">전체 보기</button>
     </div>
-    <p style="margin-top:8px;">새로 받은 네이버 추출 CSV는 <a href="./watch.html" style="color:#1d4ed8; font-weight:900;">🔔 새 물건 감시</a> 화면에서 <b>[📄 CSV 파일 올리기]</b>로 넣으면 이 지도에도 함께 뜽니다.</p>
+    <p style="margin-top:8px;">새로 받은 네이버 추출 CSV는 <a href="./watch.html" style="color:#1d4ed8; font-weight:900;">🔔 새 물건 감시</a> 화면에서 <b>[📄 CSV 파일 올리기]</b>로 넣으면 이 지도에도 함께 뜹니다.</p>
 
     <h3>📒 지도에 못 찍은 물건</h3>
     <p>네이버 추출 자료에 위도·경도가 없어 지도에 못 올린 물건입니다. 목록에서 가격·층으로 찾아 쓰세요.</p>
@@ -439,7 +439,7 @@
     dong: '',
     q: '',
     follow: (SET.follow === undefined) ? true : !!SET.follow,
-    base: SET.base || 'osm'
+    base: SET.base || 'carto'
   };
   function saveSet(){
     SET.radius = STATE.radius; SET.filter = STATE.filter;
@@ -462,6 +462,14 @@
       attribution: '지도 &copy; OpenStreetMap'
     });
   }
+  /* 기본 지도 — 무료·키 없는 밝은 지도(카르토). 글자가 잘 보이고 타일이 막힐 때가 적다. */
+  function cartoLayer(){
+    return L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', {
+      subdomains: 'abcd',
+      maxZoom: 20,
+      attribution: '지도 &copy; OpenStreetMap · &copy; CARTO'
+    });
+  }
   function vwBase(){
     var k = vwKey();
     if(!k) return null;
@@ -478,13 +486,6 @@
       maxZoom: 19,
       attributionControl: true
     }).setView([37.49, 126.67], 12);
-
-    baseLayer = osmLayer().addTo(map);
-    vwLayer = vwBase();
-    if(STATE.base === 'vw' && vwLayer){
-      map.removeLayer(baseLayer);
-      vwLayer.addTo(map);
-    }
 
     cluster = L.markerClusterGroup({
       chunkedLoading: true,
@@ -503,6 +504,42 @@
     map.on('resize', function(){ setTimeout(function(){ map.invalidateSize(); }, 120); });
     window.addEventListener('resize', function(){ setTimeout(function(){ map.invalidateSize(); }, 200); });
     window.addEventListener('orientationchange', function(){ setTimeout(function(){ map.invalidateSize(); }, 320); });
+
+    vwLayer = vwBase();
+    var startKind = (STATE.base === 'vw' && vwLayer) ? 'vw' : (STATE.base === 'osm' ? 'osm' : 'carto');
+    baseLayer = tileFor(startKind);
+    STATE.base = startKind;
+    baseLayer.addTo(map);
+    watchTiles();
+  }
+
+  /* 지도 그림(타일)이 안 떠면 한 번만 다른 지도로 바꿔 준다 */
+  var tileFails = 0, tileSwapped = false;
+  function tileFor(kind){
+    if(kind === 'vw' && vwLayer) return vwLayer;
+    if(kind === 'osm') return osmLayer();
+    return cartoLayer();
+  }
+  function watchTiles(){
+    if(!baseLayer) return;
+    tileFails = 0;
+    baseLayer.on('tileerror', function(){
+      tileFails++;
+      if(tileFails === 4 && !tileSwapped && STATE.base !== 'osm'){
+        tileSwapped = true;
+        setBase('osm');
+        toast('지도 그림이 안 떠서 기본 지도로 바꿨습니다', 2800);
+      }
+    });
+  }
+  function setBase(kind){
+    if(!map) return;
+    if(baseLayer) map.removeLayer(baseLayer);
+    baseLayer = tileFor(kind);
+    baseLayer.addTo(map);
+    STATE.base = kind;
+    saveSet();
+    watchTiles();
   }
 
   /* ───── 자료 ───── */
@@ -1116,19 +1153,27 @@
     $('btnReload').addEventListener('click', function(){ location.reload(); });
     $('btnFit').addEventListener('click', fitAll);
     $('btnBase').addEventListener('click', function(){
-      if(!vwLayer){ toast('브이월드 지도를 쓰려면 [CSV 엑셀 정리] 화면에 브이월드 키를 먼저 넣어 주세요'); return; }
-      if(STATE.base === 'osm'){
-        map.removeLayer(baseLayer); vwLayer.addTo(map); STATE.base = 'vw';
-      } else {
-        map.removeLayer(vwLayer); baseLayer.addTo(map); STATE.base = 'osm';
-      }
-      saveSet();
-      toast(STATE.base === 'vw' ? '지도: 브이월드' : '지도: 기본(OSM)');
+      var next = (STATE.base === 'carto') ? 'osm' : (STATE.base === 'osm' ? (vwLayer ? 'vw' : 'carto') : 'carto');
+      setBase(next);
+      var nm = { carto: '기본(밝은 지도)', osm: '오픈스트리트맵', vw: '브이월드' };
+      toast('지도: ' + (nm[next] || next) + (next === 'vw' ? ' (CSV 정리 화면에 넣은 키 사용)' : ''));
     });
   }
   function fitAll(){
-    if(!ORDER.length){ if(ROWS.length){ map.fitBounds(L.latLngBounds(ROWS.map(function(r){ return [r.lat, r.lng]; })).pad(0.2)); } return; }
-    var b = L.latLngBounds(ORDER.map(function(r){ return [r.lat, r.lng]; }));
+    var arr = ORDER.length ? ORDER : ROWS;
+    if(!arr.length) return;
+    if(arr.length < 3){
+      var c = L.latLng(arr[0].lat, arr[0].lng);
+      map.setView(c, 15);
+      return;
+    }
+    var b = L.latLngBounds(arr.map(function(r){ return [r.lat, r.lng]; }));
+    if(!b.isValid()) return;
+    var ne = b.getNorthEast(), sw = b.getSouthWest();
+    if(Math.abs(ne.lat - sw.lat) < 0.0006 && Math.abs(ne.lng - sw.lng) < 0.0006){
+      map.setView(b.getCenter(), 15);
+      return;
+    }
     map.fitBounds(b.pad(0.2), { maxZoom: 17 });
   }
 
