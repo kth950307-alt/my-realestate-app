@@ -625,7 +625,7 @@
       paintSel();
       applyData();
       paintMe();
-      applyBase();
+      if(location.search.indexOf('nobase') < 0) applyBase();
     } catch(e){
       window.__WALK_ERR = (window.__WALK_ERR || []).concat('overlay: ' + (e && e.message));
       toast('지도 핀을 그리지 못해 다시 시도하고 있습니다', 3600);
