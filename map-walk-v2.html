@@ -578,20 +578,26 @@
       window.__WALK_ERR = (window.__WALK_ERR || []).concat('map: ' + msg);
       if(styleRetry >= 1) return;
       var fatal = /style|sprite|glyphs|Failed to fetch|NetworkError|CORS|not supported/i.test(msg);
-      if(fatal && STATE.base === 'base'){
+      if(fatal && styleRetry < 1 && !overlaysAlive()){
         styleRetry++;
-        setBase('sat');
+        MAP.setStyle(rasterStyle([RASTER_URL.sat], '위성사진 © Esri · Maxar · Earthstar Geographics'), { diff: false });
+        STATE.base = 'sat'; saveSet(); paintBaseFab();
+        setTimeout(ensureOverlays, 800);
+        setTimeout(ensureOverlays, 2000);
         toast('한국어 지도를 못 불러와 위성사진으로 열었습니다', 3200);
       }
     });
-    /* 기본 지도 그림이 9초 안에 한 장도 안 떠면 위성사진으로 자동 전환 */
+    /* 기본 지도가 9초 안에 안 뜨면 위성사진으로 자동 전환 */
     setTimeout(function(){
       if(baseManual || STATE.base !== 'base' || styleRetry >= 1 || !MAP) return;
       var ok = false;
-      try { ok = MAP.areTilesLoaded() && MAP.getStyle().layers.length > 3; } catch(e){ ok = false; }
+      try { ok = MAP.isStyleLoaded() && MAP.getStyle().layers.length > 3; } catch(e){ ok = false; }
       if(!ok){
         styleRetry++;
-        setBase('sat');
+        MAP.setStyle(rasterStyle([RASTER_URL.sat], '위성사진 © Esri · Maxar · Earthstar Geographics'), { diff: false });
+        STATE.base = 'sat'; saveSet(); paintBaseFab();
+        setTimeout(ensureOverlays, 800);
+        setTimeout(ensureOverlays, 2000);
         toast('지도 그림이 안 떠서 위성사진으로 바꿨습니다', 3200);
       }
     }, 9000);
@@ -601,6 +607,9 @@
   function emptyFC(){ return { type: 'FeatureCollection', features: [] }; }
 
   /* 데이터·내 위치 레이어를 지도에 올린다(지도 종류를 바꾸면 다시 올린다) */
+  function overlaysAlive(){
+    try { return !!(MAP && MAP.getLayer('pt') && MAP.getSource(SRC)); } catch(e){ return false; }
+  }
   function ensureOverlays(){
     if(!MAP) return;
     try {
@@ -608,6 +617,7 @@
       paintSel();
       applyData();
       paintMe();
+      applyBase();
     } catch(e){
       window.__WALK_ERR = (window.__WALK_ERR || []).concat('overlay: ' + (e && e.message));
       toast('지도 핀을 그리지 못해 다시 시도하고 있습니다', 3600);
@@ -703,17 +713,56 @@
     MAP.setFilter('sel-ring', ['==', ['get', 'id'], selId || '—']);
   }
 
+  var OUR_LAYERS = ['bg-raster', 'cl-halo', 'cl-circle', 'cl-count', 'pt', 'pt-done', 'sel-ring', 'me-acc'];
+  var RASTER_URL = {
+    sat: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    vw: ''
+  };
+  /* 지도 종류 바꾸기 — 벡터 지도는 그대로 두고 그 위/아래 사진 지도만 켜고 끈다.
+     (스타일을 갈아 끼우면 핀 레이어가 사라지는 문제가 있어 이렇게 한다) */
   function setBase(kind){
     if(!MAP) return;
     if(kind === 'vw' && !vwKey()){ toast('브이월드는 무료 키를 넣어야 켜집니다'); return; }
     STATE.base = kind;
     saveSet();
     selId = '';
-    MAP.setStyle(styleFor(kind));
     paintBaseFab();
-    setTimeout(ensureOverlays, 700);
-    setTimeout(ensureOverlays, 1600);
-    setTimeout(ensureOverlays, 3000);
+    applyBase();
+  }
+  function applyBase(){
+    if(!MAP || !MAP.isStyleLoaded()) return;
+    var kind = STATE.base;
+    var wantRaster = (kind === 'sat' || kind === 'vw');
+    /* 벡터 배경 레이어 숨기기/보이기 */
+    try {
+      MAP.getStyle().layers.forEach(function(l){
+        if(!l || OUR_LAYERS.indexOf(l.id) >= 0) return;
+        var v = wantRaster ? 'none' : 'visible';
+        try { MAP.setLayoutProperty(l.id, 'visibility', v); } catch(e){}
+      });
+    } catch(e){}
+    if(!wantRaster){
+      if(MAP.getLayer('bg-raster')){ try { MAP.setLayoutProperty('bg-raster', 'visibility', 'none'); } catch(e){} }
+      return;
+    }
+    var url = kind === 'vw'
+      ? 'https://api.vworld.kr/req/wmts/1.0.0/' + encodeURIComponent(vwKey()) + '/Base/{z}/{y}/{x}.png'
+      : RASTER_URL.sat;
+    var attrib = kind === 'vw' ? '© 국토교통부 브이월드(VWorld)' : '위성사진 © Esri · Maxar · Earthstar Geographics';
+    try {
+      if(MAP.getSource('bg-raster')){
+        MAP.getSource('bg-raster').setTiles([url]);
+        MAP.getSource('bg-raster').attribution = attrib;
+      } else {
+        MAP.addSource('bg-raster', { type: 'raster', tiles: [url], tileSize: 256, maxzoom: 19, attribution: attrib });
+        var before = MAP.getLayer('cl-halo') ? 'cl-halo' : undefined;
+        MAP.addLayer({ id: 'bg-raster', type: 'raster', source: 'bg-raster' }, before);
+      }
+      MAP.setLayoutProperty('bg-raster', 'visibility', 'visible');
+      if(MAP.getLayer('cl-halo')) MAP.moveLayer('bg-raster', 'cl-halo');
+    } catch(e){
+      window.__WALK_ERR = (window.__WALK_ERR || []).concat('base: ' + (e && e.message));
+    }
   }
   function paintBaseFab(){
     var b = $('btnBase2');
