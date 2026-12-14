@@ -413,6 +413,14 @@
 
 <div id="toast"></div>
 
+<script>
+  /* 진단용: 지도 쪽 오류를 화면 밖에 모아 둔다(문제가 없으면 아무 일도 하지 않는다) */
+  window.__CONSOLE = [];
+  (function(){ var ce = console.error, cw = console.warn;
+    console.error = function(){ try { window.__CONSOLE.push('E ' + Array.prototype.slice.call(arguments).map(function(a){ return (a && a.message) ? a.message : String(a); }).join(' ').slice(0, 400)); } catch(e){} return ce.apply(console, arguments); };
+    console.warn = function(){ try { window.__CONSOLE.push('W ' + Array.prototype.slice.call(arguments).map(String).join(' ').slice(0, 300)); } catch(e){} return cw.apply(console, arguments); };
+  })();
+</script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
   if(!window.maplibregl){
@@ -575,7 +583,7 @@
     });
     MAP.on('error', function(e){
       var msg = (e && e.error && e.error.message) || '';
-      window.__WALK_ERR = (window.__WALK_ERR || []).concat('map: ' + msg);
+      window.__WALK_ERR = (window.__WALK_ERR || []).concat('map: ' + msg + (e && e.sourceId ? ' @' + e.sourceId : ''));
       if(styleRetry >= 1) return;
       var fatal = /style|sprite|glyphs|Failed to fetch|NetworkError|CORS|not supported/i.test(msg);
       if(fatal && styleRetry < 1 && !overlaysAlive()){
