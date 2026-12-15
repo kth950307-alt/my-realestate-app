@@ -1777,6 +1777,8 @@
       var mine = localRows();
       var n = buildData(b, mine);
       refreshMarkers();
+      /* 자료가 늦게 도착했을 때 이미 열어 둔 목록도 다시 그린다 */
+      try { if($('listPanel').classList.contains('open')) paintList(true); } catch(e){}
 
       var counts = {};
       ROWS.forEach(function(r){ if(r.dong) counts[r.dong] = (counts[r.dong] || 0) + 1; });
