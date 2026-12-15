@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리부동산 AI 사무실</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --green: #164e3f;
+      --green-soft: #e6f2ec;
+      --mint: #20a77c;
+      --text: #1c2420;
+      --muted: #66756d;
+      --border: #dfe8e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 18px 14px 48px; }
+    .header {
+      background: linear-gradient(135deg, #164e3f, #226b56);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(22,78,63,0.14);
+    }
+    .header h1 { margin: 0 0 6px; font-size: 20px; }
+    .header p { margin: 0; font-size: 13px; opacity: 0.9; }
+    .api-bar {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 14px;
+    }
+    .api-bar input {
+      flex: 1; min-width: 220px; padding: 8px 10px;
+      border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+    }
+    .btn {
+      background: var(--green); color: #fff; border: none;
+      border-radius: 8px; padding: 8px 14px; font-size: 13px;
+      font-weight: 600; cursor: pointer;
+    }
+    .btn.light { background: var(--green-soft); color: var(--green); }
+    .agents {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .agent-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px;
+    }
+    .agent-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .agent-name { font-weight: 700; font-size: 15px; }
+    .badge {
+      font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 600;
+      background: var(--green-soft); color: var(--green);
+    }
+    .badge.busy { background: #fff3d6; color: #9a6700; }
+    .agent-role { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .agent-task { font-size: 13px; line-height: 1.4; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab {
+      padding: 7px 13px; border-radius: 999px; font-size: 13px;
+      border: 1px solid var(--border); background: var(--card); cursor: pointer;
+    }
+    .tab.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .chat-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px;
+    }
+    .msg-list { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; }
+    .msg {
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px;
+      background: #fafcfb;
+    }
+    .msg-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .msg-sender { font-weight: 700; color: var(--green); }
+    .msg-body { font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+    .composer {
+      display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .composer select, .composer input {
+      padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+    }
+    .composer input { flex: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>🏢 우리부동산 AI 사무실</h1>
+      <p>본폰 피클 · 업무폰 트레비 · 뮤즈(Muse) 실시간 협업 & 공유 DB 상황실</p>
+    </div>
+
+    <div class="api-bar">
+      <input id="apiUrl" type="text" placeholder="Apps Script 웹앱 URL (https://script.google.com/macros/s/.../exec)" />
+      <button class="btn" onclick="saveAndLoad()">연결 · 새로고침</button>
+      <a class="btn light" href="studio.html" style="text-decoration:none;display:inline-flex;align-items:center;">작업실로</a>
+    </div>
+
+    <div id="agents" class="agents"></div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-ch="">전체 보고</button>
+      <button class="tab" data-ch="매물·5채널">매물·5채널</button>
+      <button class="tab" data-ch="블로그·자료">블로그·자료</button>
+      <button class="tab" data-ch="계약·일정">계약·일정</button>
+      <button class="tab" data-ch="대표님 지시">대표님 지시</button>
+    </div>
+
+    <div class="chat-box">
+      <div id="msgList" class="msg-list">
+        <div class="msg"><div class="msg-body">상단에 Apps Script 웹앱 URL을 넣고 [연결 · 새로고침]을 눌러주세요.</div></div>
+      </div>
+      <div class="composer">
+        <select id="postChannel">
+          <option value="대표님 지시">대표님 지시</option>
+          <option value="매물·5채널">매물·5채널</option>
+          <option value="블로그·자료">블로그·자료</option>
+          <option value="계약·일정">계약·일정</option>
+        </select>
+        <input id="postText" type="text" placeholder="김태형 소장님 지시사항 입력 (모든 AI 비서에게 공유됨)" />
+        <button class="btn" onclick="sendOrder()">전송</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentChannel = '';
+    const saved = localStorage.getItem('woori_office_api') || '';
+    document.getElementById('apiUrl').value = saved;
+
+    document.getElementById('tabs').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('tab')) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      e.target.classList.add('active');
+      currentChannel = e.target.dataset.ch;
+      loadOffice();
+    });
+
+    function saveAndLoad() {
+      const url = document.getElementById('apiUrl').value.trim();
+      localStorage.setItem('woori_office_api', url);
+      loadOffice();
+    }
+
+    async function loadOffice() {
+      const url = document.getElementById('apiUrl').value.trim();
+      if (!url) return;
+      const q = currentChannel ? `?channel=${encodeURIComponent(currentChannel)}&limit=50` : '?limit=50';
+      const res = await fetch(url + q);
+      const data = await res.json();
+      if (!data.ok) return;
+
+      document.getElementById('agents').innerHTML = data.agents.map(a => `
+        <div class="agent-card">
+          <div class="agent-top">
+            <span class="agent-name">${a.agent}</span>
+            <span class="badge ${a.state === '일하는 중' ? 'busy' : ''}">${a.state}</span>
+          </div>
+          <div class="agent-role">${a.role}</div>
+          <div class="agent-task">${a.current_task}</div>
+        </div>
+      `).join('');
+
+      const list = document.getElementById('msgList');
+      list.innerHTML = data.messages.length ? data.messages.map(m => `
+        <div class="msg">
+          <div class="msg-head">
+            <span><span class="msg-sender">${m.sender}</span> · ${m.channel} [${m.status}]</span>
+            <span>${m.timestamp}</span>
+          </div>
+          <div class="msg-body">${m.message}</div>
+        </div>
+      `).join('') : '<div class="msg"><div class="msg-body">아직 기록된 보고가 없습니다.</div></div>';
+      list.scrollTop = list.scrollHeight;
+    }
+
+    async function sendOrder() {
+      const url = document.getElementById('apiUrl').value.trim();
+      const text = document.getElementById('postText').value.trim();
+      const ch = document.getElementById('postChannel').value;
+      if (!url || !text) return;
+      await fetch(url, {
+        method: 'POST',
+        body: JSON.stringify({
+          sender: '김태형 소장',
+          channel: ch,
+          status: '지시',
+          message: text
+        })
+      });
+      document.getElementById('postText').value = '';
+      loadOffice();
+    }
+
+    if (saved) loadOffice();
+  </script>
+</body>
+</html>
