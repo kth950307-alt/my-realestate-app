@@ -1507,20 +1507,42 @@
       return !trim(r.parcel) && !trim(r.pj) && !trim(n.parcel) && !trim(n.jibun);
     });
   }
+  function fetchJsonTimed(u, ms){
+    return new Promise(function(res, rej){
+      var ctl = null, to = null, finished = false;
+      function end(fn, v){ if(finished) return; finished = true; if(to) clearTimeout(to); fn(v); }
+      to = setTimeout(function(){ try { if(ctl) ctl.abort(); } catch(e){} end(rej, new Error('timeout')); }, ms || 12000);
+      try { ctl = new AbortController(); } catch(e){ ctl = null; }
+      fetch(u, ctl ? { signal: ctl.signal } : {}).then(function(r){
+        if(!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function(j){ end(res, j); }).catch(function(e){ end(rej, e); });
+    });
+  }
   function bulkJibun(){
     if(JIB.run){ toast('지금 돌고 있습니다 — 조금만 기다려 주세요'); return; }
     var key = vwKey();
     if(!key){ toast('먼저 브이월드 인증키를 넣어 주세요'); openKeys(); return; }
-    var todo = jibunMissing();
-    if(!todo.length){ progOk(); return; }
-    JIB.run = true; JIB.ok = 0; JIB.fail = 0; JIB.streak = 0; JIB.total = todo.length; JIB.out = {};
-    var i = 0;
-    jibunProg('0 / ' + todo.length + ' … 지번을 찾는 중입니다');
+    var missing = jibunMissing();
+    if(!missing.length){ progOk(); return; }
+    /* 홈페이지 기본 자료(495건)를 먼저, 이 폰에만 있는 자료는 그다음 */
+    var base = missing.filter(function(r){ return r.src === 'base'; });
+    var rest = missing.filter(function(r){ return r.src !== 'base'; });
+    var todo = base.concat(rest);
+    JIB.run = true; JIB.ok = 0; JIB.fail = 0; JIB.streak = 0;
+    JIB.total = todo.length; JIB.baseTotal = base.length; JIB.baseDone = 0; JIB.out = {};
+    var next = 0, active = 0;
     function progOk(){
       var have = ROWS.filter(function(r){ return !!(trim(r.parcel) || trim(r.pj) || trim(note(r.id).jibun)); }).length;
       jibunProg('✅ 이 지도 ' + ROWS.length + '건 중 <b>' + have + '건</b>에 지번이 있습니다. 새로 올린 물건이 없으면 더 돌릴 것이 없습니다.');
     }
-    function done(){
+    function label(){
+      var doneN = JIB.ok + JIB.fail;
+      return doneN + ' / ' + JIB.total + ' · 채움 <b>' + JIB.ok + '</b>'
+        + (JIB.fail ? ' · 실패 ' + JIB.fail : '')
+        + (JIB.baseTotal ? ' · 홈페이지 자료 ' + JIB.baseDone + '/' + JIB.baseTotal : '');
+    }
+    function finish(){
       JIB.run = false;
       var msg = '✅ 지번 채움 ' + JIB.ok + '건' + (JIB.fail ? ' · 실패 ' + JIB.fail + '건' : '') + ' — 이 폰에 저장했습니다.';
       jibunProg(msg + '<br>새 물건이 없으면 끝입니다. <b>⬇ 결과 파일</b>을 내려받아 피클에게 보내면 홈페이지 자료에도 들어갑니다.');
@@ -1529,30 +1551,41 @@
       try { paintList(true); } catch(e){}
       refreshMarkers();
     }
-    function step(){
-      if(i >= todo.length){ done(); return; }
-      var r = todo[i++];
-      fetch(vwAddrUrl(r, key)).then(function(res){ return res.ok ? res.json() : null; }).then(function(j){
-        var v = vwPick(j);
-        if(v){
-          JIB.ok++; JIB.streak = 0; JIB.out[r.id] = v;
-          r.parcel = v.parcel; r.pj = v.pj; r.pn = v.pn; r.jibun = v.pj;
-          setNote(r.id, { jibun: v.pj, parcel: v.parcel, pn: v.pn });
-          if(cur && cur.id === r.id) paintJibunLine(r);
-        } else { JIB.fail++; JIB.streak++; }
-      }).catch(function(){ JIB.fail++; JIB.streak++; }).then(function(){
-        var doneN = JIB.ok + JIB.fail;
-        if(JIB.streak >= 8){
-          JIB.run = false;
-          jibunProg('⚠️ 연속 실패로 멈췄습니다 (성공 ' + JIB.ok + '건) — 열쇠·인터넷을 확인하고 다시 눌러 주세요.');
-          toast('지번 조회가 막혔습니다 — 열쇠를 확인해 주세요', 5200);
-          return;
-        }
-        jibunProg(doneN + ' / ' + JIB.total + ' · 채움 <b>' + JIB.ok + '</b>' + (JIB.fail ? ' · 실패 ' + JIB.fail : ''));
-        setTimeout(step, 120);
-      });
+    function one(r){
+      active++;
+      fetchJsonTimed(vwAddrUrl(r, key), 12000)
+        .catch(function(){
+          return new Promise(function(res){ setTimeout(res, 300); })
+            .then(function(){ return fetchJsonTimed(vwAddrUrl(r, key), 12000); });
+        })
+        .then(function(j){
+          var v = vwPick(j);
+          if(v){
+            JIB.ok++; JIB.streak = 0; JIB.out[r.id] = v;
+            r.parcel = v.parcel; r.pj = v.pj; r.pn = v.pn; r.jibun = v.pj;
+            setNote(r.id, { jibun: v.pj, parcel: v.parcel, pn: v.pn });
+            if(cur && cur.id === r.id) paintJibunLine(r);
+          } else { JIB.fail++; JIB.streak++; }
+        }).catch(function(){ JIB.fail++; JIB.streak++; }).then(function(){
+          active--;
+          if(r.src === 'base' && JIB.baseDone < JIB.baseTotal) JIB.baseDone++;
+          if(JIB.streak >= 10){
+            JIB.run = false;
+            jibunProg('⚠️ 연속 실패로 멈췄습니다 (채움 ' + JIB.ok + '건) — <b>⬇ 결과 파일</b>로 지금까지 받은 것을 먼저 챙기고, 열쇠·인터넷을 확인해 다시 눌러 주세요.');
+            toast('지번 조회가 막혔습니다 — 열쇠를 확인해 주세요', 5200);
+            return;
+          }
+          jibunProg(label());
+          setTimeout(pump, 100);
+        });
     }
-    step();
+    function pump(){
+      if(!JIB.run) return;
+      while(active < 3 && next < todo.length){ one(todo[next++]); }
+      if(active === 0 && next >= todo.length) finish();
+    }
+    jibunProg('0 / ' + todo.length + ' … 홈페이지 자료 ' + base.length + '건부터 찾습니다');
+    pump();
   }
   function downloadJibun(){
     var ids = Object.keys(JIB.out);
