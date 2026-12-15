@@ -9,15 +9,17 @@
   </style>
 </head>
 <body>
-  <iframe id="f" src="woori-ai-office.html?v=kst3"></iframe>
+  <iframe id="f" src="woori-ai-office.html?v=kst4"></iframe>
   <script>
     const f = document.getElementById('f');
-    f.addEventListener('load', () => {
+    function fit() {
       try {
         const h = f.contentDocument.documentElement.scrollHeight;
         if (h) f.style.height = h + 'px';
       } catch (e) {}
-    });
+    }
+    f.addEventListener('load', fit);
+    [300, 900, 1800, 3000, 5000].forEach(ms => setTimeout(fit, ms));
   </script>
 </body>
 </html>

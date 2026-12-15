@@ -115,6 +115,10 @@
     @media (max-width: 560px) {
       .wrap { padding: 14px 12px 40px; }
       .token-row .hint { flex: 1 1 100%; text-align: left; }
+      /* 좁은 폰에서도 선택·입력·전송 버튼이 한 줄에 들어가게 */
+      .composer select { flex: 0 0 auto; }
+      .composer input { flex: 1 1 120px; }
+      .composer .btn { flex: 0 0 auto; }
     }
     @media (max-width: 420px) {
       .header h1 { font-size: 18px; }
