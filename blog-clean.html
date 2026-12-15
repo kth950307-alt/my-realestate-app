@@ -2187,13 +2187,18 @@
     return news >= 4 && news > food;
   }
 
-  /* ‘을/를 자랑합니다’는 조사까지 바꿔야 말이 된다 (맛을 좋습니다 ✕) */
+  /* ‘~을/를 자랑합니다’는 조사까지 바꿔야 말이 된다 (맛을 좋습니다 ✕) */
   function josaIga(word){
     var w = String(word || "");
     if(!w) return "가";
     var c = w.charCodeAt(w.length - 1);
     if(c < 0xAC00 || c > 0xD7A3) return "가";
     return ((c - 0xAC00) % 28) ? "이" : "가";
+  }
+  /* 맛·향은 ‘좋습니다’보다 ‘납니다’가 자연스럽다 */
+  function savory(w, ending){
+    if(/맛$|향$/.test(w)) return w + "이 " + (/좋/.test(ending) ? "납니다" : "나고");
+    return w + josaIga(w) + ending;
   }
 
   function toneBodyLine(line, st){
@@ -2206,10 +2211,10 @@
     var jm = s.match(/([가-힣]+)(?:을|를)\s*자랑(하며|합니다|한다|하는 곳입니다)/g);
     if(jm){
       st.phrases += jm.length;
-      s = s.replace(/([가-힣]+)(?:을|를)\s*자랑하며/g, function(_, w){ return w + josaIga(w) + " 좋고"; })
-           .replace(/([가-힣]+)(?:을|를)\s*자랑합니다/g, function(_, w){ return w + josaIga(w) + " 좋습니다"; })
-           .replace(/([가-힣]+)(?:을|를)\s*자랑한다/g, function(_, w){ return w + josaIga(w) + " 좋습니다"; })
-           .replace(/([가-힣]+)(?:을|를)\s*자랑하는 곳입니다/g, function(_, w){ return w + josaIga(w) + " 좋은 곳입니다"; });
+      s = s.replace(/([가-힣]+)(?:을|를)\s*자랑하며/g, function(_, w){ return savory(w, " 좋고"); })
+           .replace(/([가-힣]+)(?:을|를)\s*자랑합니다/g, function(_, w){ return savory(w, " 좋습니다"); })
+           .replace(/([가-힣]+)(?:을|를)\s*자랑한다/g, function(_, w){ return savory(w, " 좋습니다"); })
+           .replace(/([가-힣]+)(?:을|를)\s*자랑하는 곳입니다/g, function(_, w){ return savory(w, " 좋은 곳입니다"); });
     }
     TONE_RULES.forEach(function(r){
       var m = s.match(r[0]);
@@ -2259,7 +2264,7 @@
       }
 
       /* ✔ 핵심 요약 5줄 — 줄을 바꾸지 않는다 */
-      if(/^✔/.test(t)){ inSummary = true; st.summary = 1; out.push(t); return; }
+      if(/^✔/.test(t)){ inSummary = true; st.summary = 0; out.push(t); return; }
       if(inSummary){
         if(isHeadLine(t) && !/^[·•\-–]/.test(t)){ inSummary = false; }
         else { st.summary += 1; out.push(t); return; }
