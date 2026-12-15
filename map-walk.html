@@ -402,13 +402,6 @@
         <input type="password" id="inKkKey" placeholder="카카오 REST 키 붙여넣기" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="카카오 REST 키">
         <button type="button" id="btnKkKeySave">저장</button>
       </div>
-      <h3 style="margin-top:13px;">📍 지번(번지) 일괄 채우기</h3>
-      <p>브이월드 키로 <b>이 지도에 뜬 물건 전부</b>의 지번을 한 번에 받아 이 폰에 저장합니다. 새 물건을 올린 뒤 한 번씩 눌러 주세요.</p>
-      <div class="saverow">
-        <button type="button" id="btnJibunAll" class="pri">📍 지번 일괄 채우기</button>
-        <button type="button" id="btnJibunDl">⬇ 결과 파일</button>
-      </div>
-      <p class="hint" id="jibunProg">아직 돌리지 않았습니다.</p>
       <p class="hint">키는 <b>이 폰 브라우저(localStorage)에만</b> 저장되며, 우리 홈페이지(공개 저장소)에는 올라가지 않습니다. 브이월드 키는 <b>vworld.kr → 오픈API → 인증키 발급</b>에서 무료로 받고, 신청할 때 <b>[WMTS]</b>를 체크하고 <b>서비스 URL에 kth950307-alt.github.io</b>를 넣어 주세요.</p>
     </div>
 
@@ -426,14 +419,14 @@
       <li><b>점 하나 = 매물 한 건</b>입니다. <b>주황 점</b>은 손님이 붙는 물건, <b>파랑 점</b>은 그 밖의 물건, <b>회색 ✓</b>는 임장을 마친 물건입니다.</li>
       <li>여러 건이 겹친 자리는 <b>동그라미 안 숫자</b>로 보입니다. <b>숫자는 그 자리에 묶인 매물 개수</b>입니다 — 평수가 아닙니다. 누르면 그 자리로 확대됩니다.</li>
       <li>핀을 누르면 아래에서 <b>도로명 주소</b>, <b>보증금·월세(매매가)</b>, <b>평수</b>가 큰 글씨로 뜨고, <b>네이버 지도·카카오 길찾기·로드뷰·매물 원문</b>으로 바로 갑니다.</li>
-      <li><b>건축물대장</b> 칸에는 <b>도로명 주소가 자동으로</b> 채워집니다. 번지(지번)를 알면 고쳐서 <b>저장</b>해 두세요 — 그다음부터 디스코·정부24·토지이음에 그 값이 복사된 채 열립니다.</li>
+      <li><b>건축물대장</b> 칸에는 <b>지번(번지)이 자동으로</b> 채워집니다. 현장에서 다르면 고쳐서 <b>저장</b>해 두세요 — 그다음부터 디스코·정부24·토지이음에 그 값이 복사된 채 열립니다.</li>
       <li>현장에서 확인했으면 <b>✅ 임장 완료</b>, 들은 내용은 <b>현장 메모</b>에 적어 두면 이 폰에 계속 남습니다.</li>
     </ol>
     <p>오른쪽 아래 <b>🗺️</b> 버튼을 누를 때마다 <b>기본 지도(한국어 벡터 지도) → 위성사진 → 브이월드(키가 있을 때) → 브이월드 위성(지명까지)</b>으로 바뀝니다. 위성사진으로 보면 공장 지붕·마당·진입로가 보입니다.</p>
     <p><b>브이월드 지도</b>는 국가 공식 한국지도라 공장·창고 골목이 가장 읽기 쉽습니다. 화면 위 <b>🔑 열쇠</b> 칩(또는 이 안내 맨 위 칸)에 인증키를 넣으면 브이월드가 기본 지도가 됩니다.</p>
 
     <h3>📍 주소는 어떻게 채웠나</h3>
-    <p>매물 좌표로 <b>도로명 주소</b>를 먼저 채우고, 이번에 브이월드 <b>Geocoder</b>로 <b>지번(번지)까지</b> 채웠습니다 — 카드와 목록에 <b>지번이 바로</b> 뜨고, 건축물대장 칸에도 지번이 들어갑니다. 새 물건을 올린 뒤에는 위 <b>🔑 → 📍 지번 일괄 채우기</b>를 한 번 누르면 나머지도 채워집니다.</p>
+    <p>2026-12-14에 매물 좌표로 <b>도로명 주소 458건</b>을 채웠고, 2026-12-15에 브이월드 <b>국가 지적도</b>로 <b>지번(번지) 495건</b>을 모두 채웠습니다 — 카드와 목록에 <b>지번이 바로</b> 뜨고, 건축물대장 칸에도 지번이 들어갑니다. 지번이 비어 있는 <b>새 물건</b>은 피클에게 “이 물건 지번 채워 줘”라고 하면 채워서 다시 올려 드립니다.</p>
 
     <h3>📍 이 지도에 뜬 물건</h3>
     <p id="helpData">—</p>
@@ -1456,215 +1449,6 @@
         }).catch(function(){});
       return;
     }
-    if(vw){
-      fetch(vwAddrUrl(r, vw)).then(function(res){ return res.ok ? res.json() : null; }).then(function(j){
-        var v = vwPick(j);
-        if(!v) return;
-        setNote(r.id, { jibun: v.pj, parcel: v.parcel, pn: v.pn });
-        r.parcel = v.parcel; r.pj = v.pj; r.pn = v.pn; r.jibun = v.pj;
-        if(cur && cur.id === r.id){
-          $('shJibun').value = v.parcel;
-          $('jibunAuto').classList.add('on');
-          paintJibunLine(r);
-        }
-        toast('브이월드로 지번을 찾았습니다 — ' + v.pj, 3000);
-      }).catch(function(){});
-    }
-  }
-
-  /* ───── 지번 일괄 채우기(브이월드 Geocoder) ───── */
-  function vwAddrUrl(r, key){
-    return 'https://api.vworld.kr/req/address?service=address&request=getAddress&version=2.0&crs=epsg:4326&point='
-      + r.lng + ',' + r.lat + '&type=both&format=json&domain=' + encodeURIComponent(location.hostname || 'localhost')
-      + '&key=' + encodeURIComponent(key);
-  }
-  /* 브이월드 응답 → { parcel: 전체 지번, pj: 가좌동 273-21, pn: 273-21, road: 도로명 } */
-  function vwPick(j){
-    var arr = (j && j.response && j.response.result) || [];
-    if(!arr) return null;
-    if(Object.prototype.toString.call(arr) !== '[object Array]') arr = [arr];
-    var p = null, rd = null;
-    for(var i = 0; i < arr.length; i++){
-      var one = arr[i];
-      if(!one) continue;
-      if(one.type === 'parcel') p = one;
-      else if(one.type === 'road') rd = one;
-    }
-    if(!p && arr.length && arr[0] && arr[0].type !== 'road') p = arr[0];
-    if(!p) return null;
-    var full = trim(p.text);
-    if(!full) return null;
-    var bits = full.split(/\s+/);
-    var pj = bits.length >= 2 ? (bits[bits.length - 2] + ' ' + bits[bits.length - 1]) : full;
-    var out = { parcel: full, pj: pj, pn: bits[bits.length - 1] || '' };
-    if(rd && rd.text) out.road = trim(rd.text);
-    return out;
-  }
-  var JIB = { run: false, ok: 0, fail: 0, total: 0, streak: 0, baseTotal: 0, baseDone: 0, out: {}, err: '' };
-  function jibunProg(html){ var el = $('jibunProg'); if(el) el.innerHTML = html; }
-  function jibunMissing(){
-    return ROWS.filter(function(r){
-      var n = note(r.id);
-      return !trim(r.parcel) && !trim(r.pj) && !trim(n.parcel) && !trim(n.jibun);
-    });
-  }
-  function fetchJsonTimed(u, ms){
-    return new Promise(function(res, rej){
-      var ctl = null, to = null, finished = false;
-      function end(fn, v){ if(finished) return; finished = true; if(to) clearTimeout(to); fn(v); }
-      to = setTimeout(function(){ try { if(ctl) ctl.abort(); } catch(e){} end(rej, new Error('시간 초과')); }, ms || 12000);
-      try { ctl = new AbortController(); } catch(e){ ctl = null; }
-      fetch(u, ctl ? { signal: ctl.signal } : {}).then(function(r){
-        if(!r.ok) throw new Error('http ' + r.status);
-        return r.json();
-      }).then(function(j){ end(res, j); }).catch(function(e){ end(rej, e); });
-    });
-  }
-  /* 지적도(연속지적도) 필지 — 좌표 둘레 상자를 받아 그 안에 점이 들어가는 필지의 지번을 고른다 */
-  function vwParcelUrl(lng, lat, d){
-    var b = (lng - d) + ',' + (lat - d) + ',' + (lng + d) + ',' + (lat + d);
-    return 'https://api.vworld.kr/req/data?service=data&request=GetFeature&data=LP_PA_CBND_BUBUN'
-      + '&key=' + encodeURIComponent(vwKey())
-      + '&domain=' + encodeURIComponent(location.hostname || 'localhost')
-      + '&format=json&size=12&page=1&geometry=true&attribute=true&crs=EPSG:4326'
-      + '&geomFilter=' + encodeURIComponent('BOX(' + b + ')');
-  }
-  function pipTest(x, y, ring){
-    var inside = false;
-    for(var i = 0, j = ring.length - 1; i < ring.length; j = i++){
-      var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
-      if(((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
-    }
-    return inside;
-  }
-  function parcelOf(j, lng, lat){
-    var fc = j && j.response && j.response.result && j.response.result.featureCollection;
-    var fcs = (fc && fc.features) || [];
-    for(var i = 0; i < fcs.length; i++){
-      var f = fcs[i], g = f && f.geometry;
-      if(!g) continue;
-      var polys = g.type === 'Polygon' ? [g.coordinates] : (g.type === 'MultiPolygon' ? g.coordinates : []);
-      for(var p = 0; p < polys.length; p++){
-        var ring = polys[p] && polys[p][0];
-        if(!ring || ring.length < 3) continue;
-        if(pipTest(lng, lat, ring)) return f.properties || null;
-      }
-    }
-    return null;
-  }
-  function vwParcelAt(r){
-    var sizes = [0.00022, 0.0005, 0.0012];
-    function tryAt(i){
-      if(i >= sizes.length) return Promise.reject(new Error('필지를 못 찾음'));
-      return fetchJsonTimed(vwParcelUrl(r.lng, r.lat, sizes[i]), 12000).then(function(j){
-        var pr = parcelOf(j, r.lng, r.lat);
-        if(pr && trim(pr.addr)) return pr;
-        return tryAt(i + 1);
-      });
-    }
-    return tryAt(0);
-  }
-  function parcelFields(pr){
-    var full = trim(pr.addr);
-    if(!full) return null;
-    var bits = full.split(/\s+/);
-    return {
-      parcel: full,
-      pj: bits.length >= 2 ? (bits[bits.length - 2] + ' ' + bits[bits.length - 1]) : full,
-      pn: bits[bits.length - 1] || '',
-      pnu: trim(pr.pnu)
-    };
-  }
-  function bulkJibun(){
-    if(JIB.run){ toast('지금 돌고 있습니다 — 조금만 기다려 주세요'); return; }
-    var key = vwKey();
-    if(!key){ toast('먼저 브이월드 인증키를 넣어 주세요'); openKeys(); return; }
-    var missing = jibunMissing();
-    if(!missing.length){ progOk(); return; }
-    var base = missing.filter(function(r){ return r.src === 'base'; });
-    var rest = missing.filter(function(r){ return r.src !== 'base'; });
-    var todo = base.concat(rest);
-    JIB.run = true; JIB.ok = 0; JIB.fail = 0; JIB.streak = 0; JIB.err = '';
-    JIB.total = todo.length; JIB.baseTotal = base.length; JIB.baseDone = 0; JIB.out = {};
-    var next = 0, active = 0;
-    function progOk(){
-      var have = ROWS.filter(function(r){ return !!(trim(r.parcel) || trim(r.pj) || trim(note(r.id).jibun)); }).length;
-      jibunProg('✅ 이 지도 ' + ROWS.length + '건 중 <b>' + have + '건</b>에 지번이 있습니다. 새로 올린 물건이 없으면 더 돌릴 것이 없습니다.');
-    }
-    function label(){
-      var doneN = JIB.ok + JIB.fail;
-      return doneN + ' / ' + JIB.total + ' · 채움 <b>' + JIB.ok + '</b>'
-        + (JIB.fail ? ' · 실패 ' + JIB.fail : '')
-        + (JIB.baseTotal ? ' · 홈페이지 자료 ' + JIB.baseDone + '/' + JIB.baseTotal : '');
-    }
-    function finish(){
-      JIB.run = false;
-      var msg = '✅ 지번 채움 ' + JIB.ok + '건' + (JIB.fail ? ' · 실패 ' + JIB.fail + '건' : '') + ' — 이 폰에 저장했습니다.';
-      jibunProg(msg + '<br>새 물건이 없으면 끝입니다. <b>⬇ 결과 파일</b>을 내려받아 피클에게 보내면 홈페이지 자료에도 들어갑니다.');
-      toast(msg, 3600);
-      ROWS.forEach(applyNotes);
-      try { paintList(true); } catch(e){}
-      refreshMarkers();
-    }
-    function one(r){
-      active++;
-      vwParcelAt(r)
-        .catch(function(){ return new Promise(function(res){ setTimeout(res, 300); }).then(function(){ return vwParcelAt(r); }); })
-        .then(function(pr){
-          var v = parcelFields(pr);
-          if(v){
-            JIB.ok++; JIB.streak = 0; JIB.out[r.id] = v;
-            r.parcel = v.parcel; r.pj = v.pj; r.pn = v.pn; r.jibun = v.pj;
-            setNote(r.id, { jibun: v.pj, parcel: v.parcel, pn: v.pn });
-            if(cur && cur.id === r.id) paintJibunLine(r);
-          } else { JIB.fail++; JIB.streak++; }
-        }).catch(function(e){
-          JIB.fail++; JIB.streak++;
-          JIB.err = (e && e.message) || String(e);
-        }).then(function(){
-          active--;
-          if(r.src === 'base' && JIB.baseDone < JIB.baseTotal) JIB.baseDone++;
-          if(JIB.streak >= 10){
-            JIB.run = false;
-            jibunProg('⚠️ 연속 실패로 멈췄습니다 (채움 ' + JIB.ok + '건 · ' + esc(JIB.err) + ') — <b>⬇ 결과 파일</b>로 지금까지 받은 것을 먼저 챙기고, 열쇠·인터넷을 확인해 다시 눌러 주세요.');
-            toast('지번 조회가 막혔습니다 — 열쇠를 확인해 주세요', 5200);
-            return;
-          }
-          jibunProg(label());
-          setTimeout(pump, 100);
-        });
-    }
-    function pump(){
-      if(!JIB.run) return;
-      while(active < 3 && next < todo.length){ one(todo[next++]); }
-      if(active === 0 && next >= todo.length) finish();
-    }
-    jibunProg('0 / ' + todo.length + ' … 홈페이지 자료 ' + base.length + '건부터 찾습니다');
-    pump();
-  }
-  function downloadJibun(){
-    var ids = Object.keys(JIB.out);
-    if(!ids.length){
-      var rows = {};
-      ROWS.forEach(function(r){
-        var f = jibunFull(r);
-        if(f) rows[r.id] = { parcel: f, pj: jibunShort(r), pn: trim(r.pn) };
-      });
-      ids = Object.keys(rows);
-      if(!ids.length){ toast('먼저 지번 일괄 채우기를 돌려 주세요'); return; }
-      JIB.out = rows;
-    }
-    var data = { at: nowText(), count: ids.length, rows: JIB.out };
-    try {
-      var blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'jibun-fill.json';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function(){ try { URL.revokeObjectURL(a.href); a.remove(); } catch(e){} }, 1500);
-      toast('결과 파일(jibun-fill.json)을 내려받았습니다 — 피클에게 보내 주세요', 4200);
-    } catch(e){ toast('파일을 만들지 못했습니다 — 화면을 새로 고침해 주세요'); }
   }
 
   /* ───── 건축물대장 ───── */
@@ -1938,8 +1722,6 @@
     $('btnVwKeyGo').addEventListener('click', goVw);
     $('btnVwKeyClear').addEventListener('click', clearVwKey);
     $('btnKkKeySave').addEventListener('click', saveKkKey);
-    $('btnJibunAll').addEventListener('click', bulkJibun);
-    $('btnJibunDl').addEventListener('click', downloadJibun);
     [['inVwKey', saveVwKey], ['inKkKey', saveKkKey]].forEach(function(pair){
       $(pair[0]).addEventListener('keydown', function(e){
         if(e.key === 'Enter'){ e.preventDefault(); pair[1](); }
