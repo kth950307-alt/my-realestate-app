@@ -2155,7 +2155,10 @@
     [/완벽한/g, "깔끔한"],
     [/최고의/g, "좋은"],
     [/환상적인/g, "좋은"],
+    [/환상의 조화를 이룹니다/g, "잘 어울립니다"],
     [/환상의 조화/g, "잘 어울립니다"],
+    [/자랑하며/g, "좋고"],
+    [/자랑하던/g, "좋던"],
     [/놀라운/g, "대단한"],
     [/매력적인/g, "괜찮은"],
     [/훌륭한/g, "괜찮은"],
@@ -2242,9 +2245,10 @@
       if(pm && pm.length) st.pages += pm.length;
       if(/^\(?\s*\d\s*\/\s*8\s*\)?$/.test(t)){ out.push(t); return; }
 
-      /* 소제목 — 굵은 글씨 유지 */
-      if(isHeading(t)){
-        if(/총평/.test(t)) st.review = true;
+      /* 소제목 — 굵은 글씨 유지 (별표로 감싼 줄도 소제목으로 본다) */
+      var ht = t.replace(/^\*\*+/, "").replace(/\*\*+$/, "").trim();
+      if(isHeading(ht)){
+        if(/총평/.test(ht)) st.review = true;
         out.push(t.replace(/`/g, ""));
         return;
       }
