@@ -2093,7 +2093,7 @@
      ✨ 내 말투 입히기 (맛집·일상 후기 전용 · 2026-12-14 기준)
      - 부동산 뉴스·청약은 대상이 아니다(기존 해설 톤 유지).
      - API 키 없이 브라우저에서 바로 도는 규칙 기반 엔진 + 프롬프트 복사.
-     - ✔ 핲심 요약 5줄 · 1/8~8/8 · 📝 김소장 총평 · 해시태그는 그대로 둔다.
+     - ✔ 핵심 요약 5줄 · 1/8~8/8 · 📝 김소장 총평 · 해시태그는 그대로 둔다.
      ============================================================ */
   var TONE_RULES = [
     [/([가-힣]+)하실 수 있습니다/g, "$1하실 수 있어요"],
@@ -2149,6 +2149,7 @@
     [/하는 것이 좋습니다/g, "하는 게 좋아요"],
     [/하시는 것을 추천합니다/g, "하시는 걸 추천합니다"],
     [/바랍니다/g, "하세요"],
+    [/풍부하게/g, "넉넉하게"],
     [/다양한/g, "여러"],
     [/풍부한/g, "넉넉한"],
     [/완벽한 열기/g, ""],
@@ -2186,12 +2187,30 @@
     return news >= 4 && news > food;
   }
 
+  /* ‘을/를 자랑합니다’는 조사까지 바꿔야 말이 된다 (맛을 좋습니다 ✕) */
+  function josaIga(word){
+    var w = String(word || "");
+    if(!w) return "가";
+    var c = w.charCodeAt(w.length - 1);
+    if(c < 0xAC00 || c > 0xD7A3) return "가";
+    return ((c - 0xAC00) % 28) ? "이" : "가";
+  }
+
   function toneBodyLine(line, st){
     var before = line, s = line;
     s = s.replace(/\*\*([^*]+)\*\*/g, "$1")
          .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?]|$)/g, "$1$2")
          .replace(/__([^_]+)__/g, "$1")
          .replace(/`([^`]*)`/g, "$1");
+    /* ‘~을 자랑하며/자랑합니다’ → ‘~이 좋고/좋습니다’ */
+    var jm = s.match(/([가-힣]+)(?:을|를)\s*자랑(하며|합니다|한다|하는 곳입니다)/g);
+    if(jm){
+      st.phrases += jm.length;
+      s = s.replace(/([가-힣]+)(?:을|를)\s*자랑하며/g, function(_, w){ return w + josaIga(w) + " 좋고"; })
+           .replace(/([가-힣]+)(?:을|를)\s*자랑합니다/g, function(_, w){ return w + josaIga(w) + " 좋습니다"; })
+           .replace(/([가-힣]+)(?:을|를)\s*자랑한다/g, function(_, w){ return w + josaIga(w) + " 좋습니다"; })
+           .replace(/([가-힣]+)(?:을|를)\s*자랑하는 곳입니다/g, function(_, w){ return w + josaIga(w) + " 좋은 곳입니다"; });
+    }
     TONE_RULES.forEach(function(r){
       var m = s.match(r[0]);
       if(!m) return;
@@ -2205,6 +2224,12 @@
          .trim();
     if(s !== before) st.lines += 1;
     return s;
+  }
+
+  /* 별표로 감싼 줄(**1. 매장 분위기**)도 소제목으로 본다 */
+  function isHeadLine(l){
+    var t = String(l == null ? "" : l).replace(/^\*\*+/, "").replace(/\*\*+$/, "").trim();
+    return isHeading(t);
   }
 
   function toneTransform(raw, opt){
@@ -2233,10 +2258,10 @@
         return;
       }
 
-      /* ✔ 핲심 요약 5줄 — 줄을 바꾸지 않는다 */
+      /* ✔ 핵심 요약 5줄 — 줄을 바꾸지 않는다 */
       if(/^✔/.test(t)){ inSummary = true; st.summary = 1; out.push(t); return; }
       if(inSummary){
-        if(isHeading(t) && !/^[·•\-–]/.test(t)){ inSummary = false; }
+        if(isHeadLine(t) && !/^[·•\-–]/.test(t)){ inSummary = false; }
         else { st.summary += 1; out.push(t); return; }
       }
 
@@ -2252,7 +2277,6 @@
         out.push(t.replace(/`/g, ""));
         return;
       }
-
       out.push(toneBodyLine(t, st));
     });
 
@@ -2261,13 +2285,23 @@
       return -1;
     }
 
-    /* ① 방문 시간대 — 처음 나오는 본문 문단 바로 뒤 */
+    /* ① 방문 시간대 — 첫 번째 소제목 아래 본문 맨 앞 */
     if(opt.when){
       var head = out.slice(0, 8).join(" ");
       if(!/방문|다녀왔|갔습니다/.test(head)){
-        var at = findIndexFrom(out, function(l, i){ return i > 0 && l.trim() && !isHeading(l) && !/^[·•\-✔]/.test(l.trim()); });
+        var at = -1;
+        for(var i = 1; i < out.length; i++){
+          var cur = out[i].trim();
+          if(!cur || !isHeadLine(out[i - 1])) continue;
+          if(/^[·•\-✔]/.test(cur) || isHeadLine(cur)) continue;
+          at = i; break;
+        }
+        if(at < 0){
+          at = findIndexFrom(out, function(l, k){ return k > 0 && l.trim() && !isHeadLine(l) && !/^[·•\-✔]/.test(l.trim()); });
+          if(at >= 0) at = at + 1;
+        }
         if(at >= 0){
-          out.splice(at + 1, 0, "", "저는 " + opt.when + "에 방문했습니다.");
+          out.splice(at, 0, "저는 " + opt.when + "에 방문했습니다.");
           st.when = true;
         }
       }
@@ -2275,7 +2309,7 @@
 
     /* ② 주차·교통 팁 — 김소장 총평 바로 위 (없으면 본문 끝) */
     if(opt.park && !/팁\s*!/.test(out.join("\n"))){
-      var ri = findIndexFrom(out, function(l){ return /총평/.test(l) && isHeading(l); });
+      var ri = findIndexFrom(out, function(l){ return /총평/.test(l) && isHeadLine(l); });
       var tip = "팁 ! " + opt.park;
       if(ri >= 0){ out.splice(ri, 0, tip, ""); }
       else {
@@ -2288,7 +2322,7 @@
 
     /* ③ 솔직한 평가 한 줄 — 총평 첫줄로 */
     if(opt.honest){
-      var ri2 = findIndexFrom(out, function(l){ return /총평/.test(l) && isHeading(l); });
+      var ri2 = findIndexFrom(out, function(l){ return /총평/.test(l) && isHeadLine(l); });
       var hon = "솔직히 말하면 " + opt.honest + ".";
       if(ri2 >= 0) out.splice(ri2 + 1, 0, hon);
       else out.push("", hon);
@@ -2303,7 +2337,7 @@
     var bits = [];
     bits.push("문장 <b>" + st.lines + "</b>곳 다듬음");
     bits.push("AI 표현 <b>" + st.phrases + "</b>개 제거");
-    if(st.summary) bits.push("✔ 핲심 요약 <b>" + st.summary + "</b>줄 유지");
+    if(st.summary) bits.push("✔ 핵심 요약 <b>" + st.summary + "</b>줄 유지");
     if(st.pages) bits.push("1/8~8/8 <b>" + st.pages + "</b>곳 유지");
     if(st.tags) bits.push("해시태그 <b>" + st.tags + "</b>개 유지");
     if(st.review) bits.push("김소장 총평 유지");
@@ -2323,7 +2357,7 @@
     L.push("아래 " + kind + " 블로그 원고를 ‘김소장(인천 공장·부동산 우리부동산 대표, 블로거)’ 말투로 다시 써 줘.");
     L.push("");
     L.push("[지켜야 할 구조 — 절대 바꾸지 말 것]");
-    L.push("- 맨 첫 줄 제목 → 인사말 → ✔ 핲심 요약 5줄 → 📍 매장 정보 → 🍽️ 메뉴 설명 → 번호 소제목 → 📝 김소장 총평 → 해시태그 순서 그대로");
+    L.push("- 맨 첫 줄 제목 → 인사말 → ✔ 핵심 요약 5줄 → 📍 매장 정보 → 🍽️ 메뉴 설명 → 번호 소제목 → 📝 김소장 총평 → 해시태그 순서 그대로");
     L.push("- 본문 번호 소제목(1. 2. 3.)과 사진 페이지 표시(1/8~8/8)는 그 자리에 둘 것");
     L.push("- 가격·메뉴·주소·영업시간 같은 정보는 고치지 말고 그대로");
     L.push("");
