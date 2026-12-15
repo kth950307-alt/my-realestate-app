@@ -210,6 +210,8 @@
   .li-mid small{font-size:11.5px; font-weight:800; color:#475569; letter-spacing:-.2px;}
   .li-addr{margin-top:3px; font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:-.2px;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .li-jibun{margin-top:1px; font-size:11.5px; font-weight:900; color:#1d4ed8; letter-spacing:-.2px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .li-bot{display:flex; align-items:center; gap:6px; margin-top:5px; font-size:11px; font-weight:900; color:var(--muted);}
   .li-bot .cust{background:#fff7ed; color:#c2410c; border-radius:7px; padding:3px 7px;}
   .li-bot .d{margin-left:auto; font-variant-numeric:tabular-nums;}
@@ -320,6 +322,11 @@
       <button type="button" id="btnAddrCopy">복사</button>
     </div>
 
+    <div class="addrbox" id="shJibunBox" style="display:none; background:#f8fafc; border-style:solid; margin-top:-4px;">
+      <b id="shJibunLine">—<em>지번</em></b>
+      <button type="button" id="btnJibunCopy">복사</button>
+    </div>
+
     <div class="sh-tags" id="shTags"></div>
     <p class="sh-desc" id="shDesc"></p>
 
@@ -332,7 +339,7 @@
 
     <div class="box">
       <h4>🏛️ 건축물대장 조회 <span>주소·지번을 기억합니다</span></h4>
-      <p class="autoflag" id="jibunAuto">✓ 지도 위치로 찾은 주소를 채워 두었습니다 — 번지(지번)를 알면 고쳐서 저장하세요</p>
+      <p class="autoflag" id="jibunAuto">✓ 지번을 채워 두었습니다 — 다르면 고쳐서 저장하세요</p>
       <div class="jrow">
         <input type="text" id="shJibun" placeholder="예: 가좌동 650-103 / 원적로7번길" autocomplete="off" spellcheck="false" aria-label="건축물대장에 넣을 지번 또는 도로명 주소">
         <button type="button" id="btnJibunSave">저장</button>
@@ -395,6 +402,13 @@
         <input type="password" id="inKkKey" placeholder="카카오 REST 키 붙여넣기" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="카카오 REST 키">
         <button type="button" id="btnKkKeySave">저장</button>
       </div>
+      <h3 style="margin-top:13px;">📍 지번(번지) 일괄 채우기</h3>
+      <p>브이월드 키로 <b>이 지도에 뜬 물건 전부</b>의 지번을 한 번에 받아 이 폰에 저장합니다. 새 물건을 올린 뒤 한 번씩 눌러 주세요.</p>
+      <div class="saverow">
+        <button type="button" id="btnJibunAll" class="pri">📍 지번 일괄 채우기</button>
+        <button type="button" id="btnJibunDl">⬇ 결과 파일</button>
+      </div>
+      <p class="hint" id="jibunProg">아직 돌리지 않았습니다.</p>
       <p class="hint">키는 <b>이 폰 브라우저(localStorage)에만</b> 저장되며, 우리 홈페이지(공개 저장소)에는 올라가지 않습니다. 브이월드 키는 <b>vworld.kr → 오픈API → 인증키 발급</b>에서 무료로 받고, 신청할 때 <b>[WMTS]</b>를 체크하고 <b>서비스 URL에 kth950307-alt.github.io</b>를 넣어 주세요.</p>
     </div>
 
@@ -415,11 +429,11 @@
       <li><b>건축물대장</b> 칸에는 <b>도로명 주소가 자동으로</b> 채워집니다. 번지(지번)를 알면 고쳐서 <b>저장</b>해 두세요 — 그다음부터 디스코·정부24·토지이음에 그 값이 복사된 채 열립니다.</li>
       <li>현장에서 확인했으면 <b>✅ 임장 완료</b>, 들은 내용은 <b>현장 메모</b>에 적어 두면 이 폰에 계속 남습니다.</li>
     </ol>
-    <p>오른쪽 아래 <b>🗺️</b> 버튼을 누를 때마다 <b>기본 지도(한국어 벡터 지도) → 위성사진 → 브이월드(키가 있을 때)</b>로 바뀝니다. 위성사진으로 보면 공장 지붕·마당·진입로가 보입니다.</p>
+    <p>오른쪽 아래 <b>🗺️</b> 버튼을 누를 때마다 <b>기본 지도(한국어 벡터 지도) → 위성사진 → 브이월드(키가 있을 때) → 브이월드 위성(지명까지)</b>으로 바뀝니다. 위성사진으로 보면 공장 지붕·마당·진입로가 보입니다.</p>
     <p><b>브이월드 지도</b>는 국가 공식 한국지도라 공장·창고 골목이 가장 읽기 쉽습니다. 화면 위 <b>🔑 열쇠</b> 칩(또는 이 안내 맨 위 칸)에 인증키를 넣으면 브이월드가 기본 지도가 됩니다.</p>
 
     <h3>📍 주소는 어떻게 채웠나</h3>
-    <p>매물 좌표로 <b>무료 도로명 조회</b>를 돌려 도로명 주소와 동(가좌3동 같은 행정동)을 넣었습니다. <b>번지(지번)</b>는 공공 지적 정보라 무료로는 받을 수 없어, 현장에서 한 번만 적어 저장하면 계속 남습니다. 위 <b>🔑</b> 칸에 카카오 REST 키나 브이월드 키를 넣어 두면 <b>지번까지 자동</b>으로 채워집니다.</p>
+    <p>매물 좌표로 <b>도로명 주소</b>를 먼저 채우고, 이번에 브이월드 <b>Geocoder</b>로 <b>지번(번지)까지</b> 채웠습니다 — 카드와 목록에 <b>지번이 바로</b> 뜨고, 건축물대장 칸에도 지번이 들어갑니다. 새 물건을 올린 뒤에는 위 <b>🔑 → 📍 지번 일괄 채우기</b>를 한 번 누르면 나머지도 채워집니다.</p>
 
     <h3>📍 이 지도에 뜬 물건</h3>
     <p id="helpData">—</p>
@@ -436,7 +450,7 @@
 
     <h3>ℹ️ 안내</h3>
     <p>이 화면은 <b>사장님 폰 안에서만</b> 저장합니다. 손님 이름·연락처는 지도에 넣지 않았고, 손님은 <b>몇 명 맞는지</b> 숫자만 표시합니다.</p>
-    <p class="hint" style="text-align:center;margin-top:14px;">지금 판 <b>v2026.12.15</b> · 2026-12-15 새로 고침 (브이월드 키 입력 추가 · 홈 화면 캐시 갱신)</p>
+    <p class="hint" style="text-align:center;margin-top:14px;">지금 판 <b>v2026.12.15b</b> · 2026-12-15 새로 고침 (브이월드 지도·지번 495건 채움 · 카드에 지번 표시)</p>
   </div>
 </section>
 
@@ -561,11 +575,11 @@
     sat: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
   };
   var VEC_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
-  var BASE_NAME = { base: '기본 지도(한국어)', sat: '위성사진', vw: '브이월드' };
-  var BASE_ICON = { base: '🗺️', sat: '🛰️', vw: '🌐' };
+  var BASE_NAME = { base: '기본 지도(한국어)', sat: '위성사진', vw: '브이월드', vws: '브이월드 위성' };
+  var BASE_ICON = { base: '🗺️', sat: '🛰️', vw: '🌐', vws: '🌎' };
   function baseKinds(){
     var a = ['base', 'sat'];
-    if(vwKey()) a.push('vw');
+    if(vwKey()){ a.push('vw'); a.push('vws'); }
     return a;
   }
 
@@ -611,7 +625,7 @@
       var msg = (e && e.error && e.error.message) || '';
       window.__WALK_ERR = (window.__WALK_ERR || []).concat('map: ' + msg + (e && e.sourceId ? ' @' + e.sourceId : ''));
       /* 브이월드 배경 타일이 거부되면(키·도메인 문제) 기본 지도로 되돌린다 */
-      if(STATE.base === 'vw' && e && e.sourceId === 'bg-raster'){
+      if((STATE.base === 'vw' || STATE.base === 'vws') && e && e.sourceId && e.sourceId.indexOf('bg-raster') === 0){
         vwTileErr++;
         if(vwTileErr >= 3 && !vwErrTold){ vwErrTold = true; vwFallback(); }
         return;
@@ -823,11 +837,14 @@
     applyBase();
     scheduleDraw();
   }
-  var OUR_LAYERS = ['bg-raster'];
+  var OUR_LAYERS = ['bg-raster', 'bg-raster-line'];
+  function vwTileUrl(layer, ext){
+    return 'https://api.vworld.kr/req/wmts/1.0.0/' + encodeURIComponent(vwKey()) + '/' + layer + '/{z}/{y}/{x}.' + ext;
+  }
   function applyBase(){
     if(!MAP || !MAP.isStyleLoaded()) return;
     var kind = STATE.base;
-    var wantRaster = (kind === 'sat' || kind === 'vw');
+    var wantRaster = (kind === 'sat' || kind === 'vw' || kind === 'vws');
     try {
       MAP.getStyle().layers.forEach(function(l){
         if(!l || OUR_LAYERS.indexOf(l.id) >= 0) return;
@@ -835,13 +852,13 @@
       });
     } catch(e){}
     if(!wantRaster){
-      if(MAP.getLayer('bg-raster')){ try { MAP.setLayoutProperty('bg-raster', 'visibility', 'none'); } catch(e){} }
+      OUR_LAYERS.forEach(function(id){
+        if(MAP.getLayer(id)){ try { MAP.setLayoutProperty(id, 'visibility', 'none'); } catch(e){} }
+      });
       return;
     }
-    var url = kind === 'vw'
-      ? 'https://api.vworld.kr/req/wmts/1.0.0/' + encodeURIComponent(vwKey()) + '/Base/{z}/{y}/{x}.png'
-      : RASTER_URL.sat;
-    var attrib = kind === 'vw' ? '© 국토교통부 브이월드(VWorld)' : '위성사진 © Esri · Maxar · Earthstar Geographics';
+    var url = kind === 'vws' ? vwTileUrl('Satellite', 'jpeg') : (kind === 'vw' ? vwTileUrl('Base', 'png') : RASTER_URL.sat);
+    var attrib = (kind === 'vw' || kind === 'vws') ? '© 국토교통부 브이월드(VWorld)' : '위성사진 © Esri · Maxar · Earthstar Geographics';
     try {
       if(MAP.getSource('bg-raster')){
         MAP.getSource('bg-raster').setTiles([url]);
@@ -852,6 +869,22 @@
       MAP.setLayoutProperty('bg-raster', 'visibility', 'visible');
     } catch(e){
       window.__WALK_ERR = (window.__WALK_ERR || []).concat('base: ' + (e && e.message));
+    }
+    /* 브이월드 위성은 지명·도로 라벨(Hybrid)을 위에 한 장 더 얹는다 */
+    try {
+      if(kind === 'vws'){
+        if(MAP.getSource('bg-raster-line')){
+          MAP.getSource('bg-raster-line').setTiles([vwTileUrl('Hybrid', 'png')]);
+        } else {
+          MAP.addSource('bg-raster-line', { type: 'raster', tiles: [vwTileUrl('Hybrid', 'png')], tileSize: 256, maxzoom: 19 });
+          MAP.addLayer({ id: 'bg-raster-line', type: 'raster', source: 'bg-raster-line' });
+        }
+        MAP.setLayoutProperty('bg-raster-line', 'visibility', 'visible');
+      } else if(MAP.getLayer('bg-raster-line')){
+        MAP.setLayoutProperty('bg-raster-line', 'visibility', 'none');
+      }
+    } catch(e2){
+      window.__WALK_ERR = (window.__WALK_ERR || []).concat('line: ' + (e2 && e2.message));
     }
   }
   function paintBaseFab(){
@@ -1008,7 +1041,7 @@
   function areaM2(a){ a = Number(a) || 0; return a ? nfmt(Math.round(a * 3.3058)) + '㎡' : ''; }
 
   function loadBundle(){
-    return fetch('./map-walk-data.json?v=20261215', { cache: 'no-store' })
+    return fetch('./map-walk-data.json?v=20261215b', { cache: 'no-store' })
       .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .catch(function(){
         return fetch('./map-walk-data.json').then(function(r){ return r.json(); }).catch(function(){
@@ -1066,6 +1099,9 @@
   function applyNotes(r){
     var n = note(r.id);
     if(n.jibun) r.jibun = n.jibun;
+    if(n.parcel) r.parcel = n.parcel;
+    if(n.pn) r.pn = n.pn;
+    if(n.pj) r.pj = n.pj;
     r.visit = !!n.v;
     r.memo = n.memo || '';
     return r;
@@ -1078,7 +1114,8 @@
         area: Number(b.a) || 0, floor: b.f, use: b.u, desc: b.s, lat: b.la, lng: b.ln,
         url: b.i ? ('https://fin.land.naver.com/articles/' + b.i) : '',
         jibun: '', cnt: Number(b.n) || 0, date: b.c || '', src: 'base',
-        rd: b.rd || '', rg: b.rg || '', dg: b.dg || '', hn: b.hn || '', bn: b.bn || ''
+        rd: b.rd || '', rg: b.rg || '', dg: b.dg || '', hn: b.hn || '', bn: b.bn || '',
+        parcel: b.parcel || '', pj: b.pj || '', pn: b.pn || ''
       };
     });
     var map2 = {};
@@ -1146,6 +1183,15 @@
     return trim(r.dong) || '';
   }
   function hasNumber(s){ return /\d/.test(txt(s)); }
+  /* 지번 — 저장값(내가 적은 것) > 자료에 채운 지번 > 없음 */
+  function jibunShort(r){
+    if(!r) return '';
+    return trim(r.jibun) || trim(r.pj) || '';
+  }
+  function jibunFull(r){
+    if(!r) return '';
+    return trim(r.parcel) || trim(r.jibun) || trim(r.pj) || '';
+  }
 
   /* ───── 내 위치 ───── */
   function paintFollow(){
@@ -1231,7 +1277,7 @@
   function passes(r){
     if(STATE.dong && r.dong !== STATE.dong) return false;
     if(STATE.q){
-      var hay = [r.dong, r.rg, r.rd, r.rg && r.rg, r.price, r.floor, r.desc, r.memo, r.jibun, r.id, r.use].join(' ').toLowerCase();
+      var hay = [r.dong, r.rg, r.rd, r.pj, r.parcel, r.jibun, r.pn, r.price, r.floor, r.desc, r.memo, r.id, r.use].join(' ').toLowerCase();
       if(hay.indexOf(STATE.q.toLowerCase()) < 0) return false;
     }
     if(STATE.filter === 'cust' && !(r.cnt > 0)) return false;
@@ -1264,6 +1310,17 @@
   }
 
   /* ───── 시트 ───── */
+  function paintJibunLine(r){
+    r = r || cur;
+    if(!r) return;
+    var jb = jibunShort(r);
+    if(jb){
+      $('shJibunLine').innerHTML = esc(jb) + '<em>지번' + (trim(r.dg) ? ' · 인천광역시 ' + esc(trim(r.dg)) : '') + '</em>';
+      $('shJibunBox').style.display = '';
+    } else {
+      $('shJibunBox').style.display = 'none';
+    }
+  }
   function openSheet(r){
     cur = r;
     if(STATE.follow){ STATE.follow = false; saveSet(); paintFollow(); }
@@ -1293,6 +1350,7 @@
     /* 주소 */
     var full = addrFull(r);
     $('shAddr').innerHTML = esc(full || '주소 미확인') + '<em>' + (trim(r.rd) ? '도로명 주소 · 지도 위치로 자동 확인' : (trim(r.rg) ? '행정동까지 확인 · 도로명은 비어 있음' : '이 폰 자료에는 주소가 없습니다 — 지번을 적어 주세요')) + '</em>';
+    paintJibunLine(r);
 
     /* 태그 */
     var tags = [];
@@ -1316,12 +1374,12 @@
     if(r.url){ $('actSource').href = r.url; $('actSource').style.display = ''; }
     else { $('actSource').style.display = 'none'; }
 
-    /* 건축물대장 지번 — 저장값 > 내 CSV 지번 > 지도로 찾은 도로명 주소 */
+    /* 건축물대장 지번 — 저장값 > 자료에 채운 지번 > 지도로 찾은 도로명 주소 */
     var saved = trim(n.jibun);
-    var auto = trim(n.auto) || (trim(r.rd) ? addrFull(r) : '');
-    var val = saved || trim(r.jibun) || auto || '';
+    var auto = jibunFull(r) || trim(n.auto) || (trim(r.rd) ? addrFull(r) : '');
+    var val = saved || auto || '';
     $('shJibun').value = val;
-    $('jibunAuto').classList.toggle('on', !saved && !trim(r.jibun) && !!val);
+    $('jibunAuto').classList.toggle('on', !saved && !!val);
 
     $('shMemo').value = n.memo || '';
     paintVisit();
@@ -1399,18 +1457,126 @@
       return;
     }
     if(vw){
-      var u2 = 'https://api.vworld.kr/req/address?service=address&request=reverse&crs=EPSG:4326&point='
-             + r.lng + ',' + r.lat + '&type=parcel&format=json&key=' + encodeURIComponent(vw);
-      fetch(u2).then(function(res){ return res.json(); }).then(function(j){
-        var res0 = j && j.response && j.response.result && j.response.result[0];
-        var t = res0 && (res0.text || (res0.structure && res0.structure.level4L + ' ' + res0.structure.level5));
-        if(t){
-          setNote(r.id, { auto: t });
-          if(cur && cur.id === r.id){ $('shJibun').value = t; $('jibunAuto').classList.add('on'); }
-          toast('브이월드로 지번을 찾았습니다 — ' + t, 3000);
+      fetch(vwAddrUrl(r, vw)).then(function(res){ return res.ok ? res.json() : null; }).then(function(j){
+        var v = vwPick(j);
+        if(!v) return;
+        setNote(r.id, { jibun: v.pj, parcel: v.parcel, pn: v.pn });
+        r.parcel = v.parcel; r.pj = v.pj; r.pn = v.pn; r.jibun = v.pj;
+        if(cur && cur.id === r.id){
+          $('shJibun').value = v.parcel;
+          $('jibunAuto').classList.add('on');
+          paintJibunLine(r);
         }
+        toast('브이월드로 지번을 찾았습니다 — ' + v.pj, 3000);
       }).catch(function(){});
     }
+  }
+
+  /* ───── 지번 일괄 채우기(브이월드 Geocoder) ───── */
+  function vwAddrUrl(r, key){
+    return 'https://api.vworld.kr/req/address?service=address&request=getAddress&version=2.0&crs=epsg:4326&point='
+      + r.lng + ',' + r.lat + '&type=both&format=json&key=' + encodeURIComponent(key);
+  }
+  /* 브이월드 응답 → { parcel: 전체 지번, pj: 가좌동 273-21, pn: 273-21, road: 도로명 } */
+  function vwPick(j){
+    var arr = (j && j.response && j.response.result) || [];
+    if(!arr) return null;
+    if(Object.prototype.toString.call(arr) !== '[object Array]') arr = [arr];
+    var p = null, rd = null;
+    for(var i = 0; i < arr.length; i++){
+      var one = arr[i];
+      if(!one) continue;
+      if(one.type === 'parcel') p = one;
+      else if(one.type === 'road') rd = one;
+    }
+    if(!p && arr.length && arr[0] && arr[0].type !== 'road') p = arr[0];
+    if(!p) return null;
+    var full = trim(p.text);
+    if(!full) return null;
+    var bits = full.split(/\s+/);
+    var pj = bits.length >= 2 ? (bits[bits.length - 2] + ' ' + bits[bits.length - 1]) : full;
+    var out = { parcel: full, pj: pj, pn: bits[bits.length - 1] || '' };
+    if(rd && rd.text) out.road = trim(rd.text);
+    return out;
+  }
+  var JIB = { run: false, ok: 0, fail: 0, total: 0, streak: 0, out: {} };
+  function jibunProg(html){ var el = $('jibunProg'); if(el) el.innerHTML = html; }
+  function jibunMissing(){
+    return ROWS.filter(function(r){
+      var n = note(r.id);
+      return !trim(r.parcel) && !trim(r.pj) && !trim(n.parcel) && !trim(n.jibun);
+    });
+  }
+  function bulkJibun(){
+    if(JIB.run){ toast('지금 돌고 있습니다 — 조금만 기다려 주세요'); return; }
+    var key = vwKey();
+    if(!key){ toast('먼저 브이월드 인증키를 넣어 주세요'); openKeys(); return; }
+    var todo = jibunMissing();
+    if(!todo.length){ progOk(); return; }
+    JIB.run = true; JIB.ok = 0; JIB.fail = 0; JIB.streak = 0; JIB.total = todo.length; JIB.out = {};
+    var i = 0;
+    jibunProg('0 / ' + todo.length + ' … 지번을 찾는 중입니다');
+    function progOk(){
+      var have = ROWS.filter(function(r){ return !!(trim(r.parcel) || trim(r.pj) || trim(note(r.id).jibun)); }).length;
+      jibunProg('✅ 이 지도 ' + ROWS.length + '건 중 <b>' + have + '건</b>에 지번이 있습니다. 새로 올린 물건이 없으면 더 돌릴 것이 없습니다.');
+    }
+    function done(){
+      JIB.run = false;
+      var msg = '✅ 지번 채움 ' + JIB.ok + '건' + (JIB.fail ? ' · 실패 ' + JIB.fail + '건' : '') + ' — 이 폰에 저장했습니다.';
+      jibunProg(msg + '<br>새 물건이 없으면 끝입니다. <b>⬇ 결과 파일</b>을 내려받아 피클에게 보내면 홈페이지 자료에도 들어갑니다.');
+      toast(msg, 3600);
+      ROWS.forEach(applyNotes);
+      try { paintList(true); } catch(e){}
+      refreshMarkers();
+    }
+    function step(){
+      if(i >= todo.length){ done(); return; }
+      var r = todo[i++];
+      fetch(vwAddrUrl(r, key)).then(function(res){ return res.ok ? res.json() : null; }).then(function(j){
+        var v = vwPick(j);
+        if(v){
+          JIB.ok++; JIB.streak = 0; JIB.out[r.id] = v;
+          r.parcel = v.parcel; r.pj = v.pj; r.pn = v.pn; r.jibun = v.pj;
+          setNote(r.id, { jibun: v.pj, parcel: v.parcel, pn: v.pn });
+          if(cur && cur.id === r.id) paintJibunLine(r);
+        } else { JIB.fail++; JIB.streak++; }
+      }).catch(function(){ JIB.fail++; JIB.streak++; }).then(function(){
+        var doneN = JIB.ok + JIB.fail;
+        if(JIB.streak >= 8){
+          JIB.run = false;
+          jibunProg('⚠️ 연속 실패로 멈췄습니다 (성공 ' + JIB.ok + '건) — 열쇠·인터넷을 확인하고 다시 눌러 주세요.');
+          toast('지번 조회가 막혔습니다 — 열쇠를 확인해 주세요', 5200);
+          return;
+        }
+        jibunProg(doneN + ' / ' + JIB.total + ' · 채움 <b>' + JIB.ok + '</b>' + (JIB.fail ? ' · 실패 ' + JIB.fail : ''));
+        setTimeout(step, 120);
+      });
+    }
+    step();
+  }
+  function downloadJibun(){
+    var ids = Object.keys(JIB.out);
+    if(!ids.length){
+      var rows = {};
+      ROWS.forEach(function(r){
+        var f = jibunFull(r);
+        if(f) rows[r.id] = { parcel: f, pj: jibunShort(r), pn: trim(r.pn) };
+      });
+      ids = Object.keys(rows);
+      if(!ids.length){ toast('먼저 지번 일괄 채우기를 돌려 주세요'); return; }
+      JIB.out = rows;
+    }
+    var data = { at: nowText(), count: ids.length, rows: JIB.out };
+    try {
+      var blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'jibun-fill.json';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try { URL.revokeObjectURL(a.href); a.remove(); } catch(e){} }, 1500);
+      toast('결과 파일(jibun-fill.json)을 내려받았습니다 — 피클에게 보내 주세요', 4200);
+    } catch(e){ toast('파일을 만들지 못했습니다 — 화면을 새로 고침해 주세요'); }
   }
 
   /* ───── 건축물대장 ───── */
@@ -1472,6 +1638,7 @@
       + (r.area ? ' <small>' + areaM2(r.area) + '</small>' : '')
       + (r.floor ? ' <small>· ' + esc(r.floor.replace('/', ' / ')) + '</small>' : '') + '</div>'
       + '<div class="li-addr">' + esc(roadLine(r)) + '</div>'
+      + (jibunShort(r) ? '<div class="li-jibun">📍 ' + esc(jibunShort(r)) + '</div>' : '')
       + '<div class="li-bot">'
       + (r.visit ? '<span class="cust" style="background:#f1f5f9;color:#475569;">✅ 임장 완료</span>' : '')
       + (r.cnt > 0 ? '<span class="cust">👥 손님 ' + r.cnt + '명</span>' : '')
@@ -1601,6 +1768,14 @@
       toast('주소를 복사했습니다 — ' + addrFull(cur), 2600);
     });
 
+    $('btnJibunCopy').addEventListener('click', function(){
+      if(!cur) return;
+      var j = jibunFull(cur);
+      if(!j){ toast('지번이 아직 없습니다 — 🔑 열쇠에서 일괄 채우기를 돌려 보세요', 3600); return; }
+      copyText(j);
+      toast('지번을 복사했습니다 — ' + j, 2600);
+    });
+
     $('actDisco').addEventListener('click', function(){ copyJibunFor('디스코'); });
     $('actGov').addEventListener('click', function(){ copyJibunFor('정부24'); });
     $('actEum').addEventListener('click', function(){ copyJibunFor('토지이음'); });
@@ -1675,6 +1850,8 @@
     $('btnVwKeyGo').addEventListener('click', goVw);
     $('btnVwKeyClear').addEventListener('click', clearVwKey);
     $('btnKkKeySave').addEventListener('click', saveKkKey);
+    $('btnJibunAll').addEventListener('click', bulkJibun);
+    $('btnJibunDl').addEventListener('click', downloadJibun);
     [['inVwKey', saveVwKey], ['inKkKey', saveKkKey]].forEach(function(pair){
       $(pair[0]).addEventListener('keydown', function(e){
         if(e.key === 'Enter'){ e.preventDefault(); pair[1](); }
