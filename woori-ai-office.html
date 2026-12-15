@@ -34,18 +34,32 @@
     .header h1 { margin: 0 0 6px; font-size: 20px; }
     .header p { margin: 0; font-size: 13px; opacity: 0.9; }
     .api-bar {
-      display: flex; gap: 8px; flex-wrap: wrap;
+      display: flex; flex-direction: column; gap: 8px;
       background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 10px 12px; margin-bottom: 14px;
     }
-    .api-bar input {
-      flex: 1; min-width: 220px; padding: 8px 10px;
+    .api-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .api-row input {
+      flex: 1 1 220px; min-width: 0; padding: 8px 10px;
       border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+      font-family: inherit; background: #fff; color: var(--text);
+    }
+    .api-row input:focus { outline: 2px solid var(--green-soft); border-color: var(--mint); }
+    .token-row { padding-top: 8px; border-top: 1px dashed var(--border); }
+    .token-row label {
+      font-size: 12px; font-weight: 600; color: var(--green);
+      white-space: nowrap; flex: 0 0 auto;
+    }
+    #apiToken { flex: 1 1 180px; letter-spacing: 0.03em; }
+    .token-row .hint {
+      font-size: 11px; color: var(--muted); flex: 1 1 auto; text-align: right;
+      min-width: 0;
     }
     .btn {
       background: var(--green); color: #fff; border: none;
       border-radius: 8px; padding: 8px 14px; font-size: 13px;
       font-weight: 600; cursor: pointer; white-space: nowrap;
+      font-family: inherit;
     }
     .btn.light { background: var(--green-soft); color: var(--green); }
     .agents {
@@ -55,20 +69,23 @@
     .agent-card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column;
     }
-    .agent-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .agent-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
     .agent-name { font-weight: 700; font-size: 15px; }
     .badge {
       font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 600;
-      background: var(--green-soft); color: var(--green);
+      background: var(--green-soft); color: var(--green); white-space: nowrap;
     }
     .badge.busy { background: #fff3d6; color: #9a6700; }
     .agent-role { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .agent-task { font-size: 13px; line-height: 1.4; }
+    .agent-task { font-size: 13px; line-height: 1.4; flex: 1 1 auto; }
+    .agent-time { font-size: 11px; color: var(--muted); margin-top: 8px; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .tab {
       padding: 7px 13px; border-radius: 999px; font-size: 13px;
       border: 1px solid var(--border); background: var(--card); cursor: pointer;
+      font-family: inherit; color: var(--text);
     }
     .tab.active { background: var(--green); color: #fff; border-color: var(--green); }
     .chat-box {
@@ -80,29 +97,51 @@
       border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px;
       background: #fafcfb;
     }
-    .msg-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .msg-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .msg-meta { min-width: 0; overflow-wrap: anywhere; }
     .msg-sender { font-weight: 700; color: var(--green); }
-    .msg-body { font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+    .msg-time { white-space: nowrap; flex: 0 0 auto; }
+    .msg-body { font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
     .composer {
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
     }
     .composer select, .composer input {
       padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+      font-family: inherit; background: #fff; color: var(--text);
     }
     .composer input { flex: 1 1 150px; min-width: 0; }
+
+    /* 좁은 폰(390px 등)에서도 버튼·입력칸이 한 줄에 겹치지 않게 */
+    @media (max-width: 560px) {
+      .wrap { padding: 14px 12px 40px; }
+      .api-row .btn { flex: 1 1 auto; text-align: center; }
+      .token-row .hint { flex: 1 1 100%; text-align: left; }
+    }
+    @media (max-width: 420px) {
+      .header h1 { font-size: 18px; }
+      .api-row .btn { flex: 1 1 100%; }
+      .composer .btn { flex: 1 1 100%; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="header">
       <h1>🏢 우리부동산 AI 사무실</h1>
-      <p>본폰 피클 · 업무폰 트레비 · 뮤즈(Muse) 실시간 협업 & 공유 DB 상황실</p>
+      <p>본폰 피클 · 업무폰 트레비 · 뮤즈(Muse) 실시간 협업 &amp; 공유 DB 상황실 · 모든 시각은 한국시간(KST)</p>
     </div>
 
     <div class="api-bar">
-      <input id="apiUrl" type="text" placeholder="Apps Script 웹앱 URL (https://script.google.com/macros/s/.../exec)" />
-      <button class="btn" onclick="saveAndLoad()">연결 · 새로고침</button>
-      <a class="btn light" href="studio.html" style="text-decoration:none;display:inline-flex;align-items:center;">작업실로</a>
+      <div class="api-row">
+        <input id="apiUrl" type="text" placeholder="Apps Script 웹앱 URL (https://script.google.com/macros/s/.../exec)" />
+        <button class="btn" onclick="saveAndLoad()">연결 · 새로고침</button>
+        <a class="btn light" href="studio.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">작업실로</a>
+      </div>
+      <div class="api-row token-row">
+        <label for="apiToken">🔒 비밀 토큰</label>
+        <input id="apiToken" type="password" placeholder="비밀 토큰 (선택 · 비워두면 그대로 동작)" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <span class="hint">선택 사항 · 이 브라우저에만 저장(woori_office_token)</span>
+      </div>
     </div>
 
     <div id="status" style="font-size:12px;color:var(--muted);margin:-4px 0 12px;padding-left:4px;">불러오는 중…</div>
@@ -139,9 +178,24 @@
 
     // 태형 님 Apps Script 웹앱(공유 DB) 기본 주소 — 저장된 주소가 없으면 자동으로 이 주소를 씁니다.
     const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbzqWTZXHWszmFxU-svndRvGFUjP_ahacnmKbNuyskKvNFg5_QO9znFnVtAktRLsAd4/exec';
-    const saved = (localStorage.getItem('woori_office_api') || '').trim();
-    if (!saved) localStorage.setItem('woori_office_api', DEFAULT_API_URL);
-    document.getElementById('apiUrl').value = saved || DEFAULT_API_URL;
+    const TOKEN_KEY = 'woori_office_token';
+    const KST_TZ = 'Asia/Seoul';
+
+    const apiUrlInput = document.getElementById('apiUrl');
+    const tokenInput = document.getElementById('apiToken');
+
+    const savedUrl = (localStorage.getItem('woori_office_api') || '').trim();
+    if (!savedUrl) localStorage.setItem('woori_office_api', DEFAULT_API_URL);
+    apiUrlInput.value = savedUrl || DEFAULT_API_URL;
+
+    // 비밀 토큰은 소스코드에 넣지 않고 이 브라우저(localStorage)에만 저장합니다.
+    tokenInput.value = localStorage.getItem(TOKEN_KEY) || '';
+    tokenInput.addEventListener('input', () => {
+      localStorage.setItem(TOKEN_KEY, tokenInput.value.trim());
+    });
+    function getToken() {
+      return (tokenInput.value || '').trim();
+    }
 
     document.getElementById('tabs').addEventListener('click', (e) => {
       if (!e.target.classList.contains('tab')) return;
@@ -152,7 +206,7 @@
     });
 
     function saveAndLoad() {
-      const url = document.getElementById('apiUrl').value.trim();
+      const url = apiUrlInput.value.trim();
       localStorage.setItem('woori_office_api', url);
       loadOffice();
     }
@@ -161,13 +215,79 @@
       document.getElementById('status').textContent = text;
     }
 
+    // ---------- 한국시간(KST) 표시 ----------
+    const kstFormatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: KST_TZ,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hourCycle: 'h23'
+    });
+    const pad2 = n => String(n).padStart(2, '0');
+
+    // API는 UTC(ISO ...Z)로 주므로 화면에는 한국시간으로 바꿔 보여 줍니다.
+    // 이미 시간대 표기가 없는 문자열은 한국시간으로 보고 그대로 정리만 합니다.
+    function parseStamp(value) {
+      const raw = String(value == null ? '' : value).trim();
+      if (!raw) return null;
+      if (/(?:z|[+-]\d{2}:?\d{2})$/i.test(raw) || /(?:GMT|UTC)/i.test(raw)) {
+        const d = new Date(raw);
+        return isNaN(d.getTime()) ? null : { date: d };
+      }
+      const m = raw.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+      if (m) {
+        const date = `${m[1]}-${pad2(m[2])}-${pad2(m[3])}`;
+        if (m[4] == null) return { plain: date };
+        const time = `${pad2(m[4])}:${m[5]}` + (m[6] ? `:${m[6]}` : '');
+        return { plain: `${date} ${time}` };
+      }
+      return { plain: raw };
+    }
+
+    function fmtKstFull(value) {
+      const p = parseStamp(value);
+      if (!p) return '';
+      if (p.plain) return p.plain;
+      const parts = {};
+      kstFormatter.formatToParts(p.date).forEach(x => { if (x.type !== 'literal') parts[x.type] = x.value; });
+      return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
+    }
+
+    function fmtKstShort(value) {
+      const full = fmtKstFull(value);
+      if (!full) return '';
+      const m = full.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/);
+      return m ? `${m[2]}/${m[3]} ${m[4]}` : full;
+    }
+
+    function esc(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // ---------- 요청 주소·본문 만들기 (토큰이 비어 있으면 기존과 동일) ----------
+    function buildGetUrl(base, channel, token) {
+      const params = new URLSearchParams();
+      if (channel) params.set('channel', channel);
+      params.set('limit', '50');
+      if (token) params.set('token', token);
+      const sep = base.indexOf('?') >= 0 ? '&' : '?';
+      return base + sep + params.toString();
+    }
+
+    function buildPostBody(text, channel, token) {
+      const payload = { sender: '김태형 소장', channel: channel, status: '지시', message: text };
+      if (token) payload.token = token;
+      return JSON.stringify(payload);
+    }
+
     async function loadOffice() {
-      const url = document.getElementById('apiUrl').value.trim() || DEFAULT_API_URL;
-      const q = currentChannel ? `?channel=${encodeURIComponent(currentChannel)}&limit=50` : '?limit=50';
+      const url = apiUrlInput.value.trim() || DEFAULT_API_URL;
+      const q = buildGetUrl(url, currentChannel, getToken());
       let data;
       try {
         setStatus('불러오는 중…');
-        const res = await fetch(url + q, { cache: 'no-store' });
+        const res = await fetch(q, { cache: 'no-store' });
         data = await res.json();
       } catch (err) {
         setStatus('사무실 DB에 연결하지 못했습니다. 잠시 후 [연결 · 새로고침]을 눌러주세요.');
@@ -184,11 +304,12 @@
       document.getElementById('agents').innerHTML = agents.map(a => `
         <div class="agent-card">
           <div class="agent-top">
-            <span class="agent-name">${a.agent}</span>
-            <span class="badge ${a.state === '일하는 중' ? 'busy' : ''}">${a.state}</span>
+            <span class="agent-name">${esc(a.agent)}</span>
+            <span class="badge ${a.state === '일하는 중' ? 'busy' : ''}">${esc(a.state)}</span>
           </div>
-          <div class="agent-role">${a.role}</div>
-          <div class="agent-task">${a.current_task}</div>
+          <div class="agent-role">${esc(a.role)}</div>
+          <div class="agent-task">${esc(a.current_task)}</div>
+          <div class="agent-time" title="${esc(fmtKstFull(a.updated_at))} KST">업데이트 ${esc(fmtKstShort(a.updated_at))} KST</div>
         </div>
       `).join('');
 
@@ -196,32 +317,33 @@
       list.innerHTML = messages.length ? messages.map(m => `
         <div class="msg">
           <div class="msg-head">
-            <span><span class="msg-sender">${m.sender}</span> · ${m.channel} [${m.status}]</span>
-            <span>${m.timestamp}</span>
+            <span class="msg-meta"><span class="msg-sender">${esc(m.sender)}</span> · ${esc(m.channel)} [${esc(m.status)}]</span>
+            <span class="msg-time" title="${esc(fmtKstFull(m.timestamp))} KST">${esc(fmtKstShort(m.timestamp))}</span>
           </div>
-          <div class="msg-body">${m.message}</div>
+          <div class="msg-body">${esc(m.message)}</div>
         </div>
       `).join('') : '<div class="msg"><div class="msg-body">아직 기록된 보고가 없습니다.</div></div>';
       list.scrollTop = list.scrollHeight;
-      setStatus(`자동 연결됨 · AI 비서 ${agents.length}명 · 보고 ${messages.length}건`);
+      setStatus(`자동 연결됨 · AI 비서 ${agents.length}명 · 보고 ${messages.length}건 · 한국시간(KST) 표시`);
     }
 
     async function sendOrder() {
-      const url = document.getElementById('apiUrl').value.trim() || DEFAULT_API_URL;
+      const url = apiUrlInput.value.trim() || DEFAULT_API_URL;
       const text = document.getElementById('postText').value.trim();
       const ch = document.getElementById('postChannel').value;
       if (!url || !text) return;
-      await fetch(url, {
-        method: 'POST',
-        body: JSON.stringify({
-          sender: '김태형 소장',
-          channel: ch,
-          status: '지시',
-          message: text
-        })
-      });
-      document.getElementById('postText').value = '';
-      loadOffice();
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          body: buildPostBody(text, ch, getToken())
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        document.getElementById('postText').value = '';
+        setStatus('김태형 소장님 지시를 전송했습니다. (한국시간 기준)');
+        loadOffice();
+      } catch (err) {
+        setStatus('지시 전송에 실패했습니다. [연결 · 새로고침]으로 연결을 확인한 뒤 다시 눌러주세요.');
+      }
     }
 
     // 페이지를 열면 저장된 주소(없으면 기본 주소)로 바로 불러옵니다.
