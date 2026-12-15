@@ -191,9 +191,12 @@
 
     // 비밀 토큰은 소스코드에 넣지 않고 이 브라우저(localStorage)에만 저장합니다.
     tokenInput.value = localStorage.getItem(TOKEN_KEY) || '';
-    tokenInput.addEventListener('input', () => {
-      localStorage.setItem(TOKEN_KEY, tokenInput.value.trim());
-    });
+    function persistToken() {
+      const v = tokenInput.value.trim();
+      if ((localStorage.getItem(TOKEN_KEY) || '') !== v) localStorage.setItem(TOKEN_KEY, v);
+    }
+    tokenInput.addEventListener('input', persistToken);
+    tokenInput.addEventListener('change', persistToken);
     function getToken() {
       return (tokenInput.value || '').trim();
     }
@@ -209,6 +212,7 @@
     function saveAndLoad() {
       const url = apiUrlInput.value.trim();
       localStorage.setItem('woori_office_api', url);
+      persistToken();
       loadOffice();
     }
 
@@ -295,6 +299,15 @@
         return;
       }
       if (!data || !data.ok) {
+        const err = String((data && data.error) || '').toLowerCase();
+        if (/unauth|forbidden|invalid.?token|token/.test(err)) {
+          setStatus(getToken()
+            ? '비밀 토큰이 서버에서 거절되었습니다. 위 [🔒 비밀 토큰] 값을 다시 확인하고 [연결 · 새로고침]을 눌러주세요.'
+            : '이 사무실 DB는 비밀 토큰이 필요합니다. 위 [🔒 비밀 토큰] 칸에 토큰을 넣고 [연결 · 새로고침]을 눌러주세요.');
+          persistToken();
+          tokenInput.focus();
+          return;
+        }
         setStatus('사무실 DB 응답을 읽지 못했습니다. [연결 · 새로고침]을 눌러주세요.');
         return;
       }
@@ -333,12 +346,20 @@
       const text = document.getElementById('postText').value.trim();
       const ch = document.getElementById('postChannel').value;
       if (!url || !text) return;
+      persistToken();
       try {
         const res = await fetch(url, {
           method: 'POST',
           body: buildPostBody(text, ch, getToken())
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const out = await res.json().catch(() => null);
+        if (!res.ok || (out && out.ok === false)) {
+          const err = String((out && out.error) || '').toLowerCase();
+          setStatus(/unauth|forbidden|token/.test(err)
+            ? '지시를 보내지 못했습니다. 위 [🔒 비밀 토큰] 값을 확인해 주세요.'
+            : '지시 전송에 실패했습니다. [연결 · 새로고침]으로 연결을 확인한 뒤 다시 눌러주세요.');
+          return;
+        }
         document.getElementById('postText').value = '';
         setStatus('김태형 소장님 지시를 전송했습니다. (한국시간 기준)');
         loadOffice();
