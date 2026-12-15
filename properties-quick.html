@@ -604,6 +604,7 @@
         <button type="button" class="btn sm" id="btnMAllRow">📋 장부 시트 행 전체 복사</button>
         <button type="button" class="btn sm" id="btnMAdd">＋ 호실 한 줄 추가</button>
       </div>
+      <div class="hintline" style="margin:-4px 0 10px;">호이스트가 없으면 <b>없음</b>이라고 적으면 됩니다 · 층은 <b>지상 1층</b>처럼 적으면 그대로 제목에 들어갑니다.</div>
       <div id="mRooms"></div>
       <div class="mRegBar">
         <label class="chk"><input type="checkbox" id="mExpose" checked> 홈페이지 공개(노출)로 등록</label>
@@ -2331,7 +2332,7 @@
           mField(r, "dong", "동") + mField(r, "ho", "호") + mField(r, "floor", "층") +
           mField(r, "area", "전용평") + mField(r, "dep", "보증금") +
           mField(r, "rent", "월세") + mField(r, "maint", "관리비") +
-          mField(r, "hoistSpec", "호이스트(없으면 ‘없음’)") + mField(r, "power", "동력kW") + mField(r, "height", "층고m") +
+          mField(r, "hoistSpec", "호이스트") + mField(r, "power", "동력kW") + mField(r, "height", "층고m") +
         "</div>" +
         '<label class="mFeat">특징 메모' +
           '<textarea data-k="feat" rows="2" placeholder="대로변 코너, 사무실 포함, 즉시 입주">' + esc(r.feat) + "</textarea>" +
