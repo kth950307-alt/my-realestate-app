@@ -235,6 +235,86 @@
       border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px;
     }
     .composer button { flex-shrink: 0; }
+
+    /* Mode Switcher */
+    .mode-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      cursor: pointer; transition: all 0.15s; box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .mode-btn.active {
+      background: var(--brand); color: #fff; border-color: var(--brand);
+    }
+
+    /* Posts Archive */
+    .posts-wrap { display: none; }
+    .posts-wrap.open { display: block; }
+    .post-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .post-pill {
+      padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; box-shadow: var(--shadow); text-align: left;
+    }
+    .post-pill.active {
+      border-color: var(--brand); background: var(--mint-bg); color: var(--brand);
+    }
+    .post-pill small { display: block; font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .post-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .post-sec-title {
+      font-size: 14px; font-weight: 800; color: var(--brand);
+      margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .title-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 10px; background: var(--surface-soft);
+      border: 1px solid var(--border); margin-bottom: 7px; font-size: 13px;
+    }
+    .title-item.rec { background: var(--mint-bg); border-color: #a7f3d0; font-weight: 700; }
+    .copy-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--brand);
+      border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .copy-btn:active { transform: scale(0.97); }
+    .img-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .img-card {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .img-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; cursor: zoom-in; }
+    .img-foot {
+      padding: 7px 9px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; font-weight: 600; color: var(--muted);
+    }
+    .img-dl {
+      color: var(--brand); text-decoration: none; font-weight: 700;
+      padding: 3px 7px; border-radius: 6px; background: var(--mint-bg);
+    }
+    .body-preview {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; font-size: 13.5px; line-height: 1.65;
+      white-space: pre-wrap; word-break: break-word; max-height: 460px; overflow-y: auto;
+    }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: #161e1b; color: #fff; padding: 9px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; display: none; z-index: 999;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
@@ -262,6 +342,12 @@
       </div>
     </div>
 
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeOfficeBtn" onclick="switchMode('office')">💬 사무실 상황판</button>
+      <button class="mode-btn" id="modePostsBtn" onclick="switchMode('posts')">📝 원고·이미지함</button>
+    </div>
+
+    <div id="officeWrap">
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">출근 비서</div>
@@ -312,7 +398,14 @@
         <button class="btn-primary" onclick="sendOrder()">전송</button>
       </div>
     </div>
+    </div><!-- /officeWrap -->
+
+    <div id="postsWrap" class="posts-wrap">
+      <div class="post-pills" id="postPills">불러오는 중...</div>
+      <div id="postDetail"></div>
+    </div>
   </div>
+  <div id="toast" class="toast">복사되었습니다</div>
 
   <script>
     const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbzqWTZXHWszmFxU-svndRvGFUjP_ahacnmKbNuyskKvNFg5_QO9znFnVtAktRLsAd4/exec';
@@ -448,6 +541,133 @@
       });
       document.getElementById('postText').value = '';
       loadOffice();
+    }
+
+    let postsCache = [];
+    let activePostIdx = 0;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    async function copyText(txt, label) {
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast(`${label || '내용'} 복사 완료!`);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`${label || '내용'} 복사 완료!`);
+      }
+    }
+
+    function switchMode(mode) {
+      const isOffice = mode === 'office';
+      document.getElementById('officeWrap').style.display = isOffice ? 'block' : 'none';
+      document.getElementById('postsWrap').classList.toggle('open', !isOffice);
+      document.getElementById('modeOfficeBtn').classList.toggle('active', isOffice);
+      document.getElementById('modePostsBtn').classList.toggle('active', !isOffice);
+      if (!isOffice) loadPosts();
+    }
+
+    async function loadPosts() {
+      const pills = document.getElementById('postPills');
+      const detail = document.getElementById('postDetail');
+      try {
+        const res = await fetch(`posts/index.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('no index');
+        postsCache = await res.json();
+        if (!postsCache.length) {
+          pills.innerHTML = '<div class="post-box">아직 올라온 완성 원고가 없습니다.</div>';
+          detail.innerHTML = '';
+          return;
+        }
+        renderPostPills();
+        renderPostDetail(activePostIdx < postsCache.length ? activePostIdx : 0);
+      } catch {
+        pills.innerHTML = '';
+        detail.innerHTML = '<div class="post-box">완성된 블로그 원고·이미지 목록을 불러오는 중이거나 아직 등록된 글이 없습니다.</div>';
+      }
+    }
+
+    function renderPostPills() {
+      document.getElementById('postPills').innerHTML = postsCache.map((p, i) => `
+        <button class="post-pill ${i === activePostIdx ? 'active' : ''}" onclick="renderPostDetail(${i})">
+          ${p.short_title || p.title}
+          <small>${p.date || ''} · 이미지 ${(p.images || []).length}장</small>
+        </button>
+      `).join('');
+    }
+
+    async function renderPostDetail(idx) {
+      activePostIdx = idx;
+      renderPostPills();
+      const p = postsCache[idx];
+      const detail = document.getElementById('postDetail');
+      let bodyText = p.body || '';
+      if (!bodyText && p.body_url) {
+        try {
+          const r = await fetch(`${p.body_url}?t=${Date.now()}`);
+          bodyText = await r.text();
+        } catch { bodyText = '본문을 불러오지 못했습니다.'; }
+      }
+      window.__currentBody = bodyText;
+      const titles = [
+        { label: '추천', text: p.title, rec: true },
+        ...(p.alt_titles || []).map((t, n) => ({ label: `대안 ${n + 1}`, text: t, rec: false }))
+      ];
+
+      detail.innerHTML = `
+        <div class="post-box">
+          <div class="post-sec-title">
+            <span>📌 제목 선택 · 원클릭 복사</span>
+            <div class="action-row">
+              <a class="copy-btn" href="studio.html#clean" target="_blank">✨ 서식 정리기</a>
+              <a class="copy-btn" href="https://blog.naver.com/woorirealestate__/postwrite" target="_blank">✍️ 블로그 글쓰기</a>
+            </div>
+          </div>
+          ${titles.map((t, n) => `
+            <div class="title-item ${t.rec ? 'rec' : ''}">
+              <span><strong>[${t.label}]</strong> ${t.text}</span>
+              <button class="copy-btn" onclick="copyText(${JSON.stringify(t.text)}, '제목')">복사</button>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="post-box">
+          <div class="post-sec-title">
+            <span>🖼️ 이미지 (${(p.images || []).length}장)</span>
+            <small style="color:var(--muted);font-weight:500;">눌러서 크게 보기 · [저장]으로 다운로드</small>
+          </div>
+          <div class="img-grid">
+            ${(p.images || []).map((img, n) => `
+              <div class="img-card">
+                <img src="${img.url}" alt="${img.label || ''}" onclick="window.open('${img.url}','_blank')" />
+                <div class="img-foot">
+                  <span>${img.label || `사진 ${n + 1}`}</span>
+                  <a class="img-dl" href="${img.url}" download="${img.filename || `image-${n + 1}.png`}">저장</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="post-box">
+          <div class="post-sec-title">
+            <span>📄 원고 본문</span>
+            <button class="btn-primary" onclick="copyText(window.__currentBody, '원고 본문')">📋 본문 전체 복사</button>
+          </div>
+          <div class="body-preview" id="bodyPreview"></div>
+        </div>
+      `;
+      document.getElementById('bodyPreview').textContent = bodyText;
     }
 
     loadOffice();
