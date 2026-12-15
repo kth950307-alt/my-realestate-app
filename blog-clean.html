@@ -178,6 +178,25 @@
     .ct-grid{grid-template-columns:repeat(2, minmax(0,1fr));}
   }
 
+  /* ── ✨ 내 말투 입히기 (맛집·일상) ── */
+  .tone{margin-top:14px; background:var(--card); border:1.5px solid #c9efdb; border-radius:18px; padding:16px;}
+  .tone-notice{display:flex; align-items:center; gap:7px; background:#fff8e6; border:1px solid #f5e0a3;
+    color:#8a5a00; font-size:12.5px; font-weight:800; border-radius:11px; padding:9px 11px; line-height:1.5; margin:2px 0 4px;}
+  .tone-notice b{color:#6d4700;}
+  .tone-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin:10px 0 8px;}
+  .tone-chips{display:flex; gap:6px; flex-wrap:wrap; margin:2px 0 9px;}
+  .tone-chips button{font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.2px; padding:7px 11px;
+    border-radius:999px; border:1.5px solid #e2e8f0; background:#fff; color:var(--ink-2); cursor:pointer;}
+  .tone-chips button[aria-pressed="true"]{background:#e8f8ef; border-color:var(--green); color:var(--green-dark);}
+  .tone-stat{font-size:12px; font-weight:700; color:#0f5f3c; background:#eefaf3; border:1px solid #c9efdb;
+    border-radius:10px; padding:8px 10px; line-height:1.55; margin-bottom:8px;}
+  .tone-stat b{font-weight:900;}
+  .tone-stat.bad{color:#8a2b22; background:#fff2f0; border-color:#f6cfc9;}
+  .tone-out{width:100%; font-family:inherit; font-size:13.5px; line-height:1.7; font-weight:500; color:#1f2937;
+    border:1.5px solid #dfe4ea; border-radius:12px; padding:12px; background:#fbfcfd; resize:vertical; white-space:pre-wrap;}
+  .tone-out:focus{outline:none; border-color:var(--green); background:#fff; box-shadow:0 0 0 3px rgba(3,199,90,.10);}
+  @media (max-width:640px){ .tone-grid{grid-template-columns:1fr;} }
+
   .btn-main{flex:1; border:0; border-radius:16px; background:var(--green); color:#fff;
     font-family:inherit; font-size:16.5px; font-weight:800; letter-spacing:-.3px; padding:17px 14px;
     cursor:pointer; box-shadow:0 6px 16px rgba(3,199,90,.25); transition:transform .08s, background .12s;}
@@ -228,7 +247,7 @@
 
   <header class="hero">
     <div class="tag">블로그 글 1초 정리 · 표 자동 인식</div>
-    <h1>✨ 블로그 글 줄바꿈 정리기 <span class="ver" id="verTag" title="복사 서식 최신 버전">v12.08-1</span></h1>
+    <h1>✨ 블로그 글 줄바꿈 정리기 <span class="ver" id="verTag" title="복사 서식 최신 버전">v12.15-1</span></h1>
     <p>제미나이·챗GPT가 써준 글을 그대로 붙여넣고 버튼 한 번만 누르면, <b>별표(**)</b>는 사라지고 <b>문장 중간에 끊긴 줄</b>이 이어집니다. 매물 원고의 <b>표</b>는 네이버 블로그에서 깨지지 않는 <b>표 서식</b>으로 살려서 복사됩니다.</p>
   </header>
 
@@ -278,6 +297,39 @@
       </div>
     </section>
   </div>
+
+  <section class="qa tone" aria-label="내 말투 입히기" id="toneSection">
+    <div class="qa-head">
+      <div>
+        <div class="qa-title">✨ 내 말투 입히기 <span class="qa-badge">맛집·일상 후기 전용</span></div>
+        <div class="qa-sub">제미나이·쳇GPT 초안의 <b>딱딱한 AI 문체</b>를 걷어내고 김소장 현장 말투(방문 시간대·현장 분위기·솔직한 평가·작은 팁)로 바꿉니다.</div>
+      </div>
+      <button type="button" class="mini" id="btnToneRun">✨ 내 말투로 바꾸기</button>
+    </div>
+
+    <div class="tone-notice">📌 <b>맛집·일상 후기 전용</b> · 부동산 뉴스는 기존 해설 톤 유지 — 뉴스·청약 원고에는 이 버튼을 쓰지 마세요.</div>
+
+    <div class="tone-grid">
+      <label class="ct-f"><span>방문 시간대 (선택)</span><input id="toneWhen" type="text" placeholder="예) 평일 저녁 7시"></label>
+      <label class="ct-f"><span>주차·교통 팁 (선택)</span><input id="tonePark" type="text" placeholder="예) 매장 앞 3대, 곱목 주차"></label>
+      <label class="ct-f"><span>솔직한 평가 한 줄 (선택)</span><input id="toneHonest" type="text" placeholder="예) 면은 살짝 불었지만 국물은 끝까지"></label>
+    </div>
+
+    <div class="tone-chips" id="toneChips">
+      <button type="button" data-tone="food" aria-pressed="true">🍽️ 맛집·체험단</button>
+      <button type="button" data-tone="daily" aria-pressed="false">🌿 일상</button>
+    </div>
+
+    <div class="tone-stat" id="toneStat">원고를 붙여넣고 [✨ 내 말투로 바꾸기]를 누르면 여기에 결과가 나옵니다.</div>
+    <textarea class="tone-out" id="toneOut" rows="12" spellcheck="false" placeholder="여기에 ‘내 말투’ 결과가 나옵니다. [결과를 입력칸에 넣기]를 누르면 위 정리기·복사 버튼을 그대로 쓸 수 있습니다."></textarea>
+    <div class="qa-actions">
+      <button type="button" class="mini insert" id="btnToneApply">⬆️ 결과를 입력칸에 넣기</button>
+      <button type="button" class="mini" id="btnToneCopy">📋 결과 복사</button>
+      <button type="button" class="mini" id="btnTonePrompt">🤖 AI에게 시킬 프롬프트 복사</button>
+      <button type="button" class="mini" id="btnToneUndo">↩️ 원래대로</button>
+    </div>
+    <div class="qa-note">· <b>✔ 핵심 요약 5줄 · 본문 1/8~8/8 · 📝 김소장 총평 · 해시태그</b>는 구조를 건드리지 않고 그대로 유지합니다.<br>· 결과를 입력칸에 넣으면 위 [📋 네이버 블로그 서식 복사]로 <b>굵은 소제목</b>까지 그대로 붙일 수 있습니다.<br>· 프롬프트 복사는 제미나이·쳇GPT에 붙여 더 다듬을 때 쓰는 선택 기능입니다(API 키 없이도 아래 버튼만으로 동작).</div>
+  </section>
 
   <section class="checkup" aria-label="올리기 전 점검">
     <div class="check-head">
@@ -2037,6 +2089,325 @@
   render();
 
   /* 자가 점검용 */
+  /* ============================================================
+     ✨ 내 말투 입히기 (맛집·일상 후기 전용 · 2026-12-14 기준)
+     - 부동산 뉴스·청약은 대상이 아니다(기존 해설 톤 유지).
+     - API 키 없이 브라우저에서 바로 도는 규칙 기반 엔진 + 프롬프트 복사.
+     - ✔ 핲심 요약 5줄 · 1/8~8/8 · 📝 김소장 총평 · 해시태그는 그대로 둔다.
+     ============================================================ */
+  var TONE_RULES = [
+    [/([가-힣]+)하실 수 있습니다/g, "$1하실 수 있어요"],
+    [/([가-힣]+)할 수 있습니다/g, "$1할 수 있어요"],
+    [/([가-힣]+)될 수 있습니다/g, "$1될 수 있어요"],
+    [/만끽할 수 있습니다/g, "제대로 맛볼 수 있어요"],
+    [/만끽하실 수 있습니다/g, "제대로 드실 수 있어요"],
+    [/즐길 수 있습니다/g, "맛볼 수 있습니다"],
+    [/즐기실 수 있습니다/g, "드실 수 있습니다"],
+    [/느낄 수 있습니다/g, "느꼈습니다"],
+    [/느끼실 수 있습니다/g, "느끼실 겁니다"],
+    [/제공해 드리고 있습니다/g, "내고 있습니다"],
+    [/제공하고 있습니다/g, "내고 있습니다"],
+    [/제공해 드립니다/g, "내드립니다"],
+    [/제공됩니다/g, "나옵니다"],
+    [/제공합니다/g, "내줍니다"],
+    [/자랑합니다/g, "좋습니다"],
+    [/자랑하는/g, "좋은"],
+    [/돗보입니다/g, "좋습니다"],
+    [/주목할 만합니다/g, "볼만합니다"],
+    [/주목받고 있습니다/g, "요즘 인기입니다"],
+    [/알아보겠습니다/g, "다녀왔습니다"],
+    [/소개해 드리겠습니다/g, "정리해봤습니다"],
+    [/소개드립니다/g, "정리합니다"],
+    [/살펴보았습니다/g, "봤습니다"],
+    [/살펴보겠습니다/g, "보겠습니다"],
+    [/추천드립니다/g, "추천합니다"],
+    [/추천해 드립니다/g, "추천합니다"],
+    [/방문하시면/g, "가시면"],
+    [/방문하시어/g, "가서"],
+    [/방문하게 되었습니다/g, "갔습니다"],
+    [/위치하고 있습니다/g, "있습니다"],
+    [/위치해 있습니다/g, "있습니다"],
+    [/결론적으로/g, "정리하면"],
+    [/총평하자면/g, "한마디로"],
+    [/따라서/g, "그래서"],
+    [/그러므로/g, "그래서"],
+    [/또한,/g, "그리고"],
+    [/매우/g, "정말"],
+    [/무척/g, "정말"],
+    [/상당히/g, "꽤"],
+    [/고객님/g, "손님"],
+    [/본 포스팅에서는/g, ""],
+    [/이번 포스팅에서는/g, ""],
+    [/이번 글에서는/g, ""],
+    [/이번 방문에서는/g, "이번엔"],
+    [/해당 매장은/g, "여기는"],
+    [/본 매장은/g, "여기는"],
+    [/이곳은/g, "여기는"],
+    [/라고 생각됩니다/g, "라고 봅니다"],
+    [/라고 판단됩니다/g, "라고 봅니다"],
+    [/것으로 보입니다/g, "것 같습니다"],
+    [/하는 것이 좋습니다/g, "하는 게 좋아요"],
+    [/하시는 것을 추천합니다/g, "하시는 걸 추천합니다"],
+    [/바랍니다/g, "하세요"],
+    [/다양한/g, "여러"],
+    [/풍부한/g, "넉넉한"],
+    [/완벽한 열기/g, ""],
+    [/완벽한/g, "깔끔한"],
+    [/최고의/g, "좋은"],
+    [/환상적인/g, "좋은"],
+    [/환상의 조화/g, "잘 어울립니다"],
+    [/놀라운/g, "대단한"],
+    [/매력적인/g, "괜찮은"],
+    [/훌륭한/g, "괜찮은"],
+    [/뛰어난/g, "좋은"],
+    [/잊지 못할/g, "기억에 남는"]
+  ];
+
+  var toneKind = "food";
+  var toneUndo = null;
+  var toneLastStats = null;
+
+  function toneEls(){
+    return {
+      when: document.getElementById("toneWhen"),
+      park: document.getElementById("tonePark"),
+      honest: document.getElementById("toneHonest"),
+      stat: document.getElementById("toneStat"),
+      out: document.getElementById("toneOut")
+    };
+  }
+
+  function looksLikeNews(t){
+    var food = (String(t).match(/맛집|메뉴|식당|카페|먹|맛있|주차|웨이팅|재방문/g) || []).length;
+    var news = (String(t).match(/청약|분양|공급|재개발|재건축|금리|대출|정책|입주자모집|공고|시세|집값|과태료/g) || []).length;
+    return news >= 4 && news > food;
+  }
+
+  function toneBodyLine(line, st){
+    var before = line, s = line;
+    s = s.replace(/\*\*([^*]+)\*\*/g, "$1")
+         .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?]|$)/g, "$1$2")
+         .replace(/__([^_]+)__/g, "$1")
+         .replace(/`([^`]*)`/g, "$1");
+    TONE_RULES.forEach(function(r){
+      var m = s.match(r[0]);
+      if(!m) return;
+      st.phrases += m.length;
+      s = s.replace(r[0], r[1]);
+    });
+    s = s.replace(/\s+([,.!?])/g, "$1")
+         .replace(/,+\s*,+/g, ", ")
+         .replace(/\(\s+/g, "(").replace(/\s+\)/g, ")")
+         .replace(/\s{2,}/g, " ")
+         .trim();
+    if(s !== before) st.lines += 1;
+    return s;
+  }
+
+  function toneTransform(raw, opt){
+    opt = opt || {};
+    var src = String(raw == null ? "" : raw).replace(/\r\n?/g, "\n");
+    var st = { lines:0, phrases:0, summary:0, pages:0, tags:0, review:false,
+      when:false, park:false, honest:false, title:"" };
+    if(!src.trim()) return { text:"", stats: st };
+
+    var lines = src.split("\n"), out = [], inSummary = false, titleDone = false;
+
+    lines.forEach(function(line){
+      var t = line.trim();
+      if(!t){ out.push(""); inSummary = false; return; }
+
+      /* 해시태그 줄 — 그대로 둔다 */
+      if(/^(?:#[^\s#]+[\s,]*)+$/.test(t)){
+        st.tags += (t.match(/#[^\s#,]+/g) || []).length;
+        out.push(t); return;
+      }
+
+      /* 맨 첫 줄 = 제목 — 키워드를 건드리지 않고 그대로 */
+      if(!titleDone){
+        titleDone = true; st.title = t;
+        out.push(t.replace(/^\*\*|\*\*$/g, "").replace(/^#+\s*/, "").trim());
+        return;
+      }
+
+      /* ✔ 핲심 요약 5줄 — 줄을 바꾸지 않는다 */
+      if(/^✔/.test(t)){ inSummary = true; st.summary = 1; out.push(t); return; }
+      if(inSummary){
+        if(isHeading(t) && !/^[·•\-–]/.test(t)){ inSummary = false; }
+        else { st.summary += 1; out.push(t); return; }
+      }
+
+      /* 본문 사진 페이지 번호 1/8~8/8 */
+      var pm = t.match(/\b(\d)\s*\/\s*8\b/g);
+      if(pm && pm.length) st.pages += pm.length;
+      if(/^\(?\s*\d\s*\/\s*8\s*\)?$/.test(t)){ out.push(t); return; }
+
+      /* 소제목 — 굵은 글씨 유지 */
+      if(isHeading(t)){
+        if(/총평/.test(t)) st.review = true;
+        out.push(t.replace(/`/g, ""));
+        return;
+      }
+
+      out.push(toneBodyLine(t, st));
+    });
+
+    function findIndexFrom(list, fn, start){
+      for(var i = start || 0; i < list.length; i++) if(fn(list[i], i)) return i;
+      return -1;
+    }
+
+    /* ① 방문 시간대 — 처음 나오는 본문 문단 바로 뒤 */
+    if(opt.when){
+      var head = out.slice(0, 8).join(" ");
+      if(!/방문|다녀왔|갔습니다/.test(head)){
+        var at = findIndexFrom(out, function(l, i){ return i > 0 && l.trim() && !isHeading(l) && !/^[·•\-✔]/.test(l.trim()); });
+        if(at >= 0){
+          out.splice(at + 1, 0, "", "저는 " + opt.when + "에 방문했습니다.");
+          st.when = true;
+        }
+      }
+    }
+
+    /* ② 주차·교통 팁 — 김소장 총평 바로 위 (없으면 본문 끝) */
+    if(opt.park && !/팁\s*!/.test(out.join("\n"))){
+      var ri = findIndexFrom(out, function(l){ return /총평/.test(l) && isHeading(l); });
+      var tip = "팁 ! " + opt.park;
+      if(ri >= 0){ out.splice(ri, 0, tip, ""); }
+      else {
+        var tagAt = findIndexFrom(out, function(l){ return /^(?:#[^\s#]+[\s,]*)+$/.test(l.trim()); });
+        if(tagAt >= 0) out.splice(tagAt, 0, tip, "");
+        else out.push("", tip);
+      }
+      st.park = true;
+    }
+
+    /* ③ 솔직한 평가 한 줄 — 총평 첫줄로 */
+    if(opt.honest){
+      var ri2 = findIndexFrom(out, function(l){ return /총평/.test(l) && isHeading(l); });
+      var hon = "솔직히 말하면 " + opt.honest + ".";
+      if(ri2 >= 0) out.splice(ri2 + 1, 0, hon);
+      else out.push("", hon);
+      st.honest = true;
+    }
+
+    var text = out.join("\n").replace(/\n{3,}/g, "\n\n").replace(/^\n+/, "").replace(/\s+$/, "");
+    return { text: text, stats: st };
+  }
+
+  function toneStatsHtml(st, isNews){
+    var bits = [];
+    bits.push("문장 <b>" + st.lines + "</b>곳 다듬음");
+    bits.push("AI 표현 <b>" + st.phrases + "</b>개 제거");
+    if(st.summary) bits.push("✔ 핲심 요약 <b>" + st.summary + "</b>줄 유지");
+    if(st.pages) bits.push("1/8~8/8 <b>" + st.pages + "</b>곳 유지");
+    if(st.tags) bits.push("해시태그 <b>" + st.tags + "</b>개 유지");
+    if(st.review) bits.push("김소장 총평 유지");
+    var add = [];
+    if(st.when) add.push("방문 시간");
+    if(st.park) add.push("주차 팁");
+    if(st.honest) add.push("솔직한 평가");
+    if(add.length) bits.push(add.join("·") + " 넣었어요");
+    var head = isNews ? "⚠ 부동산 뉴스로 보입니다 — 뉴스는 기존 해설 톤을 유지하세요.<br>" : "✅ ";
+    return head + bits.join(" · ");
+  }
+
+  function tonePromptText(text, opt){
+    opt = opt || {};
+    var kind = (opt.kind === "daily") ? "일상 이야기" : "맛집·체험단 후기";
+    var L = [];
+    L.push("아래 " + kind + " 블로그 원고를 ‘김소장(인천 공장·부동산 우리부동산 대표, 블로거)’ 말투로 다시 써 줘.");
+    L.push("");
+    L.push("[지켜야 할 구조 — 절대 바꾸지 말 것]");
+    L.push("- 맨 첫 줄 제목 → 인사말 → ✔ 핲심 요약 5줄 → 📍 매장 정보 → 🍽️ 메뉴 설명 → 번호 소제목 → 📝 김소장 총평 → 해시태그 순서 그대로");
+    L.push("- 본문 번호 소제목(1. 2. 3.)과 사진 페이지 표시(1/8~8/8)는 그 자리에 둘 것");
+    L.push("- 가격·메뉴·주소·영업시간 같은 정보는 고치지 말고 그대로");
+    L.push("");
+    L.push("[말투]");
+    L.push("- ‘~할 수 있습니다’, ‘~제공합니다’, ‘~자랑합니다’, ‘환상의 조화’, ‘다양한/풍부한/완벽한’ 같은 AI 문체는 다 지울 것");
+    L.push("- 담백한 구어체로. ‘~습니다’와 ‘~해요’를 섞어 사람이 쓴 것처럼");
+    L.push("- 방문 시간대·현장 분위기·솔직한 평가·작은 팁을 1~2군데 자연스럽게 넣을 것");
+    L.push("- 같은 말 반복·과한 미사여구·별표(**) 남발 금지");
+    L.push("");
+    L.push("[현장 메모]");
+    L.push("- 방문 시간대: " + ((opt.when || "").trim() || "(없으면 넣지 말 것)"));
+    L.push("- 주차·교통: " + ((opt.park || "").trim() || "(없으면 넣지 말 것)"));
+    L.push("- 솔직한 평가: " + ((opt.honest || "").trim() || "(없으면 넣지 말 것)"));
+    L.push("");
+    L.push("[원고]");
+    L.push(String(text || ""));
+    return L.join("\n");
+  }
+
+  function toneRun(){
+    var e = toneEls();
+    if(!e.out || !e.stat) return null;
+    var raw = String(inputEl.value || "");
+    if(!raw.trim()){
+      e.stat.className = "tone-stat bad";
+      e.stat.textContent = "먼저 위 ① 원문 붙여넣기 칸에 원고를 넣어 주세요.";
+      return null;
+    }
+    var opt = { kind: toneKind,
+      when: e.when ? e.when.value.trim() : "",
+      park: e.park ? e.park.value.trim() : "",
+      honest: e.honest ? e.honest.value.trim() : "" };
+    var res = toneTransform(raw, opt);
+    e.out.value = res.text;
+    toneLastStats = res.stats;
+    var isNews = looksLikeNews(raw);
+    e.stat.className = "tone-stat" + (isNews ? " bad" : "");
+    e.stat.innerHTML = toneStatsHtml(res.stats, isNews);
+    return res;
+  }
+
+  function toneInsertToInput(){
+    var e = toneEls();
+    if(!e.out) return;
+    if(!String(e.out.value || "").trim()){ showToast("먼저 [✨ 내 말투로 바꾸기]를 눌러 주세요", null, true); return; }
+    toneUndo = inputEl.value;
+    inputEl.value = e.out.value;
+    render();
+    showToast("입력칸에 넣었습니다", "이제 [📋 네이버 블로그 서식 복사]로 그대로 붙이면 됩니다.");
+  }
+
+  (function wireTone(){
+    var e = toneEls();
+    if(!e.out) return;
+    var runBtn = document.getElementById("btnToneRun");
+    if(runBtn) runBtn.addEventListener("click", function(){ toneRun(); });
+    var chips = document.getElementById("toneChips");
+    if(chips) chips.addEventListener("click", function(ev){
+      var b = ev.target.closest("button[data-tone]");
+      if(!b) return;
+      toneKind = b.dataset.tone;
+      Array.prototype.forEach.call(chips.querySelectorAll("button"), function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+    });
+    var apply = document.getElementById("btnToneApply");
+    if(apply) apply.addEventListener("click", toneInsertToInput);
+    var copy = document.getElementById("btnToneCopy");
+    if(copy) copy.addEventListener("click", function(){
+      var v = e.out.value;
+      if(!String(v || "").trim()){ showToast("복사할 결과가 없습니다", "[✨ 내 말투로 바꾸기]를 먼저 눌러 주세요", true); return; }
+      copyText(v, function(ok){ showToast(ok ? "📋 복사했습니다" : "복사하지 못했습니다", ok ? "입력칸에 붙여넣으세요" : null, !ok); });
+    });
+    var prompt = document.getElementById("btnTonePrompt");
+    if(prompt) prompt.addEventListener("click", function(){
+      if(!String(inputEl.value || "").trim()){ showToast("원고를 먼저 붙여넣어 주세요", null, true); return; }
+      var text = tonePromptText(inputEl.value, { kind: toneKind,
+        when: e.when ? e.when.value : "", park: e.park ? e.park.value : "", honest: e.honest ? e.honest.value : "" });
+      copyText(text, function(ok){ showToast(ok ? "🤖 프롬프트를 복사했습니다" : "복사하지 못했습니다", ok ? "제미나이·쳇GPT에 붙여넣으세요" : null, !ok); });
+    });
+    var undo = document.getElementById("btnToneUndo");
+    if(undo) undo.addEventListener("click", function(){
+      if(toneUndo == null){ showToast("돌릴 내용이 없습니다", null, true); return; }
+      inputEl.value = toneUndo; toneUndo = null; render();
+      showToast("원래 원고로 돌렸습니다");
+    });
+  })();
+
   window.cleanText = cleanText;
   window.blogClean = {
     cleanAll: cleanAll, toPlainText: toPlainText, buildHtml: buildHtml,
@@ -2072,6 +2443,14 @@
         ctBuild();
         return ctLimits();
       }
+    },
+    tone: {
+      run: toneRun,
+      transform: toneTransform,
+      prompt: tonePromptText,
+      stats: function(){ return toneLastStats; },
+      looksLikeNews: looksLikeNews,
+      output: function(){ var e = toneEls(); return e.out ? e.out.value : ""; }
     }
   };
   function ctLimits(){
