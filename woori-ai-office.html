@@ -45,7 +45,7 @@
     .btn {
       background: var(--green); color: #fff; border: none;
       border-radius: 8px; padding: 8px 14px; font-size: 13px;
-      font-weight: 600; cursor: pointer;
+      font-weight: 600; cursor: pointer; white-space: nowrap;
     }
     .btn.light { background: var(--green-soft); color: var(--green); }
     .agents {
@@ -84,12 +84,12 @@
     .msg-sender { font-weight: 700; color: var(--green); }
     .msg-body { font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
     .composer {
-      display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
     }
     .composer select, .composer input {
       padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
     }
-    .composer input { flex: 1; }
+    .composer input { flex: 1 1 150px; min-width: 0; }
   </style>
 </head>
 <body>
