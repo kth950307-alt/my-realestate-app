@@ -1475,7 +1475,8 @@
   /* ───── 지번 일괄 채우기(브이월드 Geocoder) ───── */
   function vwAddrUrl(r, key){
     return 'https://api.vworld.kr/req/address?service=address&request=getAddress&version=2.0&crs=epsg:4326&point='
-      + r.lng + ',' + r.lat + '&type=both&format=json&key=' + encodeURIComponent(key);
+      + r.lng + ',' + r.lat + '&type=both&format=json&domain=' + encodeURIComponent(location.hostname || 'localhost')
+      + '&key=' + encodeURIComponent(key);
   }
   /* 브이월드 응답 → { parcel: 전체 지번, pj: 가좌동 273-21, pn: 273-21, road: 도로명 } */
   function vwPick(j){
