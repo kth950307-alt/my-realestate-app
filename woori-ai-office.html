@@ -105,6 +105,8 @@
       <a class="btn light" href="studio.html" style="text-decoration:none;display:inline-flex;align-items:center;">작업실로</a>
     </div>
 
+    <div id="status" style="font-size:12px;color:var(--muted);margin:-4px 0 12px;padding-left:4px;">불러오는 중…</div>
+
     <div id="agents" class="agents"></div>
 
     <div class="tabs" id="tabs">
@@ -117,7 +119,7 @@
 
     <div class="chat-box">
       <div id="msgList" class="msg-list">
-        <div class="msg"><div class="msg-body">상단에 Apps Script 웹앱 URL을 넣고 [연결 · 새로고침]을 눌러주세요.</div></div>
+        <div class="msg"><div class="msg-body">사무실 DB에 연결하는 중입니다…</div></div>
       </div>
       <div class="composer">
         <select id="postChannel">
@@ -134,8 +136,12 @@
 
   <script>
     let currentChannel = '';
-    const saved = localStorage.getItem('woori_office_api') || '';
-    document.getElementById('apiUrl').value = saved;
+
+    // 태형 님 Apps Script 웹앱(공유 DB) 기본 주소 — 저장된 주소가 없으면 자동으로 이 주소를 씁니다.
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbzqWTZXHWszmFxU-svndRvGFUjP_ahacnmKbNuyskKvNFg5_QO9znFnVtAktRLsAd4/exec';
+    const saved = (localStorage.getItem('woori_office_api') || '').trim();
+    if (!saved) localStorage.setItem('woori_office_api', DEFAULT_API_URL);
+    document.getElementById('apiUrl').value = saved || DEFAULT_API_URL;
 
     document.getElementById('tabs').addEventListener('click', (e) => {
       if (!e.target.classList.contains('tab')) return;
@@ -151,15 +157,31 @@
       loadOffice();
     }
 
-    async function loadOffice() {
-      const url = document.getElementById('apiUrl').value.trim();
-      if (!url) return;
-      const q = currentChannel ? `?channel=${encodeURIComponent(currentChannel)}&limit=50` : '?limit=50';
-      const res = await fetch(url + q);
-      const data = await res.json();
-      if (!data.ok) return;
+    function setStatus(text) {
+      document.getElementById('status').textContent = text;
+    }
 
-      document.getElementById('agents').innerHTML = data.agents.map(a => `
+    async function loadOffice() {
+      const url = document.getElementById('apiUrl').value.trim() || DEFAULT_API_URL;
+      const q = currentChannel ? `?channel=${encodeURIComponent(currentChannel)}&limit=50` : '?limit=50';
+      let data;
+      try {
+        setStatus('불러오는 중…');
+        const res = await fetch(url + q, { cache: 'no-store' });
+        data = await res.json();
+      } catch (err) {
+        setStatus('사무실 DB에 연결하지 못했습니다. 잠시 후 [연결 · 새로고침]을 눌러주세요.');
+        return;
+      }
+      if (!data || !data.ok) {
+        setStatus('사무실 DB 응답을 읽지 못했습니다. [연결 · 새로고침]을 눌러주세요.');
+        return;
+      }
+
+      const agents = data.agents || [];
+      const messages = data.messages || [];
+
+      document.getElementById('agents').innerHTML = agents.map(a => `
         <div class="agent-card">
           <div class="agent-top">
             <span class="agent-name">${a.agent}</span>
@@ -171,7 +193,7 @@
       `).join('');
 
       const list = document.getElementById('msgList');
-      list.innerHTML = data.messages.length ? data.messages.map(m => `
+      list.innerHTML = messages.length ? messages.map(m => `
         <div class="msg">
           <div class="msg-head">
             <span><span class="msg-sender">${m.sender}</span> · ${m.channel} [${m.status}]</span>
@@ -181,10 +203,11 @@
         </div>
       `).join('') : '<div class="msg"><div class="msg-body">아직 기록된 보고가 없습니다.</div></div>';
       list.scrollTop = list.scrollHeight;
+      setStatus(`자동 연결됨 · AI 비서 ${agents.length}명 · 보고 ${messages.length}건`);
     }
 
     async function sendOrder() {
-      const url = document.getElementById('apiUrl').value.trim();
+      const url = document.getElementById('apiUrl').value.trim() || DEFAULT_API_URL;
       const text = document.getElementById('postText').value.trim();
       const ch = document.getElementById('postChannel').value;
       if (!url || !text) return;
@@ -201,7 +224,8 @@
       loadOffice();
     }
 
-    if (saved) loadOffice();
+    // 페이지를 열면 저장된 주소(없으면 기본 주소)로 바로 불러옵니다.
+    loadOffice();
   </script>
 </body>
 </html>
