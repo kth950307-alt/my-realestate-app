@@ -1960,11 +1960,18 @@
   function mSafe(text){
     var t = String(text || "");
     var keep = [];
-    /* 중개사무소 소재지는 법정 기재사항이라 가리지 않습니다 */
-    t = t.replace(/건지로\s?167/g, function(m){ keep.push(m); return "\u0000" + (keep.length - 1) + "\u0000"; });
-    t = t.replace(/(\d{1,4})\s*-\s*(\d{1,4})(?![\d])/g, function(m, a, b){
+    function hold(s){ keep.push(s); return "\u0000" + (keep.length - 1) + "\u0000"; }
+    /* 법정 기재사항·우리 번호는 가리지 않습니다 (중개사무소 소재지·등록번호·허용 전화) */
+    t = t.replace(/건지로\s?167/g, hold);
+    t = t.replace(new RegExp(OFFICE.reg.replace(/[.]/g, "\\."), "g"), hold);
+    t = t.replace(/0[0-9]{1,2}[-.\s]?[0-9]{3,4}[-.\s]?[0-9]{4}/g, function(m){
+      var d = m.replace(/[^0-9]/g, "");
+      return M_ALLOW_TEL.indexOf(d) >= 0 ? hold(m) : m;
+    });
+    /* 지번 128-3 */
+    t = t.replace(/(^|[^0-9])(\d{1,4})\s*-\s*(\d{1,4})(?![0-9])/g, function(m, pre, a, b){
       if(/^(19|20)\d{2}$/.test(a) && +b <= 12) return m;   /* 2026-12 같은 날짜 */
-      return m.replace(/[0-9]/g, "○");
+      return pre + (a + "-" + b).replace(/[0-9]/g, "○");
     });
     t = t.replace(/[가-힣]{2,10}(?:로|길)\s?\d{1,4}(?:-\d{1,4})?/g, function(m){
       return m.replace(/^[가-힣]+/, "○○").replace(/[0-9]/g, "○");
@@ -2031,7 +2038,7 @@
 
     var mD = work.match(/(?:^|\s)([A-Za-z]|\d{1,3}|[가-힣])\s*동(?![가-힣])/);
     if(mD) r.dong = mD[1] + "동";
-    var mHo = work.match(/(\d{2,4})\s*호/);
+    var mHo = work.match(/(\d{2,4})\s*호(?![이])/);   /* ‘호이스트’의 호는 호실이 아니다 */
     if(mHo) r.ho = mHo[1] + "호";
     var mF = work.match(/(지하\s*\d{1,2}\s*층|지상\s*\d{1,2}\s*층|\d{1,2}\s*층)/);
     if(mF) r.floor = mNormFloor(mF[1]);
@@ -2318,7 +2325,7 @@
           mField(r, "dong", "동") + mField(r, "ho", "호") + mField(r, "floor", "층") +
           mField(r, "area", "전용평") + mField(r, "dep", "보증금") +
           mField(r, "rent", "월세") + mField(r, "maint", "관리비") +
-          mField(r, "hoistSpec", "호이스트") + mField(r, "power", "동력kW") + mField(r, "height", "층고m") +
+          mField(r, "hoistSpec", "호이스트(없으면 ‘없음’)") + mField(r, "power", "동력kW") + mField(r, "height", "층고m") +
         "</div>" +
         '<label class="mFeat">특징 메모' +
           '<textarea data-k="feat" rows="2" placeholder="대로변 코너, 사무실 포함, 즉시 입주">' + esc(r.feat) + "</textarea>" +
@@ -2341,7 +2348,9 @@
   }
 
   function mField(r, k, label){
-    return '<label>' + label + '<input type="text" data-k="' + k + '" value="' + esc(r[k]) + '"></label>';
+    var v = r[k];
+    if(k === "hoistSpec" && !v && r.hoist === "없음") v = "없음";
+    return '<label>' + label + '<input type="text" data-k="' + k + '" value="' + esc(v) + '"></label>';
   }
 
   function setRoomStatus(r, text, cls){
@@ -2423,6 +2432,11 @@
       var r = MULTI.rooms[Number(card.dataset.i)];
       if(!r) return;
       r[t.dataset.k] = t.value;
+      if(t.dataset.k === "hoistSpec"){
+        if(/없음|미설치/.test(t.value)){ r.hoist = "없음"; r.hoistSpec = ""; t.value = "없음"; }
+        else if(t.value.trim()){ r.hoist = "있음"; r.hoistSpec = t.value.trim(); }
+        else { r.hoist = ""; r.hoistSpec = ""; }
+      }
       var ttl = card.querySelector('[data-role="ttl"]');
       if(ttl) ttl.textContent = roomLabel(r);
       r._out = "";
@@ -2465,7 +2479,7 @@
           cnt.textContent = text.length + " / 38자" + (text.length > 38 ? " — 넘었습니다" : "");
           cnt.className = "cnt" + (text.length > 38 ? " bad" : "");
         }else if(kind === "row"){
-          cnt.textContent = PCOLS.length + "칸 · 탭 구분";
+          cnt.textContent = PCOLS.length + "칸 · 탭 구분 · 매물번호는 등록 시 자동";
           cnt.className = "cnt";
         }else{
           cnt.textContent = text.length + "자";
