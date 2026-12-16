@@ -1837,8 +1837,28 @@
           <div class="body-preview" id="bodyPreview"></div>
           <div class="copy-hint">별표(**) 없이 소제목 <b>굵은 글씨</b>·문단 여백·표 서식이 그대로 담깁니다. 블로그 글쓰기에서 <b>Ctrl+V</b> (폰은 입력창을 길게 눌러 [붙여넣기]).</div>
         </div>
+
+        ${p.insta_caption ? `
+        <div class="post-box">
+          <div class="post-sec-title">
+            <span>📸 인스타용 캡션 (맛집·해시태그)</span>
+            <button class="btn-primary" onclick="copyInstaCaption()">📋 인스타 캡션 복사</button>
+          </div>
+          <div class="body-preview" id="instaPreview" style="max-height:260px;"></div>
+          <div class="copy-hint">뮤즈(몽실이) 인스타 업로드용 캡션입니다. 이 문구와 썸네일만 맞춰 올리면 됩니다.</div>
+        </div>
+        ` : ''}
       `;
       document.getElementById('bodyPreview').textContent = bodyText;
+      if (p.insta_caption && document.getElementById('instaPreview')) {
+        document.getElementById('instaPreview').textContent = p.insta_caption;
+      }
+    }
+
+    function copyInstaCaption(){
+      const p = window.__currentPost;
+      if (!p || !p.insta_caption) { showToast('인스타용 캡션이 없습니다'); return; }
+      copyText(p.insta_caption, '인스타 캡션');
     }
 
     /* ============================================================
