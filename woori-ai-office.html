@@ -308,6 +308,22 @@
     .char-badge.ok { background: var(--mint-bg); color: var(--brand); }
     .char-badge.over { background: var(--amber-bg); color: var(--amber); }
     .char-badge.short { background: #fff1f2; color: #be123c; }
+    /* 🛡️ 원고 검수 게이트 배지 (scripts/validate_posts.py 와 동일 규칙) */
+    .gate-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 800; border-radius: 999px;
+      padding: 3px 9px; white-space: nowrap; vertical-align: middle;
+      background: #eef2f0; color: var(--muted); cursor: help;
+    }
+    .gate-badge.ok { background: var(--mint-bg); color: var(--brand); }
+    .gate-badge.warn { background: var(--amber-bg); color: var(--amber); }
+    .gate-badge.fail { background: #fff1f2; color: #be123c; }
+    .post-pill .gate-badge { padding: 1px 7px; font-size: 10.5px; }
+    .gate-issues {
+      margin-top: 6px; font-size: 11.5px; font-weight: 600; line-height: 1.5;
+      color: #be123c; word-break: break-word;
+    }
+    .gate-issues.warn { color: var(--amber); }
     .slot-bar {
       background: var(--surface); border: 1px solid var(--border);
       border-left: 4px solid var(--brand); border-radius: 13px;
@@ -1309,21 +1325,114 @@
       return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (3,500자 안팎)' };
     }
 
+    /* ---------- 🛡️ 원고 검수 게이트 (scripts/validate_posts.py 와 동일 규칙) ---------- */
+    const GATE_NEWS_MIN = 2800, GATE_NEWS_MAX = 4200, GATE_NEWS_IMGS = 10;
+    const GATE_FOOD_MIN = 10, GATE_FOOD_MAX = 20;
+    const GATE_TYPE_LABEL = { news: '뉴스·청약', food: '맛집·일상', factory: '공장·매물' };
+    function gateEsc(s){
+      return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function gatePlaceholders(raw){
+      const re = /[\(\（]\s*(?:이미지|사진|영상|요약\s*사진|요약\s*이미지)\s*\d*\s*[\)\）]|\[\s*(?:이미지|사진|영상|요약\s*사진|요약\s*이미지)\s*\d*\s*\]|<\s*(?:이미지|사진|영상)\s*\d*\s*>|\[\s*이미지\s*\d+\s*\/\s*\d+[^\]]*\]/g;
+      return raw.match(re) || [];
+    }
+    function gateHashtags(raw){
+      const set = new Set();
+      const re = /(?:^|\s)#([^\s#]+)/g;
+      let m;
+      while((m = re.exec(raw))){
+        const t = m[1].replace(/[.,!?;:)\)\]]+$/, '');
+        if(t && t.toLowerCase() !== 'clean') set.add(t);
+      }
+      return [...set];
+    }
+    function gateType(p, body){
+      const cat = String((p && p.category) || '');
+      if(/공장|매물|창고|임대|매매/.test(cat)) return 'factory';
+      if(/맛집|체험단|일상/.test(cat)) return 'food';
+      if(/뉴스|청약|공공임대|부동산/.test(cat)) return 'news';
+      const tt = `${(p && p.slug) || ''} ${(p && p.title) || ''}`;
+      if(body && body.includes('핵심 요약')) return 'news';
+      if(/공장|창고/.test(tt) && /평|층|호|임대|매매|보증금|월세/.test(tt)) return 'factory';
+      if(/맛집|체험단/.test(tt) || (body && body.includes('김소장 총평'))) return 'food';
+      return 'news';
+    }
+    function checkPostGate(p, raw, chars){
+      const body = String(raw || '');
+      const issues = [];
+      const add = (level, msg) => issues.push({ level, msg });
+      const imgs = Array.isArray(p && p.images) ? p.images : [];
+      const type = gateType(p, body);
+      if(!body.trim()) add('fail', '본문이 비었습니다');
+      const ph = gatePlaceholders(body);
+      if(ph.length){
+        const uniq = [...new Set(ph.map(x => x.replace(/\s+/g, ' ')))];
+        add('fail', `이미지 자리 표시 ${ph.length}건: ${uniq.slice(0,5).join(', ')}${uniq.length > 5 ? ' …' : ''}`);
+      }
+      if(type === 'news'){
+        const bl = body.match(/^\s*\[(?:사진|이미지|영상)\s*\d+[^\]]*\].*$/gm) || [];
+        if(bl.length) add('fail', `[사진 N] 자리 표시 줄 ${bl.length}건`);
+      }
+      const tags = gateHashtags(body);
+      if(tags.length < 5) add('fail', `해시태그 ${tags.length}개 (최소 5개 필요)`);
+      const hasReview = /총평|마무리|마치며|정리하며/.test(body);
+      if(type === 'factory'){
+        if(!hasReview && !/총평|문의|상담|매물\s*문의/.test(body)) add('warn', '총평·매물 문의 마무리 문단 없음');
+      } else if(!hasReview){
+        add('fail', '총평/마무리 문단 없음');
+      }
+      if(!imgs.length) add('fail', '이미지 없음');
+      else if(imgs.some(im => !im || !im.url)) add('fail', '이미지 주소(url) 누락');
+      const n = (chars != null) ? chars : countChars(body);
+      if(type === 'news'){
+        if(n < GATE_NEWS_MIN || n > GATE_NEWS_MAX) add('fail', `분량 ${fmtNum(n)}자 (기준 ${fmtNum(GATE_NEWS_MIN)}~${fmtNum(GATE_NEWS_MAX)}자)`);
+        if(!body.includes('핵심 요약')) add('fail', '`핵심 요약` 문단 없음');
+        if(imgs.length !== GATE_NEWS_IMGS) add('fail', `이미지 ${imgs.length}장 (기준 ${GATE_NEWS_IMGS}장)`);
+      } else if(type === 'food'){
+        if(imgs.length && (imgs.length < GATE_FOOD_MIN || imgs.length > GATE_FOOD_MAX)) add('warn', `이미지 ${imgs.length}장 (보통 ${GATE_FOOD_MIN}~${GATE_FOOD_MAX}장)`);
+      } else if(type === 'factory'){
+        if(body.includes('작업홀')) add('fail', '금칙어 `작업홀` 사용됨');
+        if(!/부가세\s*(?:는\s*)?별도|VAT\s*별도/i.test(body)) add('warn', '`부가세 별도` 언급 없음');
+        if(/해당\s*없음/.test(body)){
+          /* 위반건축물 해당없음 확인 */
+        } else if(/확인\s*중/.test(body) && body.includes('위반')) add('fail', '위반건축물 `확인중` 표기');
+        else add('warn', '위반건축물 `해당없음` 언급 없음');
+        if(!/화장실|욕실/.test(body)) add('warn', '화장실(욕실) 수 언급 없음');
+      }
+      const status = issues.some(i => i.level === 'fail') ? 'fail' : (issues.length ? 'warn' : 'pass');
+      return { status, type, typeLabel: GATE_TYPE_LABEL[type], issues, chars: n };
+    }
+    function gateBadgeHtml(gate){
+      if(!gate) return '';
+      const cls = gate.status;
+      const label = cls === 'pass' ? '✅ 검수 통과' : (cls === 'warn' ? '⚠️ 검수 주의' : '❌ 검수 실패');
+      const tip = cls === 'pass'
+        ? `${gate.typeLabel} 기준 자동 검수 전부 통과`
+        : gate.issues.map(i => (i.level === 'fail' ? '❌ ' : '⚠️ ') + i.msg).join('\n');
+      return `<span class="gate-badge ${cls}" title="${gateEsc(tip)}">${label}</span>`;
+    }
+    function gateIssuesHtml(gate){
+      if(!gate || !gate.issues.length) return '';
+      const cls = gate.status === 'fail' ? 'fail' : 'warn';
+      return `<div class="gate-issues ${cls}">${gate.issues.map(i => `${i.level === 'fail' ? '❌' : '⚠️'} ${gateEsc(i.msg)}`).join('<br>')}</div>`;
+    }
+
     async function loadCharCounts(){
       await Promise.all(postsCache.map(async (p) => {
-        if(p._chars != null) return;
+        if(p._chars != null && p._gate) return;
         const hit = bodyLenCache[p.slug];
-        if(hit){ p._chars = hit.chars; p._bodyCache = hit.body; return; }
+        if(hit){ p._chars = hit.chars; p._bodyCache = hit.body; p._gate = hit.gate || checkPostGate(p, hit.body, hit.chars); return; }
         try{
-          if(p.body){ p._chars = countChars(p.body); return; }
-          if(!p.body_url) return;
+          if(p.body){ p._chars = countChars(p.body); p._gate = checkPostGate(p, p.body, p._chars); return; }
+          if(!p.body_url){ p._gate = checkPostGate(p, '', 0); return; }
           const r = await fetch(`${p.body_url}?t=${Date.now()}`);
-          if(!r.ok) return;
+          if(!r.ok){ p._gate = checkPostGate(p, '', 0); return; }
           const t = await r.text();
           p._bodyCache = t;
           p._chars = countChars(t);
-          if(p.slug) bodyLenCache[p.slug] = { chars: p._chars, body: t };
-        }catch(e){}
+          p._gate = checkPostGate(p, t, p._chars);
+          if(p.slug) bodyLenCache[p.slug] = { chars: p._chars, body: t, gate: p._gate };
+        }catch(e){ p._gate = checkPostGate(p, '', 0); }
       }));
     }
 
@@ -1409,11 +1518,12 @@
         const pub = isPublished(p);
         const cb = charBadge(p._chars);
         const charTxt = (p._chars != null) ? ` · <span class="char-badge ${cb.cls}" style="padding:1px 7px;font-size:10.5px;">${fmtNum(p._chars)}자 ${cb.short}</span>` : '';
+        const gateTxt = p._gate ? ` · ${gateBadgeHtml(p._gate)}` : '';
         const slotTxt = (!pub && slotByIx[i]) ? `<span class="slot">⏰ ${slotLabel(slotByIx[i], false)}</span>` : '';
         return `
         <button class="post-pill ${i === activePostIdx ? 'active' : ''} ${pub ? 'done' : ''}" onclick="renderPostDetail(${i})">
           ${p.short_title || p.title}${pub ? '<span class="pb">발행</span>' : ''}
-          <small>${p.date || ''} · 이미지 ${(p.images || []).length}장${charTxt} ${slotTxt}</small>
+          <small>${p.date || ''} · 이미지 ${(p.images || []).length}장${gateTxt}${charTxt} ${slotTxt}</small>
         </button>`;
       };
 
@@ -1474,13 +1584,17 @@
       const pub = isPublished(p);
       const chars = (p._chars != null) ? p._chars : countChars(bodyText);
       if(p._chars == null) p._chars = chars;
+      if(!p._gate || p._gate.chars !== chars) p._gate = checkPostGate(p, bodyText, chars);
+      const gate = p._gate;
       const cb = charBadge(chars);
       detail.innerHTML = `
         <div class="status-bar ${pub ? 'done' : ''}">
           <div>
             <span class="status-tag">${pub ? '✅ 발행 완료' : '📝 발행 대기'}</span>
             <span class="char-badge ${cb.cls}">${fmtNum(chars)}자 · ${cb.label}</span>
+            ${gateBadgeHtml(gate)}
             <small>${pub ? '발행 완료 칸에 있습니다 · 되돌리면 다시 발행 대기로 올라갑니다' : '발행하고 나면 이 버튼을 눌러 발행 완료 칸으로 옮겨 두세요'}</small>
+            ${gateIssuesHtml(gate)}
           </div>
           <button class="btn-pub ${pub ? 'undo' : ''}" onclick="togglePublished()">${pub ? '↩️ 발행 대기로 되돌리기' : '✅ 발행 완료 처리'}</button>
         </div>
@@ -1513,7 +1627,7 @@
           <div class="img-grid">
             ${(p.images || []).map((img, n) => `
               <div class="img-card">
-                <img src="${img.url}" alt="${img.label || ''}" onclick="window.open('${img.url}','_blank')" />
+                <img src="${img.url}" alt="${img.label || ''}" onclick="window.open('${img.url}','_blank')" onerror="this.style.opacity=.25;this.closest('.img-card').style.borderColor='#be123c';this.title='이미지 파일 누락';" />
                 <div class="img-foot">
                   <span>${img.label || `사진 ${n + 1}`}</span>
                   <a class="img-dl" href="${img.url}" download="${img.filename || `image-${n + 1}.png`}">저장</a>

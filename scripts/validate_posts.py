@@ -1,0 +1,436 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+🛡️ 원고·이미지함 자동 검수 게이트
+----------------------------------
+`posts/index.json`과 각 원고의 `body.txt`·이미지 파일을 검사해
+원고별 PASS / WARN / FAIL 리포트를 출력합니다.
+
+사용법 (저장소 루트에서):
+    python3 scripts/validate_posts.py            # 리포트만 출력 (exit 0)
+    python3 scripts/validate_posts.py --strict   # FAIL이 있으면 exit 1
+    python3 scripts/validate_posts.py --json     # JSON 결과 출력
+    python3 scripts/validate_posts.py --post 2026-12-16-lh-incheon-4t
+
+검수 기준 (woori-ai-office.html 의 클라이언트 검수 배지와 동일 규칙):
+  [공통]
+    - body.txt 존재·비어 있지 않음
+    - 본문 내 이미지 자리 표시 금지: (이미지 1), (사진 1), (요약 사진), [사진 1] 등
+      ※ 맛집 원고의 `[사진 1 - 설명] 파일명` 줄은 사진 배치 양식이므로 허용
+    - 해시태그(#...) 5개 이상
+    - 총평/마무리 문단 존재
+    - index.json 에 등록된 이미지 파일이 실제 경로에 존재
+  [뉴스·청약]
+    - 글자수 2,800~4,200자 (woori-ai-office.html countChars 기준 근사)
+    - `핵심 요약` 포함
+    - 이미지 10장
+    - `[사진 N - ...]` 형태의 사진 자리 표시 줄 금지
+  [맛집·일상]
+    - 이미지 보통 10~20장 (벗어나면 WARN)
+    - 본문 비어 있지 않음 · 자리 표시 금지 (공통)
+  [공장·매물]
+    - `작업홀` 금칙어 금지 (FAIL)
+    - `부가세 별도` 언급 (없으면 WARN)
+    - 위반건축물 `해당없음` 언급 (없으면 WARN, `확인중` 은 FAIL)
+    - 화장실/욕실 언급 (없으면 WARN)
+
+종료 코드:
+  0  정상 (기본) / --strict 에서 FAIL 없음
+  1  --strict 에서 FAIL 존재
+  2  index.json 없음·깨짐 등 치명적 오류
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# 규칙 상수 (woori-ai-office.html 의 GATE_* 상수와 맞춘다)
+# ---------------------------------------------------------------------------
+
+# 괄호형 이미지 자리 표시: (이미지 1), (사진 1), (요약 사진), [사진 1], [이미지 1]
+# ※ `[사진 1 - 설명] 파일명` (맛집 사진 배치 양식) 은 숫자 뒤에 `]` 대신 `-` 가 오므로 해당 없음
+PLACEHOLDER_RE = re.compile(
+    r"[\(\（]\s*(?:이미지|사진|영상|요약\s*사진|요약\s*이미지)\s*\d*\s*[\)\）]"
+    r"|\[\s*(?:이미지|사진|영상|요약\s*사진|요약\s*이미지)\s*\d*\s*\]"
+    r"|<\s*(?:이미지|사진|영상)\s*\d*\s*>"
+    r"|\[\s*이미지\s*\d+\s*/\s*\d+[^\]]*\]"
+)
+
+# 뉴스·청약 본문에서 금지하는 `[사진 N - ...]` 줄 (맛집 양식의 사진 라벨)
+NEWS_BRACKET_PHOTO_RE = re.compile(r"^\s*\[(?:사진|이미지|영상)\s*\d+[^\]]*\].*$", re.M)
+
+HASHTAG_RE = re.compile(r"(?:^|\s)#([^\s#]+)")
+TOTAL_REVIEW_RE = re.compile(r"총평|마무리|마치며|정리하며")
+FACTORY_CLOSING_RE = re.compile(r"총평|문의|상담|매물\s*문의")
+
+VAT_RE = re.compile(r"부가세\s*(?:는\s*)?별도|VAT\s*별도", re.I)
+VIOLATION_OK_RE = re.compile(r"해당\s*없음")
+VIOLATION_CHECKING_RE = re.compile(r"확인\s*중")
+RESTROOM_RE = re.compile(r"화장실|욕실")
+
+NEWS_CHAR_MIN = 2800
+NEWS_CHAR_MAX = 4200
+NEWS_IMAGE_COUNT = 10
+FOOD_IMAGE_MIN = 10
+FOOD_IMAGE_MAX = 20
+HASHTAG_MIN = 5
+
+TYPE_LABEL = {
+    "news": "뉴스·청약",
+    "food": "맛집·일상",
+    "factory": "공장·매물",
+}
+
+CHECK_ICON = {"pass": "✅", "warn": "⚠️", "fail": "❌"}
+
+
+# ---------------------------------------------------------------------------
+# 도우미
+# ---------------------------------------------------------------------------
+
+def count_chars(raw: str) -> int:
+    """woori-ai-office.html `countChars()` 근사.
+
+    JS 쪽은 WooriBlogFmt.format(raw,'pc').text 에서 줄바꿈을 지운 길이를 센다.
+    여기서는 빈 줄 제거·줄 앞뒤 공백 제거·`**` 제거 후 줄바꿈을 지운 길이를 센다.
+    (현재 원고 기준 실제 화면 숫자와 ±2자 이내)
+    """
+    lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+    text = "\n".join(lines).replace("**", "")
+    return len(text.replace("\n", ""))
+
+
+def extract_hashtags(body: str) -> list[str]:
+    """해시태그 목록 (URL 조각 `#clean` 등 제외, 중복 제거)."""
+    tags: list[str] = []
+    seen = set()
+    for m in HASHTAG_RE.finditer(body):
+        tag = m.group(1).rstrip(".,!?;:)）]")
+        if not tag or tag.lower() == "clean":
+            continue
+        if tag not in seen:
+            seen.add(tag)
+            tags.append(tag)
+    return tags
+
+
+def detect_type(post: dict, body: str) -> str:
+    """글 유형 판별: category 우선, 없으면 본문·제목·slug 로 추정."""
+    cat = str(post.get("category") or "").strip()
+    if cat:
+        if any(k in cat for k in ("공장", "매물", "창고", "임대", "매매")):
+            return "factory"
+        if any(k in cat for k in ("맛집", "체험단", "일상")):
+            return "food"
+        if any(k in cat for k in ("뉴스", "청약", "공공임대", "부동산")):
+            return "news"
+
+    title_text = f"{post.get('slug', '')} {post.get('title', '')}"
+    # 뉴스·청약의 가장 확실한 표식: '핵심 요약' 블록
+    if "핵심 요약" in body:
+        return "news"
+    if any(k in title_text for k in ("공장", "창고")) and any(
+        k in title_text for k in ("평", "층", "호", "임대", "매매", "보증금", "월세")
+    ):
+        return "factory"
+    if "맛집" in title_text or "체험단" in title_text or "김소장 총평" in body:
+        return "food"
+    return "news"
+
+
+class Report:
+    """원고 1편에 대한 검수 결과."""
+
+    def __init__(self, slug: str, title: str, ptype: str):
+        self.slug = slug
+        self.title = title
+        self.ptype = ptype
+        self.checks: list[tuple[str, str]] = []  # (level, message)
+
+    def add(self, level: str, message: str) -> None:
+        self.checks.append((level, message))
+
+    @property
+    def status(self) -> str:
+        levels = {lvl for lvl, _ in self.checks}
+        if "fail" in levels:
+            return "fail"
+        if "warn" in levels:
+            return "warn"
+        return "pass"
+
+    def issues(self) -> list[str]:
+        return [msg for lvl, msg in self.checks if lvl in ("warn", "fail")]
+
+
+# ---------------------------------------------------------------------------
+# 검수 로직
+# ---------------------------------------------------------------------------
+
+def validate_post(root: Path, post: dict) -> Report:
+    slug = str(post.get("slug") or "(slug 없음)")
+    title = str(post.get("title") or post.get("short_title") or "")
+
+    # 본문 경로: index.json 의 body_url 우선, 없으면 posts/<slug>/body.txt
+    body_rel = str(post.get("body_url") or f"posts/{slug}/body.txt")
+    body_path = root / body_rel
+    body = ""
+    body_ok = body_path.is_file()
+    if body_ok:
+        try:
+            body = body_path.read_text(encoding="utf-8")
+        except Exception as exc:  # pragma: no cover
+            body_ok = False
+            body = ""
+            body_err = str(exc)
+        else:
+            body_err = ""
+
+    ptype = detect_type(post, body)
+    rep = Report(slug, title, ptype)
+
+    # ---- 공통: 본문 존재 -------------------------------------------------
+    if not body_rel or not body_path.is_file():
+        rep.add("fail", f"본문 파일 없음: {body_rel}")
+    elif not body.strip():
+        rep.add("fail", f"본문이 비어 있음: {body_rel}")
+    else:
+        rep.add("pass", f"본문 존재 ({len(body.strip()):,}자)")
+
+    chars = count_chars(body) if body else 0
+
+    # ---- 공통: 이미지 자리 표시 금지 --------------------------------------
+    placeholders = PLACEHOLDER_RE.findall(body)
+    if placeholders:
+        uniq = []
+        for p in placeholders:
+            p_norm = re.sub(r"\s+", " ", p)
+            if p_norm not in uniq:
+                uniq.append(p_norm)
+        sample = ", ".join(uniq[:5]) + (" …" if len(uniq) > 5 else "")
+        rep.add("fail", f"이미지 자리 표시 {len(placeholders)}건: {sample}")
+    else:
+        rep.add("pass", "이미지 자리 표시 없음")
+
+    if ptype == "news":
+        bracket_lines = NEWS_BRACKET_PHOTO_RE.findall(body)
+        if bracket_lines:
+            sample = ", ".join(l.strip()[:30] for l in bracket_lines[:3])
+            rep.add("fail", f"[사진 N] 자리 표시 줄 {len(bracket_lines)}건: {sample}")
+        else:
+            rep.add("pass", "[사진 N] 자리 표시 없음")
+
+    # ---- 공통: 해시태그 ≥ 5 ------------------------------------------------
+    hashtags = extract_hashtags(body)
+    if len(hashtags) < HASHTAG_MIN:
+        rep.add("fail", f"해시태그 {len(hashtags)}개 (최소 {HASHTAG_MIN}개 필요)")
+    else:
+        rep.add("pass", f"해시태그 {len(hashtags)}개")
+
+    # ---- 공통: 총평/마무리 -------------------------------------------------
+    has_review = bool(TOTAL_REVIEW_RE.search(body))
+    if ptype == "factory":
+        if has_review or FACTORY_CLOSING_RE.search(body):
+            rep.add("pass", "마무리/문의 안내 있음")
+        else:
+            rep.add("warn", "총평·매물 문의 마무리 문단 없음")
+    else:
+        if has_review:
+            rep.add("pass", "총평/마무리 문단 있음")
+        else:
+            rep.add("fail", "총평/마무리 문단 없음")
+
+    # ---- 공통 + 카테고리: 이미지 ------------------------------------------
+    images = post.get("images") or []
+    if not isinstance(images, list):
+        images = []
+    if not images:
+        rep.add("fail", "index.json 에 등록된 이미지 없음")
+    else:
+        missing = []
+        for i, img in enumerate(images, 1):
+            url = (img or {}).get("url") if isinstance(img, dict) else None
+            if not url:
+                missing.append(f"#{i} (url 없음)")
+                continue
+            p = root / str(url)
+            if not p.is_file() or p.stat().st_size == 0:
+                missing.append(str(url))
+        if missing:
+            rep.add("fail", f"이미지 파일 누락 {len(missing)}장: {', '.join(missing[:3])}")
+        else:
+            rep.add("pass", f"이미지 파일 {len(images)}장 모두 존재")
+
+    if ptype == "news":
+        if NEWS_CHAR_MIN <= chars <= NEWS_CHAR_MAX:
+            rep.add("pass", f"분량 적정 {chars:,}자 ({NEWS_CHAR_MIN:,}~{NEWS_CHAR_MAX:,}자)")
+        else:
+            rep.add(
+                "fail",
+                f"분량 범위 벗어남 {chars:,}자 (기준 {NEWS_CHAR_MIN:,}~{NEWS_CHAR_MAX:,}자)",
+            )
+        if "핵심 요약" in body:
+            rep.add("pass", "핵심 요약 포함")
+        else:
+            rep.add("fail", "`핵심 요약` 문단 없음")
+        if len(images) != NEWS_IMAGE_COUNT:
+            rep.add("fail", f"이미지 {len(images)}장 (뉴스·청약 기준 {NEWS_IMAGE_COUNT}장)")
+        else:
+            rep.add("pass", f"이미지 {len(images)}장")
+
+    elif ptype == "food":
+        if images and not (FOOD_IMAGE_MIN <= len(images) <= FOOD_IMAGE_MAX):
+            rep.add(
+                "warn",
+                f"이미지 {len(images)}장 (맛집·일상 보통 {FOOD_IMAGE_MIN}~{FOOD_IMAGE_MAX}장)",
+            )
+        elif images:
+            rep.add("pass", f"이미지 {len(images)}장 ({FOOD_IMAGE_MIN}~{FOOD_IMAGE_MAX}장 범위)")
+
+    elif ptype == "factory":
+        if "작업홀" in body:
+            rep.add("fail", "금칙어 `작업홀` 사용됨 → `작업장`/`공장 내부`로 교체")
+        else:
+            rep.add("pass", "금칙어 `작업홀` 없음")
+        if VAT_RE.search(body):
+            rep.add("pass", "`부가세 별도` 언급 있음")
+        else:
+            rep.add("warn", "`부가세 별도` 언급 없음 (스펙 표 이미지에도 없는지 확인)")
+        if VIOLATION_OK_RE.search(body):
+            rep.add("pass", "위반건축물 `해당없음` 언급 있음")
+        elif VIOLATION_CHECKING_RE.search(body) and "위반" in body:
+            rep.add("fail", "위반건축물 `확인중` 표기 → `해당없음` 으로 명시")
+        else:
+            rep.add("warn", "위반건축물 `해당없음` 언급 없음 (스펙 표 이미지에도 없는지 확인)")
+        if RESTROOM_RE.search(body):
+            rep.add("pass", "화장실/욕실 언급 있음")
+        else:
+            rep.add("warn", "화장실(욕실) 수 언급 없음 (공장·상가 필수 항목)")
+
+    return rep
+
+
+def load_index(root: Path) -> list[dict]:
+    index_path = root / "posts" / "index.json"
+    if not index_path.is_file():
+        raise FileNotFoundError(f"index.json 없음: {index_path}")
+    data = json.loads(index_path.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise ValueError("posts/index.json 형식이 배열이 아닙니다")
+    return data
+
+
+# ---------------------------------------------------------------------------
+# 출력
+# ---------------------------------------------------------------------------
+
+def print_report(reports: list[Report]) -> None:
+    counts = {"pass": 0, "warn": 0, "fail": 0}
+    for r in reports:
+        counts[r.status] += 1
+
+    print("🛡️ 원고·이미지함 자동 검수 리포트")
+    print(f"   대상: {len(reports)}편 · 기준: 공통 + 카테고리별")
+    print("=" * 72)
+    for r in reports:
+        mark = {"pass": "PASS", "warn": "WARN", "fail": "FAIL"}[r.status]
+        print(f"[{mark}] {r.slug}  ({TYPE_LABEL[r.ptype]})")
+        if r.title:
+            print(f"       {r.title}")
+        for lvl, msg in r.checks:
+            print(f"   {CHECK_ICON[lvl]} {msg}")
+        print("-" * 72)
+
+    print(
+        f"요약: PASS {counts['pass']}편 · WARN {counts['warn']}편 · FAIL {counts['fail']}편 "
+        f"(총 {len(reports)}편)"
+    )
+    if counts["fail"]:
+        print("❌ FAIL 이 있는 원고는 기준을 보완한 뒤 올려야 합니다.")
+    elif counts["warn"]:
+        print("⚠️ WARN 항목은 한 번 확인해 주세요.")
+    else:
+        print("✅ 전체 검수 통과 — 그대로 올려도 됩니다.")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(
+        description="우리부동산 원고·이미지함 자동 검수 게이트 (posts/index.json 검사)"
+    )
+    ap.add_argument(
+        "--root",
+        default=str(Path(__file__).resolve().parent.parent),
+        help="저장소 루트 (기본: 이 스크립트의 상위 폴더)",
+    )
+    ap.add_argument(
+        "--strict",
+        action="store_true",
+        help="FAIL 이 있으면 exit code 1 반환",
+    )
+    ap.add_argument(
+        "--json",
+        action="store_true",
+        help="사람용 리포트 대신 JSON 으로 출력",
+    )
+    ap.add_argument(
+        "--post",
+        action="append",
+        default=[],
+        help="특정 slug 만 검수 (여러 번 지정 가능)",
+    )
+    args = ap.parse_args(argv)
+
+    root = Path(args.root).resolve()
+    try:
+        posts = load_index(root)
+    except Exception as exc:
+        print(f"오류: {exc}", file=sys.stderr)
+        return 2
+
+    if args.post:
+        wanted = set(args.post)
+        posts = [p for p in posts if str(p.get("slug")) in wanted]
+        if not posts:
+            print("오류: 지정한 slug 와 일치하는 원고가 없습니다.", file=sys.stderr)
+            return 2
+
+    reports = [validate_post(root, p) for p in posts]
+
+    if args.json:
+        out = {
+            "total": len(reports),
+            "summary": {
+                "pass": sum(1 for r in reports if r.status == "pass"),
+                "warn": sum(1 for r in reports if r.status == "warn"),
+                "fail": sum(1 for r in reports if r.status == "fail"),
+            },
+            "posts": [
+                {
+                    "slug": r.slug,
+                    "title": r.title,
+                    "type": r.ptype,
+                    "type_label": TYPE_LABEL[r.ptype],
+                    "status": r.status,
+                    "issues": r.issues(),
+                    "checks": [{"level": lvl, "message": msg} for lvl, msg in r.checks],
+                }
+                for r in reports
+            ],
+        }
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+    else:
+        print_report(reports)
+
+    has_fail = any(r.status == "fail" for r in reports)
+    if args.strict and has_fail:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
