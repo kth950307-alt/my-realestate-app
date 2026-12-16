@@ -297,6 +297,27 @@
     }
     .btn-pub.undo { background: #fff; color: var(--brand); border: 1px solid var(--border); }
     .btn-pub:active { transform: scale(0.97); }
+
+    /* 글자수·예약추천 */
+    .char-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 800; border-radius: 999px;
+      padding: 3px 9px; white-space: nowrap; vertical-align: middle;
+      background: #eef2f0; color: var(--muted);
+    }
+    .char-badge.ok { background: var(--mint-bg); color: var(--brand); }
+    .char-badge.over { background: var(--amber-bg); color: var(--amber); }
+    .char-badge.short { background: #fff1f2; color: #be123c; }
+    .slot-bar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--brand); border-radius: 13px;
+      padding: 10px 13px; margin: 0 0 12px; font-size: 12.5px; color: var(--text);
+      line-height: 1.6; box-shadow: var(--shadow);
+    }
+    .slot-bar b { color: var(--brand); font-weight: 800; }
+    .slot-bar .slot-note { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .slot-bar.empty { border-left-color: var(--border); color: var(--muted); }
+    .post-pill .slot { font-size: 10.5px; font-weight: 700; color: var(--brand); margin-left: 5px; }
     @media (max-width: 430px) {
       .status-bar { padding: 10px 12px; }
       .btn-pub { flex: 1 1 100%; padding: 10px 12px; }
@@ -482,6 +503,7 @@
     <div id="postsWrap" class="posts-wrap">
       <div class="post-group" id="groupPending">
         <div class="group-head">📝 발행 대기 <span class="cnt" id="pendingCount">-</span></div>
+        <div class="slot-bar" id="slotBar">불러오는 중...</div>
         <div class="post-pills" id="pillsPending">불러오는 중...</div>
       </div>
       <div class="post-group done-group" id="groupDone">
@@ -1245,7 +1267,7 @@
           return;
         }
         renderPostPills();
-        /* 지난번에 보던 글이 이미 발행 완료면, 다음 미발행 글부터 연다 */
+        loadCharCounts().then(() => { if (postsCache.length) renderPostPills(); });
         if (activePostIdx >= postsCache.length) activePostIdx = 0;
         if (isPublished(postsCache[activePostIdx])) {
           const firstPending = postsCache.findIndex(q => !isPublished(q));
@@ -1259,7 +1281,7 @@
     }
 
     /* ============================================================
-       ✅ 발행 완료 표시 (localStorage 저장 — 새로고침·앱 다시 열여도 유지)
+       ✅ 발행 완료 표시 (localStorage 저장 — 새로고침·앱 다시 열어도 유지)
        ============================================================ */
     const PUB_KEY = 'woori_published_posts';
     let publishedSet = new Set();
@@ -1270,6 +1292,83 @@
     let doneOpen = false;
 
     function isPublished(p){ return !!(p && p.slug && publishedSet.has(String(p.slug))); }
+
+    /* ---------- 글자수(네이버에 붙여질 본문 기준, 공백 포함) ---------- */
+    function countChars(raw){
+      try{
+        const t = window.WooriBlogFmt.format(raw || '', 'pc').text;
+        return t.replace(/\n/g, '').length;
+      }catch(e){ return (raw || '').replace(/\n/g, '').length; }
+    }
+    function fmtNum(n){ return (n == null) ? '' : Number(n).toLocaleString('ko-KR'); }
+    function charBadge(n){
+      if(n == null) return { cls: '', short: '', label: '' };
+      if(n > 4300) return { cls: 'over', short: '⚠️ 김', label: '⚠️ 김 (초과)' };
+      if(n < 2500) return { cls: 'short', short: '⚠️ 짧음', label: '⚠️ 짧음' };
+      return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (3,500자 안팎)' };
+    }
+
+    async function loadCharCounts(){
+      await Promise.all(postsCache.map(async (p) => {
+        if(p._chars != null) return;
+        try{
+          if(p.body){ p._chars = countChars(p.body); return; }
+          if(!p.body_url) return;
+          const r = await fetch(`${p.body_url}?t=${Date.now()}`);
+          if(!r.ok) return;
+          const t = await r.text();
+          p._bodyCache = t;
+          p._chars = countChars(t);
+        }catch(e){}
+      }));
+    }
+
+    /* ---------- 발행 대기 글의 2시간 30분 간격 예약발행 추천 시각 (KST) ---------- */
+    const SLOT_STEP = 150;   /* 2시간 30분 */
+    function kstNowMinutes(){
+      const s = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(new Date());
+      const m = s.split(':');
+      return (parseInt(m[0], 10) || 0) * 60 + (parseInt(m[1], 10) || 0);
+    }
+    function publishSlots(n){
+      let start = Math.ceil(kstNowMinutes() / 30) * 30;   /* 다음 정각·30분부터 */
+      const out = [];
+      for(let i = 0; i < n; i++){
+        const total = start + i * SLOT_STEP;
+        const day = Math.floor(total / 1440);
+        const mm = total % 1440;
+        out.push({ day: day, hh: String(Math.floor(mm / 60)).padStart(2, '0'), mi: String(mm % 60).padStart(2, '0') });
+      }
+      return out;
+    }
+    function slotLabel(s, withDay){
+      const t = `${s.hh}:${s.mi}`;
+      if(!withDay) return t;
+      if(s.day === 0) return `오늘 ${t}`;
+      if(s.day === 1) return `내일 ${t}`;
+      return `${s.day}일 후 ${t}`;
+    }
+    function pendingIdx(){ return postsCache.map((p, i) => i).filter(i => !isPublished(postsCache[i])); }
+
+    function renderSchedule(slotByIx){
+      const bar = document.getElementById('slotBar');
+      if(!bar) return;
+      const pend = pendingIdx();
+      if(!pend.length){
+        bar.classList.add('empty');
+        bar.innerHTML = '발행 대기 원고가 없습니다 — 다음 원고가 올라오면 여기에 추천 시각이 나옵니다.';
+        return;
+      }
+      const slots = publishSlots(pend.length);
+      const allToday = slots.every(s => s.day === 0);
+      const line = slots.map(s => slotLabel(s, true)).join(' · ');
+      bar.classList.remove('empty');
+      bar.innerHTML =
+        `⏰ 추천 예약: <b>${line}</b>` +
+        `<span class="slot-note">남은 ${pend.length}편 · ${SLOT_STEP === 150 ? '2시간 30분' : '2시간'} 간격 · 발행 완료로 옮기면 남은 글 기준으로 자동 재계산</span>`;
+    }
 
     function savePublished(){
       try { localStorage.setItem(PUB_KEY, JSON.stringify([...publishedSet])); } catch {}
@@ -1297,14 +1396,20 @@
     function renderPostPills() {
       const pend = [], done = [];
       postsCache.forEach((p, i) => (isPublished(p) ? done : pend).push(i));
+      const slots = publishSlots(pend.length);
+      const slotByIx = {};
+      pend.forEach((ix, n) => { slotByIx[ix] = slots[n]; });
 
       const pill = (i) => {
         const p = postsCache[i];
         const pub = isPublished(p);
+        const cb = charBadge(p._chars);
+        const charTxt = (p._chars != null) ? ` · <span class="char-badge ${cb.cls}" style="padding:1px 7px;font-size:10.5px;">${fmtNum(p._chars)}자 ${cb.short}</span>` : '';
+        const slotTxt = (!pub && slotByIx[i]) ? `<span class="slot">⏰ ${slotLabel(slotByIx[i], false)}</span>` : '';
         return `
         <button class="post-pill ${i === activePostIdx ? 'active' : ''} ${pub ? 'done' : ''}" onclick="renderPostDetail(${i})">
           ${p.short_title || p.title}${pub ? '<span class="pb">발행</span>' : ''}
-          <small>${p.date || ''} · 이미지 ${(p.images || []).length}장</small>
+          <small>${p.date || ''} · 이미지 ${(p.images || []).length}장${charTxt} ${slotTxt}</small>
         </button>`;
       };
 
@@ -1315,6 +1420,7 @@
         ? done.map(pill).join('')
         : '<div class="pill-empty">아직 발행 완료로 표시한 글이 없습니다.</div>';
       setCounts();
+      renderSchedule(slotByIx);
     }
 
     /* ✅ 발행 완료 처리 / ↩️ 발행 대기로 되돌리기 */
@@ -1347,7 +1453,7 @@
       renderPostPills();
       const p = postsCache[idx];
       const detail = document.getElementById('postDetail');
-      let bodyText = p.body || '';
+      let bodyText = p.body || p._bodyCache || '';
       if (!bodyText && p.body_url) {
         try {
           const r = await fetch(`${p.body_url}?t=${Date.now()}`);
@@ -1362,10 +1468,14 @@
       ];
 
       const pub = isPublished(p);
+      const chars = (p._chars != null) ? p._chars : countChars(bodyText);
+      if(p._chars == null) p._chars = chars;
+      const cb = charBadge(chars);
       detail.innerHTML = `
         <div class="status-bar ${pub ? 'done' : ''}">
           <div>
             <span class="status-tag">${pub ? '✅ 발행 완료' : '📝 발행 대기'}</span>
+            <span class="char-badge ${cb.cls}">${fmtNum(chars)}자 · ${cb.label}</span>
             <small>${pub ? '발행 완료 칸에 있습니다 · 되돌리면 다시 발행 대기로 올라갑니다' : '발행하고 나면 이 버튼을 눌러 발행 완료 칸으로 옮겨 두세요'}</small>
           </div>
           <button class="btn-pub ${pub ? 'undo' : ''}" onclick="togglePublished()">${pub ? '↩️ 발행 대기로 되돌리기' : '✅ 발행 완료 처리'}</button>
@@ -1411,7 +1521,7 @@
 
         <div class="post-box">
           <div class="post-sec-title">
-            <span>📄 원고 본문</span>
+            <span>📄 원고 본문 <span class="char-badge ${cb.cls}">${fmtNum(chars)}자 · ${cb.label}</span></span>
             <div class="body-actions">
               <button class="btn-primary" id="fmtCopyBtn" onclick="copyBlogFormatted()">📋 블로그 서식 복사</button>
               <button class="btn-sub" onclick="copyBodyPlain()">텍스트만</button>
