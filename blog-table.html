@@ -972,7 +972,7 @@ function renderAdvList(){
   var box = $('advList');
   if (!box) return;
   if (!ADV_SHOWN.length){
-    box.innerHTML = '<p class="advEmpty">표에 스펙(층·평수·호이스트·동력 등)을 넣으면 장점 한 줄 후보가 여기에 나옵니다.</p>';
+    box.innerHTML = '<p class="advEmpty">공장·창고·상가 <b>매물 스펙표</b> 내용을 넣으면 장점 한 줄 후보가 여기에 나옵니다.</p>';
     return;
   }
   var html = '';
@@ -991,7 +991,7 @@ function updateAdv(){
   var inp = $('advInput');
   var chk = $('chkAdvOn');
   if (chk && document.activeElement !== chk) chk.checked = ST.advOn !== false;
-  if (!data.rows.length){
+  if (!data.rows.length || !isLawOn(data)){
     advSig = advStateSig(data);
     ADV_POOL = []; ADV_SHOWN = [];
     if (!advManual) ST.adv = '';
@@ -1033,7 +1033,7 @@ function pickAdv(i){
   toast('이 문장으로 선택했어요');
 }
 function regenAdv(){
-  if (!ADV_POOL.length){ toast('먼저 표에 스펙을 넣어 주세요'); return; }
+  if (!ADV_POOL.length){ toast('매물 스펙표 내용을 먼저 넣어 주세요'); return; }
   var n = ADV_POOL.length;
   if (n > 3) advOffset = (advOffset + 3) % n;
   else if (n > 1) advOffset = (advOffset + 1) % n;
@@ -1590,7 +1590,7 @@ function bind(){
 
   $('chkLaw').addEventListener('change', function(){
     ST.lawMode = $('chkLaw').checked;
-    renderLaw(); saveState();
+    scheduleRender(); saveState();
   });
   $('btnLawFix').addEventListener('click', fixLawDefaults);
   $('btnAdvRegen').addEventListener('click', regenAdv);
