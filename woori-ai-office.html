@@ -338,6 +338,38 @@
       .status-bar { padding: 10px 12px; }
       .btn-pub { flex: 1 1 100%; padding: 10px 12px; }
     }
+    /* ✏️ 원고 수정·재요청 바 */
+    .revise-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px; margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .revise-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .revise-title { font-size: 13px; font-weight: 800; color: var(--brand); }
+    .revise-sync { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .revise-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .revise-chip {
+      font-size: 11.5px; font-weight: 700; padding: 5px 10px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: #f8fbf9; color: var(--text); cursor: pointer;
+    }
+    .revise-chip:hover { border-color: var(--brand); color: var(--brand); background: var(--mint-bg); }
+    .revise-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .revise-input {
+      flex: 1; min-width: 190px; padding: 9px 12px; border-radius: 11px;
+      border: 1px solid var(--border); font-size: 13px; font-family: inherit;
+      background: #fbfdfb; color: var(--text);
+    }
+    .revise-input:focus { outline: none; border-color: var(--brand); background: #fff; }
+    .btn-revise {
+      padding: 9px 14px; border-radius: 11px; border: none;
+      background: var(--brand); color: #fff; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-revise:disabled { opacity: .55; cursor: not-allowed; }
     .post-pill {
       padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
@@ -1169,7 +1201,7 @@
     async function loadOffice() {
       const url = document.getElementById('apiUrl').value.trim() || DEFAULT_API;
       const token = document.getElementById('apiToken').value.trim();
-      const params = new URLSearchParams({ limit: '50' });
+      const params = new URLSearchParams({ limit: '100' });
       if (currentChannel) params.set('channel', currentChannel);
       if (token) params.set('token', token);
 
@@ -1184,7 +1216,9 @@
         }
 
         const agents = data.agents || [];
-        const msgs = data.messages || [];
+        const allMsgs = data.messages || [];
+        applyPubSyncFromMsgs(allMsgs);
+        const msgs = allMsgs.filter(m => !(m.ref_id && String(m.ref_id).startsWith('PUB:')));
         document.getElementById('kpiAgents').textContent = `${agents.length}명`;
         document.getElementById('kpiBusy').textContent = `${agents.filter(a => a.state === '일하는 중').length}명`;
         document.getElementById('kpiMsgs').textContent = `${msgs.length}건`;
@@ -1306,6 +1340,12 @@
         }
         renderPostPills();
         loadCharCounts().then(() => { if (postsCache.length) renderPostPills(); });
+        syncPublishedFromDB().then(changed => {
+          if (changed && postsCache.length) {
+            renderPostPills();
+            renderPostDetail(activePostIdx);
+          }
+        });
         if (activePostIdx >= postsCache.length) activePostIdx = 0;
         if (isPublished(postsCache[activePostIdx])) {
           const firstPending = postsCache.findIndex(q => !isPublished(q));
@@ -1509,6 +1549,65 @@
       try { localStorage.setItem(PUB_KEY, JSON.stringify([...publishedSet])); } catch {}
     }
 
+    let pubSyncState = '대기';
+    function applyPubSyncFromMsgs(msgs){
+      if (!Array.isArray(msgs) || !msgs.length) return false;
+      const latestBySlug = {};
+      msgs.forEach(m => {
+        const ref = String(m.ref_id || '');
+        if (!ref.startsWith('PUB:')) return;
+        const slug = ref.slice(4).trim();
+        if (!slug) return;
+        latestBySlug[slug] = m.status;
+      });
+      let changed = false;
+      Object.keys(latestBySlug).forEach(slug => {
+        const shouldPub = latestBySlug[slug] === '발행완료';
+        const hasPub = publishedSet.has(slug);
+        if (shouldPub && !hasPub) { publishedSet.add(slug); changed = true; }
+        if (!shouldPub && hasPub) { publishedSet.delete(slug); changed = true; }
+      });
+      if (changed) savePublished();
+      pubSyncState = '동기화됨';
+      return changed;
+    }
+
+    async function syncPublishedFromDB(){
+      const url = (document.getElementById('apiUrl')?.value || '').trim() || DEFAULT_API;
+      const token = (document.getElementById('apiToken')?.value || '').trim();
+      if (!token) { pubSyncState = '토큰 필요 (로컬만)'; return false; }
+      try {
+        const params = new URLSearchParams({ limit: '100', token });
+        const res = await fetch(`${url}?${params.toString()}`);
+        const data = await res.json();
+        if (!data.ok) { pubSyncState = '토큰 확인 필요'; return false; }
+        return applyPubSyncFromMsgs(data.messages || []);
+      } catch {
+        pubSyncState = '연결 대기';
+        return false;
+      }
+    }
+
+    async function pushPubStatusToDB(p, toPublished){
+      const url = (document.getElementById('apiUrl')?.value || '').trim() || DEFAULT_API;
+      const token = (document.getElementById('apiToken')?.value || '').trim();
+      if (!token) return;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          body: JSON.stringify({
+            token,
+            sender: '김태형 소장',
+            channel: '블로그·자료',
+            status: toPublished ? '발행완료' : '발행대기',
+            message: `[발행상태 동기화] ${p.short_title || p.title} → ${toPublished ? '발행완료' : '발행대기'}`,
+            ref_id: `PUB:${p.slug}`
+          })
+        });
+        pubSyncState = '동기화됨';
+      } catch {}
+    }
+
     function toggleDoneList(){
       doneOpen = !doneOpen;
       renderPostPills();
@@ -1566,21 +1665,72 @@
       if (isPublished(p)) {
         publishedSet.delete(String(p.slug));
         savePublished();
+        pushPubStatusToDB(p, false);
         renderPostPills();
         renderPostDetail(activePostIdx);
-        showToast('↩️ 발행 대기로 되돌렸습니다');
+        showToast('↩️ 발행 대기로 되돌렸습니다 (기기 동기화)');
         return;
       }
       publishedSet.add(String(p.slug));
       savePublished();
+      pushPubStatusToDB(p, true);
       const next = postsCache.findIndex((q, i) => i !== activePostIdx && !isPublished(q));
       renderPostPills();
       if (next >= 0) {
         renderPostDetail(next);
-        showToast('✅ 발행 완료! 다음 원고를 열었습니다');
+        showToast('✅ 발행 완료! 다음 원고를 열었습니다 (기기 동기화)');
       } else {
         renderPostDetail(activePostIdx);
-        showToast('✅ 발행 완료! 남은 대기 글이 없습니다');
+        showToast('✅ 발행 완료! 남은 대기 글이 없습니다 (기기 동기화)');
+      }
+    }
+
+    function fillRevisePreset(txt){
+      const inp = document.getElementById('reviseInput');
+      if (!inp) return;
+      inp.value = txt;
+      inp.focus();
+    }
+
+    async function sendReviseRequest(){
+      const p = window.__currentPost;
+      const inp = document.getElementById('reviseInput');
+      const btn = document.getElementById('reviseSendBtn');
+      if (!p || !inp) return;
+      const note = inp.value.trim();
+      if (!note) { showToast('수정 요청 내용을 입력해 주세요'); inp.focus(); return; }
+      const url = (document.getElementById('apiUrl')?.value || '').trim() || DEFAULT_API;
+      const token = (document.getElementById('apiToken')?.value || '').trim();
+      if (!token) {
+        showToast('연결 설정에 비밀 토큰을 먼저 입력해 주세요');
+        document.getElementById('settingsPanel').classList.add('open');
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = '전송 중...'; }
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          body: JSON.stringify({
+            token,
+            sender: '김태형 소장',
+            channel: '블로그·자료',
+            status: '수정요청',
+            message: `@업무폰 부비 @몽실이 [원고 수정 요청] ${p.short_title || p.title} (${p.slug})\n요청 내용: ${note}`,
+            ref_id: `REV:${p.slug}`
+          })
+        });
+        const data = await res.json().catch(() => ({ ok: true }));
+        if (data && data.ok === false) {
+          showToast('토큰이 맞지 않습니다 — 연결 설정을 확인해 주세요');
+          return;
+        }
+        inp.value = '';
+        showToast('📤 AI 사무실 게시판에 수정 요청을 올렸습니다!');
+        loadOffice();
+      } catch {
+        showToast('전송 실패 — 잠시 후 다시 눌러 주세요');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '📤 수정 요청'; }
       }
     }
 
@@ -1619,6 +1769,23 @@
             ${gateIssuesHtml(gate)}
           </div>
           <button class="btn-pub ${pub ? 'undo' : ''}" onclick="togglePublished()">${pub ? '↩️ 발행 대기로 되돌리기' : '✅ 발행 완료 처리'}</button>
+        </div>
+
+        <div class="revise-box">
+          <div class="revise-head">
+            <span class="revise-title">✏️ 이 원고 바로 수정·재요청</span>
+            <span class="revise-sync">🔄 발행상태 기기 동기화: ${pubSyncState}</span>
+          </div>
+          <div class="revise-chips">
+            <button type="button" class="revise-chip" onclick="fillRevisePreset('분량 3,500자 안팎으로 줄여주세요')">📏 분량 3,500자 조절</button>
+            <button type="button" class="revise-chip" onclick="fillRevisePreset('숫자·날짜·팩트 크로스체크 다시 해주세요')">🔍 팩트 재확인</button>
+            <button type="button" class="revise-chip" onclick="fillRevisePreset('말투랑 가독성 좀 더 자연스럽게 다듬어주세요')">✍️ 말투·가독성 다듬기</button>
+            <button type="button" class="revise-chip" onclick="fillRevisePreset('제목이나 썸네일 문구 좀 더 당기게 바꿔주세요')">🖼️ 제목·썸네일 수정</button>
+          </div>
+          <div class="revise-row">
+            <input id="reviseInput" class="revise-input" type="text" placeholder="수정할 내용을 적고 누르면 게시판에 바로 올라갑니다..." onkeydown="if(event.key==='Enter')sendReviseRequest()" />
+            <button type="button" id="reviseSendBtn" class="btn-revise" onclick="sendReviseRequest()">📤 수정 요청</button>
+          </div>
         </div>
 
         <div class="post-box">
