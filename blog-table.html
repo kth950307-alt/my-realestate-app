@@ -109,6 +109,60 @@
   .chk{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:#41505f; cursor:pointer}
   .chk input{width:18px; height:18px; accent-color:var(--forest); margin:0}
 
+  /* ───── ⚖️ 부동산광고법 자동 체크 ───── */
+  .lawHead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 8px}
+  .lawBadge{display:inline-flex; align-items:center; gap:6px; padding:9px 13px; border-radius:999px; font-size:13.5px; font-weight:900; letter-spacing:-.3px; border:1.5px solid var(--line)}
+  .lawBadge.ok{background:#E7F5EC; color:#14653B; border-color:#B9E0C8}
+  .lawBadge.bad{background:#FDECEC; color:#B91C1C; border-color:#F5C2C2}
+  .lawBadge.idle{background:#F1F4F1; color:#6B7684}
+  .lawCount{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--muted)}
+  .lawToggle{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:#41505f; cursor:pointer; white-space:nowrap}
+  .lawToggle input{width:17px; height:17px; accent-color:var(--forest); margin:0}
+  .lawList{list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:6px 10px}
+  @media (max-width:600px){ .lawList{grid-template-columns:1fr} }
+  .lawItem{display:flex; gap:7px; align-items:flex-start; font-size:12px; line-height:1.45; padding:7px 9px; border-radius:9px; background:#F8FAF8; border:1px solid #E6ECE7; color:#2F5A45}
+  .lawItem.ok .ic{color:#1E8E5A}
+  .lawItem.fail{background:#FDF0F0; border-color:#F3C4C4; color:#8F1D1D}
+  .lawItem .ic{flex:0 0 auto; font-weight:900; line-height:1.45}
+  .lawItem b{font-weight:800; display:block}
+  .lawItem small{display:block; font-weight:600; font-size:11px; opacity:.92; margin-top:2px; word-break:keep-all}
+  .lawActions{display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-top:11px}
+  .lawActions button{padding:10px 13px; font-size:12.5px; background:var(--forest); color:#fff}
+  .lawActions button.ghost2{background:#fff; border:1.5px solid #CFDBD3; color:var(--forest)}
+  .lawHint{font-size:11px; font-weight:600; color:var(--muted); line-height:1.55; margin-top:8px}
+  .lawHint b{color:var(--forest)}
+
+  /* ───── ✨ 표 밑 장점 한 줄 ───── */
+  .advList{display:grid; gap:6px; margin-top:8px}
+  .advCand{display:block; width:100%; text-align:left; padding:10px 12px; border-radius:10px; border:1.5px solid var(--line); background:#FCFDFC; font-size:13px; font-weight:700; color:var(--ink); line-height:1.55; letter-spacing:-.2px}
+  .advCand:hover{border-color:#B9D2C4; background:#F5FAF7}
+  .advCand.sel{border-color:var(--forest); background:#EDF4EF; color:var(--forest)}
+  .advCand .mark{color:var(--forest-2); margin-right:5px; font-weight:900}
+  .advEmpty{margin:8px 0 0; padding:10px 12px; border-radius:10px; background:#F7F9F7; font-size:12px; font-weight:600; color:var(--muted)}
+  .advEdit{margin-top:10px}
+  .advEdit label{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:800; color:var(--ink2); margin-bottom:5px}
+  .advEdit input[type=text]{width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-size:13.5px; font-weight:700; color:var(--forest); background:#FCFDFC; line-height:1.5}
+  .advEdit input[type=text]:focus{outline:none; border-color:var(--forest); background:#fff}
+  .advRow{display:flex; gap:7px; margin-top:9px; flex-wrap:wrap; align-items:center}
+  .advRow button{padding:10px 13px; font-size:12.5px; background:#EDF1ED; color:var(--forest)}
+  .advRow button:hover{background:#E2EAE4}
+  .advRow button.primary{background:var(--forest); color:#fff}
+  .advRow .chk{margin-left:auto}
+  .advNote{font-size:11px; font-weight:600; color:var(--muted); line-height:1.55; margin-top:8px}
+
+  /* ───── 저장 전 경고 모달 ───── */
+  .modal{position:fixed; inset:0; z-index:90; background:rgba(15,23,42,.48); display:flex; align-items:center; justify-content:center; padding:16px}
+  .modalCard{background:#fff; border-radius:16px; width:100%; max-width:520px; max-height:86vh; overflow:auto; padding:18px 18px 16px; box-shadow:0 20px 60px rgba(15,23,42,.3)}
+  .modalCard h3{margin:0 0 6px; font-size:16px; font-weight:900; color:var(--danger); letter-spacing:-.3px}
+  .modalCard p{margin:0; font-size:12.5px; font-weight:600; color:var(--ink2); line-height:1.55}
+  .modalCard ul{margin:10px 0 14px; padding-left:18px; font-size:12.5px; font-weight:600; line-height:1.65; color:#3F4A56}
+  .modalCard ul b{color:#8F1D1D}
+  .modalBtns{display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap}
+  .modalBtns button{padding:11px 14px; font-size:13px; border-radius:11px}
+  .modalBtns button.ghost2{background:#fff; border:1.5px solid #CFDBD3; color:var(--forest)}
+  .modalBtns button.go{background:var(--forest); color:#fff}
+  .modalBtns button.warn{background:#fff; border:1.5px solid #F3C4C4; color:#B91C1C}
+
   /* ───── 텍스트로 한 번에 ───── */
   #bulk{
     width:100%; min-height:104px; padding:11px 12px; border:1.5px solid var(--line); border-radius:10px;
@@ -172,7 +226,8 @@
     </div>
   </div>
   <div class="topbtns">
-    <button type="button" class="ghost" id="btnSample">예시 불러오기</button>
+    <button type="button" class="ghost" id="btnPropertySample">🏭 매물 스펙표 예시</button>
+    <button type="button" class="ghost" id="btnSample">일반 예시</button>
     <button type="button" class="ghost" id="btnClear">비우기</button>
     <button type="button" class="primary" id="btnSaveTop">🖼️ PNG 저장</button>
   </div>
@@ -194,7 +249,22 @@
       </div>
       <div class="field">
         <label for="fNote">표 아래 안내 문구 <span class="t">선택</span></label>
-        <textarea id="fNote" rows="2" maxlength="140" placeholder="가격은 2026년 11월 기준이며 매장 상황에 따라 달라질 수 있습니다."></textarea>
+        <textarea id="fNote" rows="2" maxlength="240" placeholder="가격은 2026년 11월 기준이며 매장 상황에 따라 달라질 수 있습니다."></textarea>
+      </div>
+    </section>
+
+    <section class="panel" id="lawPanel">
+      <h2><span aria-hidden="true">⚖️</span> 부동산광고법 자동 체크 <span style="font-weight:600; font-size:11px; color:#8A94A0">공장·창고·상가 스펙표</span></h2>
+      <p class="sub">매물 스펙표를 만들 때 공인중개사법 시행령 제17조의2(인터넷 표시·광고 명시사항) 기준으로 빠진 항목이나 위험한 표기를 자동으로 짚어 드립니다.</p>
+      <div class="lawHead">
+        <span class="lawBadge idle" id="lawBadge" aria-live="polite">⚖️ 확인 대기</span>
+        <label class="lawToggle"><input type="checkbox" id="chkLaw"> 매물 스펙표로 검사</label>
+        <span class="lawCount" id="lawCount"></span>
+      </div>
+      <ul class="lawList" id="lawList"></ul>
+      <div class="lawHint" id="lawHint"></div>
+      <div class="lawActions">
+        <button type="button" id="btnLawFix">🪄 누락 기본값 채우기 (위반건축물 해당없음 · 부가세 별도)</button>
       </div>
     </section>
 
@@ -214,6 +284,22 @@
         <label class="chk"><input type="checkbox" id="chkHead" checked> 첫 줄을 머리글로</label>
         <label class="chk"><input type="checkbox" id="chkEmph"> 마지막 줄 강조(합계)</label>
       </div>
+    </section>
+
+    <section class="panel" id="advPanel">
+      <h2><span aria-hidden="true">✨</span> 표 밑 장점 한 줄 <span style="font-weight:600; font-size:11px; color:#8A94A0">가볍게 한 줄</span></h2>
+      <p class="sub">표에 넣은 스펙(층·평수·호이스트·동력·대형차량 진입·크린룸·즉시입주 등)에서 사실만 골라 표 아래에 붙일 장점 한 줄을 뽑아 드립니다.</p>
+      <div class="advList" id="advList"></div>
+      <div class="advEdit">
+        <label for="advInput"><span>선택한 문장 (직접 고쳐도 됩니다)</span></label>
+        <input type="text" id="advInput" maxlength="140" placeholder="후보를 누르거나 스펙을 넣으면 여기에 장점 한 줄이 나옵니다">
+      </div>
+      <div class="advRow">
+        <button type="button" id="btnAdvRegen">🔄 후보 다시 뽑기</button>
+        <button type="button" class="primary" id="btnAdvCopy">📋 복사</button>
+        <label class="chk"><input type="checkbox" id="chkAdvOn" checked> 이미지 표 아래에 넣기</label>
+      </div>
+      <div class="advNote">이미지에는 <b>✓</b> 표시와 초록 글씨로 표 바로 아래 한 줄이 들어갑니다.</div>
     </section>
 
     <section class="panel">
@@ -255,6 +341,18 @@
   <button type="button" id="btnSaveM">🖼️ PNG 이미지 저장</button>
 </div>
 
+<div class="modal" id="lawModal" hidden role="dialog" aria-modal="true" aria-labelledby="lawModalTitle">
+  <div class="modalCard">
+    <h3 id="lawModalTitle">⚠️ 부동산광고법 체크에 걸렸어요</h3>
+    <p>이대로 저장하기 전에 아래 항목을 확인해 주세요. 법정 필수 표시가 빠지면 과태료 대상이 될 수 있습니다.</p>
+    <ul id="lawModalList"></ul>
+    <div class="modalBtns">
+      <button type="button" class="warn" id="btnLawModalSave">그래도 저장</button>
+      <button type="button" class="go" id="btnLawModalFix">고치러 가기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -275,7 +373,7 @@ var D = {
   MUTED: '#6C7A72',
   LINE: '#E4E7E2',
   ZEBRA: '#FAFBF9',
-  TITLE: 46, SUB: 22, HEAD: 22, CELL: 22, NOTE: 20,
+  TITLE: 46, SUB: 22, HEAD: 22, CELL: 22, NOTE: 20, ADV: 22,
   CX: 26, CY: 20,
   /* PC에 설치된 'Noto Sans KR'이 얇은 굵기로 잡혀 제목이 가늘게 나오는 일을 막으려고
      웹폰트인 Pretendard를 먼저 쓰고, 없으면 Noto Sans KR → 맑은 고딕 순서로 넘어간다 */
@@ -353,7 +451,10 @@ var ST = {
   cols: 3,
   rows: [],
   head: true,
-  emph: false
+  emph: false,
+  adv: '',
+  advOn: true,
+  lawMode: null      /* null=자동 감지, true=매물 스펙표 검사, false=일반 표 */
 };
 
 var SAMPLE = {
@@ -371,6 +472,30 @@ var SAMPLE = {
     ['합계 (4종)', '13,600원', '선물 포장 +500원']
   ]
 };
+
+var PROP_SAMPLE = {
+  title: '인천 서구 가좌동 공장 임대',
+  sub: '매물 정보 및 특징 · [부동산 인터넷광고법 준수 규격]',
+  note: '우리부동산 공인중개사사무소 | 대표 김태형 | 등록번호 28260-2023-00082 | 인천광역시 서구 건지로 167 | 032-576-2600 / 010-2660-8276',
+  head: true,
+  emph: false,
+  rows: [
+    ['항목', '내용'],
+    ['소재지 및 층수', '인천광역시 서구 가좌동 (해당층: 지상 2층 중 1층 / 총 층수: 지상 2층)'],
+    ['면적', '1층 임대 147평 (약 486㎡) · 전용 약 113평'],
+    ['가격 (거래형태)', '보증금 6,500만 원 / 월 650만 원 (공장 임대) · 부가세 별도'],
+    ['관리비', '실비 부과 (전기·수도 실사용량) · 부가세 별도'],
+    ['층고 / 동력', '층고 약 7m (호이스트 구간) / 동력 200kW'],
+    ['화장실 수', '내부 화장실 2개 (1층·2층 각 1개)'],
+    ['위반건축물', '해당없음 (건축물대장 기준)'],
+    ['입주가능일 / 방향', '즉시 입주 가능 / 남동향 (주된 출입구 기준)'],
+    ['주차대수', '주차 3대 (전면 마당)'],
+    ['사용승인일 / 구조', '2019.08.08 (건축물대장) / 철골조, 일반공업지역'],
+    ['특징 및 설비', '호이스트 5톤 2기 · 화물승강기 · 6m 도로 · 대형차량 진입 · 마당 주차 3대']
+  ]
+};
+
+var PROP_OFFICE = '우리부동산 공인중개사사무소 | 대표 김태형 | 등록번호 28260-2023-00082 | 인천광역시 서구 건지로 167 | 032-576-2600 / 010-2660-8276';
 
 function blankGrid(rows, cols){
   var g = [];
@@ -397,11 +522,14 @@ function normalize(){
 }
 
 var STORE = 'woori_blog_table_v1';
+var advManual = false, advOffset = 0, advSig = '', ADV_POOL = [], ADV_SHOWN = [];
 function saveState(){
   try {
     localStorage.setItem(STORE, JSON.stringify({
       title: ST.title, sub: ST.sub, note: ST.note,
-      cols: ST.cols, rows: ST.rows, head: ST.head, emph: ST.emph
+      cols: ST.cols, rows: ST.rows, head: ST.head, emph: ST.emph,
+      adv: ST.adv, advOn: ST.advOn, lawMode: ST.lawMode,
+      advManual: advManual, advOffset: advOffset
     }));
   } catch(e){}
 }
@@ -418,6 +546,11 @@ function loadState(){
     ST.rows = Array.isArray(d.rows) ? d.rows : [];
     ST.head = d.head !== false;
     ST.emph = !!d.emph;
+    ST.adv = typeof d.adv === 'string' ? d.adv : '';
+    ST.advOn = d.advOn !== false;
+    ST.lawMode = (d.lawMode === true || d.lawMode === false) ? d.lawMode : null;
+    advManual = !!d.advManual;
+    advOffset = parseInt(d.advOffset, 10) || 0;
     return true;
   } catch(e){ return false; }
 }
@@ -445,8 +578,495 @@ function collect(){
   return {
     title: val('fTitle'), sub: val('fSub'), note: val('fNote'),
     head: !!ST.head, emph: !!ST.emph,
-    rows: table, cols: keep.length
+    rows: table, cols: keep.length,
+    adv: String(ST.adv || '').trim(), showAdv: ST.advOn !== false
   };
+}
+
+/* ══════════════════════════════════════════════════════
+   ⚖️ 부동산광고법 자동 체크 (공인중개사법 시행령 제17조의2 기준)
+   ══════════════════════════════════════════════════════ */
+var PROP_RE = /(공장|창고|상가|임대|매매|보증금|월세|호이스트|동력|층고|화장실|욕실|위반\s*건축물|부가세|입주\s*가능|입주\s*시기|사용승인일|주차\s*대수|전용\s*면적|계약\s*면적|대지|연면적|평당|카리프트|크린룸|\d+\s*평)/;
+
+function looksLikeProperty(data){
+  var t = [data.title, data.sub, data.note].concat(data.rows.map(function(r){ return r.join(' '); })).join(' ');
+  return PROP_RE.test(t);
+}
+function isLawOn(data){
+  if (ST.lawMode === true) return true;
+  if (ST.lawMode === false) return false;
+  return looksLikeProperty(data);
+}
+function escHtml(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function rowContaining(data, re){
+  for (var i = 0; i < data.rows.length; i++){
+    var joined = data.rows[i].join(' ').replace(/\s+/g, ' ').trim();
+    if (joined && re.test(joined)) return joined;
+  }
+  return '';
+}
+function snippetAround(flat, re){
+  var m = flat.match(re);
+  if (!m) return '';
+  var idx = m.index || 0;
+  return flat.slice(Math.max(0, idx - 30), Math.min(flat.length, idx + 70));
+}
+
+function evaluateLaw(data){
+  var cellText = data.rows.map(function(r){ return r.join(' '); }).join(' ');
+  var flat = [data.title, data.sub, data.note, cellText].join(' ').replace(/\s+/g, ' ').trim();
+  var active = isLawOn(data);
+  var items = [];
+  function add(id, label, ok, msg){ items.push({ id: id, label: label, ok: !!ok, msg: msg || '' }); }
+
+  /* 1. 화장실(욕실) 수 — 공장·상가 법정 필수 */
+  if (!/(화장실|욕실|WC)/i.test(flat)){
+    add('restroom', '화장실(욕실) 수', false, '공장·상가 법정 필수 표시 항목이에요. 예: 내부 화장실 2개');
+  } else {
+    var rt = rowContaining(data, /(화장실|욕실|WC)/i) || snippetAround(flat, /(화장실|욕실|WC)/i);
+    if (/확인\s*중|미정|미확인/.test(rt)){
+      add('restroom', '화장실(욕실) 수', false, "'확인중' 대신 실제 개수를 적어 주세요 (예: 내부 화장실 2개)");
+    } else {
+      var rtNoKw = rt.replace(/(화장실|욕실|WC)/ig, ' ').replace(/수/g, ' ');
+      if (/\d|한\s*개|두\s*개|세\s*개|네\s*개/.test(rtNoKw)) add('restroom', '화장실(욕실) 수', true, '화장실 수 확인됨');
+      else if (/(화장실|욕실)[^,|]{0,8}없음/.test(rt)) add('restroom', '화장실(욕실) 수', true, '화장실 없음으로 사실 기재');
+      else add('restroom', '화장실(욕실) 수', false, '개수를 적어 주세요 (예: 내부 화장실 2개 / 공용 화장실 남녀 각 1곳)');
+    }
+  }
+
+  /* 2. 위반건축물 — 확인중 금지, 기본 해당없음 */
+  if (!/위반\s*건축물/.test(flat)){
+    add('violation', '위반건축물', false, "'위반건축물: 해당없음' 표기가 없어요 (실제 위반일 때만 사실 기재)");
+  } else {
+    var vt = rowContaining(data, /위반\s*건축물/) || snippetAround(flat, /위반\s*건축물/);
+    if (/확인\s*중|미정|미확인/.test(vt)){
+      add('violation', '위반건축물', false, "'확인중' 금지 — 대장 확인 후 '해당없음'으로 (실제 위반일 때만 사실 기재)");
+    } else if (/해당\s*없음|해당없음|위반\s*없음|아님/.test(vt)){
+      add('violation', '위반건축물', true, '위반건축물: 해당없음');
+    } else {
+      var vrest = vt.replace(/위반\s*건축물/g, '').replace(/[:：|]/g, '').replace(/여부/g, '').trim();
+      if (vrest) add('violation', '위반건축물', true, '위반 사실 기재 — 건축물대장과 맞는지 확인하세요');
+      else add('violation', '위반건축물', false, "값이 비었어요 — '해당없음' 또는 사실 기재");
+    }
+  }
+
+  /* 3. 부가세 별도 */
+  if (!/(부가세|부가가치세|VAT)/i.test(flat)){
+    add('vat', '부가세 별도', false, "'부가세 별도' 표기가 없어요 — 가격·관리비 옆에 넣어 주세요");
+  } else {
+    var bt = rowContaining(data, /(부가세|부가가치세|VAT)/i) || snippetAround(flat, /(부가세|부가가치세|VAT)/i);
+    if (/별도/.test(bt)) add('vat', '부가세 별도', true, '부가세 별도 확인');
+    else if (/포함/.test(bt)) add('vat', '부가세 별도', false, "부가세가 '포함'으로 적혀 있어요 — 별도가 원칙 (실제 포함일 때만 포함)");
+    else add('vat', '부가세 별도', false, "'부가세 별도' 표기가 빠졌어요");
+  }
+
+  /* 4. 금칙어 — 작업홀 */
+  var badM = flat.match(/작업\s*홀/g);
+  if (badM) add('banned', '금칙어', false, "'작업홀' " + badM.length + "곳 — '호이스트·층고' 등 사실 표현으로 바꿔 주세요");
+  else add('banned', '금칙어', true, '작업홀 없음');
+
+  /* 5. 소재지 */
+  var locRow = rowContaining(data, /(소재지|주소|위치)/);
+  var addrRe = /(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)[^\s]{0,10}\s?(?:시|군|구)?\s?[가-힣0-9]+(?:동|읍|면|리|가)/;
+  var locRest = locRow ? locRow.replace(/소재지|주소|위치|및|층수|[:：|]/g, '').trim() : '';
+  if (addrRe.test(flat) || locRest.length >= 2) add('location', '소재지', true, '소재지 확인됨');
+  else add('location', '소재지', false, '소재지가 없어요 — 동·읍·면 단위까지 적어 주세요');
+
+  /* 6. 면적 */
+  if (/\d+(?:\.\d+)?\s*(?:평|㎡|m²|제곱미터)/.test(flat)) add('area', '면적', true, '면적 확인됨');
+  else add('area', '면적', false, '면적이 없어요 — 예: 1층 147평(약 486㎡)');
+
+  /* 7. 층수 */
+  if (/(층수|해당\s*층|총\s*층|지상\s*\d+\s*층|지하\s*\d+\s*층|\d+\s*층(?!\s*고))/.test(flat)) add('floor', '층수', true, '층수 확인됨');
+  else add('floor', '층수', false, '층수가 없어요 — 총 층수와 해당 층을 함께 적어 주세요');
+
+  /* 8. 동력 */
+  if (/(동력|전력|kW|KW|kw|킬로와트)/.test(flat)) add('power', '동력', true, '동력 확인됨');
+  else add('power', '동력', false, "동력이 없어요 — 예: 동력 100kW (없으면 '동력 없음'으로 사실 기재)");
+
+  /* 9. 입주가능일 */
+  var miRow = rowContaining(data, /(입주\s*가능일?|입주\s*시기?|입주\s*가능|즉시\s*입주|즉시입주|입주\s*협의|협의\s*후\s*입주)/);
+  if (miRow && !/확인\s*중|미정|미확인/.test(miRow)) add('movein', '입주가능일', true, '입주가능일 확인됨');
+  else add('movein', '입주가능일', false, '입주가능일이 없어요 — 예: 즉시 입주 가능 / 2027.01.01');
+
+  /* 10. 사용승인일 */
+  var apRow = rowContaining(data, /(사용\s*승인\s*일?|사용승인|준공\s*일|준공\s*년월)/);
+  if (apRow && !/확인\s*중|미정|미확인/.test(apRow)) add('approval', '사용승인일', true, '사용승인일 확인됨');
+  else add('approval', '사용승인일', false, "사용승인일이 없어요 — '준공년월' 대신 대장 기준 사용승인일");
+
+  /* 11. 주차대수 */
+  var pkRow = rowContaining(data, /(주차\s*(?:대수|\d|가능|불가|없음|별도)|주차대수|주차)/);
+  if (pkRow && !/확인\s*중|미정|미확인/.test(pkRow)) add('parking', '주차대수', true, '주차대수 확인됨');
+  else add('parking', '주차대수', false, '주차대수가 없어요 — 예: 주차 3대 / 주차 불가');
+
+  /* 12. 방향 (주된 출입구 기준) */
+  var dirM = flat.match(/(?:남동|남서|북동|북서|동|서|남|북|정남|정동|정서|정북)향/);
+  if (dirM && !/방향[^|,]{0,10}(?:확인\s*중|미정|미확인)/.test(flat)) add('direction', '방향', true, '방향(' + dirM[0] + ') 확인됨');
+  else add('direction', '방향', false, '방향이 없어요 — 주된 출입구 기준 (예: 남동향 · 주된 출입구 기준)');
+
+  /* 13. 중개사무소 정보 5가지 (상호·대표·등록번호·소재지·전화) */
+  var hasReg = /\d{4,6}-\d{4}-\d{5}/.test(flat) || /등록번호/.test(flat);
+  var hasPhone = /(?:0\d{1,2}-\d{3,4}-\d{4})/.test(flat);
+  var hasName = /(공인중개사|중개사사무소|우리부동산)/.test(flat);
+  if (hasReg && hasPhone && hasName) add('office', '중개사무소 정보', true, '상호·등록번호·전화 확인됨');
+  else add('office', '중개사무소 정보', false, '하단에 상호·대표·등록번호·소재지·전화가 필요해요 — [누락 기본값 채우기]로 보충');
+
+  var fails = items.filter(function(it){ return !it.ok; });
+  return { active: active, items: items, fails: fails, failCount: fails.length, passCount: items.length - fails.length, total: items.length };
+}
+
+function renderLaw(){
+  var badge = $('lawBadge'), list = $('lawList'), hint = $('lawHint'), cnt = $('lawCount');
+  if (!badge) return;
+  var data = collect();
+  var res = evaluateLaw(data);
+  var chk = $('chkLaw'), fixBtn = $('btnLawFix');
+  if (chk && document.activeElement !== chk) chk.checked = res.active;
+  if (!res.active){
+    badge.className = 'lawBadge idle';
+    badge.textContent = '⚖️ 일반 표 — 광고법 체크 꺼짐';
+    list.innerHTML = ''; list.hidden = true;
+    cnt.textContent = '';
+    hint.innerHTML = '공장·창고·상가 <b>매물 스펙표</b> 내용을 넣거나 <b>매물 스펙표로 검사</b>를 켜면 법정 필수 항목을 자동으로 점검합니다.';
+    if (fixBtn) fixBtn.hidden = true;
+    return;
+  }
+  if (fixBtn) fixBtn.hidden = false;
+  list.hidden = false;
+  hint.innerHTML = '공인중개사법 시행령 제17조의2 · 국토교통부 고시 기준 — 화장실 수, 위반건축물(해당없음/사실), 부가세 별도, 소재지·면적·층수·동력·입주가능일·사용승인일·주차대수·방향, 중개사무소 정보, 금칙어(작업홀)까지 봅니다.';
+  if (res.failCount === 0){
+    badge.className = 'lawBadge ok';
+    badge.textContent = '✅ 광고법 체크 통과';
+  } else {
+    badge.className = 'lawBadge bad';
+    badge.textContent = '⚠️ 광고법 확인 필요 ' + res.failCount + '건';
+  }
+  cnt.textContent = '통과 ' + res.passCount + ' / ' + res.total;
+  var ordered = res.fails.concat(res.items.filter(function(it){ return it.ok; }));
+  var html = '';
+  ordered.forEach(function(it){
+    html += '<li class="lawItem ' + (it.ok ? 'ok' : 'fail') + '"><span class="ic" aria-hidden="true">' + (it.ok ? '✓' : '✕') + '</span><span><b>' + escHtml(it.label) + '</b>' + (it.msg ? '<small>' + escHtml(it.msg) + '</small>' : '') + '</span></li>';
+  });
+  list.innerHTML = html;
+}
+
+/* 누락 기본값 채우기 (위반건축물 해당없음 · 부가세 별도 · 중개사무소 정보) */
+function findRowIndex(re){
+  for (var i = 0; i < ST.rows.length; i++){
+    if (re.test(ST.rows[i].join(' '))) return i;
+  }
+  return -1;
+}
+function addPairRow(label, value){
+  var row = new Array(ST.cols).fill('');
+  row[0] = label;
+  if (ST.cols > 1) row[1] = value;
+  for (var i = 0; i < ST.rows.length; i++){
+    if (ST.rows[i].every(function(v){ return !String(v).trim(); })){ ST.rows[i] = row; return true; }
+  }
+  if (ST.rows.length >= MAX_ROWS){ toast('줄이 ' + MAX_ROWS + '개로 꽉 찼어요 — 빈 줄을 지우고 다시 눌러 주세요'); return false; }
+  ST.rows.push(row);
+  return true;
+}
+function fixLawDefaults(){
+  var changed = [];
+
+  /* 위반건축물 */
+  var vi = findRowIndex(/위반\s*건축물/);
+  if (vi < 0){
+    if (addPairRow('위반건축물', '해당없음')) changed.push('위반건축물 해당없음');
+  } else {
+    var vBefore = ST.rows[vi].join('|');
+    var vrow = ST.rows[vi].map(function(v){
+      return String(v).replace(/확인\s*중/g, '해당없음').replace(/미정|미확인/g, '해당없음');
+    });
+    var vj = vrow.join(' ');
+    var looksFact = /해당\s*없음|해당없음/.test(vj) || /위반\s*건축물[^|]{0,12}(?:있음|해당|무단|증축|불법)/.test(vj);
+    if (!looksFact){
+      var vci = -1;
+      for (var c = vrow.length - 1; c >= 1; c--){ if (String(vrow[c]).trim() && !/위반\s*건축물/.test(String(vrow[c]))){ vci = c; break; } }
+      if (vci < 1) vci = 1;
+      if (vci < vrow.length) vrow[vci] = '해당없음';
+    }
+    if (vrow.join('|') !== vBefore) changed.push('위반건축물 해당없음');
+    ST.rows[vi] = vrow;
+  }
+
+  /* 부가세 별도 */
+  var bi = findRowIndex(/(부가세|부가가치세|VAT)/i);
+  if (bi >= 0){
+    var bBefore = ST.rows[bi].join('|');
+    var brow = ST.rows[bi];
+    if (!/별도/.test(brow.join(' '))){
+      var done = false;
+      brow = brow.map(function(v){
+        if (done) return v;
+        var nv = String(v).replace(/(부가세|부가가치세|VAT)\s*(?:포함|미정|확인\s*중|미확인)/ig, function(m, a){ done = true; return a + ' 별도'; });
+        if (!done && /(부가세|부가가치세|VAT)/i.test(nv) && !/별도/.test(nv)){
+          nv = nv.replace(/(부가세|부가가치세|VAT)(?!\s*별도)/i, '$1 별도'); done = true;
+        }
+        return nv;
+      });
+      if (!done){
+        var bci = 1;
+        for (var c2 = brow.length - 1; c2 >= 1; c2--){ if (String(brow[c2]).trim()){ bci = c2; break; } }
+        brow[bci] = (String(brow[bci] || '').trim() ? String(brow[bci]).trim() + ' · ' : '') + '부가세 별도';
+      }
+    }
+    if (brow.join('|') !== bBefore) changed.push('부가세 별도');
+    ST.rows[bi] = brow;
+  } else {
+    var pi = findRowIndex(/(보증금|월세|매매가|가격|관리비)/);
+    if (pi >= 0){
+      var prow = ST.rows[pi];
+      var best = -1, bestLen = -1;
+      for (var c3 = 1; c3 < prow.length; c3++){ var L = String(prow[c3]).trim().length; if (L > bestLen){ bestLen = L; best = c3; } }
+      if (best >= 1 && bestLen > 0){
+        prow[best] = String(prow[best]).trim() + ' · 부가세 별도';
+        ST.rows[pi] = prow; changed.push('부가세 별도');
+      } else if (addPairRow('부가세', '별도')) changed.push('부가세 별도');
+    } else if (addPairRow('부가세', '별도')) changed.push('부가세 별도');
+  }
+
+  /* 중개사무소 정보 (안내 문구) */
+  var noteEl = $('fNote');
+  var noteVal = String(noteEl.value || '').trim();
+  if (!/등록번호/.test(noteVal)){
+    noteEl.value = noteVal ? noteVal + '\n' + PROP_OFFICE : PROP_OFFICE;
+    ST.note = noteEl.value;
+    changed.push('중개사무소 정보');
+  }
+
+  ST.lawMode = true;
+  renderGrid(); scheduleRender(); saveState();
+  toast(changed.length ? '기본값을 채웠어요 · ' + changed.join(', ') : '채울 기본값이 이미 들어 있어요');
+}
+
+/* 저장 전 경고 모달 */
+var lawSaveCallback = null;
+function openLawModal(fails, cb){
+  lawSaveCallback = cb || null;
+  var ul = $('lawModalList');
+  ul.innerHTML = fails.map(function(it){
+    return '<li><b>' + escHtml(it.label) + '</b> — ' + escHtml(it.msg) + '</li>';
+  }).join('');
+  $('lawModal').hidden = false;
+  var b = $('btnLawModalFix');
+  if (b) b.focus();
+}
+function closeLawModal(){
+  $('lawModal').hidden = true;
+  lawSaveCallback = null;
+}
+
+/* ══════════════════════════════════════════════════════
+   ✨ 표 밑 장점 한 줄 생성기
+   ══════════════════════════════════════════════════════ */
+function hasBatchim(w){
+  if (!w) return false;
+  var code = w.charCodeAt(w.length - 1);
+  if (code < 0xAC00 || code > 0xD7A3) return false;
+  return (code - 0xAC00) % 28 > 0;
+}
+function withJosa(w, a, b){ return w + (hasBatchim(w) ? a : b); }
+
+function advFacts(data){
+  var tt = [data.title, data.sub].concat(data.rows.map(function(r){ return r.join(' '); })).join(' ').replace(/\s+/g, ' ');
+  var f = { floor: '', area: '', hoist: '', power: '', height: '', road: '', yard: '', truck: false, parking: '', lift: '', cleanroom: false, immediate: false, office: false, door: '', type: '매물' };
+
+  var fm = tt.match(/(\d+)\s*층\s*중\s*(\d+)\s*층/);
+  if (fm) f.floor = fm[2] + '층';
+  else {
+    var f2 = tt.match(/(?:^|[^\d총지상])((?:지하\s*)?\d+)\s*층(?!\s*고)/);
+    if (f2) f.floor = f2[1].replace(/\s+/g, '') + '층';
+  }
+
+  var am = tt.match(/(\d+(?:\.\d+)?)\s*평/);
+  if (am) f.area = am[1] + '평';
+
+  var hm = tt.match(/호이스트\s*(?:([0-9.]+)\s*톤)?/);
+  if (hm){
+    var tonM = tt.match(/호이스트[^\d]{0,4}([0-9.]+)\s*톤/) || tt.match(/([0-9.]+)\s*톤\s*호이스트/);
+    var ton = (hm[1] || (tonM ? tonM[1] : ''));
+    var cnt = tt.match(/호이스트[^·,.]{0,24}?(\d+)\s*기/);
+    f.hoist = (ton ? ton + '톤 ' : '') + '호이스트' + (cnt ? ' ' + cnt[1] + '기' : '');
+  }
+
+  var pm = tt.match(/(?:동력|전력)[^\d]{0,8}(\d+(?:\.\d+)?\s*(?:kW|KW|kw|킬로와트))/);
+  if (!pm) pm = tt.match(/(\d+(?:\.\d+)?\s*(?:kW|KW|kw|킬로와트))/);
+  if (pm) f.power = '동력 ' + pm[1].replace(/\s+/g, '').replace(/킬로와트/, 'kW');
+
+  var gm = tt.match(/층고[^\d]{0,8}(\d+(?:\.\d+)?(?:\s*[~∼\-]\s*\d+(?:\.\d+)?)?\s*(?:m|미터))/i);
+  if (gm) f.height = '층고 ' + gm[1].replace(/\s+/g, '').replace(/미터/, 'm');
+
+  var rm = tt.match(/(\d+(?:\.\d+)?\s*m)\s*도로/i);
+  if (rm) f.road = rm[1].replace(/\s+/g, '') + ' 도로';
+  else if (/(대로변|도로\s*접|도로에\s*접)/.test(tt)) f.road = '대로변 도로';
+
+  if (/넓은\s*마당/.test(tt)) f.yard = '넓은 마당';
+  else if (/마당/.test(tt)) f.yard = '마당';
+  f.truck = /(대형\s*차량|대형차량)/.test(tt);
+
+  var pk = tt.match(/주차\s*(\d+)\s*대/);
+  if (pk) f.parking = '주차 ' + pk[1] + '대';
+  else if (/주차\s*가능/.test(tt)) f.parking = '주차 가능';
+
+  if (/화물\s*승강기/.test(tt)) f.lift = '화물승강기';
+  else if (/카리프트/.test(tt)) f.lift = '카리프트';
+  else if (/리프트/.test(tt)) f.lift = '리프트';
+
+  f.cleanroom = /크린룸/.test(tt);
+  f.immediate = /즉시\s*입주/.test(tt);
+  f.office = /(사무실|탕비실)/.test(tt);
+  if (/(슬라이딩|행거)\s*도어/.test(tt)) f.door = '대형 슬라이딩 도어';
+
+  if (/공장/.test(tt) && /창고/.test(tt)) f.type = '공장·창고';
+  else if (/공장/.test(tt)) f.type = '공장';
+  else if (/창고/.test(tt)) f.type = '창고';
+  else if (/상가/.test(tt)) f.type = '상가';
+  else if (/사무실/.test(tt)) f.type = '사무실';
+
+  f.core = [f.hoist, f.power, f.height].filter(Boolean);
+  f.special = [f.cleanroom ? '크린룸' : '', f.immediate ? '즉시 입주' : '', f.lift, f.office ? '사무실' : '', f.door, f.parking].filter(Boolean);
+
+  var acc = '';
+  var places = [f.road, f.yard].filter(Boolean).join('·');
+  if (f.truck && places) acc = withJosa(places, '으로', '로') + ' 대형차량 작업이 수월한';
+  else if (f.truck) acc = '대형차량 작업이 수월한';
+  else if (places) acc = withJosa(places, '으로', '로') + ' 차량 접근이 편한';
+  else if (f.lift) acc = f.lift + '로 상하차가 편한';
+  f.accessPhrase = acc;
+  return f;
+}
+
+function buildAdvPool(f){
+  var lead = [f.floor, f.area].filter(Boolean).join(' ');
+  var head = lead ? lead + ' ' : '';
+  var unit = f.type || '매물';
+  var core = f.core, sp = f.special, acc = f.accessPhrase;
+  var pool = [];
+  function add(s){
+    s = String(s || '').replace(/\s+/g, ' ').replace(/\s+\./g, '.').trim();
+    if (s && pool.indexOf(s) < 0) pool.push(s);
+  }
+  if (core.length && acc) add(core.join('·') + ' 완비, ' + acc + ' ' + head + unit + '입니다.');
+  if (core.length) add(withJosa(core.join('·'), '을', '를') + ' 갖춘 ' + head + unit + '입니다.' + (sp.length ? ' ' + sp.join('·') + '까지 가능합니다.' : ''));
+  if (lead && sp.length) add(head + unit + ' — ' + sp.join('·') + ' 조건으로 바로 활용하기 좋습니다.');
+  if (lead) add(head + unit + (core.length ? ', ' + core.join('·') : '') + (acc ? '. ' + acc + ' 구조입니다.' : '입니다.'));
+  if (sp.length && core.length) add(sp.join('·') + '에 ' + core.join('·') + '까지 갖춰 실사용이 편한 ' + (lead ? lead + ' ' : '') + unit + '입니다.');
+  if (acc) add(acc + ' ' + head + unit + '입니다.' + (sp.length ? ' ' + sp.join('·') + ' 가능.' : ''));
+  if (f.immediate) add(head + unit + (core.length ? ', ' + core.join('·') : '') + ' — 즉시 입주 가능한 조건입니다.');
+  if (core.length && !lead) add(withJosa(core.join('·'), '을', '를') + ' 갖춘 ' + unit + ' 매물입니다.');
+  if (!lead && sp.length) add(sp.join('·') + ' 조건을 갖춘 ' + unit + ' 매물입니다.');
+  if (!pool.length) add('표에 정리한 스펙을 바탕으로 조건을 한눈에 확인하실 수 있습니다.');
+  return pool;
+}
+
+function advStateSig(data){
+  return data.title + '|' + data.sub + '|' + data.rows.map(function(r){ return r.join('~'); }).join('|');
+}
+
+function renderAdvList(){
+  var box = $('advList');
+  if (!box) return;
+  if (!ADV_SHOWN.length){
+    box.innerHTML = '<p class="advEmpty">표에 스펙(층·평수·호이스트·동력 등)을 넣으면 장점 한 줄 후보가 여기에 나옵니다.</p>';
+    return;
+  }
+  var html = '';
+  var cur = String(ST.adv || '').trim();
+  ADV_SHOWN.forEach(function(s, i){
+    html += '<button type="button" class="advCand' + (s === cur ? ' sel' : '') + '" data-i="' + i + '"><span class="mark">✓</span>' + escHtml(s) + '</button>';
+  });
+  box.innerHTML = html;
+  Array.prototype.forEach.call(box.querySelectorAll('.advCand'), function(btn){
+    btn.addEventListener('click', function(){ pickAdv(parseInt(btn.getAttribute('data-i'), 10)); });
+  });
+}
+
+function updateAdv(){
+  var data = collect();
+  var inp = $('advInput');
+  var chk = $('chkAdvOn');
+  if (chk && document.activeElement !== chk) chk.checked = ST.advOn !== false;
+  if (!data.rows.length){
+    advSig = advStateSig(data);
+    ADV_POOL = []; ADV_SHOWN = [];
+    if (!advManual) ST.adv = '';
+    if (inp && document.activeElement !== inp) inp.value = ST.adv;
+    renderAdvList();
+    return;
+  }
+  var sig = advStateSig(data);
+  if (sig !== advSig){
+    advSig = sig;
+    ADV_POOL = buildAdvPool(advFacts(data));
+    if (!advManual){
+      advOffset = 0;
+      ST.adv = ADV_POOL.length ? ADV_POOL[0] : '';
+    }
+  } else if (!ADV_POOL.length){
+    ADV_POOL = buildAdvPool(advFacts(data));
+  }
+  if (advOffset >= ADV_POOL.length) advOffset = 0;
+  var list = [];
+  for (var i = 0; i < Math.min(3, ADV_POOL.length); i++){
+    var s = ADV_POOL[(advOffset + i) % ADV_POOL.length];
+    if (list.indexOf(s) < 0) list.push(s);
+  }
+  ADV_SHOWN = list;
+  if (!advManual && (!ST.adv || ADV_SHOWN.indexOf(ST.adv) < 0)) ST.adv = ADV_SHOWN[0] || '';
+  if (inp && document.activeElement !== inp) inp.value = ST.adv;
+  renderAdvList();
+}
+
+function pickAdv(i){
+  var s = ADV_SHOWN[i];
+  if (!s) return;
+  advManual = false;
+  ST.adv = s;
+  var inp = $('advInput');
+  if (inp) inp.value = s;
+  renderAdvList(); draw(); saveState();
+  toast('이 문장으로 선택했어요');
+}
+function regenAdv(){
+  if (!ADV_POOL.length){ toast('먼저 표에 스펙을 넣어 주세요'); return; }
+  var n = ADV_POOL.length;
+  if (n > 3) advOffset = (advOffset + 3) % n;
+  else if (n > 1) advOffset = (advOffset + 1) % n;
+  advManual = false;
+  var list = [];
+  for (var i = 0; i < Math.min(3, n); i++){
+    var s = ADV_POOL[(advOffset + i) % n];
+    if (list.indexOf(s) < 0) list.push(s);
+  }
+  ADV_SHOWN = list;
+  ST.adv = ADV_SHOWN[0] || '';
+  var inp = $('advInput');
+  if (inp) inp.value = ST.adv;
+  renderAdvList(); draw(); saveState();
+  toast('후보를 다시 뽑았어요');
+}
+function copyAdv(){
+  var text = String(($('advInput') ? $('advInput').value : ST.adv) || '').trim();
+  if (!text){ toast('복사할 문장이 없어요'); return; }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){}
+    ta.remove();
+    toast(ok ? '📋 표 밑 장점 한 줄을 복사했어요' : '복사에 실패했어요 — 문장을 직접 선택해 주세요');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('📋 표 밑 장점 한 줄을 복사했어요'); }, fallback);
+  } else fallback();
 }
 
 /* ══════════════════════════════════════════════════════
@@ -522,14 +1142,20 @@ function compute(data){
 
   var noteLh = Math.round(D.NOTE * 1.55);
   var noteLines = data.note ? wrapText(data.note, 500, D.NOTE, innerW - 24) : [];
-  var noteTop = tableTop + tableH + 26;
+  var advText = (!placeholder && data.showAdv && data.adv) ? ('✓ ' + data.adv) : '';
+  var advLines = advText ? wrapText(advText, 700, D.ADV, innerW - 20) : [];
+  var advLh = Math.round(D.ADV * 1.55);
+  var advTop = tableTop + tableH + 24;
+  var noteTop = advLines.length ? (advTop + advLines.length * advLh + 14) : (tableTop + tableH + 26);
   var H = noteTop + (noteLines.length ? noteLines.length * noteLh : 0) + D.PADB;
 
   return {
     innerW: innerW, titleLines: titleLines, titleLh: titleLh,
     subLines: subLines, subLh: subLh, ruleY: ruleY,
     tableTop: tableTop, tableH: tableH, colW: colW,
-    prepared: prepared, placeholder: placeholder, noteLines: noteLines, noteTop: noteTop, noteLh: noteLh,
+    prepared: prepared, placeholder: placeholder,
+    advLines: advLines, advTop: advTop, advLh: advLh,
+    noteLines: noteLines, noteTop: noteTop, noteLh: noteLh,
     H: H
   };
 }
@@ -640,6 +1266,15 @@ function draw(){
     c.stroke();
   }
 
+  /* 표 밑 장점 한 줄 */
+  if (g.advLines.length){
+    c.fillStyle = D.GREEN2;
+    c.font = font(700, D.ADV);
+    g.advLines.forEach(function(line, i){
+      c.fillText(line, D.PAD, g.advTop + i * g.advLh);
+    });
+  }
+
   /* 안내 문구 */
   if (g.noteLines.length){
     c.fillStyle = D.GREEN2;
@@ -657,7 +1292,7 @@ function draw(){
 var rafId = 0;
 function scheduleRender(){
   if (rafId) cancelAnimationFrame(rafId);
-  rafId = requestAnimationFrame(function(){ rafId = 0; draw(); });
+  rafId = requestAnimationFrame(function(){ rafId = 0; updateAdv(); renderLaw(); draw(); });
 }
 
 /* ══════════════════════════════════════════════════════
@@ -803,6 +1438,8 @@ function applyBulk(){
   }
   ST.cols = cols;
   ST.rows = grid;
+  advSig = ''; advManual = false; advOffset = 0; ST.adv = '';
+  if (looksLikeProperty({ title: val('fTitle'), sub: val('fSub'), note: val('fNote'), rows: grid })) ST.lawMode = true;
   renderGrid(); scheduleRender(); saveState();
   var msg = cols + '칸 × ' + nRows + '줄로 채웠어요';
   if (maxC > MAX_COLS) msg += ' (칸이 많은 줄은 앞 4칸만 사용)';
@@ -818,19 +1455,39 @@ function applySample(){
   ST.head = SAMPLE.head; ST.emph = SAMPLE.emph;
   ST.cols = SAMPLE.rows[0].length;
   ST.rows = SAMPLE.rows.map(function(r){ return r.slice(); });
+  ST.lawMode = false;
+  ST.adv = ''; ST.advOn = true; advManual = false; advOffset = 0; advSig = '';
   $('fTitle').value = ST.title;
   $('fSub').value = ST.sub;
   $('fNote').value = ST.note;
   $('chkHead').checked = ST.head;
   $('chkEmph').checked = ST.emph;
   renderGrid(); scheduleRender(); saveState();
-  toast('예시를 불러왔어요');
+  toast('일반 예시를 불러왔어요');
+}
+
+function applyPropertySample(){
+  ST.title = PROP_SAMPLE.title; ST.sub = PROP_SAMPLE.sub; ST.note = PROP_SAMPLE.note;
+  ST.head = PROP_SAMPLE.head; ST.emph = PROP_SAMPLE.emph;
+  ST.cols = 2;
+  ST.rows = PROP_SAMPLE.rows.map(function(r){ return r.slice(); });
+  ST.lawMode = true;
+  ST.adv = ''; ST.advOn = true; advManual = false; advOffset = 0; advSig = '';
+  $('fTitle').value = ST.title;
+  $('fSub').value = ST.sub;
+  $('fNote').value = ST.note;
+  $('chkHead').checked = ST.head;
+  $('chkEmph').checked = ST.emph;
+  renderGrid(); scheduleRender(); saveState();
+  toast('매물 스펙표 예시를 불러왔어요 — 광고법 체크와 장점 한 줄이 자동으로 나와요');
 }
 
 function clearAll(){
   ST.title = ''; ST.sub = ''; ST.note = '';
   ST.cols = 3; ST.rows = blankGrid(4, 3);
   ST.head = true; ST.emph = false;
+  ST.lawMode = null;
+  ST.adv = ''; ST.advOn = true; advManual = false; advOffset = 0; advSig = '';
   $('fTitle').value = ''; $('fSub').value = ''; $('fNote').value = '';
   $('bulk').value = '';
   $('chkHead').checked = true; $('chkEmph').checked = false;
@@ -846,7 +1503,7 @@ function stamp(){
   function p(n){ return (n < 10 ? '0' : '') + n; }
   return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes());
 }
-function savePng(oneX){
+function doSavePng(oneX){
   draw();
   var name = (ST.title ? ST.title.replace(/[\\/:*?"<>|\s]+/g, '').slice(0, 24) : '표') + '_' + stamp() + '.png';
   var run = function(){
@@ -881,6 +1538,15 @@ function savePng(oneX){
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
     toast('가로 ' + small.width + 'px로 저장했어요');
   }, 'image/png');
+}
+function savePng(oneX){
+  draw();
+  var res = evaluateLaw(collect());
+  if (res.active && res.failCount > 0){
+    openLawModal(res.fails, function(){ doSavePng(oneX); });
+    return;
+  }
+  doSavePng(oneX);
 }
 function g_height(){ return Math.round(cv.height / D.SCALE); }
 
@@ -919,7 +1585,39 @@ function bind(){
   });
 
   $('btnSample').addEventListener('click', applySample);
+  $('btnPropertySample').addEventListener('click', applyPropertySample);
   $('btnClear').addEventListener('click', clearAll);
+
+  $('chkLaw').addEventListener('change', function(){
+    ST.lawMode = $('chkLaw').checked;
+    renderLaw(); saveState();
+  });
+  $('btnLawFix').addEventListener('click', fixLawDefaults);
+  $('btnAdvRegen').addEventListener('click', regenAdv);
+  $('btnAdvCopy').addEventListener('click', copyAdv);
+  $('advInput').addEventListener('input', function(){
+    ST.adv = $('advInput').value.slice(0, 140);
+    advManual = true;
+    scheduleRender(); saveState();
+  });
+  $('chkAdvOn').addEventListener('change', function(){
+    ST.advOn = $('chkAdvOn').checked;
+    scheduleRender(); saveState();
+  });
+  $('btnLawModalFix').addEventListener('click', function(){
+    closeLawModal();
+    var p = $('lawPanel');
+    if (p && p.scrollIntoView) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('btnLawModalSave').addEventListener('click', function(){
+    var cb = lawSaveCallback;
+    $('lawModal').hidden = true;
+    lawSaveCallback = null;
+    if (cb) cb();
+  });
+  $('lawModal').addEventListener('click', function(e){
+    if (e.target === $('lawModal')) closeLawModal();
+  });
 
   $('btnSave').addEventListener('click', function(){ savePng(false); });
   $('btnSaveTop').addEventListener('click', function(){ savePng(false); });
@@ -961,8 +1659,12 @@ $('fSub').value = ST.sub;
 $('fNote').value = ST.note;
 $('chkHead').checked = ST.head;
 $('chkEmph').checked = ST.emph;
+$('chkAdvOn').checked = ST.advOn !== false;
+$('advInput').value = ST.adv || '';
 bind();
 renderGrid();
+updateAdv();
+renderLaw();
 draw();
 
 /* 한글 폰트(웹폰트)가 늦게 와도 정확한 굵기로 다시 그린다 */
@@ -979,7 +1681,12 @@ if (document.fonts && document.fonts.load){
 /* 확인용 */
 window.__tableTool = {
   state: ST, draw: draw, collect: collect, applyBulk: applyBulk, parse: parseTable,
-  sample: applySample
+  sample: applySample, propertySample: applyPropertySample,
+  evaluateLaw: function(){ return evaluateLaw(collect()); },
+  fixLawDefaults: fixLawDefaults, renderLaw: renderLaw, updateAdv: updateAdv,
+  regenAdv: regenAdv, copyAdv: copyAdv, pickAdv: pickAdv,
+  advShown: function(){ return ADV_SHOWN.slice(); },
+  openLawModal: openLawModal, savePng: savePng, doSavePng: doSavePng
 };
 })();
 </script>
