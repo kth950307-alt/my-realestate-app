@@ -988,7 +988,12 @@
       var head = atom;   /* 소제목 판정은 normalizeLines 에서 끝낸다(PC·모바일 모두 동일) */
       if(head){
         flush();
+        if(html.length > 0){
+          html.push("<p" + center + "><br></p>");
+          html.push("<p" + center + "><br></p>");
+        }
         html.push("<p" + center + ">" + BOLD_OPEN + escLine(stripMarks(s)) + BOLD_CLOSE + "</p>");
+        html.push("<p" + center + "><br></p>");
         continue;
       }
       var esc = boldify(escLine(s));
