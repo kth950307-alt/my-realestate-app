@@ -1708,13 +1708,22 @@
       if(!imgs.length){ showToast('저장할 이미지가 없습니다'); return; }
       if(btn && btn.disabled) return;
       const orig = btn ? btn.textContent : '';
-      if(btn){ btn.disabled = true; btn.textContent = '저장 중 1/' + imgs.length + '...'; }
+      const n = imgs.length;
+      let got = 0;
+      const label = () => { if(btn) btn.textContent = '저장 중 ' + got + '/' + n + '...'; };
+      if(btn){ btn.disabled = true; label(); }
+
+      /* 1) 화면에 이미 떠 있는 이미지 → canvas 대체본을 먼저 확보(네트워크 없이 즉시) */
+      const canvasSet = await Promise.all(imgs.map(im => canvasBytes(im.url).catch(() => null)));
+
+      /* 2) 원본 바이트는 병렬로 받아 온다 (캐시에 있으면 즉시, 막힌 이미지는 20초 후 canvas로 대체) */
+      const fetched = await Promise.all(imgs.map(im => fetchBytes(im.url, 20000).then(b => {
+        got++; label(); return b;
+      }).catch(() => null)));
+
       const files = [], fails = [], used = {};
-      for(let i = 0; i < imgs.length; i++){
-        if(btn) btn.textContent = '저장 중 ' + (i + 1) + '/' + imgs.length + '...';
-        let data = null;
-        try{ data = await fetchBytes(imgs[i].url, 15000); }catch(e){}
-        if(!data){ try{ data = await canvasBytes(imgs[i].url); }catch(e){} }
+      for(let i = 0; i < n; i++){
+        const data = fetched[i] || canvasSet[i];
         if(data) files.push({ name: zipEntryName(imgs[i], i, used), data: data });
         else fails.push(i + 1);
       }
