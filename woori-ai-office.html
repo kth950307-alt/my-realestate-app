@@ -405,7 +405,7 @@
         font-size: 12px; padding: 8px 9px; line-height: 1.35;
       }
       .body-actions { width: 100%; }
-      .body-actions .btn-primary { flex: 1 1 100%; padding: 10px 12px; }
+      .body-actions .btn-primary { flex: 1 1 auto; padding: 10px 12px; }
       .body-actions .btn-sub { flex: 0 0 auto; }
     }
     .toast {
@@ -1285,6 +1285,7 @@
        ============================================================ */
     const PUB_KEY = 'woori_published_posts';
     let publishedSet = new Set();
+    const bodyLenCache = {};   /* slug → {chars, body} : 모드 전환 때 본문 재다운로드 방지 */
     try {
       const saved = JSON.parse(localStorage.getItem(PUB_KEY) || '[]');
       if (Array.isArray(saved)) publishedSet = new Set(saved.map(String));
@@ -1311,6 +1312,8 @@
     async function loadCharCounts(){
       await Promise.all(postsCache.map(async (p) => {
         if(p._chars != null) return;
+        const hit = bodyLenCache[p.slug];
+        if(hit){ p._chars = hit.chars; p._bodyCache = hit.body; return; }
         try{
           if(p.body){ p._chars = countChars(p.body); return; }
           if(!p.body_url) return;
@@ -1319,6 +1322,7 @@
           const t = await r.text();
           p._bodyCache = t;
           p._chars = countChars(t);
+          if(p.slug) bodyLenCache[p.slug] = { chars: p._chars, body: t };
         }catch(e){}
       }));
     }
