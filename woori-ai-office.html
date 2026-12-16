@@ -1660,6 +1660,47 @@
       return name;
     }
 
+    /* 이미지 원본 바이트: 캐시된 fetch → 막히면 화면에 이미 띄운 <img>에서 canvas로 */
+    function fetchBytes(url, timeoutMs){
+      return new Promise((resolve, reject) => {
+        let done = false;
+        const ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const timer = setTimeout(() => {
+          if(done) return;
+          done = true;
+          try { if(ac) ac.abort(); } catch(e){}
+          reject(new Error('timeout'));
+        }, timeoutMs || 15000);
+        fetch(url, ac ? { signal: ac.signal } : undefined).then(async (r) => {
+          if(!r.ok) throw new Error('HTTP ' + r.status);
+          const buf = new Uint8Array(await r.arrayBuffer());
+          if(!buf.length) throw new Error('empty');
+          if(done) return;
+          done = true; clearTimeout(timer); resolve(buf);
+        }).catch((e) => {
+          if(done) return;
+          done = true; clearTimeout(timer); reject(e);
+        });
+      });
+    }
+
+    function canvasBytes(url){
+      return new Promise((resolve, reject) => {
+        const imgs = Array.from(document.querySelectorAll('.img-grid img'));
+        const el = imgs.find(i => i.getAttribute('src') === url) || imgs.find(i => i.src && i.src.indexOf(url) >= 0);
+        if(!el || !el.complete || !el.naturalWidth){ reject(new Error('img not ready')); return; }
+        try{
+          const c = document.createElement('canvas');
+          c.width = el.naturalWidth; c.height = el.naturalHeight;
+          c.getContext('2d').drawImage(el, 0, 0);
+          c.toBlob((b) => {
+            if(!b){ reject(new Error('toBlob fail')); return; }
+            b.arrayBuffer().then(a => resolve(new Uint8Array(a))).catch(reject);
+          }, 'image/png');
+        }catch(e){ reject(e); }
+      });
+    }
+
     async function saveImagesZip(){
       const p = window.__currentPost || postsCache[activePostIdx] || {};
       const imgs = p.images || [];
@@ -1671,13 +1712,11 @@
       const files = [], fails = [], used = {};
       for(let i = 0; i < imgs.length; i++){
         if(btn) btn.textContent = '저장 중 ' + (i + 1) + '/' + imgs.length + '...';
-        try{
-          const r = await fetch(imgs[i].url, { cache: 'no-store' });
-          if(!r.ok) throw new Error('HTTP ' + r.status);
-          const buf = new Uint8Array(await r.arrayBuffer());
-          if(!buf.length) throw new Error('empty');
-          files.push({ name: zipEntryName(imgs[i], i, used), data: buf });
-        }catch(e){ fails.push(i + 1); }
+        let data = null;
+        try{ data = await fetchBytes(imgs[i].url, 15000); }catch(e){}
+        if(!data){ try{ data = await canvasBytes(imgs[i].url); }catch(e){} }
+        if(data) files.push({ name: zipEntryName(imgs[i], i, used), data: data });
+        else fails.push(i + 1);
       }
       if(!files.length){
         showToast('이미지를 받지 못했습니다 — [⬇️ 순차 저장]을 눌러 주세요');
