@@ -1506,8 +1506,34 @@
   }
 
   function scheduleDraw(){
+    saveDraft();
     clearTimeout(drawTimer);
     drawTimer = setTimeout(draw, 180);
+  }
+
+  var DRAFT_KEY = "woori.contract.draft.v1";
+  function saveDraft(){
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        data: data,
+        notesEdited: notesEdited,
+        style: style,
+        role: role
+      }));
+    } catch(e){}
+  }
+  function loadDraft(){
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if(!raw) return false;
+      var parsed = JSON.parse(raw);
+      if(!parsed || !parsed.data) return false;
+      data = Object.assign({}, EXAMPLE, parsed.data);
+      if(parsed.notesEdited) notesEdited = Object.assign({ common:false, tenant:false, landlord:false }, parsed.notesEdited);
+      if(parsed.style === "doc" || parsed.style === "card") style = parsed.style;
+      if(parsed.role) role = parsed.role;
+      return true;
+    } catch(e){ return false; }
   }
 
   function syncStyleUI(){
@@ -1663,7 +1689,7 @@
     data = Object.assign({}, EXAMPLE);
     notesEdited = { common:false, tenant:false, landlord:false };
     $("exampleTag").hidden = false;
-    writeForm(); syncHanbangCalcs(); syncAutoTexts(true); writeForm(); draw();
+    writeForm(); syncHanbangCalcs(); syncAutoTexts(true); writeForm(); saveDraft(); draw();
     toast("가좌동 289-18 예시 값을 불러왔습니다");
   }
 
@@ -1680,7 +1706,7 @@
     data.termMode = "2"; data.customHandover = false; data.useSplit = false;
     notesEdited = { common:false, tenant:false, landlord:false };
     $("exampleTag").hidden = true;
-    writeForm(); syncHanbangCalcs(); syncAutoTexts(true); writeForm(); draw();
+    writeForm(); syncHanbangCalcs(); syncAutoTexts(true); writeForm(); saveDraft(); draw();
     toast("입력칸을 비웠습니다 — 값을 새로 넣어 주세요");
   }
 
@@ -1703,7 +1729,7 @@
     readForm();
     data.termMode = b.dataset.term;
     syncHanbangCalcs("termSeg");
-    syncAutoTexts(false); draw();
+    syncAutoTexts(false); saveDraft(); draw();
   });
 
   $("btnTenPct").addEventListener("click", function(){
@@ -1712,14 +1738,14 @@
     data.contractTotal = Math.round(data.deposit * 0.1);
     $("fContractTotal").value = data.contractTotal;
     syncHanbangCalcs("btnTenPct");
-    syncAutoTexts(false); draw();
+    syncAutoTexts(false); saveDraft(); draw();
     toast("계약금을 총 보증금의 10%(" + wonShort(data.contractTotal) + "원)로 계산했습니다");
   });
 
   document.querySelectorAll("[data-autonote]").forEach(function(b){
     b.addEventListener("click", function(){
       notesEdited[b.dataset.autonote] = false;
-      readForm(); syncAutoTexts(false); draw();
+      readForm(); syncAutoTexts(false); saveDraft(); draw();
       toast("안내 문구를 자동으로 다시 썼습니다");
     });
   });
@@ -1727,13 +1753,13 @@
   $("styleSeg").addEventListener("click", function(e){
     var b = e.target.closest("button[data-style]"); if(!b) return;
     style = b.dataset.style;
-    syncStyleUI(); draw();
+    syncStyleUI(); saveDraft(); draw();
   });
 
   $("roleSeg").addEventListener("click", function(e){
     var b = e.target.closest("button[data-role]"); if(!b) return;
     role = b.dataset.role;
-    syncStyleUI(); draw();
+    syncStyleUI(); saveDraft(); draw();
   });
 
   $("zoomSeg").addEventListener("click", function(e){
@@ -1851,6 +1877,7 @@
       data.specTerms = (cur ? cur + "\n\n" : "") + p.specTerms.trim();
     }
     writeForm();
+    saveDraft();
     draw();
     return true;
   }
@@ -1869,6 +1896,7 @@
     if (typeof text !== "string" || !text.trim()) return;
     $("fSpecTerms").value = text;
     data.specTerms = text;
+    saveDraft();
     draw();
     toast("특약 " + (d.payload.count || "") + "개를 특약 목록에 넣었어요");
     try { $("fSpecTerms").scrollIntoView({ behavior: "smooth", block: "center" }); } catch(err){}
@@ -1889,13 +1917,18 @@
   $("btnTerms").addEventListener("click", openTerms);
 
   /* 시작 */
+  var restored = loadDraft();
+  if (restored) { $("exampleTag").hidden = true; }
   writeForm();
   syncHanbangCalcs();
-  syncAutoTexts(true);
+  syncAutoTexts(!restored);
   writeForm();
   syncStyleUI();
   fontsReady().then(draw);
   setTimeout(draw, 500);
+  if (restored) {
+    setTimeout(function(){ toast("작성 중이던 내용을 이어서 불러왔습니다"); }, 250);
+  }
 })();
 </script>
 </body>
