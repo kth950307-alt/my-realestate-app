@@ -88,6 +88,18 @@
   .sw{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--ink2); cursor:pointer; margin-top:2px;}
   .sw input{width:17px; height:17px; accent-color:var(--royal);}
   .hintline{font-size:11px; font-weight:600; color:#94a3b8; margin-top:5px; letter-spacing:-.1px;}
+  .quickRow{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
+  .qbtn{border:1px solid var(--line); background:#fff; color:var(--ink2); border-radius:8px; padding:6px 10px;
+    font:700 12px/1 var(--sans); cursor:pointer; transition:.12s;}
+  .qbtn:hover{border-color:var(--navy); color:var(--navy);}
+  .qbtn[aria-pressed="true"]{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .calcBadge{margin-top:8px; padding:9px 11px; border-radius:10px; background:#f1f5f9; border:1px solid #dbe4f0;
+    font-size:12.5px; font-weight:700; color:var(--navy); line-height:1.45;}
+  .unitWithBtn{display:flex; gap:6px; align-items:stretch;}
+  .unitWithBtn .unit{flex:1;}
+  .miniBtn{border:1px solid var(--navy); background:#eef2ff; color:var(--navy); border-radius:8px; padding:0 9px;
+    font:800 11.5px/1 var(--sans); cursor:pointer; white-space:nowrap;}
+  .miniBtn:hover{background:var(--navy); color:#fff;}
   .safeList{display:flex; flex-direction:column; gap:7px; margin-top:4px;}
   .safeList label{display:flex; gap:7px; align-items:flex-start; font-size:12.2px; font-weight:700; color:#334155; line-height:1.45; cursor:pointer;}
   .safeList input{margin-top:2px; width:16px; height:16px; accent-color:var(--green); flex:0 0 auto;}
@@ -170,11 +182,11 @@
       </div>
 
       <details class="card" open>
-        <summary><span class="num">0</span> 계약 기본 <span class="m">예정일·소유자</span></summary>
+        <summary><span class="num">0</span> 계약 기본 <span class="m">계약일·소유자</span></summary>
         <div class="body">
           <div class="row2">
             <div class="fld">
-              <label for="fContractDate">계약 예정일</label>
+              <label for="fContractDate">계약일</label>
               <input type="date" id="fContractDate">
             </div>
             <div class="fld">
@@ -201,7 +213,106 @@
       </details>
 
       <details class="card" open>
-        <summary><span class="num">1</span> 목적물 · 기간 <span class="m">면적·기간</span></summary>
+        <summary><span class="num">1</span> 금액 · 일정 <span class="m">한방앱식 자동 계산</span></summary>
+        <div class="body">
+          <div class="row2">
+            <div class="fld">
+              <label for="fDeposit">총 보증금 (매매 시 매매가)</label>
+              <div class="unit"><input type="number" id="fDeposit" inputmode="numeric" placeholder="800"><span class="u">만원</span></div>
+            </div>
+            <div class="fld">
+              <label for="fRent">월 차임</label>
+              <div class="unit"><input type="number" id="fRent" inputmode="numeric" placeholder="80"><span class="u">만원</span></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="fld">
+              <label for="fContractTotal">계약금</label>
+              <div class="unitWithBtn">
+                <div class="unit"><input type="number" id="fContractTotal" inputmode="numeric" placeholder="80"><span class="u">만원</span></div>
+                <button type="button" class="miniBtn" id="btnTenPct" title="총 보증금의 10% 자동 입력">10%</button>
+              </div>
+            </div>
+            <div class="fld">
+              <label for="fMidpay">중도금 (없으면 0)</label>
+              <div class="unit"><input type="number" id="fMidpay" inputmode="numeric" placeholder="0"><span class="u">만원</span></div>
+            </div>
+          </div>
+          <div class="row2" id="midpayDateWrap" hidden>
+            <div class="fld">
+              <label for="fMidpayDate">중도금 지급일</label>
+              <input type="date" id="fMidpayDate">
+            </div>
+            <div class="fld" style="display:flex; align-items:flex-end; padding-bottom:6px;">
+              <div class="hintline" style="margin:0;">중도금 입력 시 잔금에서 자동 차감됩니다.</div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="fld">
+              <label for="fBalance">잔금 (자동 계산)</label>
+              <div class="unit"><input type="number" id="fBalance" inputmode="numeric" placeholder="720" style="background:#f8fafc; font-weight:800; color:var(--navy);"><span class="u">만원</span></div>
+            </div>
+            <div class="fld">
+              <label for="fBalanceDate">잔금일 (= 인도일·월세 기산일)</label>
+              <input type="date" id="fBalanceDate">
+            </div>
+          </div>
+          <div class="row3">
+            <div class="fld">
+              <label for="fRentDay">월세 납부일</label>
+              <div class="unit"><input type="number" id="fRentDay" inputmode="numeric" placeholder="5"><span class="u">일</span></div>
+            </div>
+            <div class="fld">
+              <label for="fRentTiming">납부 방식</label>
+              <select id="fRentTiming"><option value="후불">후불</option><option value="선불">선불</option></select>
+            </div>
+            <div class="fld" style="display:flex; align-items:flex-end; padding-bottom:6px;">
+              <label class="sw"><input type="checkbox" id="fVat"> 부가세 별도</label>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px; padding-top:8px; border-top:1px dashed var(--line);">
+            <label class="sw"><input type="checkbox" id="fCustomHandover"> 인도일이 잔금일과 다름</label>
+            <label class="sw"><input type="checkbox" id="fUseSplit"> 가계약금(1·2차 분할) 사용</label>
+          </div>
+
+          <div class="row2" id="handoverWrap" hidden style="margin-top:8px;">
+            <div class="fld">
+              <label for="fHandover">별도 인도일</label>
+              <input type="date" id="fHandover">
+            </div>
+            <div class="fld" style="display:flex; align-items:flex-end; padding-bottom:6px;">
+              <div class="hintline" style="margin:0;">잔금일과 다르면 특약에도 함께 적어 두세요.</div>
+            </div>
+          </div>
+
+          <div id="splitWrap" hidden style="margin-top:8px; padding:10px; background:#f8fafc; border-radius:10px; border:1px solid var(--line);">
+            <div class="row2">
+              <div class="fld">
+                <label for="fPart1Date">계약금 1차(가계약) 날짜</label>
+                <input type="date" id="fPart1Date">
+              </div>
+              <div class="fld">
+                <label for="fPart1Amt">계약금 1차 금액</label>
+                <div class="unit"><input type="number" id="fPart1Amt" inputmode="numeric" placeholder="20"><span class="u">만원</span></div>
+              </div>
+            </div>
+            <div class="row2" style="margin-bottom:0;">
+              <div class="fld">
+                <label for="fPart2Date">계약금 2차(본계약) 날짜</label>
+                <input type="date" id="fPart2Date">
+              </div>
+              <div class="fld">
+                <label for="fPart2Amt">계약금 2차 금액</label>
+                <div class="unit"><input type="number" id="fPart2Amt" inputmode="numeric" placeholder="60"><span class="u">만원</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card" open>
+        <summary><span class="num">2</span> 목적물 · 계약기간 <span class="m">초일산입 자동 계산</span></summary>
         <div class="body">
           <div class="fld">
             <label for="fLandBuilding">토지 / 건물</label>
@@ -211,7 +322,17 @@
             <label for="fPart">임대할 부분</label>
             <input type="text" id="fPart" placeholder="3층 일부 (70평 · 약 231.4㎡)">
           </div>
-          <div class="row3">
+          <div class="fld">
+            <label>계약기간 (잔금일 기준 초일산입 자동 계산)</label>
+            <div class="quickRow" id="termSeg">
+              <button type="button" class="qbtn" data-term="1" aria-pressed="false">1년</button>
+              <button type="button" class="qbtn" data-term="2" aria-pressed="true">2년 (기본)</button>
+              <button type="button" class="qbtn" data-term="3" aria-pressed="false">3년</button>
+              <button type="button" class="qbtn" data-term="5" aria-pressed="false">5년</button>
+              <button type="button" class="qbtn" data-term="custom" aria-pressed="false">직접 입력</button>
+            </div>
+          </div>
+          <div class="row2" id="customPeriodWrap" hidden>
             <div class="fld">
               <label for="fStart">시작일</label>
               <input type="date" id="fStart">
@@ -220,81 +341,8 @@
               <label for="fEnd">종료일</label>
               <input type="date" id="fEnd">
             </div>
-            <div class="fld">
-              <label for="fHandover">인도일</label>
-              <input type="date" id="fHandover">
-            </div>
           </div>
-          <div class="hintline" id="periodHint">기간 24개월</div>
-        </div>
-      </details>
-
-      <details class="card" open>
-        <summary><span class="num">2</span> 보증금 · 월세 · 일정 <span class="m">만원 단위</span></summary>
-        <div class="body">
-          <div class="row2">
-            <div class="fld">
-              <label for="fDeposit">보증금 (매매 시 매매가)</label>
-              <div class="unit"><input type="number" id="fDeposit" inputmode="numeric" placeholder="800"><span class="u">만원</span></div>
-            </div>
-            <div class="fld">
-              <label for="fRent">월 차임</label>
-              <div class="unit"><input type="number" id="fRent" inputmode="numeric" placeholder="80"><span class="u">만원</span></div>
-            </div>
-          </div>
-          <div class="row3">
-            <div class="fld">
-              <label for="fContractTotal">계약금 총액</label>
-              <div class="unit"><input type="number" id="fContractTotal" inputmode="numeric" placeholder="80"><span class="u">만원</span></div>
-            </div>
-            <div class="fld">
-              <label for="fMidpay">중도금</label>
-              <div class="unit"><input type="number" id="fMidpay" inputmode="numeric" placeholder="0"><span class="u">만원</span></div>
-            </div>
-            <div class="fld">
-              <label for="fRentDay">월세 납부일</label>
-              <div class="unit"><input type="number" id="fRentDay" inputmode="numeric" placeholder="5"><span class="u">일</span></div>
-            </div>
-          </div>
-          <div class="row2">
-            <div class="fld">
-              <label for="fPart1Date">계약금 1차 날짜</label>
-              <input type="date" id="fPart1Date">
-            </div>
-            <div class="fld">
-              <label for="fPart1Amt">계약금 1차 금액</label>
-              <div class="unit"><input type="number" id="fPart1Amt" inputmode="numeric" placeholder="20"><span class="u">만원</span></div>
-            </div>
-          </div>
-          <div class="row2">
-            <div class="fld">
-              <label for="fPart2Date">계약금 2차 날짜</label>
-              <input type="date" id="fPart2Date">
-            </div>
-            <div class="fld">
-              <label for="fPart2Amt">계약금 2차 금액</label>
-              <div class="unit"><input type="number" id="fPart2Amt" inputmode="numeric" placeholder="60"><span class="u">만원</span></div>
-            </div>
-          </div>
-          <div class="row2">
-            <div class="fld">
-              <label for="fBalance">잔금</label>
-              <div class="unit"><input type="number" id="fBalance" inputmode="numeric" placeholder="720"><span class="u">만원</span></div>
-            </div>
-            <div class="fld">
-              <label for="fBalanceDate">잔금일 (월세 기산일)</label>
-              <input type="date" id="fBalanceDate">
-            </div>
-          </div>
-          <div class="row2">
-            <div class="fld">
-              <label for="fRentTiming">월세 납부 방식</label>
-              <select id="fRentTiming"><option value="후불">후불</option><option value="선불">선불</option></select>
-            </div>
-            <div class="fld" style="display:flex; align-items:flex-end; padding-bottom:6px;">
-              <label class="sw"><input type="checkbox" id="fVat"> 부가세(VAT) 별도</label>
-            </div>
-          </div>
+          <div class="calcBadge" id="periodHint">임대차 기간: 잔금일 입력 시 초일산입 2년 자동 계산</div>
         </div>
       </details>
 
@@ -488,6 +536,10 @@
     deposit: 800,
     contractTotal: 80,
     midpay: 0,
+    midpayDate: "",
+    termMode: "2",
+    customHandover: false,
+    useSplit: true,
     rent: 80,
     rentDay: 5,
     rentTiming: "선불",
@@ -593,6 +645,49 @@
     return m > 0 ? m : 0;
   }
   function num(id){ return Number(String($(id).value).replace(/[^\d.-]/g, "")) || 0; }
+  function addYearsMinusOneDay(startStr, years){
+    var s = parseDate(startStr);
+    if(!s || !years) return "";
+    var e = new Date(s.getFullYear() + Number(years), s.getMonth(), s.getDate());
+    e.setDate(e.getDate() - 1);
+    return e.getFullYear() + "-" + pad2(e.getMonth() + 1) + "-" + pad2(e.getDate());
+  }
+  function syncHanbangCalcs(sourceId){
+    if(sourceId !== "fBalance"){
+      var bal = Math.max(0, (Number(data.deposit)||0) - (Number(data.contractTotal)||0) - (Number(data.midpay)||0));
+      data.balance = bal;
+      $("fBalance").value = bal;
+    }
+    if(!data.useSplit){
+      data.part1Date = ""; data.part1Amt = 0;
+      data.part2Date = ""; data.part2Amt = 0;
+    }
+    $("midpayDateWrap").hidden = !(Number(data.midpay) > 0);
+    $("handoverWrap").hidden = !data.customHandover;
+    $("splitWrap").hidden = !data.useSplit;
+    $("customPeriodWrap").hidden = (data.termMode !== "custom");
+
+    if(!data.customHandover){
+      data.handover = data.balanceDate || "";
+      $("fHandover").value = data.handover;
+    }
+    if(sourceId === "fBalanceDate" && data.balanceDate){
+      var bd = parseDate(data.balanceDate);
+      if(bd){ data.rentDay = bd.getDate(); $("fRentDay").value = data.rentDay; }
+    }
+    if(data.termMode !== "custom"){
+      var yrs = Number(data.termMode) || 2;
+      if(data.balanceDate){
+        data.start = data.balanceDate;
+        data.end = addYearsMinusOneDay(data.balanceDate, yrs);
+        $("fStart").value = data.start;
+        $("fEnd").value = data.end;
+      }
+    }
+    document.querySelectorAll("#termSeg button[data-term]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.term === String(data.termMode) ? "true" : "false");
+    });
+  }
 
   function toast(msg, warn){
     el.toast.textContent = msg;
@@ -610,7 +705,7 @@
   }
   function scheduleLine(){
     var t = mdd(data.contractDate) + " 본 계약";
-    t += (data.midpay > 0) ? " · 중도금 " + wonShort(data.midpay) + "원" : " · 중도금 없음";
+    t += (data.midpay > 0) ? " · " + (data.midpayDate ? mdd(data.midpayDate) + " " : "") + "중도금 " + wonShort(data.midpay) + "원" : " · 중도금 없음";
     t += " · " + mdd(data.balanceDate) + " 잔금";
     return t;
   }
@@ -682,7 +777,7 @@
     if(force || !notesEdited.tenant){ data.noteTenant = autoNoteTenant(); $("fNoteTenant").value = data.noteTenant; }
     if(force || !notesEdited.landlord){ data.noteLandlord = autoNoteLandlord(); $("fNoteLandlord").value = data.noteLandlord; }
     $("fBadge").value = data.badge;
-    el.periodHint.textContent = "임대차 기간 " + periodText() + " · 인도일 " + mddDot(data.handover) + " · 잔금 " + mddDot(data.balanceDate);
+    el.periodHint.textContent = (data.start && data.end ? mddDot(data.start) + " ~ " + mddDot(data.end) + " " + periodText() : "잔금일 입력 시 초일산입 자동 계산") + " · 인도일 " + mddDot(data.handover);
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -1043,7 +1138,7 @@
     var cells = [
       { k: "보증금", v: wonText(data.deposit), s: "총 보증금액", c: NAVY },
       { k: "계약금 (총액)", v: wonText(data.contractTotal), s: contractSubText(), c: NAVY },
-      { k: "중도금", v: data.midpay > 0 ? wonText(data.midpay) : "없 음", s: data.midpay > 0 ? mdd(data.contractDate) + " 납부" : "일시 잔금 진행", c: data.midpay > 0 ? NAVY : MUTED },
+      { k: "중도금", v: data.midpay > 0 ? wonText(data.midpay) : "없 음", s: data.midpay > 0 ? mdd(data.midpayDate || data.contractDate) + " 납부" : "일시 잔금 진행", c: data.midpay > 0 ? NAVY : MUTED },
       { k: "잔금 (" + mdd(data.balanceDate) + ")", v: wonText(data.balance), s: mdd(data.balanceDate) + "(" + dowText(data.balanceDate) + ") 지급", c: RED },
       { k: "월 차임 (" + (data.rentTiming === "선불" ? "선불" : "후불") + ")", v: wonText(data.rent), s: "매월 " + data.rentDay + "일 · " + (data.vat ? "VAT별도" : "VAT포함"), c: NAVY }
     ];
@@ -1276,8 +1371,11 @@
     data.rent = num("fRent");
     data.contractTotal = num("fContractTotal");
     data.midpay = num("fMidpay");
+    data.midpayDate = $("fMidpayDate").value;
     data.rentDay = num("fRentDay") || 5;
     data.rentTiming = $("fRentTiming").value;
+    data.customHandover = $("fCustomHandover").checked;
+    data.useSplit = $("fUseSplit").checked;
     data.part1Date = $("fPart1Date").value;
     data.part1Amt = num("fPart1Amt");
     data.part2Date = $("fPart2Date").value;
@@ -1328,8 +1426,11 @@
     $("fRent").value = data.rent;
     $("fContractTotal").value = data.contractTotal;
     $("fMidpay").value = data.midpay;
+    $("fMidpayDate").value = data.midpayDate || "";
     $("fRentDay").value = data.rentDay;
     $("fRentTiming").value = data.rentTiming || "후불";
+    $("fCustomHandover").checked = !!data.customHandover;
+    $("fUseSplit").checked = !!data.useSplit;
     $("fPart1Date").value = data.part1Date;
     $("fPart1Amt").value = data.part1Amt;
     $("fPart2Date").value = data.part2Date;
@@ -1562,13 +1663,13 @@
     data = Object.assign({}, EXAMPLE);
     notesEdited = { common:false, tenant:false, landlord:false };
     $("exampleTag").hidden = false;
-    writeForm(); syncAutoTexts(true); writeForm(); draw();
+    writeForm(); syncHanbangCalcs(); syncAutoTexts(true); writeForm(); draw();
     toast("가좌동 289-18 예시 값을 불러왔습니다");
   }
 
   function clearAll(){
     ["contractDate","contractTime","address","ownerName","place","landBuilding","part","start","end","handover",
-     "part1Date","part2Date","balanceDate","bank","accountNo","accountHolder","proxyNote",
+     "part1Date","part2Date","midpayDate","balanceDate","bank","accountNo","accountHolder","proxyNote",
      "clause1","clause2","clause3","clause4","specTerms","noteCommon","noteTenant","noteLandlord","badge"
     ].forEach(function(k){ data[k] = ""; });
     ["deposit","rent","contractTotal","midpay","part1Amt","part2Amt","balance"].forEach(function(k){ data[k] = 0; });
@@ -1576,9 +1677,10 @@
     ["specA1","specA2","specA3","specO1","specO2","specO3"].forEach(function(k){ data[k] = false; });
     data.powerKw = "";
     data.rentDay = 5; data.rentTiming = "후불";
+    data.termMode = "2"; data.customHandover = false; data.useSplit = false;
     notesEdited = { common:false, tenant:false, landlord:false };
     $("exampleTag").hidden = true;
-    writeForm(); syncAutoTexts(true); writeForm(); draw();
+    writeForm(); syncHanbangCalcs(); syncAutoTexts(true); writeForm(); draw();
     toast("입력칸을 비웠습니다 — 값을 새로 넣어 주세요");
   }
 
@@ -1587,9 +1689,31 @@
       if(node.id === "fNoteCommon") notesEdited.common = true;
       if(node.id === "fNoteTenant") notesEdited.tenant = true;
       if(node.id === "fNoteLandlord") notesEdited.landlord = true;
+      readForm(); syncHanbangCalcs(node.id);
       scheduleDraw();
     });
-    node.addEventListener("change", function(){ scheduleDraw(); });
+    node.addEventListener("change", function(){
+      readForm(); syncHanbangCalcs(node.id);
+      scheduleDraw();
+    });
+  });
+
+  $("termSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-term]"); if(!b) return;
+    readForm();
+    data.termMode = b.dataset.term;
+    syncHanbangCalcs("termSeg");
+    syncAutoTexts(false); draw();
+  });
+
+  $("btnTenPct").addEventListener("click", function(){
+    readForm();
+    if(!data.deposit){ toast("총 보증금을 먼저 입력해 주세요", true); return; }
+    data.contractTotal = Math.round(data.deposit * 0.1);
+    $("fContractTotal").value = data.contractTotal;
+    syncHanbangCalcs("btnTenPct");
+    syncAutoTexts(false); draw();
+    toast("계약금을 총 보증금의 10%(" + wonShort(data.contractTotal) + "원)로 계산했습니다");
   });
 
   document.querySelectorAll("[data-autonote]").forEach(function(b){
@@ -1766,6 +1890,7 @@
 
   /* 시작 */
   writeForm();
+  syncHanbangCalcs();
   syncAutoTexts(true);
   writeForm();
   syncStyleUI();
