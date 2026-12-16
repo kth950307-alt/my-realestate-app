@@ -255,6 +255,52 @@
     .posts-wrap { display: none; }
     .posts-wrap.open { display: block; }
     .post-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    /* 발행 대기 / 발행 완료 구분 */
+    .post-group { margin-bottom: 14px; }
+    .group-head {
+      display: flex; align-items: center; gap: 7px; width: 100%;
+      font-size: 13.5px; font-weight: 800; color: var(--brand);
+      margin: 0 0 8px; padding: 0; border: none; background: none;
+      text-align: left; font-family: inherit;
+    }
+    button.group-head { cursor: pointer; }
+    .group-head .cnt {
+      font-size: 11.5px; font-weight: 800; color: var(--brand);
+      background: var(--mint-bg); border-radius: 999px; padding: 2px 9px;
+    }
+    .group-head.done { color: var(--muted); }
+    .group-head.done .cnt { background: #eef2f0; color: var(--muted); }
+    .group-head .chev { margin-left: auto; font-size: 11px; color: var(--muted); }
+    .post-group.done-group { border-top: 1px dashed var(--border); padding-top: 12px; }
+    .pill-empty { font-size: 12.5px; color: var(--muted); padding: 2px 2px 6px; }
+    .post-pill.done { opacity: 0.78; background: var(--surface-soft); }
+    .post-pill.done.active { border-color: var(--brand); background: var(--mint-bg); opacity: 1; }
+    .post-pill .pb { font-size: 10.5px; font-weight: 700; margin-left: 5px; color: var(--mint); }
+
+    /* 발행 상태 바 */
+    .status-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--amber); border-radius: 14px; padding: 11px 14px;
+      margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .status-bar.done { border-left-color: var(--mint); }
+    .status-tag { font-size: 13px; font-weight: 800; color: var(--amber); }
+    .status-bar.done .status-tag { color: var(--brand); }
+    .status-bar small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; margin-top: 3px; }
+    .btn-pub {
+      border: none; background: var(--brand); color: #fff; border-radius: 10px;
+      padding: 9px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .btn-pub.undo { background: #fff; color: var(--brand); border: 1px solid var(--border); }
+    .btn-pub:active { transform: scale(0.97); }
+    @media (max-width: 430px) {
+      .status-bar { padding: 10px 12px; }
+      .btn-pub { flex: 1 1 100%; padding: 10px 12px; }
+    }
     .post-pill {
       padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
@@ -308,6 +354,39 @@
       white-space: pre-wrap; word-break: break-word; max-height: 460px; overflow-y: auto;
     }
     .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* 원고·이미지함 : 서식 복사 · 이미지 일괄 저장 */
+    .sec-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .btn-zip {
+      border: none; background: var(--brand); color: #fff;
+      border-radius: 9px; padding: 7px 12px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      box-shadow: 0 3px 10px rgba(19,70,57,0.18);
+    }
+    .btn-zip:disabled { background: var(--muted); cursor: progress; box-shadow: none; opacity: 0.9; }
+    .btn-sub {
+      border: 1px solid var(--border); background: #fff; color: var(--brand);
+      border-radius: 9px; padding: 7px 11px; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .btn-zip:active, .btn-sub:active { transform: scale(0.97); }
+    .body-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .body-actions .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .copy-hint { font-size: 11.5px; color: var(--muted); margin-top: 9px; line-height: 1.55; }
+    .copy-hint b { color: var(--brand); }
+    @media (max-width: 430px) {
+      .post-sec-title { align-items: flex-start; }
+      .sec-tools { width: 100%; margin-top: 2px; }
+      .sec-tools .btn-zip, .sec-tools .btn-sub {
+        flex: 1 1 auto; white-space: normal; text-align: center;
+        font-size: 12px; padding: 8px 9px; line-height: 1.35;
+      }
+      .body-actions { width: 100%; }
+      .body-actions .btn-primary { flex: 1 1 100%; padding: 10px 12px; }
+      .body-actions .btn-sub { flex: 0 0 auto; }
+    }
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
       background: #161e1b; color: #fff; padding: 9px 18px; border-radius: 999px;
@@ -401,11 +480,586 @@
     </div><!-- /officeWrap -->
 
     <div id="postsWrap" class="posts-wrap">
-      <div class="post-pills" id="postPills">불러오는 중...</div>
+      <div class="post-group" id="groupPending">
+        <div class="group-head">📝 발행 대기 <span class="cnt" id="pendingCount">-</span></div>
+        <div class="post-pills" id="pillsPending">불러오는 중...</div>
+      </div>
+      <div class="post-group done-group" id="groupDone">
+        <button class="group-head done" id="doneHead" onclick="toggleDoneList()">
+          ✅ 발행 완료 <span class="cnt" id="doneCount">-</span>
+          <span class="chev" id="doneChev">▾ 펼치기</span>
+        </button>
+        <div class="post-pills" id="pillsDone" style="display:none;"></div>
+      </div>
       <div id="postDetail"></div>
     </div>
   </div>
   <div id="toast" class="toast">복사되었습니다</div>
+
+  <!-- ============================================================
+       네이버 블로그 서식 정리 · 복사 (blog-clean.html 로직 이식)
+       ============================================================ -->
+  <script>
+  window.WooriBlogFmt = (function(){
+    "use strict";
+
+    /* ---------- 정리 규칙 (PC·모바일 겸용 = mode "pc" / 모바일 18자 = mode "mobile") ---------- */
+    var LIST_START = /^(?:•|●|○|■|□|▶|▷|▪|◦|◆|◇|★|☆|※|①|②|③|④|⑤|📌|📷|📸|💡|🏭|👉|✅|❌|⚠️|🗺|📞|🚚|⏰|🔥|▶|\[\s*\d+\s*\]|\d{1,3}[.)]\s)/;
+    var SENT_END_PUNCT = /[.!?。！？…"'’”)\]}｝》」』】~]$/;
+    var SENT_END_KO = /(?:요|다|죠|까|네|음|함|됨|임|니|오)$/;
+
+    var HEAD_MAX = 45;
+    var QHEAD_MAX = 70;
+    var EMOJI_HEAD_MAX = 30;
+    var EMOJI_HEAD_LONG = 60;
+    var FIXED_HEAD = /^(?:김소장\s*)?(?:총평|한줄\s*총평|마무리|마치며|정리|요약)$|^(?:매물|현장)\s*(?:문의|정보|안내)(?:\s*(?:및|·)\s*[가-힣\s]{1,14})?$/;
+
+    var EMOJI_RE = null;
+    try { EMOJI_RE = new RegExp("^\\p{Extended_Pictographic}", "u"); } catch(e){ EMOJI_RE = null; }
+    var EMOJI_RANGE = /^(?:[\u2190-\u21FF\u2300-\u27BF\u2B00-\u2BFF\u3030\u303D\uFE0F]|[\uD83C-\uD83E][\uDC00-\uDFFF])/;
+    function startsEmoji(t){
+      if(!t) return false;
+      if(EMOJI_RE) return EMOJI_RE.test(t);
+      return EMOJI_RANGE.test(t);
+    }
+    var ATOMIC = "\u0001";
+    var TBL = "\u0002";
+    var TBL_TOKEN = /^\u0002T(\d+)\u0002$/;
+    var HEAD_MARK = /^\s{0,3}#{1,6}(?:\s+|$)/;
+    var BOLD = "\u0003";
+    var BOLD_END = "\u0004";
+    function stripMarks(s){
+      return String(s == null ? "" : s).replace(/[\u0003\u0004]/g, "");
+    }
+    function isTblLine(s){
+      var t = String(s || "");
+      if(t.charAt(0) === ATOMIC) t = t.slice(1);
+      return TBL_TOKEN.test(t);
+    }
+    function isSentenceEnd(s){
+      if(!s) return false;
+      if(SENT_END_PUNCT.test(s)) return true;
+      if(SENT_END_KO.test(s)) return true;
+      return false;
+    }
+    function isHeading(s){
+      if(!s) return false;
+      if(s.charAt(0) === ATOMIC) return true;
+      var t = stripMarks(s).replace(/^[\s\u3000]+|[\s\u3000]+$/g, "");
+      if(!t) return false;
+      var core = t.replace(/[.。]+$/, "").replace(/\s+$/, "");
+      if(/^•/.test(t)) return false;
+      if(/^\[(?:사진|이미지|영상|지도|표|도면|네이버|출처|자료|첨부)/.test(t)) return false;
+      if(/^\[[^\]]{1,40}\]$/.test(t)) return true;
+      if(/^[Qq]\d{0,2}[.)]\s*\S/.test(t)) return t.length <= QHEAD_MAX;
+      if(/^(?:\d{1,3}[.)](?!\d)|\(\d{1,3}\)|[①-⑳])\s*\S/.test(t)){
+        if(t.length > HEAD_MAX) return false;
+        if(/[?？!！]$/.test(t)) return false;
+        if(SENT_END_KO.test(core)) return false;
+        return true;
+      }
+      if(startsEmoji(t)){
+        if(t.length <= EMOJI_HEAD_MAX) return true;
+        if(t.length <= EMOJI_HEAD_LONG && !SENT_END_PUNCT.test(t) && !SENT_END_KO.test(core)) return true;
+        return false;
+      }
+      if(/[:：]$/.test(t)) return t.length <= HEAD_MAX;
+      if(FIXED_HEAD.test(t)) return true;
+      return false;
+    }
+
+    /* ---------- 마크다운 표 추출 ---------- */
+    function isTableSep(s){
+      if(s.indexOf("|") < 0) return false;
+      return /^\s*\|?[\s:|-]*-{2,}[\s:|-]*\|?\s*$/.test(s);
+    }
+    function cleanInline(s){
+      s = String(s == null ? "" : s);
+      s = s.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "");
+      s = s.replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1");
+      s = s.replace(/\[([^\]\n]{1,80})\]\(([^)\s]{1,300})\)/g, "$1 ($2)");
+      s = s.replace(/\*{2,}/g, "").replace(/_{2,}/g, "").replace(/~~/g, "").replace(/`+/g, "");
+      s = s.replace(/(^|\s)\*(\S)/g, "$1$2").replace(/(\S)\*(\s|$)/g, "$1$2");
+      s = s.replace(/(^|\s)_(\S)/g, "$1$2").replace(/(\S)_(\s|$)/g, "$1$2");
+      s = s.replace(/[ \u3000]{2,}/g, " ").replace(/^\s+|\s+$/g, "");
+      return s;
+    }
+    function alignOf(cell){
+      var c = String(cell).trim();
+      var l = c.charAt(0) === ":", r = c.charAt(c.length - 1) === ":";
+      if(l && r) return "center";
+      if(r) return "right";
+      if(l) return "left";
+      return "";
+    }
+    function splitRow(s){
+      var t = String(s).trim();
+      if(t.charAt(0) === "|") t = t.slice(1);
+      if(t.charAt(t.length - 1) === "|") t = t.slice(0, -1);
+      var cells = t.split("|");
+      var out = [];
+      for(var i=0;i<cells.length;i++) out.push(cleanInline(cells[i]));
+      return out;
+    }
+    function extractTables(raw){
+      var lines = String(raw || "").replace(/\r\n?/g, "\n").split("\n");
+      var tables = [], out = [];
+      for(var i=0;i<lines.length;i++){
+        var cur = lines[i];
+        var rowLike = cur.indexOf("|") >= 0 && (cur.match(/\|/g) || []).length >= 1;
+        if(rowLike && i + 1 < lines.length && isTableSep(lines[i + 1])){
+          var header = splitRow(cur);
+          var seps = splitRow(lines[i + 1]);
+          if(header.length >= 2){
+            var rows = [], j = i + 2;
+            for(; j < lines.length; j++){
+              var ln = lines[j];
+              if(!ln.trim()) break;
+              if(ln.indexOf("|") < 0) break;
+              if(isTableSep(ln)) continue;
+              var cells = splitRow(ln);
+              if(cells.length < 2) break;
+              rows.push(cells);
+            }
+            var cols = header.length;
+            for(var r=0;r<rows.length;r++){ if(rows[r].length > cols) cols = rows[r].length; }
+            for(var r2=0;r2<rows.length;r2++){ while(rows[r2].length < cols) rows[r2].push(""); }
+            while(header.length < cols) header.push("");
+            var align = [];
+            for(var c=0;c<cols;c++) align.push(seps[c] ? alignOf(seps[c]) : "");
+            tables.push({header: header, rows: rows, align: align, cols: cols});
+            out.push(ATOMIC + TBL + "T" + (tables.length - 1) + TBL);
+            i = j - 1;
+            continue;
+          }
+        }
+        out.push(cur);
+      }
+      return {text: out.join("\n"), tables: tables};
+    }
+
+    function normalizeLines(raw){
+      var t = String(raw || "");
+      t = t.replace(/\r\n?/g, "\n");
+      t = t.replace(/\u00a0/g, " ").replace(/[\u200b-\u200d\ufeff]/g, "");
+      t = t.replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|h[1-6])>/gi, "\n").replace(/<[^>]+>/g, "");
+      t = t.replace(/^\s*```.*$/gm, "");
+
+      var src = t.split("\n");
+      var out = [];
+      for(var i=0;i<src.length;i++){
+        var s = src[i].replace(/\t/g, " ");
+        if(isTblLine(s.replace(/^\s+|\s+$/g, ""))){ out.push(s.replace(/^\s+|\s+$/g, "")); continue; }
+        s = s.replace(/^(?:\s*>\s?)+/, "");
+        if(/^\s*(?:[-*_]\s*){3,}$/.test(s)){ out.push(""); continue; }
+        if(isTableSep(s)){ continue; }
+        var mh = s.match(HEAD_MARK);
+        if(mh){
+          var rest = s.slice(mh[0].length);
+          if(!rest.replace(/\s/g, "")){ continue; }
+          s = ATOMIC + rest.replace(/^\s+/, "");
+        }
+        if((s.match(/\|/g) || []).length >= 1){
+          var parts = s.split("|").map(function(x){return x.trim();}).filter(function(x){return x.length;});
+          if(parts.length >= 2){
+            var nxt = src[i+1] === undefined ? "" : src[i+1].replace(/\t/g, " ");
+            if(nxt.indexOf("|") >= 0 && /^\s*\|?[\s:|-]*-{2,}[\s:|-]*\|?\s*$/.test(nxt)){ continue; }
+            s = "• " + parts.join(" · ");
+          }
+        }
+        var mb = s.match(/^\s*[-*+]\s+(.*)$/);
+        if(mb){ s = "• " + mb[1]; }
+        else { s = s.replace(/^\s*[•·●○■□▶▷▪◦◆◇]\s*/, "• "); }
+        s = s.replace(/^(\d{1,3})\)\s*/, "$1. ");
+
+        var mbold = s.match(/^\s*(?:\*\*|__)\s*([^*_]{1,80}?)\s*(?:\*\*|__)\s*[:：]?\s*$/);
+        if(mbold && mbold[1].trim()){ s = ATOMIC + mbold[1].trim(); }
+        else {
+          s = s.replace(/(\*\*|__)(?=\S)([^*_]{1,200}?\S)\1/g, function(_, m, inner){
+            return BOLD + inner + BOLD_END;
+          });
+        }
+        s = s.replace(/\*{2,}/g, "").replace(/_{2,}/g, "").replace(/~~/g, "");
+        s = s.replace(/`+/g, "");
+        s = s.replace(/(^|\s)\*(\S)/g, "$1$2").replace(/(\S)\*(\s|$)/g, "$1$2");
+        s = s.replace(/(^|\s)_(\S)/g, "$1$2").replace(/(\S)_(\s|$)/g, "$1$2");
+
+        var mfull = s.match(/^\u0003([^\u0004]{1,60})\u0004\s*[:：]?$/);
+        if(mfull && mfull[1].trim()){ s = ATOMIC + mfull[1].trim(); }
+        s = s.replace(/\[([^\]\n]{1,80})\]\(([^)\s]{1,300})\)/g, "$1 ($2)");
+        s = s.replace(/[ \u3000]{2,}/g, " ").replace(/\s+$/, "").replace(/^\s+/, "");
+        if(s && s.charAt(0) !== ATOMIC && isHeading(s)) s = ATOMIC + s;
+        out.push(s);
+      }
+
+      var CHK = /[\u2714\u2705\u2611]/;
+      function leadMark(s){
+        var t = (s.charAt(0) === ATOMIC ? s.slice(1) : s).replace(/^[\s\u3000]+/, "");
+        if(!t) return "";
+        var one = t.charAt(0);
+        if(/[\uD800-\uDBFF]/.test(one) && t.length > 1) one += t.charAt(1);
+        if(t.charAt(one.length) === "\uFE0F") one += "\uFE0F";
+        return startsEmoji(one) ? one : "";
+      }
+      var runs = [];
+      for(var q=0;q<out.length;q++){
+        var row = out[q];
+        if(row === "" || isTblLine(row)){ runs.push(null); continue; }
+        var mk = leadMark(row);
+        var last = runs.length ? runs[runs.length-1] : null;
+        if(mk && CHK.test(mk) && last && last.mark === mk) last.items.push(q);
+        else if(mk && CHK.test(mk)) runs.push({mark: mk, items: [q]});
+        else runs.push(null);
+      }
+      for(var r2=0;r2<runs.length;r2++){
+        var run = runs[r2];
+        if(!run || run.items.length < 2) continue;
+        var anyHead = false, p;
+        for(p=0;p<run.items.length;p++){ if(out[run.items[p]].charAt(0) === ATOMIC){ anyHead = true; break; } }
+        if(!anyHead) continue;
+        for(p=0;p<run.items.length;p++){
+          var ix = run.items[p], cur2 = out[ix];
+          if(cur2.charAt(0) === ATOMIC) continue;
+          var flat = cur2.replace(/^[\s\u3000]+/, "");
+          if(flat.length > 120) continue;
+          if(SENT_END_PUNCT.test(flat) || SENT_END_KO.test(flat.replace(/[.。]+$/, ""))) continue;
+          out[ix] = ATOMIC + cur2;
+        }
+      }
+
+      var cleaned = [];
+      for(var j=0;j<out.length;j++){
+        if(out[j] === ""){
+          if(cleaned.length === 0) continue;
+          if(cleaned[cleaned.length-1] === "") continue;
+          cleaned.push("");
+        } else {
+          cleaned.push(out[j]);
+        }
+      }
+      while(cleaned.length && cleaned[cleaned.length-1] === "") cleaned.pop();
+      return cleaned;
+    }
+
+    function joinSentences(lines, keepSentenceBreaks){
+      var res = [];
+      for(var i=0;i<lines.length;i++){
+        var cur = lines[i];
+        if(cur === ""){ if(res.length && res[res.length-1] !== "") res.push(""); continue; }
+        var prev = res.length ? res[res.length-1] : "";
+        var canJoin = false;
+        if(prev && prev !== ""){
+          canJoin = true;
+          if(isTblLine(cur) || isTblLine(prev)) canJoin = false;
+          else if(keepSentenceBreaks && isSentenceEnd(prev)) canJoin = false;
+          else if(isHeading(prev)) canJoin = false;
+          else if(isHeading(cur)) canJoin = false;
+          else if(LIST_START.test(cur)) canJoin = false;
+        }
+        if(canJoin){ res[res.length-1] = prev + " " + cur; }
+        else { res.push(cur); }
+      }
+      return res;
+    }
+
+    function wrapLine(text, width){
+      var raw = text.split(/\s+/).filter(function(w){return w.length;});
+      var words = [], k = 0;
+      while(k < raw.length){
+        var w = raw[k];
+        while(/^[(（]/.test(w) && !/[)）]$/.test(w) && w.length < width && k + 1 < raw.length){ k++; w += " " + raw[k]; }
+        words.push(w); k++;
+      }
+      var lines = [], line = "";
+      for(var i=0;i<words.length;i++){
+        var w2 = words[i];
+        if(w2.length > width && /^[(<\[]?(?:https?:\/\/|www\.)/.test(w2)){
+          if(line){ lines.push(line); line = ""; }
+          lines.push(w2);
+          continue;
+        }
+        if(!line){
+          while(w2.length > width){ lines.push(w2.slice(0, width)); w2 = w2.slice(width); }
+          line = w2;
+        } else if((line.length + 1 + w2.length) <= width){
+          line += " " + w2;
+        } else {
+          lines.push(line);
+          while(w2.length > width){ lines.push(w2.slice(0, width)); w2 = w2.slice(width); }
+          line = w2;
+        }
+      }
+      if(line) lines.push(line);
+      return lines;
+    }
+
+    function buildBlocks(lines){
+      var blocks = [], cur = null, headOnly = false, curHead = false;
+      function close(){ if(cur !== null){ blocks.push({text:cur, head:curHead}); cur = null; headOnly = false; curHead = false; } }
+      for(var i=0;i<lines.length;i++){
+        var rawLn = lines[i];
+        var atom = rawLn.charAt(0) === ATOMIC;
+        var ln = atom ? rawLn.slice(1) : rawLn;
+        if(ln === ""){ close(); blocks.push({blank:true}); continue; }
+        var fresh = atom || LIST_START.test(ln) || isHeading(ln) || TBL_TOKEN.test(ln);
+        if(cur === null){
+          cur = ln;
+          headOnly = atom || TBL_TOKEN.test(ln) || (isHeading(ln) && !/^•/.test(ln));
+          curHead = headOnly;
+        } else if(fresh || headOnly){
+          close();
+          cur = ln;
+          headOnly = atom || TBL_TOKEN.test(ln) || (isHeading(ln) && !/^•/.test(ln));
+          curHead = headOnly;
+        } else {
+          cur += " " + ln;
+        }
+      }
+      close();
+      return blocks;
+    }
+
+    function mobileLines(lines){
+      var blocks = buildBlocks(lines);
+      var out = [];
+      for(var i=0;i<blocks.length;i++){
+        var b = blocks[i];
+        if(b.blank){ if(out.length && out[out.length-1] !== "") out.push(""); continue; }
+        if(b.head){ out.push(ATOMIC + b.text.trim()); continue; }
+        var bullet = /^•\s/.test(b.text);
+        var body = bullet ? b.text.replace(/^•\s*/, "") : b.text;
+        var w = bullet ? 16 : 18;
+        var parts = wrapLine(body, w);
+        var pre = b.head ? ATOMIC : "";
+        for(var k=0;k<parts.length;k++){
+          if(k === 0){ out.push(pre + (bullet ? "• " : "") + parts[k].trim()); }
+          else { out.push(pre + (bullet ? "  " : "") + parts[k].trim()); }
+        }
+      }
+      while(out.length && out[out.length-1] === "") out.pop();
+      return out;
+    }
+
+    function cleanAll(raw, mode){
+      var ex = extractTables(raw);
+      var lines = normalizeLines(ex.text);
+      var resLines = (mode === "mobile") ? mobileLines(lines) : joinSentences(lines, true);
+      while(resLines.length && resLines[resLines.length-1] === "") resLines.pop();
+      return {lines: resLines, tables: ex.tables, mode: (mode === "mobile" ? "mobile" : "pc")};
+    }
+
+    function lineText(s){
+      var atom = s.charAt(0) === ATOMIC;
+      return stripMarks(atom ? s.slice(1) : s);
+    }
+
+    function tableText(tb){
+      var rows = [], i, c;
+      if(tb.header.join("").trim()) rows.push(tb.header);
+      for(i=0;i<tb.rows.length;i++) rows.push(tb.rows[i]);
+      var out = [];
+      for(i=0;i<rows.length;i++){
+        var cells = [];
+        for(c=0;c<tb.cols;c++) cells.push(rows[i][c] || "");
+        var line = cells.join(" | ").replace(/\s+$/, "");
+        if(line.replace(/[\s|]/g, "")) out.push(line);
+      }
+      return out;
+    }
+
+    function toPlainText(res){
+      var out = [];
+      for(var i=0;i<res.lines.length;i++){
+        var s = lineText(res.lines[i]);
+        var m = s.match(TBL_TOKEN);
+        if(m){
+          var tb = res.tables[parseInt(m[1], 10)];
+          if(tb){
+            var tt = tableText(tb);
+            for(var k=0;k<tt.length;k++) out.push(tt[k]);
+          }
+          continue;
+        }
+        out.push(s);
+      }
+      return out.join("\n");
+    }
+
+    /* ---------- 네이버 블로그용 HTML ---------- */
+    function escHtml(s){
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function escLine(s){
+      var m = String(s).match(/^ +/);
+      var lead = m ? m[0].length : 0;
+      var pad = "";
+      for(var i=0;i<lead;i++) pad += "&nbsp;";
+      return pad + escHtml(String(s).slice(lead));
+    }
+    function cellHtml(cell){ return escHtml(cell || "") || "&nbsp;"; }
+    function tableHtml(tb){
+      var cols = tb.cols, c, r;
+      var h = '<table style="border-collapse:collapse;width:100%;margin:16px 0;font-size:15px;line-height:1.6;' +
+              'border:1px solid #d1d5db;" cellspacing="0" cellpadding="0" border="1"><tbody>';
+      if(tb.header.join("").trim()){
+        h += "<tr>";
+        for(c=0;c<cols;c++){
+          h += '<th style="border:1px solid #d1d5db;padding:10px 14px;background:#f3f4f6;font-weight:700;' +
+               'text-align:' + (tb.align[c] || "center") + ";" +
+               ((c === 0 && cols === 2) ? "width:34%;" : "") + '">' +
+               cellHtml(tb.header[c]) + "</th>";
+        }
+        h += "</tr>";
+      }
+      for(r=0;r<tb.rows.length;r++){
+        h += "<tr>";
+        for(c=0;c<cols;c++){
+          h += '<td style="border:1px solid #d1d5db;padding:10px 14px;' +
+               'text-align:' + (tb.align[c] || "left") + ";" +
+               ((c === 0 && cols === 2) ? "width:34%;font-weight:600;background:#fafbfc;" : "") + '">' +
+               cellHtml(tb.rows[r][c]) + "</td>";
+        }
+        h += "</tr>";
+      }
+      h += "</tbody></table>";
+      return h;
+    }
+    var BOLD_OPEN  = '<strong><span style="font-weight:700;">';
+    var BOLD_CLOSE = '</span></strong>';
+    function boldify(escaped){
+      return String(escaped).replace(/\u0003/g, BOLD_OPEN).replace(/\u0004/g, BOLD_CLOSE);
+    }
+    function buildHtml(res){
+      var mobile = res.mode === "mobile";
+      var center = mobile ? ' style="text-align:center;"' : "";
+      var html = [];
+      var buf = [];
+      function flush(){
+        if(!buf.length) return;
+        html.push("<p" + center + ">" + buf.join("<br>") + "</p>");
+        buf = [];
+      }
+      for(var i=0;i<res.lines.length;i++){
+        var rawLn = res.lines[i];
+        var atom = rawLn.charAt(0) === ATOMIC;
+        var s = atom ? rawLn.slice(1) : rawLn;
+        if(s === ""){ flush(); continue; }
+        var mt = s.match(TBL_TOKEN);
+        if(mt){
+          flush();
+          var tb = res.tables[parseInt(mt[1], 10)];
+          if(tb) html.push(tableHtml(tb));
+          continue;
+        }
+        if(atom){
+          flush();
+          html.push("<p" + center + ">" + BOLD_OPEN + escLine(stripMarks(s)) + BOLD_CLOSE + "</p>");
+          continue;
+        }
+        var esc = boldify(escLine(s));
+        if(mobile){ buf.push(esc); }
+        else { flush(); html.push("<p>" + esc + "</p>"); }
+      }
+      flush();
+      return html.join("");
+    }
+
+    /* ---------- 클립보드 ---------- */
+    function legacyCopy(text){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-2000px";
+      ta.style.left = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      if(ta.setSelectionRange){ ta.setSelectionRange(0, text.length); }
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function legacyRichCopy(html, text){
+      var div = document.createElement("div");
+      div.setAttribute("contenteditable", "true");
+      div.style.cssText = "position:fixed; top:-3000px; left:0; width:760px; opacity:0; " +
+                          "pointer-events:none; white-space:normal; font-size:15px; line-height:1.8;";
+      div.innerHTML = html;
+      document.body.appendChild(div);
+      var ok = false;
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(div);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        ok = document.execCommand("copy");
+        sel.removeAllRanges();
+      } catch(e){ ok = false; }
+      try { document.body.removeChild(div); } catch(e){}
+      if(!ok && text){ ok = legacyCopy(text); }
+      return ok;
+    }
+    function clipDoc(html){
+      return '<html><head><meta charset="utf-8"></head><body>' +
+             '<!--StartFragment-->' + html + '<!--EndFragment-->' +
+             '</body></html>';
+    }
+    function copyRich(html, text, onDone){
+      var done = false;
+      function finish(ok){ if(done) return; done = true; onDone(ok); }
+      if(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem && (window.isSecureContext !== false)){
+        try {
+          var item = new ClipboardItem({
+            "text/html": new Blob([clipDoc(html)], {type: "text/html"}),
+            "text/plain": new Blob([text], {type: "text/plain"})
+          });
+          navigator.clipboard.write([item]).then(function(){ finish(true); },
+            function(){ finish(legacyRichCopy(html, text)); });
+          return;
+        } catch(e){}
+      }
+      finish(legacyRichCopy(html, text));
+    }
+    function copyPlain(text, onDone){
+      if(navigator.clipboard && navigator.clipboard.writeText && (window.isSecureContext !== false)){
+        navigator.clipboard.writeText(text).then(function(){ onDone(true); },
+          function(){ onDone(legacyCopy(text)); });
+      } else {
+        onDone(legacyCopy(text));
+      }
+    }
+
+    /* 원고 한 벌 → {html, text, stats} */
+    function format(raw, mode){
+      var res = cleanAll(raw || "", mode || "pc");
+      var text = toPlainText(res);
+      return {
+        html: buildHtml(res),
+        text: text,
+        tables: res.tables.length,
+        paragraphs: (buildHtml(res).match(/<p/g) || []).length,
+        bolds: (buildHtml(res).match(/<strong>/g) || []).length,
+        chars: text.length
+      };
+    }
+
+    return {
+      cleanAll: cleanAll,
+      toPlainText: toPlainText,
+      buildHtml: buildHtml,
+      format: format,
+      copyRich: copyRich,
+      copyPlain: copyPlain,
+      isHeading: isHeading
+    };
+  })();
+  </script>
 
   <script>
     const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbzqWTZXHWszmFxU-svndRvGFUjP_ahacnmKbNuyskKvNFg5_QO9znFnVtAktRLsAd4/exec';
@@ -578,32 +1232,114 @@
     }
 
     async function loadPosts() {
-      const pills = document.getElementById('postPills');
       const detail = document.getElementById('postDetail');
       try {
         const res = await fetch(`posts/index.json?t=${Date.now()}`);
         if (!res.ok) throw new Error('no index');
         postsCache = await res.json();
         if (!postsCache.length) {
-          pills.innerHTML = '<div class="post-box">아직 올라온 완성 원고가 없습니다.</div>';
+          document.getElementById('pillsPending').innerHTML = '<div class="pill-empty">아직 올라온 완성 원고가 없습니다.</div>';
+          document.getElementById('pillsDone').innerHTML = '';
+          setCounts();
           detail.innerHTML = '';
           return;
         }
         renderPostPills();
-        renderPostDetail(activePostIdx < postsCache.length ? activePostIdx : 0);
+        /* 지난번에 보던 글이 이미 발행 완료면, 다음 미발행 글부터 연다 */
+        if (activePostIdx >= postsCache.length) activePostIdx = 0;
+        if (isPublished(postsCache[activePostIdx])) {
+          const firstPending = postsCache.findIndex(q => !isPublished(q));
+          if (firstPending >= 0) activePostIdx = firstPending;
+        }
+        renderPostDetail(activePostIdx);
       } catch {
-        pills.innerHTML = '';
+        document.getElementById('pillsPending').innerHTML = '';
         detail.innerHTML = '<div class="post-box">완성된 블로그 원고·이미지 목록을 불러오는 중이거나 아직 등록된 글이 없습니다.</div>';
       }
     }
 
+    /* ============================================================
+       ✅ 발행 완료 표시 (localStorage 저장 — 새로고침·앱 다시 열여도 유지)
+       ============================================================ */
+    const PUB_KEY = 'woori_published_posts';
+    let publishedSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(PUB_KEY) || '[]');
+      if (Array.isArray(saved)) publishedSet = new Set(saved.map(String));
+    } catch { publishedSet = new Set(); }
+    let doneOpen = false;
+
+    function isPublished(p){ return !!(p && p.slug && publishedSet.has(String(p.slug))); }
+
+    function savePublished(){
+      try { localStorage.setItem(PUB_KEY, JSON.stringify([...publishedSet])); } catch {}
+    }
+
+    function toggleDoneList(){
+      doneOpen = !doneOpen;
+      renderPostPills();
+    }
+
+    function setCounts(){
+      const total = postsCache.length;
+      let done = 0;
+      postsCache.forEach(p => { if (isPublished(p)) done++; });
+      const pe = document.getElementById('pendingCount');
+      const de = document.getElementById('doneCount');
+      if (pe) pe.textContent = `${total - done}편`;
+      if (de) de.textContent = `${done}편`;
+      const ch = document.getElementById('doneChev');
+      if (ch) ch.textContent = doneOpen ? '▴ 접기' : '▾ 펼치기';
+      const dl = document.getElementById('pillsDone');
+      if (dl) dl.style.display = doneOpen ? 'flex' : 'none';
+    }
+
     function renderPostPills() {
-      document.getElementById('postPills').innerHTML = postsCache.map((p, i) => `
-        <button class="post-pill ${i === activePostIdx ? 'active' : ''}" onclick="renderPostDetail(${i})">
-          ${p.short_title || p.title}
+      const pend = [], done = [];
+      postsCache.forEach((p, i) => (isPublished(p) ? done : pend).push(i));
+
+      const pill = (i) => {
+        const p = postsCache[i];
+        const pub = isPublished(p);
+        return `
+        <button class="post-pill ${i === activePostIdx ? 'active' : ''} ${pub ? 'done' : ''}" onclick="renderPostDetail(${i})">
+          ${p.short_title || p.title}${pub ? '<span class="pb">발행</span>' : ''}
           <small>${p.date || ''} · 이미지 ${(p.images || []).length}장</small>
-        </button>
-      `).join('');
+        </button>`;
+      };
+
+      document.getElementById('pillsPending').innerHTML = pend.length
+        ? pend.map(pill).join('')
+        : '<div class="pill-empty">발행 대기 글이 없습니다 — 오늘 원고는 모두 발행 완료!</div>';
+      document.getElementById('pillsDone').innerHTML = done.length
+        ? done.map(pill).join('')
+        : '<div class="pill-empty">아직 발행 완료로 표시한 글이 없습니다.</div>';
+      setCounts();
+    }
+
+    /* ✅ 발행 완료 처리 / ↩️ 발행 대기로 되돌리기 */
+    function togglePublished(){
+      const p = postsCache[activePostIdx];
+      if (!p || !p.slug) return;
+      if (isPublished(p)) {
+        publishedSet.delete(String(p.slug));
+        savePublished();
+        renderPostPills();
+        renderPostDetail(activePostIdx);
+        showToast('↩️ 발행 대기로 되돌렸습니다');
+        return;
+      }
+      publishedSet.add(String(p.slug));
+      savePublished();
+      const next = postsCache.findIndex((q, i) => i !== activePostIdx && !isPublished(q));
+      renderPostPills();
+      if (next >= 0) {
+        renderPostDetail(next);
+        showToast('✅ 발행 완료! 다음 원고를 열었습니다');
+      } else {
+        renderPostDetail(activePostIdx);
+        showToast('✅ 발행 완료! 남은 대기 글이 없습니다');
+      }
     }
 
     async function renderPostDetail(idx) {
@@ -619,12 +1355,22 @@
         } catch { bodyText = '본문을 불러오지 못했습니다.'; }
       }
       window.__currentBody = bodyText;
+      window.__currentPost = p;
       const titles = [
         { label: '추천', text: p.title, rec: true },
         ...(p.alt_titles || []).map((t, n) => ({ label: `대안 ${n + 1}`, text: t, rec: false }))
       ];
 
+      const pub = isPublished(p);
       detail.innerHTML = `
+        <div class="status-bar ${pub ? 'done' : ''}">
+          <div>
+            <span class="status-tag">${pub ? '✅ 발행 완료' : '📝 발행 대기'}</span>
+            <small>${pub ? '발행 완료 칸에 있습니다 · 되돌리면 다시 발행 대기로 올라갑니다' : '발행하고 나면 이 버튼을 눌러 발행 완료 칸으로 옮겨 두세요'}</small>
+          </div>
+          <button class="btn-pub ${pub ? 'undo' : ''}" onclick="togglePublished()">${pub ? '↩️ 발행 대기로 되돌리기' : '✅ 발행 완료 처리'}</button>
+        </div>
+
         <div class="post-box">
           <div class="post-sec-title">
             <span>📌 제목 선택 · 원클릭 복사</span>
@@ -644,8 +1390,12 @@
         <div class="post-box">
           <div class="post-sec-title">
             <span>🖼️ 이미지 (${(p.images || []).length}장)</span>
-            <small style="color:var(--muted);font-weight:500;">눌러서 크게 보기 · [저장]으로 다운로드</small>
+            <div class="sec-tools">
+              <button class="btn-zip" id="zipBtn" onclick="saveImagesZip()">📦 전체 이미지 한 번에 저장 (ZIP)</button>
+              <button class="btn-sub" onclick="saveImagesSequential()">⬇️ 순차 저장</button>
+            </div>
           </div>
+          <div class="copy-hint" style="margin:0 0 10px;">눌러서 크게 보기 · [저장]으로 한 장씩 다운로드</div>
           <div class="img-grid">
             ${(p.images || []).map((img, n) => `
               <div class="img-card">
@@ -662,12 +1412,206 @@
         <div class="post-box">
           <div class="post-sec-title">
             <span>📄 원고 본문</span>
-            <button class="btn-primary" onclick="copyText(window.__currentBody, '원고 본문')">📋 본문 전체 복사</button>
+            <div class="body-actions">
+              <button class="btn-primary" id="fmtCopyBtn" onclick="copyBlogFormatted()">📋 블로그 서식 복사</button>
+              <button class="btn-sub" onclick="copyBodyPlain()">텍스트만</button>
+            </div>
           </div>
           <div class="body-preview" id="bodyPreview"></div>
+          <div class="copy-hint">별표(**) 없이 소제목 <b>굵은 글씨</b>·문단 여백·표 서식이 그대로 담깁니다. 블로그 글쓰기에서 <b>Ctrl+V</b> (폰은 입력창을 길게 눌러 [붙여넣기]).</div>
         </div>
       `;
       document.getElementById('bodyPreview').textContent = bodyText;
+    }
+
+    /* ============================================================
+       📋 블로그 서식 복사 / 텍스트만 복사
+       ============================================================ */
+    function copyBlogFormatted(){
+      const raw = window.__currentBody || '';
+      if(!raw.trim()){ showToast('불러온 본문이 없습니다'); return; }
+      const out = window.WooriBlogFmt.format(raw, 'pc');
+      window.__lastFmt = out;
+      const n = document.getElementById('fmtCopyBtn');
+      if(n){ n.disabled = true; n.textContent = '서식 만드는 중...'; }
+      window.WooriBlogFmt.copyRich(out.html, out.text, ok => {
+        if(n){ n.disabled = false; n.textContent = '📋 블로그 서식 복사'; }
+        showToast(ok ? '네이버 블로그 서식 적용 복사 완료!' : '복사 실패 — 한 번 더 눌러 주세요');
+      });
+    }
+
+    function copyBodyPlain(){
+      const raw = window.__currentBody || '';
+      if(!raw.trim()){ showToast('불러온 본문이 없습니다'); return; }
+      const out = window.WooriBlogFmt.format(raw, 'pc');
+      window.WooriBlogFmt.copyPlain(out.text, ok => {
+        showToast(ok ? '텍스트만 복사 완료!' : '복사 실패 — 한 번 더 눌러 주세요');
+      });
+    }
+
+    /* ============================================================
+       🖼️ 이미지 일괄 저장 — ZIP(무압축 STORE, CRC32) / 순차 저장
+       ============================================================ */
+    let __crcTable = null;
+    function crc32(u8){
+      if(!__crcTable){
+        __crcTable = new Uint32Array(256);
+        for(let n = 0; n < 256; n++){
+          let c = n;
+          for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          __crcTable[n] = c >>> 0;
+        }
+      }
+      let c = 0xFFFFFFFF;
+      for(let i = 0; i < u8.length; i++) c = __crcTable[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    /* 파일 목록 → 무압축 ZIP 바이트 (UTF-8 파일명 플래그 0x0800) */
+    function makeZip(files){
+      const enc = new TextEncoder();
+      const now = new Date();
+      const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((Math.floor(now.getSeconds() / 2)) & 31);
+      const dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+      const parts = [];
+      const central = [];
+      let offset = 0;
+      for(const f of files){
+        const nameBytes = enc.encode(f.name);
+        const crc = crc32(f.data);
+        const size = f.data.length;
+        const lh = new DataView(new ArrayBuffer(30));
+        lh.setUint32(0, 0x04034b50, true);
+        lh.setUint16(4, 20, true);
+        lh.setUint16(6, 0x0800, true);
+        lh.setUint16(8, 0, true);
+        lh.setUint16(10, dosTime, true);
+        lh.setUint16(12, dosDate, true);
+        lh.setUint32(14, crc, true);
+        lh.setUint32(18, size, true);
+        lh.setUint32(22, size, true);
+        lh.setUint16(26, nameBytes.length, true);
+        lh.setUint16(28, 0, true);
+        parts.push(new Uint8Array(lh.buffer), nameBytes, f.data);
+
+        const cd = new DataView(new ArrayBuffer(46));
+        cd.setUint32(0, 0x02014b50, true);
+        cd.setUint16(4, 20, true);
+        cd.setUint16(6, 20, true);
+        cd.setUint16(8, 0x0800, true);
+        cd.setUint16(10, 0, true);
+        cd.setUint16(12, dosTime, true);
+        cd.setUint16(14, dosDate, true);
+        cd.setUint32(16, crc, true);
+        cd.setUint32(20, size, true);
+        cd.setUint32(24, size, true);
+        cd.setUint16(28, nameBytes.length, true);
+        cd.setUint16(30, 0, true);
+        cd.setUint16(32, 0, true);
+        cd.setUint16(34, 0, true);
+        cd.setUint16(36, 0, true);
+        cd.setUint32(38, 0, true);
+        cd.setUint32(42, offset, true);
+        central.push(new Uint8Array(cd.buffer), nameBytes);
+        offset += 30 + nameBytes.length + size;
+      }
+      const cdSize = central.reduce((n, b) => n + b.length, 0);
+      const eocd = new DataView(new ArrayBuffer(22));
+      eocd.setUint32(0, 0x06054b50, true);
+      eocd.setUint16(4, 0, true);
+      eocd.setUint16(6, 0, true);
+      eocd.setUint16(8, files.length, true);
+      eocd.setUint16(10, files.length, true);
+      eocd.setUint32(12, cdSize, true);
+      eocd.setUint32(16, offset, true);
+      eocd.setUint16(20, 0, true);
+      const all = parts.concat(central, [new Uint8Array(eocd.buffer)]);
+      const total = all.reduce((n, b) => n + b.length, 0);
+      const zip = new Uint8Array(total);
+      let p2 = 0;
+      for(const b of all){ zip.set(b, p2); p2 += b.length; }
+      return zip;
+    }
+
+    /* ZIP 안 파일 이름: 01_라벨.png (이름이 겹치면 번호 유지로 자동 구분) */
+    function zipEntryName(img, i, used){
+      const num = String(i + 1).padStart(2, '0');
+      const src = img.filename || img.url || '';
+      const m = String(src).match(/\.([a-z0-9]{2,5})(?:$|[?#])/i);
+      const ext = m ? '.' + m[1].toLowerCase() : '.png';
+      let base = String(img.label || '').trim();
+      if(base) base = base.replace(/\.[a-z0-9]{2,5}$/i, '');
+      if(!base) base = String(src).split('/').pop().replace(/\.[^.]+$/, '') || ('image-' + (i + 1));
+      base = base.replace(/\//g, '-').replace(/[\\:*?"<>|\u0000-\u001f]/g, '_').replace(/\s+/g, ' ').replace(/^[.\s]+|[.\s]+$/g, '').slice(0, 60) || ('image-' + (i + 1));
+      let name = num + '_' + base + ext;
+      let n = 2;
+      while(used[name]){ name = num + '_' + base + ' (' + n + ')' + ext; n++; }
+      used[name] = 1;
+      return name;
+    }
+
+    async function saveImagesZip(){
+      const p = window.__currentPost || postsCache[activePostIdx] || {};
+      const imgs = p.images || [];
+      const btn = document.getElementById('zipBtn');
+      if(!imgs.length){ showToast('저장할 이미지가 없습니다'); return; }
+      if(btn && btn.disabled) return;
+      const orig = btn ? btn.textContent : '';
+      if(btn){ btn.disabled = true; btn.textContent = '저장 중 1/' + imgs.length + '...'; }
+      const files = [], fails = [], used = {};
+      for(let i = 0; i < imgs.length; i++){
+        if(btn) btn.textContent = '저장 중 ' + (i + 1) + '/' + imgs.length + '...';
+        try{
+          const r = await fetch(imgs[i].url, { cache: 'no-store' });
+          if(!r.ok) throw new Error('HTTP ' + r.status);
+          const buf = new Uint8Array(await r.arrayBuffer());
+          if(!buf.length) throw new Error('empty');
+          files.push({ name: zipEntryName(imgs[i], i, used), data: buf });
+        }catch(e){ fails.push(i + 1); }
+      }
+      if(!files.length){
+        showToast('이미지를 받지 못했습니다 — [⬇️ 순차 저장]을 눌러 주세요');
+        if(btn){ btn.disabled = false; btn.textContent = orig; }
+        return;
+      }
+      if(btn) btn.textContent = 'ZIP 만드는 중...';
+      try{
+        const zip = makeZip(files);
+        const blob = new Blob([zip], { type: 'application/zip' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = (p.slug || '원고') + '_이미지' + files.length + '장.zip';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        showToast(fails.length
+          ? 'ZIP 저장 완료 (' + files.length + '장 · ' + fails.length + '장 실패)'
+          : '이미지 ' + files.length + '장 ZIP 저장 완료!');
+      }catch(e){
+        showToast('ZIP 저장 실패: ' + e.message);
+      }
+      if(btn){ btn.disabled = false; btn.textContent = orig || '📦 전체 이미지 한 번에 저장 (ZIP)'; }
+    }
+
+    /* 350ms 간격 순차 저장 */
+    function saveImagesSequential(){
+      const p = window.__currentPost || postsCache[activePostIdx] || {};
+      const imgs = p.images || [];
+      if(!imgs.length){ showToast('저장할 이미지가 없습니다'); return; }
+      imgs.forEach((img, i) => {
+        setTimeout(() => {
+          const a = document.createElement('a');
+          a.href = img.url;
+          a.download = img.filename || ('image-' + (i + 1) + '.png');
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          if(i === imgs.length - 1) showToast(imgs.length + '장 순차 저장 요청 완료');
+        }, i * 350);
+      });
+      showToast(imgs.length + '장 순차 저장 시작...');
     }
 
     loadOffice();
