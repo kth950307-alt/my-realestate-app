@@ -372,19 +372,40 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     for(var i=0;i<26;i++) r.cells[i] = trim(cells[i] || '');
     return r;
   }
+  /* 머리글 이름으로 열을 찾는다 — 열을 골라 받아도(사진 제외 등) 같은 자리에 넣기 위해 */
+  var HEAD_LABEL = {
+    regDate:['등록일자','등록일'], id:['매물번호','번호'], deal:['거래구분'],
+    dong:['권역','동네','지역'], floor:['해당층수','층수','층'], exposure:['홈페이지노출','노출'],
+    title:['매물제목','제목'], priceText:['가격설명','가격'], deposit:['보증금_매매가','보증금','매매가'],
+    rent:['월세'], area:['전용평수'], office:['사무실평수'], height:['층고'], power:['전력'],
+    hoist:['호이스트유무'], hoistSpec:['호이스트제원'], road:['도로조건'], moveIn:['입주날짜','입주시기'],
+    biz:['추천업종'], jibun:['상세지번'], ownerName:['건물주성함'], ownerPhone:['건물주연락처'],
+    zone:['용도지역'], approval:['사용승인일','승인일'], feature:['핵심특징','매물특징'], photo:['대표사진','사진']
+  };
   function gvizRows(res){
     var out = [];
     if(!res || !res.table || !res.table.rows) return out;
+    var cols = (res.table.cols || []).map(function(c){ return trim(c && c.label); });
+    var map = {};                       /* 돌아온 열 번지 → 장부 열 번지 */
+    var matched = 0;
+    cols.forEach(function(label, i){
+      Object.keys(HEAD_LABEL).forEach(function(k){
+        if(HEAD_LABEL[k].indexOf(label) >= 0){ map[i] = HEAD[k]; matched++; }
+      });
+    });
+    if(matched < 3){ map = null; }       /* 머리글이 없으면 순서 그대로 */
     res.table.rows.forEach(function(r, idx){
       var cells = [];
-      for(var i=0;i<26;i++){
-        var c = r.c && r.c[i];
+      for(var i=0;i<26;i++) cells[i] = '';
+      for(var j=0;j<26;j++){
+        var c = r.c && r.c[j];
+        if(!c) continue;
         var v = '';
-        if(c){
-          if(c.f != null && c.f !== '') v = c.f;
-          else if(c.v != null) v = (typeof c.v === 'string' && /^Date\(/.test(c.v)) ? '' : c.v;
-        }
-        cells.push(v);
+        if(c.f != null && c.f !== '') v = c.f;
+        else if(c.v != null) v = (typeof c.v === 'string' && /^Date\(/.test(c.v)) ? '' : c.v;
+        var to = map ? (map[j] == null ? null : map[j]) : j;
+        if(to == null) continue;
+        cells[to] = v;
       }
       /* 머리글 줄·빈 줄은 건너뜀 */
       if(!trim(cells[1]) && !trim(cells[0])) return;
@@ -561,11 +582,13 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
       }
     }
 
-    /* 10. 대표사진 */
-    var ph = trim(c[HEAD.photo]);
-    if(!/^(https?:|data:image)/i.test(ph)){
-      add('warn', HEAD.photo, 'photo', '대표사진이 없습니다',
-        '카드에 기본 사진이 나갑니다. Z열에 사진 주소를 넣어 주세요.');
+    /* 10. 대표사진 (사진 열을 빼고 받은 1차 검사에서는 건너뜀) */
+    if(opts.hasPhoto !== false){
+      var ph = trim(c[HEAD.photo]);
+      if(!/^(https?:|data:image)/i.test(ph)){
+        add('warn', HEAD.photo, 'photo', '대표사진이 없습니다',
+          '카드에 기본 사진이 나갑니다. Z열에 사진 주소를 넣어 주세요.');
+      }
     }
 
     /* 11. 매물번호·등록일 */
@@ -602,7 +625,8 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
   }
 
   /* ───────── 검사 실행 ───────── */
-  function runAudit(rows, note){
+  function runAudit(rows, note, opts){
+    opts = opts || {};
     var ids = dupIds(rows);
     var periodDays = state.period === 'all' ? 0 : parseInt(state.period, 10);
     var since = '';
@@ -619,7 +643,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     rows.forEach(function(r, i){
       var reg = trim(r.cells[HEAD.regDate]);
       var inPeriod = !since || (reg && reg >= since);
-      var issues = checkRow(r);
+      var issues = checkRow(r, opts);
       /* 매물번호 중복은 전체 기준으로 한 번만 붙인다 */
       var id = trim(r.cells[HEAD.id]);
       if(id && ids[id]){
@@ -650,6 +674,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     state.loadedAt = stamp();
     state.sheetNote = note || '';
     state.recentCount = recentCount;
+    state.hasPhoto = opts.hasPhoto !== false;
     paint();
   }
 
@@ -772,7 +797,8 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
       ' · 기간 안 ' + (state.counts.inspected || 0) + '건 검사' +
       (state.source === 'paste' ? ' · <span style="color:#b45309;">셀 주소는 붙여넣은 순서 기준</span>' : '') +
       (state.loadedAt ? ' · 마지막 검사 ' + esc(state.loadedAt) : '') +
-      (state.source === 'sample' ? ' · <span style="color:#b45309;">연습용 샘플입니다(실제 시트 아님)</span>' : '');
+      (state.source === 'sample' ? ' · <span style="color:#b45309;">연습용 샘플입니다(실제 시트 아님)</span>' : '') +
+      (state.source === 'sheet' && state.hasPhoto === false ? ' · <span style="color:#64748b;">사진 칸 확인 중…</span>' : '');
   }
 
   /* ───────── 요약 복사 ───────── */
@@ -799,54 +825,90 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
   }
 
   /* ───────── 시트 읽기 ─────────
-     공개 시트는 사진(data:image)까지 들어 있어 2~3MB 입니다. 회선에 따라 20초 넘게 걸릴 수 있어
-     포기하지 않고 최대 60초까지 기다리며, 늦게 도착해도 결과를 그립니다. */
+     1) 먼저 사진(Z열)을 뺀 가벼운 요청으로 바로 결과를 보여 주고,
+     2) 뒤에서 사진까지 포함한 요청을 한 번 더 보내 대표사진 검사만 채웁니다.
+     (사진은 data:image 로 2~3MB라 회선에 따라 20~60초가 걸립니다) */
   var sheetSeq = 0;
   var sourceSeq = 0;          /* 입력원을 바꾸면 진행 중이던 시트 로드는 무시한다 */
-  function loadSheet(){
-    var cb = '__specSheetCb' + (++sheetSeq) + '_' + Date.now();
-    var mySeq = ++sourceSeq;
-    var done = false, t0 = Date.now();
-    $('statusBar').innerHTML = '공개 시트를 불러오는 중…';
+  var Q_NO_PHOTO = 'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y';
 
+  function fetchSheet(tq, onOk, onFail, waitMs){
+    var cb = '__specSheetCb' + (++sheetSeq) + '_' + Date.now();
+    var done = false;
+    var timer = setTimeout(function(){
+      if(done) return;
+      done = true;
+      if(onFail) onFail('timeout');
+    }, waitMs || 45000);
+    window[cb] = function(res){
+      if(done) return;
+      done = true;
+      clearTimeout(timer);
+      onOk(res);
+    };
+    var s = document.createElement('script');
+    s.src = 'https://docs.google.com/spreadsheets/d/' + PUBLIC_SHEET +
+      '/gviz/tq?sheet=properties' + (tq ? ('&tq=' + encodeURIComponent(tq)) : '') +
+      '&tqx=responseHandler:' + cb + '&t=' + Date.now();
+    s.onerror = function(){
+      if(done) return;
+      done = true;
+      clearTimeout(timer);
+      if(onFail) onFail('error');
+    };
+    document.head.appendChild(s);
+  }
+
+  function loadSheet(){
+    var mySeq = ++sourceSeq;
+    var t0 = Date.now();
+    $('statusBar').innerHTML = '공개 시트를 불러오는 중…';
     var tick = setInterval(function(){
-      if(done || mySeq !== sourceSeq){ clearInterval(tick); return; }
+      if(mySeq !== sourceSeq) { clearInterval(tick); return; }
       var sec = Math.round((Date.now() - t0) / 1000);
-      $('statusBar').innerHTML = '공개 시트를 불러오는 중… <b>' + sec + '초</b> — 사진까지 들어 있는 시트라 회선에 따라 조금 걸립니다.';
+      $('statusBar').innerHTML = '공개 시트를 불러오는 중… <b>' + sec + '초</b>';
     }, 1000);
 
-    window[cb] = function(res){
-      done = true;
+    var finish = function(rows, hasPhoto){
       clearInterval(tick);
-      if(mySeq !== sourceSeq){ return; }        /* 그사이 다른 입력원으로 바뀜 → 버린다 */
-      var rows = [];
-      try{ rows = gvizRows(res); }catch(e){ rows = []; }
+      if(mySeq !== sourceSeq) return;
       if(!rows.length){
         $('statusBar').innerHTML = '시트는 열렸지만 읽을 매물이 없습니다 — [📋 붙여넣기]로 검사해 보세요.';
         return;
       }
       state.source = 'sheet';
-      runAudit(rows, '공개 시트');
-      toast('공개 시트 ' + rows.length + '건을 검사했습니다');
+      runAudit(rows, '공개 시트', { hasPhoto: hasPhoto });
+      toast('공개 시트 ' + rows.length + '건을 검사했습니다' + (hasPhoto ? ' (사진 칸까지)' : ''));
     };
 
-    var s = document.createElement('script');
-    s.src = 'https://docs.google.com/spreadsheets/d/' + PUBLIC_SHEET +
-      '/gviz/tq?sheet=properties&tqx=responseHandler:' + cb + '&t=' + Date.now();
-    s.onerror = function(){
-      if(done) return;
-      done = true;
+    /* 1단계 — 사진 제외(빠름) */
+    fetchSheet(Q_NO_PHOTO, function(res){
+      var rows = [];
+      try{ rows = gvizRows(res); }catch(e){ rows = []; }
+      if(!rows.length){ loadFull(mySeq, t0, tick, finish); return; }
+      finish(rows, false);
+      /* 2단계 — 사진까지(느림, 조용히) */
+      fetchSheet('', function(res2){
+        var rows2 = [];
+        try{ rows2 = gvizRows(res2); }catch(e){ rows2 = []; }
+        if(rows2.length) finish(rows2, true);
+      }, function(){}, 90000);
+    }, function(){
+      /* 선택 요청이 거절되면 사진 포함 전수 요청으로 */
+      loadFull(mySeq, t0, tick, finish);
+    }, 25000);
+  }
+
+  function loadFull(mySeq, t0, tick, finish){
+    fetchSheet('', function(res){
+      var rows = [];
+      try{ rows = gvizRows(res); }catch(e){ rows = []; }
+      finish(rows, true);
+    }, function(){
       clearInterval(tick);
+      if(mySeq !== sourceSeq) return;
       $('statusBar').innerHTML = '시트를 불러오지 못했습니다 — [📋 붙여넣기]로 시트 내용을 붙여 검사해 주세요.';
       toast('시트를 불러오지 못했습니다');
-    };
-    document.head.appendChild(s);
-
-    /* 60초까지 기다린다. 그래도 안 오면 안내만 하고, 늦게 와도 그리도록 콜백은 살려 둔다. */
-    setTimeout(function(){
-      if(done || mySeq !== sourceSeq) return;
-      clearInterval(tick);
-      $('statusBar').innerHTML = '아직 시트 응답이 없습니다 — [🔄 다시 검사]를 누르거나 [📋 붙여넣기]로 검사해 주세요. (늦게 도착하면 결과가 자동으로 나옵니다)';
     }, 60000);
   }
 
