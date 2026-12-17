@@ -181,6 +181,12 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* 배포 점검용 — 콘솔 오류를 모아 둔다 */
+window.__pageErrors = [];
+window.addEventListener('error', function(e){ window.__pageErrors.push(String((e && e.message) || (e && e.error) || 'error')); });
+window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.push('unhandled: ' + String(e && e.reason)); });
+</script>
+<script>
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };

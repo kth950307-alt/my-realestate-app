@@ -292,6 +292,12 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* 배포 점검용 — 콘솔 오류를 모아 둔다 */
+window.__pageErrors = [];
+window.addEventListener('error', function(e){ window.__pageErrors.push(String((e && e.message) || (e && e.error) || 'error')); });
+window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.push('unhandled: ' + String(e && e.reason)); });
+</script>
+<script>
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
@@ -429,7 +435,7 @@
       mk({ id:'W-261215-1010', dong:'송현동', floor:'1층', title:'송현동 1층 230평 공장 임대 (호이스트 5톤 2기·동력 100kW)', height:'7m', power:'100' }),
       mk({ id:'W-261215-1050', dong:'송현동', floor:'2층', title:'송현동 2층 103평 크린룸 공장 임대 (에어샤워·동력 50kW)', height:'5m', power:'50' }),
       mk({ id:'W-261215-1650', dong:'송현동', floor:'3층', title:'송현동 3층 103평 공장·창고 임대 (동력 30kW·화물승강기 2톤)', height:'5m', power:'30' }),
-      mk({ id:'W-261210-1247', dong:'가좌동', floor:'1층', title:'가좌동 도금공장 200평 임대', zone:'2020-06-02', feature:'도금공장 시설 그대로 · 폐수처리 인허가 승계 · 화장실 2개' })
+      mk({ id:'W-261210-1247', dong:'가좌동', floor:'1층', area:'200', title:'가좌동 도금공장 200평 임대', zone:'2020-06-02', feature:'도금공장 시설 그대로 · 폐수처리 인허가 승계 · 화장실 2개' })
     ];
     return list.map(function(c, i){ return makeRow(c, i + 2, 'sample'); });
   }
@@ -788,43 +794,53 @@
     return String(s||'').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"');
   }
 
-  /* ───────── 시트 읽기 ───────── */
+  /* ───────── 시트 읽기 ─────────
+     공개 시트는 사진(data:image)까지 들어 있어 2~3MB 입니다. 회선에 따라 20초 넘게 걸릴 수 있어
+     포기하지 않고 최대 60초까지 기다리며, 늦게 도착해도 결과를 그립니다. */
+  var sheetSeq = 0;
   function loadSheet(){
-    $('statusBar').textContent = '공개 시트를 불러오는 중…';
-    var cb = '__specSheetCb' + Date.now();
-    var done = false;
-    var timer = setTimeout(function(){
-      if(done) return;
-      done = true;
-      try{ delete window[cb]; }catch(e){ window[cb] = null; }
-      $('statusBar').innerHTML = '시트를 불러오지 못했습니다 — [📋 붙여넣기]로 시트 내용을 붙여 검사해 주세요.';
-      toast('시트를 불러오지 못했습니다');
-    }, 12000);
+    var cb = '__specSheetCb' + (++sheetSeq) + '_' + Date.now();
+    var done = false, t0 = Date.now();
+    $('statusBar').innerHTML = '공개 시트를 불러오는 중…';
+
+    var tick = setInterval(function(){
+      if(done){ clearInterval(tick); return; }
+      var sec = Math.round((Date.now() - t0) / 1000);
+      $('statusBar').innerHTML = '공개 시트를 불러오는 중… <b>' + sec + '초</b> — 사진까지 들어 있는 시트라 회선에 따라 조금 걸립니다.';
+    }, 1000);
 
     window[cb] = function(res){
-      if(done) return;
       done = true;
-      clearTimeout(timer);
-      var rows = gvizRows(res);
-      try{ delete window[cb]; }catch(e){ window[cb] = null; }
+      clearInterval(tick);
+      var rows = [];
+      try{ rows = gvizRows(res); }catch(e){ rows = []; }
       if(!rows.length){
-        $('statusBar').textContent = '시트에 읽을 매물이 없습니다.';
+        $('statusBar').innerHTML = '시트는 열렸지만 읽을 매물이 없습니다 — [📋 붙여넣기]로 검사해 보세요.';
         return;
       }
       state.source = 'sheet';
       runAudit(rows, '공개 시트');
       toast('공개 시트 ' + rows.length + '건을 검사했습니다');
     };
+
     var s = document.createElement('script');
     s.src = 'https://docs.google.com/spreadsheets/d/' + PUBLIC_SHEET +
       '/gviz/tq?sheet=properties&tqx=responseHandler:' + cb + '&t=' + Date.now();
     s.onerror = function(){
       if(done) return;
       done = true;
-      clearTimeout(timer);
-      $('statusBar').innerHTML = '시트를 불러오지 못했습니다 — [📋 붙여넣기]로 검사해 주세요.';
+      clearInterval(tick);
+      $('statusBar').innerHTML = '시트를 불러오지 못했습니다 — [📋 붙여넣기]로 시트 내용을 붙여 검사해 주세요.';
+      toast('시트를 불러오지 못했습니다');
     };
     document.head.appendChild(s);
+
+    /* 60초까지 기다린다. 그래도 안 오면 안내만 하고, 늦게 와도 그리도록 콜백은 살려 둔다. */
+    setTimeout(function(){
+      if(done) return;
+      clearInterval(tick);
+      $('statusBar').innerHTML = '아직 시트 응답이 없습니다 — [🔄 다시 검사]를 누르거나 [📋 붙여넣기]로 검사해 주세요. (늦게 도착하면 결과가 자동으로 나옵니다)';
+    }, 60000);
   }
 
   /* ───────── 이벤트 ───────── */
