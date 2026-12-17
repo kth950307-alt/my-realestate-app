@@ -481,7 +481,8 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
       .slice(0, 3).map(function(o){ return o.x; })
       .sort(function(a, b){ return a.i - b.i; });
     var info = cand.filter(function(x){ return INFO_RE.test(x.s); });
-    var pick = (tasteful.length ? tasteful : info).slice(0, 3);
+    var short = tasteful.filter(function(x){ return len(x.s) <= 54; });
+    var pick = (short.length ? short : (tasteful.length ? tasteful : info)).slice(0, 3);
     if(pick.length < 2){
       info.forEach(function(x){ if(pick.indexOf(x) < 0 && pick.length < 3) pick.push(x); });
     }
