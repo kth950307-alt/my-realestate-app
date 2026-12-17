@@ -388,6 +388,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     while((m = re.exec(flat))){
       var name = trim(m[1])
         .replace(/\s*(?:개당|1인분|1인|인당|정도|부터|까지|이상|이하)\s*$/, '')
+        .replace(/^.*(?:가능|주차|영업|전화|도보|출구|위치|소재|비치)\s+/, '')
         .replace(/^.*(?:메뉴는|메뉴|가격은|가격|바로|총|약|각|한\s*줄에)\s*/, '')
         .replace(/^(?:그리고|또한|이|저|그|저희|여기)\s+/, '')
         .replace(/[·,]$/, '');
