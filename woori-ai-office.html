@@ -283,9 +283,9 @@
     }
     .composer button { flex-shrink: 0; }
 
-    /* Mode Switcher — 상단 대분류 탭 3개 (사무실 상황판 / 부동산 뉴스 / 맛집·체험단·일상) */
+    /* Mode Switcher — 상단 대분류 탭 4개 (사무실 상황판 / 부동산 뉴스 / 맛집·체험단·일상 / 공장·창고) */
     .mode-bar {
-      display: grid; grid-template-columns: 1fr 1fr 1.12fr; gap: 8px;
+      display: grid; grid-template-columns: 1fr 1fr 1.1fr 0.92fr; gap: 8px;
       margin-bottom: 14px;
     }
     .mode-btn {
@@ -309,6 +309,7 @@
       .mode-bar { grid-template-columns: 1fr 1fr; }
       .mode-btn { font-size: 12.5px; padding: 10px 8px; }
       .mode-btn[data-mode="office"] { grid-column: 1 / -1; }
+      .mode-btn[data-mode="factory"] { grid-column: 1 / -1; }
     }
 
     /* 탭 머리말 (원고함 대분류 표시) */
@@ -637,6 +638,7 @@
       <button class="mode-btn active" data-mode="office" onclick="switchMode('office')"><span class="mode-label">💬 사무실 상황판</span></button>
       <button class="mode-btn" data-mode="news" onclick="switchMode('news')"><span class="mode-label">📰 부동산 뉴스</span><span class="tab-badge" id="tabBadge-news">-</span></button>
       <button class="mode-btn" data-mode="food" onclick="switchMode('food')"><span class="mode-label">🍽️ 맛집·체험단·일상</span><span class="tab-badge" id="tabBadge-food">-</span></button>
+      <button class="mode-btn" data-mode="factory" onclick="switchMode('factory')"><span class="mode-label">🏭 공장·창고</span><span class="tab-badge" id="tabBadge-factory">-</span></button>
     </div>
 
     <div id="officeWrap">
@@ -1665,7 +1667,7 @@
 
     let postsCache = [];
     let activePostIdx = 0;
-    let postCatFilter = 'all';   /* all | news | food — 상단 대분류 탭이 정한다 (factory 글은 뉴스 탭에 포함) */
+    let postCatFilter = 'all';   /* all | news | food | factory — 상단 대분류 탭이 정한다 (공장·창고 글은 공장 탭에 모은다) */
     let postAlerts = {};         /* slug → 게시판 확인필요·수정요청·수정반영 상태 */
     let postsFetching = false;   /* posts/index.json 중복 요청 방지 */
 
@@ -1692,12 +1694,12 @@
     }
 
     /* ============================================================
-       🗂️ 상단 대분류 탭 — office(사무실 상황판) · news(부동산 뉴스) · food(맛집·체험단·일상)
+       🗂️ 상단 대분류 탭 — office(사무실 상황판) · news(부동산 뉴스) · food(맛집·체험단·일상) · factory(공장·창고)
        해시 라우팅: #office · #news · #food (새로고침·북마크해도 같은 탭이 열린다)
        ============================================================ */
     function modeFromHash() {
       const h = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
-      if (h === 'news' || h === 'food') return h;
+      if (h === 'news' || h === 'food' || h === 'factory') return h;
       return 'office';
     }
     function setModeHash(mode) {
@@ -1708,10 +1710,11 @@
     function tabLabel(mode) {
       if (mode === 'news') return '📰 부동산 뉴스';
       if (mode === 'food') return '🍽️ 맛집·체험단·일상';
+      if (mode === 'factory') return '🏭 공장·창고';
       return '💬 사무실 상황판';
     }
     function switchMode(mode, fromHash) {
-      const m = (mode === 'news' || mode === 'food') ? mode : 'office';
+      const m = (mode === 'news' || mode === 'food' || mode === 'factory') ? mode : 'office';
       const isOffice = m === 'office';
       document.getElementById('officeWrap').style.display = isOffice ? 'block' : 'none';
       document.getElementById('postsWrap').classList.toggle('open', !isOffice);
@@ -1730,7 +1733,8 @@
     function updatePostsHead() {
       const t = document.getElementById('postsHeadTitle');
       const s = document.getElementById('postsHeadSub');
-      if (t) t.textContent = (postCatFilter === 'food') ? '🍽️ 맛집·카페·체험단·일상' : '📰 부동산 뉴스·청약·공공임대 (+ 🏭 공장·매물)';
+      if (t) t.textContent = (postCatFilter === 'food') ? '🍽️ 맛집·카페·체험단·일상'
+        : (postCatFilter === 'factory') ? '🏭 공장·창고·물류센터 매물' : '📰 부동산 뉴스·청약·공공임대';
       if (!s) return;
       if (!postsCache.length) { s.textContent = '불러오는 중...'; return; }
       const list = postsCache.filter(matchesPostCat);
@@ -1973,12 +1977,13 @@
     function matchesPostCat(p){
       const k = postCatKey(p);
       if (postCatFilter === 'food') return k === 'food';
-      if (postCatFilter === 'news') return k === 'news' || k === 'factory';   /* 공장·매물 원고는 뉴스 탭에서 빠지지 않게 */
+      if (postCatFilter === 'factory') return k === 'factory';   /* 🏭 공장·창고 글만 모아보는 탭 */
+      if (postCatFilter === 'news') return k === 'news';
       return true;
     }
     /* (카테고리 필터 바는 상단 대분류 탭으로 분리됨 — 예전 호출 호환용) */
     function setPostCat(cat){
-      if (cat === 'news' || cat === 'food') switchMode(cat);
+      if (cat === 'news' || cat === 'food' || cat === 'factory') switchMode(cat);
     }
 
     /* 🔔 게시판(office_chat) 확인필요·수정요청을 원고 카드 상태 배지로 연결 */
@@ -2091,7 +2096,8 @@
       const slots = publishSlots(pend.length);
       const allToday = slots.every(s => s.day === 0);
       const line = slots.map(s => slotLabel(s, true)).join(' · ');
-      const tabName = (postCatFilter === 'food') ? '🍽️ 맛집·체험단·일상' : '📰 부동산 뉴스';
+      const tabName = (postCatFilter === 'food') ? '🍽️ 맛집·체험단·일상'
+        : (postCatFilter === 'factory') ? '🏭 공장·창고' : '📰 부동산 뉴스';
       bar.classList.remove('empty');
       bar.innerHTML =
         `⏰ 추천 예약: <b>${line}</b>` +
@@ -2166,20 +2172,24 @@
       renderPostPills();
     }
 
-    /* 뉴스 탭 = 뉴스·청약·공영임대·부동산 일반 + 공장·매물 / 맛집 탭 = 맛집·카페·체험단·일상 */
+    /* 뉴스 탭 = 뉴스·청약·공영임대·부동산 일반 / 맛집 탭 = 맛집·카페·체험단·일상 / 공장 탭 = 공장·창고·물류센터 매물 */
     function tabPending(cat) {
       return postsCache.filter(p => {
         const k = postCatKey(p);
-        const inCat = (cat === 'food') ? (k === 'food') : (k === 'news' || k === 'factory');
+        const inCat = (cat === 'food') ? (k === 'food')
+          : (cat === 'factory') ? (k === 'factory')
+          : (k === 'news');
         return inCat && !isPublished(p);
       }).length;
     }
     function updateTabBadges() {
       const news = document.getElementById('tabBadge-news');
       const food = document.getElementById('tabBadge-food');
+      const factory = document.getElementById('tabBadge-factory');
       const has = postsCache.length > 0;
       const n = has ? tabPending('news') : null;
       const f = has ? tabPending('food') : null;
+      const fa = has ? tabPending('factory') : null;
       if (news) {
         news.textContent = has ? (n ? `${n}편` : '0') : '-';
         news.classList.toggle('zero', has && !n);
@@ -2187,6 +2197,10 @@
       if (food) {
         food.textContent = has ? (f ? `${f}편` : '0') : '-';
         food.classList.toggle('zero', has && !f);
+      }
+      if (factory) {
+        factory.textContent = has ? (fa ? `${fa}편` : '0') : '-';
+        factory.classList.toggle('zero', has && !fa);
       }
     }
     /* 상단 뉴스·맛집 탭 배지용으로 원고 목록만 먼저 받아 둔다 (본문은 탭을 열 때) */
@@ -2248,7 +2262,8 @@
         </button>`;
       };
 
-      const catLabel = (postCatFilter === 'food') ? '맛집·체험단·일상 ' : '부동산 뉴스 ';
+      const catLabel = (postCatFilter === 'food') ? '맛집·체험단·일상 '
+        : (postCatFilter === 'factory') ? '공장·창고 ' : '부동산 뉴스 ';
       document.getElementById('pillsPending').innerHTML = pend.length
         ? pend.map(pill).join('')
         : `<div class="pill-empty">${catLabel}발행 대기 글이 없습니다 — 오늘 이 카테고리 원고는 모두 발행 완료!</div>`;
