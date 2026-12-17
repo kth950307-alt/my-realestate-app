@@ -265,20 +265,78 @@
     }
     .composer button { flex-shrink: 0; }
 
-    /* Mode Switcher */
+    /* Mode Switcher — 상단 대분류 탭 3개 (사무실 상황판 / 부동산 뉴스 / 맛집·체험단·일상) */
     .mode-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      display: grid; grid-template-columns: 1fr 1fr 1.12fr; gap: 8px;
       margin-bottom: 14px;
     }
     .mode-btn {
-      padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 700;
+      padding: 12px 10px; border-radius: 14px; font-size: 13.5px; font-weight: 700;
       border: 1px solid var(--border); background: var(--surface); color: var(--muted);
       cursor: pointer; transition: all 0.15s; box-shadow: var(--shadow);
       display: flex; align-items: center; justify-content: center; gap: 6px;
+      min-width: 0; line-height: 1.25; text-align: center; font-family: inherit;
     }
+    .mode-btn .mode-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .mode-btn.active {
       background: var(--brand); color: #fff; border-color: var(--brand);
     }
+    .tab-badge {
+      font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 1px 7px;
+      background: var(--mint-bg); color: var(--brand); white-space: nowrap; flex-shrink: 0;
+    }
+    .tab-badge.zero { background: #eef2f0; color: var(--muted); }
+    .mode-btn.active .tab-badge { background: rgba(255,255,255,0.22); color: #fff; }
+    @media (max-width: 560px) {
+      .mode-bar { grid-template-columns: 1fr 1fr; }
+      .mode-btn { font-size: 12.5px; padding: 10px 8px; }
+      .mode-btn[data-mode="office"] { grid-column: 1 / -1; }
+    }
+
+    /* 탭 머리말 (원고함 대분류 표시) */
+    .posts-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--brand); border-radius: 14px;
+      padding: 11px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .posts-head-title { font-size: 13.5px; font-weight: 800; color: var(--brand); }
+    .posts-head-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .cat-chip {
+      font-size: 10px; font-weight: 800; border-radius: 999px; padding: 1px 7px;
+      background: #eef2f0; color: var(--muted); margin-right: 5px; white-space: nowrap;
+    }
+
+    /* 📸 몽실이 인스타로 보내기 액션바 */
+    .action-bar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid #7e22ce; border-radius: 14px;
+      padding: 10px 13px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .btn-insta {
+      border: none; background: linear-gradient(135deg, #7e22ce 0%, #db2777 100%);
+      color: #fff; border-radius: 11px; padding: 10px 15px;
+      font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      font-family: inherit; box-shadow: 0 4px 12px rgba(126,34,206,0.22);
+    }
+    .btn-insta:disabled { opacity: .6; cursor: progress; box-shadow: none; }
+    .btn-insta:active { transform: scale(0.98); }
+    .action-hint { font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.45; }
+
+    /* 🎯 대표님 지시 1초 퀵버튼 */
+    .quick-orders {
+      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+      padding: 8px 14px 10px; background: var(--surface);
+      border-top: 1px dashed var(--border);
+    }
+    .qo-btn {
+      border: 1px solid #d6e6de; background: #f2f9f6; color: var(--brand);
+      border-radius: 10px; padding: 6px 11px; font-size: 12px; font-weight: 700;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .qo-btn:hover { background: var(--mint-bg); border-color: var(--brand); }
+    .qo-btn:active { transform: scale(0.97); }
 
     /* Posts Archive */
     .posts-wrap { display: none; }
@@ -557,9 +615,10 @@
       </div>
     </div>
 
-    <div class="mode-bar">
-      <button class="mode-btn active" id="modeOfficeBtn" onclick="switchMode('office')">💬 사무실 상황판</button>
-      <button class="mode-btn" id="modePostsBtn" onclick="switchMode('posts')">📝 원고·이미지함</button>
+    <div class="mode-bar" id="mainTabs">
+      <button class="mode-btn active" data-mode="office" onclick="switchMode('office')"><span class="mode-label">💬 사무실 상황판</span></button>
+      <button class="mode-btn" data-mode="news" onclick="switchMode('news')"><span class="mode-label">📰 부동산 뉴스</span><span class="tab-badge" id="tabBadge-news">-</span></button>
+      <button class="mode-btn" data-mode="food" onclick="switchMode('food')"><span class="mode-label">🍽️ 맛집·체험단·일상</span><span class="tab-badge" id="tabBadge-food">-</span></button>
     </div>
 
     <div id="officeWrap">
@@ -615,6 +674,13 @@
         <button type="button" class="qt-btn" onclick="insertQuickTag('@피클 ')">@피클</button>
         <button type="button" class="qt-btn urgent" onclick="insertQuickTag('[긴급] ')">[긴급]</button>
       </div>
+      <div class="quick-orders" id="quickOrders">
+        <span class="qt-label">대표님 지시 1초</span>
+        <button type="button" class="qo-btn" title="오늘자 부동산 뉴스·청약 주제 5개 요청" onclick="insertQuickOrder('@부비 @몽실이 오늘자 굵직한 부동산 뉴스·청약 주제 5개 뽑아서 올려줘!')">📰 뉴스 주제 뽑기</button>
+        <button type="button" class="qo-btn" title="현재 원고를 3,500자 안팎으로 압축 요청" onclick="insertQuickOrder('@부비 이 원고 핵심 수치·구조 유지해서 3,500자 안팎으로 압축해 줘. (제목: )')">✂️ 3,500자 압축</button>
+        <button type="button" class="qo-btn" title="최신 글을 인스타 안전영역 지켜 업로드 요청" onclick="insertQuickOrder('@몽실이 원고함 최신 글 1080×1350 안전영역(좌우 15% 여백) 지켜서 인스타 올려줘!')">📸 인스타 올려줘</button>
+        <button type="button" class="qo-btn" title="오늘 매물 스펙·사진·광고법 누락 검수 요청" onclick="insertQuickOrder('@부비 오늘 올라간 매물 시트 스펙·사진·광고법 누락 검수해 줘.')">🔍 매물 스펙 검수</button>
+      </div>
       <div class="composer">
         <select id="postChannel">
           <option value="대표님 지시">대표님 지시</option>
@@ -629,11 +695,9 @@
     </div><!-- /officeWrap -->
 
     <div id="postsWrap" class="posts-wrap">
-      <div class="cat-tabs" id="catTabs">
-        <button type="button" class="cat-tab active" data-cat="all" onclick="setPostCat('all')">전체 <span class="cat-cnt" id="catCnt-all">-</span></button>
-        <button type="button" class="cat-tab" data-cat="factory" onclick="setPostCat('factory')">🏭 공장 <span class="cat-cnt" id="catCnt-factory">-</span></button>
-        <button type="button" class="cat-tab" data-cat="news" onclick="setPostCat('news')">📰 부동산뉴스 <span class="cat-cnt" id="catCnt-news">-</span></button>
-        <button type="button" class="cat-tab" data-cat="food" onclick="setPostCat('food')">🍽️ 맛집·일상 <span class="cat-cnt" id="catCnt-food">-</span></button>
+      <div class="posts-head" id="postsHead">
+        <span class="posts-head-title" id="postsHeadTitle">📰 부동산 뉴스·청약·공공임대</span>
+        <span class="posts-head-sub" id="postsHeadSub">불러오는 중...</span>
       </div>
       <div class="post-group" id="groupPending">
         <div class="group-head">📝 발행 대기 <span class="cnt" id="pendingCount">-</span></div>
@@ -1338,6 +1402,18 @@
       try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
     }
 
+    /* 🎯 대표님 지시 1초 퀵버튼 — 자주 쓰는 지시 문구를 입력창에 바로 채우고 커서를 옮긴다 */
+    function insertQuickOrder(text) {
+      const inp = document.getElementById('postText');
+      if (!inp) return;
+      inp.value = text;
+      inp.focus();
+      let caret = inp.value.length;
+      if (/\(제목:\s*\)$/.test(inp.value)) caret = inp.value.length - 1;   /* (제목: ) 는 괄호 안에 커서 */
+      try { inp.setSelectionRange(caret, caret); } catch (e) {}
+      showToast('지시 문구를 입력창에 채웠습니다 — [전송]을 눌러 주세요');
+    }
+
     function saveAndLoad() {
       localStorage.setItem('woori_office_api', document.getElementById('apiUrl').value.trim());
       localStorage.setItem('woori_office_token', document.getElementById('apiToken').value.trim());
@@ -1484,8 +1560,9 @@
       if (todoCnt) todoCnt.textContent = String(chanMsgs.filter(isTodoMsg).length);
       const visible = chanMsgs.filter(m => todoFilter === 'all' ? true : (todoFilter === 'todo' ? isTodoMsg(m) : isDoneMsg(m)));
       renderMessages(visible);
-      document.getElementById('lastSync').textContent = '방금 동기화 · KST · 30초 자동';
+      if (document.getElementById('lastSync')) document.getElementById('lastSync').textContent = '방금 동기화 · KST · 30초 자동';
 
+      if (postsCache.length) updateTabBadges();
       if (document.getElementById('postsWrap').classList.contains('open') && postsCache.length) renderPostPills();
     }
 
@@ -1546,8 +1623,9 @@
 
     let postsCache = [];
     let activePostIdx = 0;
-    let postCatFilter = 'all';   /* all | factory | news | food */
+    let postCatFilter = 'all';   /* all | news | food — 상단 대분류 탭이 정한다 (factory 글은 뉴스 탭에 포함) */
     let postAlerts = {};         /* slug → 게시판 확인필요·수정요청·수정반영 상태 */
+    let postsFetching = false;   /* posts/index.json 중복 요청 방지 */
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -1571,19 +1649,66 @@
       }
     }
 
-    function switchMode(mode) {
-      const isOffice = mode === 'office';
+    /* ============================================================
+       🗂️ 상단 대분류 탭 — office(사무실 상황판) · news(부동산 뉴스) · food(맛집·체험단·일상)
+       해시 라우팅: #office · #news · #food (새로고침·북마크해도 같은 탭이 열린다)
+       ============================================================ */
+    function modeFromHash() {
+      const h = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
+      if (h === 'news' || h === 'food') return h;
+      return 'office';
+    }
+    function setModeHash(mode) {
+      const want = '#' + mode;
+      if (String(location.hash || '') === want) return;
+      try { history.replaceState(null, '', want); } catch (e) { location.hash = mode; }
+    }
+    function tabLabel(mode) {
+      if (mode === 'news') return '📰 부동산 뉴스';
+      if (mode === 'food') return '🍽️ 맛집·체험단·일상';
+      return '💬 사무실 상황판';
+    }
+    function switchMode(mode, fromHash) {
+      const m = (mode === 'news' || mode === 'food') ? mode : 'office';
+      const isOffice = m === 'office';
       document.getElementById('officeWrap').style.display = isOffice ? 'block' : 'none';
       document.getElementById('postsWrap').classList.toggle('open', !isOffice);
-      document.getElementById('modeOfficeBtn').classList.toggle('active', isOffice);
-      document.getElementById('modePostsBtn').classList.toggle('active', !isOffice);
-      if (!isOffice) loadPosts();
-      else if (!officeMsgs.length) loadOffice();
-      else renderOffice();
+      document.querySelectorAll('#mainTabs .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      if (!fromHash) setModeHash(m);
+      if (isOffice) {
+        if (!officeMsgs.length) loadOffice(); else renderOffice();
+        return;
+      }
+      postCatFilter = m;
+      updatePostsHead();
+      if (postsCache.length) { renderPostPills(); showActiveForTab(); }
+      /* 들어올 때마다 목록을 조용히 새로 받아 발행 대기 편수·배지를 최신으로 (화면은 캐시로 먼저 그림) */
+      loadPosts();
+    }
+    function updatePostsHead() {
+      const t = document.getElementById('postsHeadTitle');
+      const s = document.getElementById('postsHeadSub');
+      if (t) t.textContent = (postCatFilter === 'food') ? '🍽️ 맛집·카페·체험단·일상' : '📰 부동산 뉴스·청약·공공임대 (+ 🏭 공장·매물)';
+      if (!s) return;
+      if (!postsCache.length) { s.textContent = '불러오는 중...'; return; }
+      const list = postsCache.filter(matchesPostCat);
+      const done = list.filter(isPublished).length;
+      s.textContent = `${list.length}편 · 발행 대기 ${list.length - done}편 · 발행 완료 ${done}편`;
+    }
+    function showActiveForTab() {
+      const vis = postsCache.map((p, i) => i).filter(i => matchesPostCat(postsCache[i]));
+      if (!vis.length) {
+        document.getElementById('postDetail').innerHTML = '<div class="post-box">이 탭에 아직 올라온 원고가 없습니다 — 새 원고가 들어오면 여기에 나옵니다.</div>';
+        return;
+      }
+      if (vis.includes(activePostIdx)) { renderPostDetail(activePostIdx); return; }
+      const fp = vis.find(i => !isPublished(postsCache[i]));
+      renderPostDetail(fp != null ? fp : vis[0]);
     }
 
     async function loadPosts() {
       const detail = document.getElementById('postDetail');
+      postsFetching = true;
       try {
         const res = await fetch(`posts/index.json?t=${Date.now()}`);
         if (!res.ok) throw new Error('no index');
@@ -1601,18 +1726,24 @@
         syncPublishedFromDB().then(changed => {
           if (changed && postsCache.length) {
             renderPostPills();
-            renderPostDetail(activePostIdx);
+            showActiveForTab();
           }
         });
-        if (activePostIdx >= postsCache.length) activePostIdx = 0;
-        if (isPublished(postsCache[activePostIdx])) {
-          const firstPending = postsCache.findIndex(q => !isPublished(q));
-          if (firstPending >= 0) activePostIdx = firstPending;
+        updateTabBadges();
+        /* 이 탭(뉴스/맛집)에 있는 원고 중 발행 대기 첫 편을 연다 */
+        const vis = postsCache.map((q, i) => i).filter(i => matchesPostCat(postsCache[i]));
+        let idx = vis.includes(activePostIdx) ? activePostIdx : vis.find(i => !isPublished(postsCache[i]));
+        if (idx == null && vis.length) idx = vis[0];
+        if (idx == null || idx < 0) {
+          detail.innerHTML = '<div class="post-box">이 탭에 아직 올라온 원고가 없습니다 — 새 원고가 들어오면 여기에 나옵니다.</div>';
+        } else {
+          renderPostDetail(idx);
         }
-        renderPostDetail(activePostIdx);
       } catch {
         document.getElementById('pillsPending').innerHTML = '';
         detail.innerHTML = '<div class="post-box">완성된 블로그 원고·이미지 목록을 불러오는 중이거나 아직 등록된 글이 없습니다.</div>';
+      } finally {
+        postsFetching = false;
       }
     }
 
@@ -1797,17 +1928,15 @@
       if (/맛집|체험단|미용실|헤어|족발|김밥|식빵|비빔밥|카페|디저트|모찌/.test(tt)) return 'food';
       return 'news';
     }
-    function matchesPostCat(p){ return postCatFilter === 'all' || postCatKey(p) === postCatFilter; }
+    function matchesPostCat(p){
+      const k = postCatKey(p);
+      if (postCatFilter === 'food') return k === 'food';
+      if (postCatFilter === 'news') return k === 'news' || k === 'factory';   /* 공장·매물 원고는 뉴스 탭에서 빠지지 않게 */
+      return true;
+    }
+    /* (카테고리 필터 바는 상단 대분류 탭으로 분리됨 — 예전 호출 호환용) */
     function setPostCat(cat){
-      postCatFilter = (cat === 'factory' || cat === 'news' || cat === 'food') ? cat : 'all';
-      document.querySelectorAll('#catTabs .cat-tab').forEach(b => b.classList.toggle('active', b.dataset.cat === postCatFilter));
-      if (!postsCache.length) return;
-      renderPostPills();
-      const visible = postsCache.map((p, i) => i).filter(i => matchesPostCat(postsCache[i]));
-      if (visible.length && !visible.includes(activePostIdx)) {
-        const fp = visible.find(i => !isPublished(postsCache[i]));
-        renderPostDetail(fp != null ? fp : visible[0]);
-      }
+      if (cat === 'news' || cat === 'food') switchMode(cat);
     }
 
     /* 🔔 게시판(office_chat) 확인필요·수정요청을 원고 카드 상태 배지로 연결 */
@@ -1920,10 +2049,11 @@
       const slots = publishSlots(pend.length);
       const allToday = slots.every(s => s.day === 0);
       const line = slots.map(s => slotLabel(s, true)).join(' · ');
+      const tabName = (postCatFilter === 'food') ? '🍽️ 맛집·체험단·일상' : '📰 부동산 뉴스';
       bar.classList.remove('empty');
       bar.innerHTML =
         `⏰ 추천 예약: <b>${line}</b>` +
-        `<span class="slot-note">남은 ${pend.length}편 · ${SLOT_STEP === 150 ? '2시간 30분' : '2시간'} 간격 · 발행 완료로 옮기면 남은 글 기준으로 자동 재계산</span>`;
+        `<span class="slot-note">${tabName} 탭 남은 ${pend.length}편 기준 · ${SLOT_STEP === 150 ? '2시간 30분' : '2시간'} 간격 · 탭마다 따로 계산 · 발행 완료로 옮기면 자동 재계산${allToday ? '' : ' · 오늘 안에 다 못 넣어 다음 날로 넘어갑니다'}</span>`;
     }
 
     function savePublished(){
@@ -1994,6 +2124,45 @@
       renderPostPills();
     }
 
+    /* 뉴스 탭 = 뉴스·청약·공영임대·부동산 일반 + 공장·매물 / 맛집 탭 = 맛집·카페·체험단·일상 */
+    function tabPending(cat) {
+      return postsCache.filter(p => {
+        const k = postCatKey(p);
+        const inCat = (cat === 'food') ? (k === 'food') : (k === 'news' || k === 'factory');
+        return inCat && !isPublished(p);
+      }).length;
+    }
+    function updateTabBadges() {
+      const news = document.getElementById('tabBadge-news');
+      const food = document.getElementById('tabBadge-food');
+      const has = postsCache.length > 0;
+      const n = has ? tabPending('news') : null;
+      const f = has ? tabPending('food') : null;
+      if (news) {
+        news.textContent = has ? (n ? `${n}편` : '0') : '-';
+        news.classList.toggle('zero', has && !n);
+      }
+      if (food) {
+        food.textContent = has ? (f ? `${f}편` : '0') : '-';
+        food.classList.toggle('zero', has && !f);
+      }
+    }
+    /* 상단 뉴스·맛집 탭 배지용으로 원고 목록만 먼저 받아 둔다 (본문은 탭을 열 때) */
+    async function refreshTabBadges() {
+      if (postsCache.length || postsFetching) { updateTabBadges(); return; }
+      postsFetching = true;
+      try {
+        const res = await fetch(`posts/index.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && !postsCache.length) postsCache = data;
+        updateTabBadges();
+      } catch (e) {
+      } finally {
+        postsFetching = false;
+      }
+    }
+
     function setCounts(){
       const list = postsCache.filter(matchesPostCat);
       const total = list.length;
@@ -2007,9 +2176,8 @@
       if (ch) ch.textContent = doneOpen ? '▴ 접기' : '▾ 펼치기';
       const dl = document.getElementById('pillsDone');
       if (dl) dl.style.display = doneOpen ? 'flex' : 'none';
-      const counts = { all: postsCache.length, factory: 0, news: 0, food: 0 };
-      postsCache.forEach(p => { const k = postCatKey(p); counts[k] = (counts[k] || 0) + 1; });
-      Object.keys(counts).forEach(k => { const el = document.getElementById('catCnt-' + k); if (el) el.textContent = counts[k]; });
+      updateTabBadges();
+      updatePostsHead();
     }
 
     function renderPostPills() {
@@ -2030,17 +2198,18 @@
         const charTxt = (p._chars != null) ? ` · <span class="char-badge ${cb.cls}" style="padding:1px 7px;font-size:10.5px;">${fmtNum(p._chars)}자 ${cb.short}</span>` : '';
         const gateTxt = p._gate ? ` · ${gateBadgeHtml(p._gate)}` : '';
         const slotTxt = (!pub && slotByIx[i]) ? `<span class="slot">⏰ ${slotLabel(slotByIx[i], false)}</span>` : '';
+        const catChip = (postCatKey(p) === 'factory') ? '<span class="cat-chip">🏭 공장</span>' : '';
         return `
         <button class="post-pill ${i === activePostIdx ? 'active' : ''} ${pub ? 'done' : ''}" onclick="renderPostDetail(${i})">
-          <span class="pill-top"><span class="pill-title">${gateEsc(p.short_title || p.title)}${pub ? '<span class="pb">발행</span>' : ''}</span>${postBadgesHtml(p)}</span>
+          <span class="pill-top"><span class="pill-title">${catChip}${gateEsc(p.short_title || p.title)}${pub ? '<span class="pb">발행</span>' : ''}</span>${postBadgesHtml(p)}</span>
           <small>${p.date || ''} · 이미지 ${(p.images || []).length}장${gateTxt}${charTxt} ${slotTxt}</small>
         </button>`;
       };
 
-      const catLabel = postCatFilter === 'all' ? '' : (postCatFilter === 'factory' ? '공장 ' : (postCatFilter === 'news' ? '부동산뉴스 ' : '맛집·일상 '));
+      const catLabel = (postCatFilter === 'food') ? '맛집·체험단·일상 ' : '부동산 뉴스 ';
       document.getElementById('pillsPending').innerHTML = pend.length
         ? pend.map(pill).join('')
-        : `<div class="pill-empty">${catLabel}발행 대기 글이 없습니다${postCatFilter === 'all' ? ' — 오늘 원고는 모두 발행 완료!' : '.'}</div>`;
+        : `<div class="pill-empty">${catLabel}발행 대기 글이 없습니다 — 오늘 이 카테고리 원고는 모두 발행 완료!</div>`;
       document.getElementById('pillsDone').innerHTML = done.length
         ? done.map(pill).join('')
         : `<div class="pill-empty">${catLabel}발행 완료로 표시한 글이 없습니다.</div>`;
@@ -2064,7 +2233,7 @@
       publishedSet.add(String(p.slug));
       savePublished();
       pushPubStatusToDB(p, true);
-      const next = postsCache.findIndex((q, i) => i !== activePostIdx && !isPublished(q));
+      const next = postsCache.findIndex((q, i) => i !== activePostIdx && matchesPostCat(q) && !isPublished(q));
       renderPostPills();
       if (next >= 0) {
         renderPostDetail(next);
@@ -2170,6 +2339,11 @@
 
         ${alertHtml}
 
+        <div class="action-bar">
+          <button type="button" class="btn-insta" id="instaSendBtn" onclick="sendToMongsil()">📸 몽실이 인스타로 보내기</button>
+          <span class="action-hint" id="instaSendHint">제목·요약·해시태그·사진 순서 + 1080×1350 안전영역(좌우 15% 여백)까지 자동으로 지시합니다</span>
+        </div>
+
         <div class="revise-box">
           <div class="revise-head">
             <span class="revise-title">✏️ 이 원고 바로 수정·재요청</span>
@@ -2258,6 +2432,157 @@
       const p = window.__currentPost;
       if (!p || !p.insta_caption) { showToast('인스타용 캡션이 없습니다'); return; }
       copyText(p.insta_caption, '인스타 캡션');
+    }
+
+    /* ============================================================
+       📸 몽실이 인스타로 보내기 — 제목·핵심 요약·해시태그·사진 순서를 자동 조합해 게시판에 지시
+       ============================================================ */
+    function instaClean(s){
+      return String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    }
+    function instaIsTitle(t, title){
+      const a = instaClean(t), b = instaClean(title);
+      if (!a || !b) return false;
+      if (a === b) return true;
+      return a.length >= 10 && (b.startsWith(a) || a.startsWith(b));
+    }
+    function instaSummaryLines(p, body){
+      const out = [];
+      const title = instaClean(p && (p.title || p.short_title));
+      const cap = String((p && p.insta_caption) || '');
+      if (cap.trim()) {
+        cap.split('\n').forEach(line => {
+          const t = instaClean(line).replace(/^[•·\-▶]\s*/, '');
+          if (!t || t.charAt(0) === '#' || t.charAt(0) === '@') return;
+          if (instaIsTitle(t, title)) return;   /* 제목이 첫 줄에 반복되지 않게 */
+          out.push(t.length > 160 ? t.slice(0, 158) + '…' : t);
+        });
+        if (out.length) return out.slice(0, 5);
+      }
+      const raw = String(body || '').replace(/\r\n?/g, '\n');
+      const lines = raw.split('\n').map(x => x.trim());
+      const hi = lines.findIndex(x => / 핵심\s*요약/.test(x) || /^✔\s*핵심\s*요약/.test(x));
+      if (hi >= 0) {
+        /* 핵심 요약 블록: 빈 줄은 건너뛰고 ✔·✅ 항목만 5개까지 */
+        for (let i = hi + 1; i < lines.length && out.length < 5; i++) {
+          if (!lines[i]) continue;
+          const m = lines[i].match(/^[✔✅]\s*(.+)$/);
+          if (!m) break;
+          const t = m[1].trim();
+          if (!t || t.charAt(0) === '#' || instaIsTitle(t, title)) continue;
+          out.push(t.length > 160 ? t.slice(0, 158) + '…' : t);
+        }
+        if (out.length) return out;
+      }
+      /* 요약 문단이 없으면(맛집·일상) 인삿말·제목 다음 첫 3문단 */
+      const paras = raw.split(/\n{2,}/).map(instaClean).filter(Boolean)
+        .filter(t => !/^안녕하세요/.test(t) && t.charAt(0) !== '#' && t.charAt(0) !== '[' && t.length > 20)
+        .filter(t => !instaIsTitle(t, title));
+      return paras.slice(0, 3).map(t => t.length > 160 ? t.slice(0, 158) + '…' : t);
+    }
+    function instaHashtags(body){
+      const seen = new Set();
+      (String(body || '').match(/#[^\s#]+/g) || []).forEach(raw => {
+        const tag = raw.replace(/[.,!?;:)\]\}]+$/, '');
+        if (tag.length < 2 || tag.toLowerCase() === '#clean') return;
+        seen.add(tag);
+      });
+      return [...seen].slice(0, 15);
+    }
+    function instaImgName(img, i){
+      const src = String((img && (img.filename || img.url)) || '').split('?')[0];
+      const fn = src.split('/').pop();
+      return fn || (String(i + 1).padStart(2, '0') + '.jpg');
+    }
+    function instaImgLabel(img){
+      return instaClean(img && img.label).replace(/^(?:사진|이미지)\s*\d+\s*[-–:.]?\s*/, '');
+    }
+    function buildInstaMessage(p, body){
+      const title = instaClean(p && (p.title || p.short_title));
+      const imgs = Array.isArray(p && p.images) ? p.images : [];
+      const summary = instaSummaryLines(p, body);
+      const tags = instaHashtags(body);
+      const L = [];
+      L.push(`@몽실이 [인스타 업로드용] ${title}`);
+      L.push('');
+      if (summary.length) {
+        L.push('● 요약');
+        summary.forEach((s, i) => L.push(`${i + 1}. ${s}`));
+        L.push('');
+      }
+      if (tags.length) {
+        L.push('● 해시태그');
+        L.push(tags.join(' '));
+        L.push('');
+      }
+      if (imgs.length) {
+        L.push(`● 사진 순서 (${imgs.length}장)`);
+        imgs.forEach((im, i) => {
+          const lab = instaImgLabel(im);
+          L.push(`${String(i + 1).padStart(2, '0')}. ${instaImgName(im, i)}${lab ? ' - ' + lab : ''}`);
+        });
+        L.push('');
+      } else {
+        L.push('● 사진 없음 — 원고함에서 이미지를 먼저 확인해 주세요');
+        L.push('');
+      }
+      if (p && p.body_url) {
+        let full = String(p.body_url);
+        try { full = new URL(p.body_url, location.href).href; } catch (e) {}
+        L.push(`원고 전문: ${full}`);
+      }
+      L.push('※ 1080×1350 안전영역(좌우 15% 여백) 준수 & 지정 사진 순서대로 업로드');
+      return L.join('\n');
+    }
+    async function sendToMongsil(){
+      const p = window.__currentPost || postsCache[activePostIdx];
+      const btn = document.getElementById('instaSendBtn');
+      const hint = document.getElementById('instaSendHint');
+      if (!p || !(p.slug || p.title)) { showToast('원고를 먼저 선택해 주세요'); return; }
+      const url = (document.getElementById('apiUrl')?.value || '').trim() || DEFAULT_API;
+      const token = (document.getElementById('apiToken')?.value || '').trim();
+      if (!token) {
+        document.getElementById('settingsPanel').classList.add('open');
+        showToast('먼저 ⚙️ 연결 설정에서 비밀 토큰을 입력해 주세요');
+        if (hint) hint.textContent = '위 ⚙️ 연결 설정에 비밀 토큰을 넣고 [저장 · 연결]을 눌러 주세요';
+        const inp = document.getElementById('apiToken');
+        if (inp) { try { inp.focus(); } catch (e) {} }
+        return;
+      }
+      let body = window.__currentBody || p._bodyCache || p.body || '';
+      if (!body && p.body_url) {
+        try { const r = await fetch(`${p.body_url}?t=${Date.now()}`); body = await r.text(); } catch (e) {}
+      }
+      const message = buildInstaMessage(p, body);
+      window.__lastInstaMessage = message;   /* 확인·재사용용 */
+      if (btn) { btn.disabled = true; btn.textContent = '보내는 중...'; }
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          body: JSON.stringify({
+            token,
+            sender: '김태형 소장',
+            channel: '블로그·자료',
+            status: '지시',
+            message: message,
+            ref_id: `INSTA:${p.slug || ''}`
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (data && data.ok === false) {
+          document.getElementById('settingsPanel').classList.add('open');
+          if (hint) hint.textContent = '토큰이 맞지 않습니다 — 연결 설정에서 다시 확인해 주세요';
+          showToast('토큰이 맞지 않습니다 — 연결 설정을 확인해 주세요');
+          return;
+        }
+        showToast('몽실이 게시판에 보냈어요!');
+        if (hint) hint.textContent = `✅ ${formatKST(new Date().toISOString())} 전송 완료 · 사진 ${(p.images || []).length}장 순서·1080×1350 안전영역 지시 포함`;
+        loadOffice(true);
+      } catch (e) {
+        showToast('전송 실패 — 잠시 후 다시 눌러 주세요');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '📸 몽실이 인스타로 보내기'; }
+      }
     }
 
     /* ============================================================
@@ -2498,7 +2823,10 @@
       showToast(imgs.length + '장 순차 저장 시작...');
     }
 
-    loadOffice();
+    /* 시작: 해시(#office · #news · #food)에 맞는 탭을 열고, 원고 탭 배지용으로 목록을 받아 둔다 */
+    switchMode(modeFromHash());
+    refreshTabBadges();
+    window.addEventListener('hashchange', () => switchMode(modeFromHash(), true));
 
     /* 🔄 에이전트 상태판 실시간 자동 갱신 — 30초마다, 화면이 보일 때만 조용히 다시 불러온다 */
     setInterval(() => {
