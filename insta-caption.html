@@ -387,9 +387,9 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     var flat = String(text).replace(/\n/g, ' ');
     while((m = re.exec(flat))){
       var name = trim(m[1])
-        .replace(/^.*(?:메뉴는|메뉴|가격은|가격|바로|총|약|각|개당|한\s*줄에|부터|까지)\s*/, '')
+        .replace(/\s*(?:개당|1인분|1인|인당|정도|부터|까지|이상|이하)\s*$/, '')
+        .replace(/^.*(?:메뉴는|메뉴|가격은|가격|바로|총|약|각|한\s*줄에)\s*/, '')
         .replace(/^(?:그리고|또한|이|저|그|저희|여기)\s+/, '')
-        .replace(/^(?:이상|이하|정도|개당|부터|까지)\s+/, '')
         .replace(/[·,]$/, '');
       if(/이상|이하|정도|개당|부터|까지/.test(name)) continue;
       if(/도$/.test(name) && name.indexOf(' ') < 0 && len(name) > 2) name = name.slice(0, -1);   /* ‘고급어묵도’ → ‘고급어묵’ */
@@ -494,8 +494,8 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     for(var i=0;i<sents.length && out.length < maxLines;i++){
       var before = out.length;
       var s = String(sents[i]).replace(/^["'“”]+|["'“”]+$/g,'').replace(/[.。]+$/,'');
-      /* 쉼표·가운데점에서 끊되 ‘1,000원’ 같은 숫자 쉼표는 건드리지 않는다 */
-      var parts = s.split(/\s*[,·]\s*(?!\d)/).filter(Boolean);
+      /* 쉼표(뒤에 공백)·가운데점(양쪽 공백)에서만 끊고, ‘1,000원’·‘블루베리·통골드키위’는 보존 */
+      var parts = s.split(/\s*,\s+(?!\d)|\s+·\s+/).filter(Boolean);
       var buf = '';
       parts.forEach(function(p){
         p = trim(p);
