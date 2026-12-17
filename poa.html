@@ -782,7 +782,9 @@
     sync();
   }
   var saveTimer = null;
+  var suppressSave = false;
   function save(){
+    if (suppressSave) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function(){
       try {
@@ -893,9 +895,11 @@
   $('btnSample').addEventListener('click', function(){ sample(); });
   $('btnBlank').addEventListener('click', function(){
     if (!confirm('입력한 내용을 모두 지우고 빈 양식으로 돌아갑니다. 계속할까요?')) return;
+    suppressSave = true;
     try { localStorage.removeItem(K_DRAFT); } catch(e){}
     blank();
     $('saveNote').textContent = '빈 양식으로 초기화했습니다';
+    setTimeout(function(){ suppressSave = false; }, 700);
   });
   window.addEventListener('beforeprint', sync);
   $('btnJumpPv').addEventListener('click', function(){
