@@ -517,6 +517,8 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
         else { out.push(buf); buf = p; }
       });
       if(buf) out.push(buf);
+      /* 그 문장의 마지막 줄에 마침표를 붙인다 */
+      if(out.length && !/[.!?~]$/.test(out[out.length - 1])) out[out.length - 1] += '.';
       /* 원고 한 문장이 너무 길면 그 문장에서 두 줄까지만 */
       if(out.length - before > 2) out = out.slice(0, before + 2);
     }
@@ -689,7 +691,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     /* ④ 매장 정보 블록 */
     lines.push('');
     lines.push('📍 ' + (ctx.store || t.label));
-    var addr = ctx.address || '';
+    var addr = (ctx.address || '').replace(/\s*\([^)]*동[^)]*\)\s*$/, '');
     var where = [addr];
     if(ctx.station) where.push(ctx.station + (ctx.exit ? ' ' + ctx.exit : '') + (ctx.distance ? ' ' + ctx.distance : ' 인근'));
     if(trim(where.join(' '))) lines.push('· ' + cut(where.filter(Boolean).join(' ('), 58) + (where.filter(Boolean).length > 1 ? ')' : ''));
