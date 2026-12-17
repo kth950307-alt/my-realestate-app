@@ -153,8 +153,22 @@
       <button type="button" class="btn pink" id="btnCopyTags">#️⃣ 해시태그만</button>
       <button type="button" class="btn" id="btnHook">🔁 다른 후킹</button>
       <button type="button" class="btn" id="btnThumb">🖼️ 썸네일 복사</button>
+      <button type="button" class="btn ghost" id="btnCopyPack">📦 캡션+사진순서 복사</button>
+      <button type="button" class="btn" id="btnSendBoard">📤 몽실이 게시판으로</button>
     </div>
     <div class="statusbar" id="outStatus"></div>
+    <details class="more" id="boardSetup">
+      <summary>⚙️ 게시판 연결 (AI 사무실과 같은 설정을 씁니다)</summary>
+      <div style="padding:0 12px 12px;">
+        <p class="lead" style="margin-top:0;">AI 사무실(<a href="./woori-ai-office.html" style="text-decoration:underline; font-weight:900;">🏢 AI 사무실</a>)을 이미 쓰고 있으면 그 설정을 그대로 읽어 옵니다. 비어 있을 때만 아래에 URL·토큰을 한 번 넣어 주세요. 토큰은 이 기기 브라우저에만 저장됩니다.</p>
+        <div class="meta" style="margin-top:0;">
+          <div style="grid-column:span 2;"><label for="apiUrl">게시판 웹앱 URL</label><input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
+          <div><label for="apiToken">비밀 토큰</label><input id="apiToken" type="password" placeholder="AI 사무실과 같은 토큰"></div>
+        </div>
+        <div class="rowbtn"><button type="button" class="btn mini primary" id="btnSaveApi">저장</button>
+          <span class="statusbar" id="apiNote" style="margin:0; align-self:center;"></span></div>
+      </div>
+    </details>
   </section>
 
   <section class="card">
@@ -169,8 +183,10 @@
       ② <b>매장 정보</b> — 매장명·위치·대표메뉴 가격·영업시간·주차·결제수단을 <b>·</b>로 깔끔하게<br>
       ③ <b>김소장 한 줄 팁</b> — 실제로 가서 느낀 한 가지만<br>
       ④ <b>해시태그</b> — 지역 + 메뉴 + 매장, 8~10개<br>
-      ⑤ <b>썸네일 2줄 문구</b> — 카드뉴스에 그대로 얹는 짧은 두 줄
+      ⑤ <b>썸네일 2줄 문구</b> — 카드뉴스에 그대로 얹는 짧은 두 줄<br>
+      ⑥ <b>사진 업로드 순서</b> — 커버→메인메뉴→사이드→외관/내부→메뉴판, 몽실이에게 그대로 전달
     </p>
+    <div class="banner pink">📤 <b>[몽실이 게시판으로]</b>를 누르면 캡션과 사진 순서가 <b>@몽실이 [인스타 업로드용]</b>으로 AI 사무실 게시판에 올라갑니다. 몽실이가 그대로 업로드합니다.</div>
     <div class="banner warn">⚠️ 숫자(가격·영업시간)와 <b>체험단 고지</b>는 꼭 원고와 대조하세요. 체험단 원고에는 ‘제공받아 작성’ 문구가 자동으로 들어갑니다.</div>
     <div class="banner">🏭 공장·청약·부동산 글은 이 화면이 아니라 작업실 <b>[✨ 스레드·인스타 변환]</b>에서 만드세요. 이 화면은 맛집·카페 전용입니다.</div>
   </section>
@@ -425,7 +441,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     });
     return out;
   }
-  var TASTE_RE = /(맛있|촉촉|바삭|고소|담백|깔끔|든든|푸짐|신선|진하|진해|부드|쫀득|달콤|알차|두툼|도톰|시원|얼큰|감칠|풍미|향긋|가성비|친절|넉넉)/;
+  var TASTE_RE = /(맛있|촉촉|바삭|고소|담백|깔끔|든든|푸짐|신선|진하|진해|부드|쫀득|달콤|알차|두툼|도톰|시원|얼큰|감칠|풍미|향긋|가성비|친절|넉넉|묵직|풍부|진득)/;
   var INFO_RE = /(24시간|연중무휴|주차|온누리|부천페이|제로페이|키오스크|포장|배달|예약|영업|출구|도보|㎡|평|결제)/;
 
   function pickTaste(list){
@@ -455,7 +471,11 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
       if(/다녀왔|들렀|방문했|소개합|시작합|알려드립/.test(s)) return;
       cand.push({ s:s, i:i });
     });
-    var tasteful = cand.filter(function(x){ return TASTE_RE.test(x.s); });
+    var tasteful = cand.filter(function(x){ return TASTE_RE.test(x.s); })
+      .map(function(x){ return { x:x, n:(x.s.match(new RegExp(TASTE_RE.source,'g')) || []).length }; })
+      .sort(function(a, b){ return b.n - a.n || a.x.i - b.x.i; })
+      .slice(0, 3).map(function(o){ return o.x; })
+      .sort(function(a, b){ return a.i - b.i; });
     var info = cand.filter(function(x){ return INFO_RE.test(x.s); });
     var pick = (tasteful.length ? tasteful : info).slice(0, 3);
     if(pick.length < 2){
@@ -469,8 +489,10 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     width = width || 26;
     var out = [];
     for(var i=0;i<sents.length && out.length < maxLines;i++){
+      var before = out.length;
       var s = String(sents[i]).replace(/^["'“”]+|["'“”]+$/g,'').replace(/[.。]+$/,'');
-      var parts = s.split(/\s*[,·]\s*/).filter(Boolean);
+      /* 쉼표·가운데점에서 끊되 ‘1,000원’ 같은 숫자 쉼표는 건드리지 않는다 */
+      var parts = s.split(/\s*[,·]\s*(?!\d)/).filter(Boolean);
       var buf = '';
       parts.forEach(function(p){
         p = trim(p);
@@ -491,6 +513,8 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
         else { out.push(buf); buf = p; }
       });
       if(buf) out.push(buf);
+      /* 원고 한 문장이 너무 길면 그 문장에서 두 줄까지만 */
+      if(out.length - before > 2) out = out.slice(0, before + 2);
     }
     var uniq = [], seen = {};
     out.forEach(function(l){ if(!seen[l]){ seen[l] = 1; uniq.push(l); } });
@@ -691,6 +715,89 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     return { text: lines.join('\n'), hooks: hooks, hook: hook };
   }
 
+  /* ───────── 사진 업로드 순서 (몽실이용) ───────── */
+  function buildPhotoGuide(ctx){
+    var t = TYPES[ctx.type] || TYPES.etc;
+    var store = ctx.store || t.label;
+    var names = ctx.ranked.map(function(m){ return m.name; }).slice(0, 4);
+    var main = names[0] || '대표 메뉴';
+    var second = names[1] || '';
+    var side = names.slice(2, 4).join('·') || '곁들임·음료';
+    var price = ctx.mainMenu && ctx.mainMenu.price ? ' ' + ctx.mainMenu.price : '';
+    var out = [];
+    out.push('📸 추천 사진 업로드 순서 (몽실이용) — ' + store);
+    out.push('1번 · 대표 커버: ' + main + price + ' — 가장 잘 나온 한 컷 (상호·간판이 같이 보이면 최고)');
+    out.push('2~4번 · 메인 메뉴: ' + main + (second ? ', ' + second : '') + ' — 클로즈업·젓가락 든 컷·한입 단면');
+    out.push('5~6번 · 사이드·조합: ' + side + ' — 세트·곁들임·음료, 테이블 전체 샷');
+    out.push('7~8번 · 매장 외관·내부: 간판(상호 확인), 홀 좌석·카운터 컷');
+    out.push('9~10번 · 메뉴판·위치: 가격표(숫자가 읽히게), ' +
+      (ctx.station ? ctx.station + (ctx.exit ? ' ' + ctx.exit : '') + ' 안내·지도' : '지도·출구 안내'));
+    out.push('· 1번은 피드에서 4:5로 잘려도 상호가 살아 있는 컷으로');
+    out.push('· 사진이 8장보다 적으면 9~10번은 빼고 1~8번만');
+    return out.join('\n');
+  }
+
+  /* ───────── AI 사무실 게시판 전송 (설정은 AI 사무실과 같은 localStorage) ───────── */
+  /* 공개 웹앱 주소(비밀값 아님) — 토큰은 절대 코드에 넣지 않고 브라우저 저장소에서만 읽습니다 */
+  var DEFAULT_API = 'https://script.google.com/macros/s/AKfycbzqWTZXHWszmFxU-svndRvGFUjP_ahacnmKbNuyskKvNFg5_QO9znFnVtAktRLsAd4/exec';
+  var K_URL = ['woori_office_url', 'woori_office_api'];
+  var K_TOKEN = 'woori_office_token';
+
+  function storeGet(k){ try{ return (localStorage.getItem(k) || '').trim(); }catch(e){ return ''; } }
+  function storeSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function apiCfg(){
+    var url = '';
+    for(var i=0;i<K_URL.length;i++){ if(storeGet(K_URL[i])){ url = storeGet(K_URL[i]); break; } }
+    return { url: url || DEFAULT_API, savedUrl: url, token: storeGet(K_TOKEN) };
+  }
+  function paintApiNote(){
+    var cfg = apiCfg();
+    $('apiUrl').value = cfg.savedUrl;
+    $('apiToken').value = cfg.token;
+    $('apiNote').innerHTML = cfg.token
+      ? '✅ 게시판 연결됨' + (cfg.savedUrl ? '' : ' (기본 주소 사용)')
+      : '⚠️ 토큰을 넣어야 전송됩니다 — AI 사무실 ⚙️ 연결 설정과 같은 값입니다.';
+  }
+
+  async function sendToBoard(){
+    if(!last){ run(); if(!last) return; }
+    var cfg = apiCfg();
+    if(!cfg.token){
+      $('boardSetup').open = true;
+      $('apiToken').focus();
+      toast('게시판 토큰을 먼저 넣어 주세요');
+      return;
+    }
+    var btn = $('btnSendBoard');
+    var old = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '⏳ 전송 중…';
+    var msg = '@몽실이 [인스타 업로드용] ' + (last.ctx.store || '') +
+      '\n\n' + $('out').value.trim() +
+      '\n\n' + buildPhotoGuide(last.ctx);
+    try{
+      await fetch(cfg.url, {
+        method: 'POST',
+        body: JSON.stringify({ token: cfg.token, sender: '김태형 소장', channel: '블로그·자료', status: '지시', message: msg })
+      });
+      var res = await fetch(cfg.url + '?limit=8&token=' + encodeURIComponent(cfg.token) + '&t=' + Date.now());
+      var data = await res.json();
+      if(data && data.ok === false){
+        toast('게시판이 거절했습니다 — 토큰을 확인해 주세요');
+        $('boardSetup').open = true;
+        btn.disabled = false; btn.textContent = old;
+        return;
+      }
+      var sent = (data && data.messages || []).some(function(m){ return String(m.message || '').indexOf('인스타 업로드용') >= 0; });
+      toast(sent ? '📤 몽실이 게시판에 올렸습니다' : '보냈습니다 — 게시판에서 확인해 보세요');
+      $('status').innerHTML = '📤 게시판에 <b>' + esc(last.ctx.store || '인스타 업로드용') + '</b> 카드를 보냈습니다 — 몽실이가 캡션·사진순서대로 올립니다.';
+    }catch(e){
+      toast('전송을 확인하지 못했습니다 — 게시판을 열어 확인해 주세요');
+    }finally{
+      btn.disabled = false; btn.textContent = old;
+    }
+  }
+
   /* ───────── 화면 ───────── */
   var currentType = 'auto';
   var hookIdx = 0;
@@ -712,6 +819,10 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
         return '<div class="thumb"><div class="l1">' + esc(th.l1) + '</div><div class="l2">' + esc(th.l2) + '</div>' +
           '<div class="cp"><button type="button" class="btn mini" data-cp="thumb" data-i="' + i + '">📋 2줄 복사</button></div></div>';
       }).join('') + '</div></div>';
+
+    html += '<div class="blk"><div class="blk-h"><span class="num">6</span><b>추천 사진 업로드 순서 (몽실이용)</b>' +
+      '<span class="sp"><button type="button" class="btn mini" data-cp="photos">📋 순서 복사</button></span></div>' +
+      '<pre>' + esc(buildPhotoGuide(ctx)) + '</pre></div>';
 
     box.innerHTML = html;
 
@@ -816,6 +927,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
   function wire(){
     var had = load();
     setPressed('typeChips', 'data-type', currentType);
+    paintApiNote();
 
     ['body','mStore','mArea','mMenu'].forEach(function(id){
       $(id).addEventListener('input', save);
@@ -841,6 +953,17 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     });
 
     $('btnCopyAll').addEventListener('click', function(){ copyText($('out').value); });
+    $('btnCopyPack').addEventListener('click', function(){
+      if(!last){ run(); if(!last) return; }
+      copyText($('out').value.trim() + '\n\n' + buildPhotoGuide(last.ctx));
+    });
+    $('btnSendBoard').addEventListener('click', sendToBoard);
+    $('btnSaveApi').addEventListener('click', function(){
+      storeSet(K_URL[0], $('apiUrl').value.trim());
+      storeSet(K_TOKEN, $('apiToken').value.trim());
+      paintApiNote();
+      toast('게시판 설정을 저장했습니다');
+    });
     $('btnCopyTags').addEventListener('click', function(){
       var tags = ($('out').value.match(/#[^\s#]+/g) || []);
       copyText(tags.join(' '));
@@ -879,6 +1002,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
       else if(kind === 'info') copyText(infoBlock(last.ctx));
       else if(kind === 'tip') copyText(last.ctx.taste ? last.ctx.taste.s : '');
       else if(kind === 'tags') copyText(buildTags(last.ctx).join(' '));
+      else if(kind === 'photos') copyText(buildPhotoGuide(last.ctx));
       else if(kind === 'thumb'){
         var th = buildThumbs(last.ctx)[parseInt(b.dataset.i,10)] || buildThumbs(last.ctx)[0];
         copyText(th.l1 + '\n' + th.l2);
@@ -903,6 +1027,11 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     hooks: function(){ return last ? last.hooks : []; },
     tags: function(){ return last ? buildTags(last.ctx) : []; },
     thumbs: function(){ return last ? buildThumbs(last.ctx) : []; },
+    photos: function(){ return last ? buildPhotoGuide(last.ctx) : ''; },
+    boardMessage: function(){
+      if(!last) return '';
+      return '@몽실이 [인스타 업로드용] ' + (last.ctx.store || '') + '\n\n' + $('out').value.trim() + '\n\n' + buildPhotoGuide(last.ctx);
+    },
     samples: SAMPLES
   };
 })();
