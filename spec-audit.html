@@ -243,7 +243,7 @@
       <div class="stat ok"><div class="k">검사한 매물</div><div class="v" id="sTotal">-</div></div>
       <div class="stat bad"><div class="k">🔴 즉시 수정</div><div class="v" id="sBad">-</div></div>
       <div class="stat warn"><div class="k">🟠 표시 누락</div><div class="v" id="sWarn">-</div></div>
-      <div class="stat ok"><div class="k">✅ 통과</div><div class="v" id="sOk">-</div></div>
+      <div class="stat ok"><div class="k">✅ 빨간 0</div><div class="v" id="sOk">-</div></div>
     </div>
     <div id="verdict"></div>
 
@@ -637,7 +637,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     }
 
     var byRow = {};
-    var cnt = { bad:0, warn:0, ok:0, total:0, inspected:0 };
+    var cnt = { bad:0, warn:0, ok:0, total:0, inspected:0, redRows:0 };
     var recentCount = 0;
 
     rows.forEach(function(r, i){
@@ -664,7 +664,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
       var warn = shown.length - bad;
       cnt.bad += bad; cnt.warn += warn;
       byRow['r' + i] = { row:r, index:i, issues:shown, bad:bad, warn:warn };
-      if(inPeriod) cnt.total++;
+      if(inPeriod){ cnt.total++; if(bad) cnt.redRows++; }
     });
     cnt.inspected = recentCount;
 
@@ -684,7 +684,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     $('sTotal').textContent = (c.inspected || 0);
     $('sBad').textContent = c.bad;
     $('sWarn').textContent = c.warn;
-    $('sOk').textContent = c.ok || 0;
+    $('sOk').textContent = Math.max(0, (c.inspected || 0) - (c.redRows || 0));
 
     var v = $('verdict');
     if(!state.rows.length){
