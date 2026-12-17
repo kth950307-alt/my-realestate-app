@@ -308,7 +308,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
   function pickStation(text){
     var all = [], re = /([가-힣]{2,6}역)(?:\s*(\d\s*번\s*출구))?/g, m;
     while((m = re.exec(String(text)))){
-      all.push({ station:m[1], exit: m[2] ? trim(m[2]).replace(/\s/g,'') : '' });
+      all.push({ station:m[1], exit: m[2] ? trim(m[2]).replace(/\s+/g,' ').replace(/번\s*출구/,'번 출구') : '' });
       if(all.length > 6) break;
     }
     for(var i=0;i<all.length;i++) if(all[i].exit) return all[i];
@@ -386,6 +386,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
   }
   function rankMenus(menus, text, titleHint){
     var t = String(text), hint = String(titleHint||'');
+    var names = menus.map(function(m){ return m.name; });
     return menus.map(function(m, i){
       var pos = t.indexOf(m.name);
       var sc = 0;
@@ -395,6 +396,10 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
         var near = t.slice(Math.max(0, pos - 45), pos + 70);
         if(/먹|맛|포장|시켜|시킨|주문|골랐|담아/.test(near)) sc += 3;
         if(/시그니처|대표|인기|베스트|추천/.test(near)) sc += 3;
+      }
+      /* ‘참치김밥’이 ‘묵은지참치김밥’ 안에 들어 있는 경우 → 더 구체적인 메뉴를 우선 */
+      for(var j=0;j<names.length;j++){
+        if(j !== i && names[j].length > m.name.length && names[j].indexOf(m.name) >= 0) sc -= 2;
       }
       if(/(세트|추가|사이드|음료|샷|공기밥)/.test(m.name)) sc -= 2;
       return { m:m, sc:sc, i:i };
@@ -443,19 +448,20 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     return '';
   }
   function pickBody(list, tasteIdx){
-    var picked = [], used = {};
-    /* 팁으로 쓰는 문장은 본문에서 뺀다(중복 방지) */
-    if(tasteIdx != null) used[tasteIdx] = 1;
-    for(var i=0;i<list.length && picked.length < 4;i++){
-      if(used[i]) continue;
-      if(len(list[i]) > 90) continue;
-      if(!TASTE_RE.test(list[i]) && !INFO_RE.test(list[i])) continue;
-      picked.push(list[i]); used[i] = 1;
+    var cand = [], used = {};
+    if(tasteIdx != null) used[tasteIdx] = 1;   /* 팁으로 쓰는 문장은 본문에서 뺀다 */
+    list.forEach(function(s, i){
+      if(used[i] || len(s) > 90) return;
+      if(/다녀왔|들렀|방문했|소개합|시작합|알려드립/.test(s)) return;
+      cand.push({ s:s, i:i });
+    });
+    var tasteful = cand.filter(function(x){ return TASTE_RE.test(x.s); });
+    var info = cand.filter(function(x){ return INFO_RE.test(x.s); });
+    var pick = (tasteful.length ? tasteful : info).slice(0, 3);
+    if(pick.length < 2){
+      info.forEach(function(x){ if(pick.indexOf(x) < 0 && pick.length < 3) pick.push(x); });
     }
-    if(!picked.length){
-      for(var j=0;j<list.length && picked.length < 2;j++){ if(!used[j]) picked.push(list[j]); }
-    }
-    return picked;
+    return pick.map(function(x){ return x.s; }).slice(0, 3);
   }
 
   /* 문장을 인스타용 짧은 줄로 — 쉼표에서 끊고, 말줄임표 없이 */
@@ -481,7 +487,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
           return;
         }
         if(!buf) buf = p;
-        else if(len(buf + ' ' + p) <= width) buf += ' ' + p;
+        else if(len(p) < 10 && len(buf + ' ' + p) <= width) buf += ' ' + p;   /* 아주 짧은 조각만 붙인다 */
         else { out.push(buf); buf = p; }
       });
       if(buf) out.push(buf);
