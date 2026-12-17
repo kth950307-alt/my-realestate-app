@@ -673,7 +673,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     var lines = [hook, ''];
 
     /* ② 감각 2~3줄 — 끊어 읽기 좋게, 말줄임표 없이 */
-    var body = toLines(ctx.body, 3, 26);
+    var body = toLines(ctx.body, 4, 26);
     if(body.length) lines.push(body.join('\n'));
 
     /* ③ 실용 한 줄 */
