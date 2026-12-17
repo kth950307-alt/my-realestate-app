@@ -115,9 +115,24 @@
     /* Agents */
     .agents-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { .agents-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .agents-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 430px) { .agents-grid { grid-template-columns: 1fr; } }
+    /* 데스크톱 5열 카드 — 좁은 폭에서도 이름·역할·상태가 겹치지 않게 압축 */
+    @media (min-width: 901px) {
+      .agents-grid .agent-card { padding: 12px; gap: 7px; }
+      .agents-grid .agent-head { flex-direction: column; align-items: flex-start; gap: 7px; }
+      .agents-grid .avatar { width: 30px; height: 30px; border-radius: 9px; font-size: 15px; }
+      .agents-grid .agent-id { gap: 8px; }
+      .agents-grid .agent-name { font-size: 13px; line-height: 1.3; }
+      .agents-grid .agent-role { font-size: 10.5px; line-height: 1.35; margin-top: 1px; }
+      .agents-grid .agent-task { padding: 8px 9px; }
+      .agents-grid .agent-task-text { font-size: 11.5px; line-height: 1.45; }
+      .agents-grid .agent-sub { font-size: 10.5px; }
     }
     .agent-card {
       background: var(--surface);
@@ -138,6 +153,7 @@
     .av-work { background: var(--mint-bg); color: var(--brand); }
     .av-muse { background: #f3e8ff; color: #7e22ce; }
     .av-gem  { background: #fef3c7; color: #b45309; }
+    .av-claude { background: #fbe9dd; color: #c2410c; }
     .agent-name { font-size: 15px; font-weight: 700; }
     .agent-role { font-size: 11.5px; color: var(--muted); }
     .state-pill {
@@ -194,6 +210,8 @@
     }
     .qt-btn:hover { background: var(--mint-bg); border-color: var(--brand); }
     .qt-btn.urgent { color: #be123c; border-color: #fecdd3; background: #fff1f2; }
+    .qt-btn.all { color: #fff; background: var(--brand); border-color: var(--brand); }
+    .qt-btn.all:hover { background: var(--brand-2); border-color: var(--brand-2); }
 
     /* Chat Room */
     .chat-panel {
@@ -597,7 +615,7 @@
         <div class="logo-badge">🏢</div>
         <div>
           <h1>우리부동산 AI 사무실</h1>
-          <p>본폰 피클 · 업무폰 트레비 · 뮤즈 · 제미나이 실시간 상황실</p>
+          <p>본폰 피클 · 업무폰 트레비 · 뮤즈 · 제미나이 · 클로드 5인 실시간 상황실</p>
         </div>
       </div>
       <div class="hero-actions">
@@ -669,9 +687,12 @@
       <div id="msgList" class="msg-list"></div>
       <div class="quick-tags" id="quickTags">
         <span class="qt-label">원클릭 태그</span>
+        <button type="button" class="qt-btn all" onclick="insertQuickTag('@all ')">@all</button>
+        <button type="button" class="qt-btn" onclick="insertQuickTag('@피클 ')">@피클</button>
         <button type="button" class="qt-btn" onclick="insertQuickTag('@부비 ')">@부비</button>
         <button type="button" class="qt-btn" onclick="insertQuickTag('@몽실이 ')">@몽실이</button>
-        <button type="button" class="qt-btn" onclick="insertQuickTag('@피클 ')">@피클</button>
+        <button type="button" class="qt-btn" onclick="insertQuickTag('@제미나이 ')">@제미나이</button>
+        <button type="button" class="qt-btn" onclick="insertQuickTag('@클로드 ')">@클로드</button>
         <button type="button" class="qt-btn urgent" onclick="insertQuickTag('[긴급] ')">[긴급]</button>
       </div>
       <div class="quick-orders" id="quickOrders">
@@ -1369,10 +1390,12 @@
     }
 
     function avatarMeta(name) {
-      if (name.includes('본폰')) return { cls: 'av-main', icon: '📱' };
-      if (name.includes('트레비') || name.includes('업무폰')) return { cls: 'av-work', icon: 'ㅌ' };
-      if (name.includes('뮤즈') || name.includes('몽실')) return { cls: 'av-muse', icon: '🧠' };
-      if (name.includes('제미나이')) return { cls: 'av-gem', icon: '✨' };
+      const s = String(name || '');
+      if (s.includes('본폰')) return { cls: 'av-main', icon: '📱' };
+      if (s.includes('트레비') || s.includes('업무폰')) return { cls: 'av-work', icon: 'ㅌ' };
+      if (s.includes('뮤즈') || s.includes('몽실')) return { cls: 'av-muse', icon: '🧠' };
+      if (s.includes('제미나이') || /gemini/i.test(s)) return { cls: 'av-gem', icon: '✨' };
+      if (s.includes('클로드') || /claude/i.test(s)) return { cls: 'av-claude', icon: '🧠' };
       return { cls: 'av-work', icon: '👔' };
     }
 
@@ -1432,8 +1455,27 @@
       if (/피클/.test(s)) return 'pickle';
       if (/부비|트레비/.test(s)) return 'bubi';
       if (/몽실|뮤즈|muse/i.test(s)) return 'mong';
+      if (/제미나이|gemini/i.test(s)) return 'gemini';
+      if (/클로드|claude/i.test(s)) return 'claude';
       if (/김태형|소장/.test(s)) return 'boss';
       return '';
+    }
+
+    /* 5인 체제 기본 카드 — office_status 에 아직 등록 전인 AI(제미나이·클로드)도 상황판에 항상 표시.
+       API 에 같은 에이전트가 올라오면 그 값(상태·작업·최근활동)을 우선 사용한다. */
+    const DEFAULT_AGENT_CARDS = [
+      { agent: '제미나이 (Gemini)', role: '드라이브 사진·PDF 분석 · 리서치', state: '대기', current_task: '04_우리부동산_AI공유 드라이브 동기화 대기', updated_at: '' },
+      { agent: '클로드 (Claude)', role: '긴 원고 윤문 · 작업실 코드 검토', state: '대기', current_task: '원고함·PC API 연동 대기', updated_at: '' }
+    ];
+    function mergeDefaultAgents(list) {
+      const agents = Array.isArray(list) ? list.slice() : [];
+      const has = {};
+      agents.forEach(a => { const k = agentKeyOf(a && a.agent); if (k) has[k] = true; });
+      DEFAULT_AGENT_CARDS.forEach(d => {
+        const k = agentKeyOf(d.agent);
+        if (!has[k]) agents.push(Object.assign({}, d));
+      });
+      return agents;
     }
 
     function chatStatusClass(st) {
@@ -1586,7 +1628,7 @@
           return;
         }
 
-        officeAgents = data.agents || [];
+        officeAgents = mergeDefaultAgents(data.agents || []);
         const allMsgs = sortMsgsByTime(data.messages || []);
         applyPubSyncFromMsgs(allMsgs);
         officeMsgs = allMsgs.filter(m => !(m.ref_id && String(m.ref_id).startsWith('PUB:')));
