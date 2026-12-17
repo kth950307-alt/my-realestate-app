@@ -146,12 +146,25 @@
       background: var(--mint-bg); color: var(--brand); white-space: nowrap;
     }
     .state-pill.busy { background: var(--amber-bg); color: var(--amber); }
+    .state-pill.check { background: #fff7ed; color: #c2410c; }
     .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .agent-task {
       font-size: 13px; line-height: 1.45; color: var(--text);
       background: var(--surface-soft); border-radius: 10px; padding: 9px 11px;
       border: 1px solid var(--border);
     }
+    .agent-task-text { font-size: 12.5px; line-height: 1.5; word-break: break-word; }
+    .agent-live-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+    .agent-live-time { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .agent-sub { margin-top: 5px; font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .chat-status {
+      font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 1px 7px;
+      background: #eef2f0; color: var(--muted); white-space: nowrap;
+    }
+    .chat-status.done { background: var(--mint-bg); color: var(--brand); }
+    .chat-status.need { background: var(--amber-bg); color: var(--amber); }
+    .chat-status.run { background: #e0f2fe; color: #0369a1; }
+    .chat-status.order { background: #ede9fe; color: #6d28d9; }
     .agent-time { font-size: 11px; color: var(--muted); text-align: right; }
 
     /* Tabs */
@@ -165,6 +178,22 @@
       background: var(--brand); color: #fff; border-color: var(--brand);
       box-shadow: 0 4px 12px rgba(19, 70, 57, 0.2);
     }
+    /* 🔔 확인필요·할일만 필터 탭 */
+    .todo-tabs { margin-top: -6px; }
+    .todo-tabs .tab { padding: 6px 12px; font-size: 12px; }
+    .todo-tabs .tab .cnt { font-size: 10.5px; font-weight: 800; margin-left: 3px; opacity: 0.85; }
+    /* 원클릭 멘션·태그 버튼 */
+    .quick-tags {
+      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+      padding: 10px 14px 0; background: var(--surface);
+    }
+    .quick-tags .qt-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .qt-btn {
+      border: 1px solid var(--border); background: #f8fbf9; color: var(--brand);
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .qt-btn:hover { background: var(--mint-bg); border-color: var(--brand); }
+    .qt-btn.urgent { color: #be123c; border-color: #fecdd3; background: #fff1f2; }
 
     /* Chat Room */
     .chat-panel {
@@ -255,6 +284,44 @@
     .posts-wrap { display: none; }
     .posts-wrap.open { display: block; }
     .post-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    /* 🗂️ 원고 카테고리 필터 · 상태 배지 */
+    .cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .cat-tab {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      cursor: pointer; transition: all 0.15s; box-shadow: var(--shadow);
+    }
+    .cat-tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .cat-tab .cat-cnt {
+      font-size: 10.5px; font-weight: 800; border-radius: 999px;
+      padding: 1px 7px; background: var(--mint-bg); color: var(--brand);
+    }
+    .cat-tab.active .cat-cnt { background: rgba(255,255,255,0.2); color: #fff; }
+    .pill-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 800; border-radius: 999px;
+      padding: 2px 8px; white-space: nowrap; vertical-align: middle;
+    }
+    .status-badge.fix { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .status-badge.check { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+    .status-badge.over { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .status-badge.fail { background: #fff1f2; color: #be123c; }
+    .status-badge.resolved { background: var(--mint-bg); color: var(--brand); }
+    .post-alert {
+      border: 1px solid var(--border); border-left: 4px solid var(--amber);
+      background: var(--surface); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .post-alert.fix { border-left-color: #be123c; }
+    .post-alert.resolved { border-left-color: var(--mint); }
+    .post-alert-tag { font-size: 12px; font-weight: 800; color: var(--amber); margin-right: 8px; }
+    .post-alert.fix .post-alert-tag { color: #be123c; }
+    .post-alert.resolved .post-alert-tag { color: var(--brand); }
+    .post-alert-meta { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .post-alert-msg { margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--text); white-space: pre-wrap; }
 
     /* 발행 대기 / 발행 완료 구분 */
     .post-group { margin-bottom: 14px; }
@@ -529,12 +596,25 @@
       <button class="tab" data-ch="대표님 지시">대표님 지시</button>
     </div>
 
+    <div class="tabs todo-tabs" id="todoTabs">
+      <button class="tab active" data-todo="all">전체</button>
+      <button class="tab" data-todo="todo">🔔 확인필요·할일만 <span class="cnt" id="todoCnt">-</span></button>
+      <button class="tab" data-todo="done">✅ 완료</button>
+    </div>
+
     <div class="chat-panel">
       <div class="chat-header">
         <span class="chat-title">💬 사내 협업 채팅방</span>
         <span class="chat-sub" id="lastSync">한국시간(KST) 기준</span>
       </div>
       <div id="msgList" class="msg-list"></div>
+      <div class="quick-tags" id="quickTags">
+        <span class="qt-label">원클릭 태그</span>
+        <button type="button" class="qt-btn" onclick="insertQuickTag('@부비 ')">@부비</button>
+        <button type="button" class="qt-btn" onclick="insertQuickTag('@몽실이 ')">@몽실이</button>
+        <button type="button" class="qt-btn" onclick="insertQuickTag('@피클 ')">@피클</button>
+        <button type="button" class="qt-btn urgent" onclick="insertQuickTag('[긴급] ')">[긴급]</button>
+      </div>
       <div class="composer">
         <select id="postChannel">
           <option value="대표님 지시">대표님 지시</option>
@@ -549,6 +629,12 @@
     </div><!-- /officeWrap -->
 
     <div id="postsWrap" class="posts-wrap">
+      <div class="cat-tabs" id="catTabs">
+        <button type="button" class="cat-tab active" data-cat="all" onclick="setPostCat('all')">전체 <span class="cat-cnt" id="catCnt-all">-</span></button>
+        <button type="button" class="cat-tab" data-cat="factory" onclick="setPostCat('factory')">🏭 공장 <span class="cat-cnt" id="catCnt-factory">-</span></button>
+        <button type="button" class="cat-tab" data-cat="news" onclick="setPostCat('news')">📰 부동산뉴스 <span class="cat-cnt" id="catCnt-news">-</span></button>
+        <button type="button" class="cat-tab" data-cat="food" onclick="setPostCat('food')">🍽️ 맛집·일상 <span class="cat-cnt" id="catCnt-food">-</span></button>
+      </div>
       <div class="post-group" id="groupPending">
         <div class="group-head">📝 발행 대기 <span class="cnt" id="pendingCount">-</span></div>
         <div class="slot-bar" id="slotBar">불러오는 중...</div>
@@ -1164,15 +1250,58 @@
       document.getElementById('settingsPanel').classList.toggle('open');
     }
 
+    /* ---------- 🕒 타임스탬프 파싱 통일 ---------- */
+    /* office_chat 은 '2026-12-17T00:09:24.000Z'(UTC ISO) 와 '2026-12-17 09:15:00'(KST) 이 섞여 들어온다.
+       둘 다 절대시각(ms)으로 바꿔 정렬·표시하고, 오프셋 없는 문자열은 KST(+09:00)로 해석한다. */
+    function parseTsMs(val) {
+      if (val == null || val === '') return NaN;
+      if (typeof val === 'number') return val;
+      const s = String(val).trim();
+      if (!s) return NaN;
+      if (/^\d{4}-\d{2}-\d{2}[T ]/.test(s) && /(?:Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+        const t = Date.parse(s.replace(' ', 'T'));
+        return isNaN(t) ? NaN : t;
+      }
+      let m = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?(?:\.(\d{1,3}))?$/);
+      if (m) {
+        return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5], +(m[6] || 0), +(String(m[7] || '0').padEnd(3, '0')));
+      }
+      m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3], -9, 0, 0);
+      const t = Date.parse(s);
+      return isNaN(t) ? NaN : t;
+    }
+
+    function sortMsgsByTime(msgs) {
+      return (msgs || []).map((m, i) => ({ m, i, t: parseTsMs(m && m.timestamp) }))
+        .sort((a, b) => {
+          const at = isNaN(a.t) ? Infinity : a.t;
+          const bt = isNaN(b.t) ? Infinity : b.t;
+          if (at !== bt) return at - bt;
+          return a.i - b.i;
+        })
+        .map(x => x.m);
+    }
+
     function formatKST(val) {
-      if (!val) return '';
-      const d = new Date(val);
-      if (isNaN(d.getTime())) return String(val);
+      if (val == null || val === '') return '';
+      const ms = parseTsMs(val);
+      if (isNaN(ms)) return String(val);
       return new Intl.DateTimeFormat('ko-KR', {
         timeZone: 'Asia/Seoul',
         month: '2-digit', day: '2-digit',
         hour: '2-digit', minute: '2-digit', hour12: false
-      }).format(d);
+      }).format(new Date(ms));
+    }
+
+    function relTimeKST(val) {
+      const ms = parseTsMs(val);
+      if (isNaN(ms)) return '';
+      const diff = Date.now() - ms;
+      if (diff < 60 * 1000) return '방금 전';
+      if (diff < 60 * 60 * 1000) return `${Math.floor(diff / 60000)}분 전`;
+      if (diff < 24 * 60 * 60 * 1000) return `${Math.floor(diff / 3600000)}시간 전`;
+      return `${Math.floor(diff / 86400000)}일 전`;
     }
 
     function avatarMeta(name) {
@@ -1185,11 +1314,29 @@
 
     document.getElementById('tabs').addEventListener('click', (e) => {
       if (!e.target.classList.contains('tab')) return;
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('#tabs .tab').forEach(t => t.classList.remove('active'));
       e.target.classList.add('active');
-      currentChannel = e.target.dataset.ch;
-      loadOffice();
+      currentChannel = e.target.dataset.ch || '';
+      if (officeMsgs.length) renderOffice(); else loadOffice();
     });
+
+    document.getElementById('todoTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest ? e.target.closest('.tab') : null;
+      if (!btn || !btn.dataset.todo) return;
+      document.querySelectorAll('#todoTabs .tab').forEach(t => t.classList.toggle('active', t === btn));
+      todoFilter = btn.dataset.todo;
+      if (officeMsgs.length) renderOffice(); else loadOffice();
+    });
+
+    function insertQuickTag(tag) {
+      const inp = document.getElementById('postText');
+      if (!inp) return;
+      const cur = inp.value || '';
+      const add = (cur && !/\s$/.test(cur)) ? ' ' + tag : tag;
+      inp.value = cur + add;
+      inp.focus();
+      try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+    }
 
     function saveAndLoad() {
       localStorage.setItem('woori_office_api', document.getElementById('apiUrl').value.trim());
@@ -1198,75 +1345,181 @@
       loadOffice();
     }
 
-    async function loadOffice() {
+    let officeMsgs = [];        /* 게시판 메시지 — KST 기준 시간 오름차순 정렬본 (PUB 동기화 제외) */
+    let officeAgents = [];      /* office_status 에이전트 목록 */
+    let officeLoading = false;
+    let lastOfficeFetchMs = 0;
+    let todoFilter = 'all';     /* all | todo | done */
+
+    function agentKeyOf(name) {
+      const s = String(name || '');
+      if (/피클/.test(s)) return 'pickle';
+      if (/부비|트레비/.test(s)) return 'bubi';
+      if (/몽실|뮤즈|muse/i.test(s)) return 'mong';
+      if (/김태형|소장/.test(s)) return 'boss';
+      return '';
+    }
+
+    function chatStatusClass(st) {
+      const s = String(st || '');
+      if (/완료/.test(s)) return 'done';
+      if (/확인\s*필요|수정/.test(s)) return 'need';
+      if (/진행\s*중/.test(s)) return 'run';
+      if (/지시/.test(s)) return 'order';
+      return '';
+    }
+
+    function clipText(s, n) {
+      const t = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+      return t.length > n ? t.slice(0, n) + '…' : t;
+    }
+
+    function latestChatByAgent(msgs) {
+      const map = {};
+      (msgs || []).forEach(m => {
+        if (!m || String(m.ref_id || '').startsWith('PUB:')) return;
+        const k = agentKeyOf(m.sender);
+        if (!k || k === 'boss') return;
+        map[k] = m;   /* officeMsgs 는 시간 오름차순 정렬본 → 마지막 값이 최신 발화 */
+      });
+      return map;
+    }
+
+    /* 에이전트 상태: office_status 보다 게시판 최신 발화가 더 최근이면 그걸로 실시간 반영 */
+    function liveAgentState(a, chat) {
+      const base = (a && a.state) || '대기';
+      if (!chat) return base;
+      const ct = parseTsMs(chat.timestamp);
+      const ut = parseTsMs(a && a.updated_at);
+      if (isNaN(ct) || (!isNaN(ut) && ct <= ut)) return base;
+      const cs = String(chat.status || '');
+      if (/진행\s*중/.test(cs)) return '일하는 중';
+      if (/확인\s*필요|수정/.test(cs)) return '확인 대기';
+      if (/완료/.test(cs)) return '대기';
+      return base;
+    }
+
+    function isTodoMsg(m) {
+      if (!m) return false;
+      if (agentKeyOf(m.sender) === 'boss') return false;   /* 내가 보낸 지시는 '할 일'에서 제외 */
+      const st = String(m.status || '').replace(/\s+/g, '');
+      if (/완료/.test(st)) return false;
+      return /확인필요|수정|진행중|대기/.test(st) || /확인\s*필요|수정\s*요청/.test(String(m.message || ''));
+    }
+    function isDoneMsg(m) {
+      return !!m && /완료/.test(String(m.status || '').replace(/\s+/g, ''));
+    }
+
+    function renderAgents(agents, chatMap) {
+      document.getElementById('agents').innerHTML = (agents || []).map(a => {
+        const av = avatarMeta(a.agent);
+        const key = agentKeyOf(a.agent);
+        const chat = key ? chatMap[key] : null;
+        const updMs = parseTsMs(a.updated_at);
+        const chatMs = chat ? parseTsMs(chat.timestamp) : NaN;
+        const chatNewer = !!chat && !isNaN(chatMs) && (isNaN(updMs) || chatMs > updMs);
+        const liveMs = Math.max(isNaN(updMs) ? 0 : updMs, isNaN(chatMs) ? 0 : chatMs);
+        const state = liveAgentState(a, chat);
+        const stCls = state === '일하는 중' ? 'busy' : (/확인/.test(state) ? 'check' : '');
+        const body = chatNewer
+          ? `<div class="agent-live-row"><span class="chat-status ${chatStatusClass(chat.status)}">${gateEsc(chat.status)}</span><span class="agent-live-time">${formatKST(chat.timestamp)} 최근 발화</span></div>
+             <div class="agent-task-text">${gateEsc(clipText(chat.message, 170))}</div>
+             <div class="agent-sub">상태판 등록 작업: ${gateEsc(clipText(a.current_task, 80))}</div>`
+          : `<div class="agent-task-text">${gateEsc(clipText(a.current_task, 170))}</div>`;
+        return `
+            <div class="agent-card" data-agent="${key || 'other'}">
+              <div class="agent-head">
+                <div class="agent-id">
+                  <div class="avatar ${av.cls}">${av.icon}</div>
+                  <div>
+                    <div class="agent-name">${gateEsc(a.agent)}</div>
+                    <div class="agent-role">${gateEsc(a.role)}</div>
+                  </div>
+                </div>
+                <span class="state-pill ${stCls}"><span class="dot"></span>${gateEsc(state)}</span>
+              </div>
+              <div class="agent-task">${body}</div>
+              <div class="agent-time">최근 활동 ${liveMs ? formatKST(liveMs) + ' · ' + relTimeKST(liveMs) : '-'}</div>
+            </div>
+          `;
+      }).join('');
+    }
+
+    function renderMessages(visible) {
+      const list = document.getElementById('msgList');
+      const nearBottom = !list.dataset.loaded || (list.scrollHeight - list.scrollTop - list.clientHeight) < 120;
+      list.innerHTML = visible.length ? visible.map(m => {
+        const isBoss = agentKeyOf(m.sender) === 'boss';
+        const av = avatarMeta(m.sender);
+        return `
+            <div class="msg-row ${isBoss ? 'boss' : ''}">
+              <div class="avatar ${av.cls}">${av.icon}</div>
+              <div class="bubble">
+                <div class="msg-meta">
+                  <span class="msg-sender">${gateEsc(m.sender)}</span>
+                  <span class="msg-ch">${gateEsc(m.channel)} · ${gateEsc(m.status)}</span>
+                  <span class="msg-time">${formatKST(m.timestamp)}</span>
+                </div>
+                <div class="msg-text">${gateEsc(m.message)}</div>
+              </div>
+            </div>
+          `;
+      }).join('') : `<div class="bubble"><div class="msg-text">${todoFilter === 'todo' ? '지금 확인필요·할 일이 없습니다 ✅' : (todoFilter === 'done' ? '완료된 보고가 없습니다.' : '아직 기록된 보고가 없습니다.')}</div></div>`;
+      list.dataset.loaded = '1';
+      if (nearBottom) list.scrollTop = list.scrollHeight;
+    }
+
+    /* 불러온 데이터(officeAgents · officeMsgs)로 화면 그리기 — 탭 전환 때 재요청 없이 즉시 반영 */
+    function renderOffice() {
+      const agents = officeAgents;
+      const chanMsgs = officeMsgs.filter(m => !currentChannel || m.channel === currentChannel);
+      const chatMap = latestChatByAgent(officeMsgs);
+      document.getElementById('kpiAgents').textContent = `${agents.length}명`;
+      document.getElementById('kpiBusy').textContent = `${agents.filter(a => liveAgentState(a, chatMap[agentKeyOf(a.agent)]) === '일하는 중').length}명`;
+      document.getElementById('kpiMsgs').textContent = `${chanMsgs.length}건`;
+      document.getElementById('kpiOrders').textContent = `${chanMsgs.filter(m => m.channel === '대표님 지시' || String(m.sender || '').includes('소장')).length}건`;
+      renderAgents(agents, chatMap);
+
+      const todoCnt = document.getElementById('todoCnt');
+      if (todoCnt) todoCnt.textContent = String(chanMsgs.filter(isTodoMsg).length);
+      const visible = chanMsgs.filter(m => todoFilter === 'all' ? true : (todoFilter === 'todo' ? isTodoMsg(m) : isDoneMsg(m)));
+      renderMessages(visible);
+      document.getElementById('lastSync').textContent = '방금 동기화 · KST · 30초 자동';
+
+      if (document.getElementById('postsWrap').classList.contains('open') && postsCache.length) renderPostPills();
+    }
+
+    async function loadOffice(silent) {
+      if (officeLoading) return;
+      officeLoading = true;
       const url = document.getElementById('apiUrl').value.trim() || DEFAULT_API;
       const token = document.getElementById('apiToken').value.trim();
       const params = new URLSearchParams({ limit: '100' });
-      if (currentChannel) params.set('channel', currentChannel);
       if (token) params.set('token', token);
 
       try {
         const res = await fetch(`${url}?${params.toString()}`);
         const data = await res.json();
         if (!data.ok) {
-          document.getElementById('kpiConn').textContent = '토큰 필요';
-          document.getElementById('settingsPanel').classList.add('open');
-          document.getElementById('msgList').innerHTML = `<div class="bubble"><div class="msg-text">상단 [⚙️ 연결 설정]에 비밀 토큰을 입력해 주세요.</div></div>`;
+          if (!silent) {
+            document.getElementById('kpiConn').textContent = '토큰 필요';
+            document.getElementById('settingsPanel').classList.add('open');
+            document.getElementById('msgList').innerHTML = `<div class="bubble"><div class="msg-text">상단 [⚙️ 연결 설정]에 비밀 토큰을 입력해 주세요.</div></div>`;
+          }
           return;
         }
 
-        const agents = data.agents || [];
-        const allMsgs = data.messages || [];
+        officeAgents = data.agents || [];
+        const allMsgs = sortMsgsByTime(data.messages || []);
         applyPubSyncFromMsgs(allMsgs);
-        const msgs = allMsgs.filter(m => !(m.ref_id && String(m.ref_id).startsWith('PUB:')));
-        document.getElementById('kpiAgents').textContent = `${agents.length}명`;
-        document.getElementById('kpiBusy').textContent = `${agents.filter(a => a.state === '일하는 중').length}명`;
-        document.getElementById('kpiMsgs').textContent = `${msgs.length}건`;
-        document.getElementById('kpiOrders').textContent = `${msgs.filter(m => m.channel === '대표님 지시' || m.sender.includes('소장')).length}건`;
+        officeMsgs = allMsgs.filter(m => !(m.ref_id && String(m.ref_id).startsWith('PUB:')));
+        lastOfficeFetchMs = Date.now();
         document.getElementById('kpiConn').textContent = '정상 연결됨';
-
-        document.getElementById('agents').innerHTML = agents.map(a => {
-          const av = avatarMeta(a.agent);
-          return `
-            <div class="agent-card">
-              <div class="agent-head">
-                <div class="agent-id">
-                  <div class="avatar ${av.cls}">${av.icon}</div>
-                  <div>
-                    <div class="agent-name">${a.agent}</div>
-                    <div class="agent-role">${a.role}</div>
-                  </div>
-                </div>
-                <span class="state-pill ${a.state === '일하는 중' ? 'busy' : ''}"><span class="dot"></span>${a.state}</span>
-              </div>
-              <div class="agent-task">${a.current_task}</div>
-              <div class="agent-time">최근 활동 ${formatKST(a.updated_at)}</div>
-            </div>
-          `;
-        }).join('');
-
-        const list = document.getElementById('msgList');
-        list.innerHTML = msgs.length ? msgs.map(m => {
-          const isBoss = m.sender.includes('소장') || m.sender.includes('김태형');
-          const av = avatarMeta(m.sender);
-          return `
-            <div class="msg-row ${isBoss ? 'boss' : ''}">
-              <div class="avatar ${av.cls}">${av.icon}</div>
-              <div class="bubble">
-                <div class="msg-meta">
-                  <span class="msg-sender">${m.sender}</span>
-                  <span class="msg-ch">${m.channel} · ${m.status}</span>
-                  <span class="msg-time">${formatKST(m.timestamp)}</span>
-                </div>
-                <div class="msg-text">${m.message}</div>
-              </div>
-            </div>
-          `;
-        }).join('') : '<div class="bubble"><div class="msg-text">아직 기록된 보고가 없습니다.</div></div>';
-        list.scrollTop = list.scrollHeight;
-        document.getElementById('lastSync').textContent = `방금 동기화 · KST`;
+        renderOffice();
       } catch (err) {
-        document.getElementById('kpiConn').textContent = '연결 오류';
+        if (!silent) document.getElementById('kpiConn').textContent = '연결 오류';
+      } finally {
+        officeLoading = false;
       }
     }
 
@@ -1293,6 +1546,8 @@
 
     let postsCache = [];
     let activePostIdx = 0;
+    let postCatFilter = 'all';   /* all | factory | news | food */
+    let postAlerts = {};         /* slug → 게시판 확인필요·수정요청·수정반영 상태 */
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -1323,6 +1578,8 @@
       document.getElementById('modeOfficeBtn').classList.toggle('active', isOffice);
       document.getElementById('modePostsBtn').classList.toggle('active', !isOffice);
       if (!isOffice) loadPosts();
+      else if (!officeMsgs.length) loadOffice();
+      else renderOffice();
     }
 
     async function loadPosts() {
@@ -1340,6 +1597,7 @@
         }
         renderPostPills();
         loadCharCounts().then(() => { if (postsCache.length) renderPostPills(); });
+        if (!officeMsgs.length) loadOffice(true);
         syncPublishedFromDB().then(changed => {
           if (changed && postsCache.length) {
             renderPostPills();
@@ -1525,7 +1783,130 @@
       if(s.day === 1) return `내일 ${t}`;
       return `${s.day}일 후 ${t}`;
     }
-    function pendingIdx(){ return postsCache.map((p, i) => i).filter(i => !isPublished(postsCache[i])); }
+    /* 🗂️ 원고 카테고리 자동 분류 (category·제목·태그 기준) */
+    function postCatKey(p){
+      if (!p) return 'news';
+      const cat = String(p.category || '').trim();
+      const tags = Array.isArray(p.tags) ? p.tags.join(' ') : '';
+      const tt = `${p.title || ''} ${p.short_title || ''} ${(p.alt_titles || []).join(' ')} ${tags}`;
+      if (/공장|창고|물류센터|지식산업센터|공장임대|공장매매/.test(cat)) return 'factory';
+      if (/맛집|체험단|일상|내돈내산|카페|미용실|헤어/.test(cat)) return 'food';
+      if (/뉴스|청약|공공임대|부동산/.test(cat)) return 'news';
+      if (p._gate && p._gate.type) return p._gate.type;   /* 본문까지 읽은 뒤에는 검수 게이트와 같은 판정 */
+      if (/공장|창고|물류/.test(tt) && /(평|층|호|임대|매매|보증금|월세|권리금|화장실|주차)/.test(tt)) return 'factory';
+      if (/맛집|체험단|미용실|헤어|족발|김밥|식빵|비빔밥|카페|디저트|모찌/.test(tt)) return 'food';
+      return 'news';
+    }
+    function matchesPostCat(p){ return postCatFilter === 'all' || postCatKey(p) === postCatFilter; }
+    function setPostCat(cat){
+      postCatFilter = (cat === 'factory' || cat === 'news' || cat === 'food') ? cat : 'all';
+      document.querySelectorAll('#catTabs .cat-tab').forEach(b => b.classList.toggle('active', b.dataset.cat === postCatFilter));
+      if (!postsCache.length) return;
+      renderPostPills();
+      const visible = postsCache.map((p, i) => i).filter(i => matchesPostCat(postsCache[i]));
+      if (visible.length && !visible.includes(activePostIdx)) {
+        const fp = visible.find(i => !isPublished(postsCache[i]));
+        renderPostDetail(fp != null ? fp : visible[0]);
+      }
+    }
+
+    /* 🔔 게시판(office_chat) 확인필요·수정요청을 원고 카드 상태 배지로 연결 */
+    const ALERT_GENERIC_KO = new Set(['맛집','일상','부동산','뉴스','원고','이미지','오늘','내일','서울','인천','부천','청약','공고','정리','후기','수정','작성','자료','보고','공유','검수','발행','블로그','인스타','오전','오후','주제','소식','기사','지역','현장','매물','정보','가격','메뉴','추천','여기','거기','이번','그때','다시']);
+    const ALERT_STOP_EN = new Set(['news','food','post','posts','check','write','fix','result','office','image','images','update','todo','final','edit','rev','pub','report','body']);
+
+    function startOfTodayKSTMs(){
+      const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      return parseTsMs(ymd + 'T00:00:00+09:00');
+    }
+
+    function postMatchScore(m, p){
+      const ref = String(m.ref_id || '');
+      const msg = String(m.message || '');
+      const refLow = ref.toLowerCase();
+      const fullLow = (ref + ' ' + msg).toLowerCase();
+      const slug = String(p.slug || '').toLowerCase();
+      let score = 0;
+      if (slug && fullLow.includes(slug)) score += 10;
+      if (ref.startsWith('REV:') && ref.slice(4).trim() === p.slug) score += 20;
+      const base = slug.replace(/^\d{4}-\d{2}-\d{2}-/, '');
+      base.split('-').forEach(tok => {
+        if (tok.length >= 4 && !ALERT_STOP_EN.has(tok) && !/^\d+$/.test(tok) && refLow.includes(tok)) score += 4;
+      });
+      const titleTxt = `${p.short_title || ''} ${p.title || ''}`;
+      const head = msg.split('\n')[0].slice(0, 220);   /* 제목·첫 줄에 원고 이름이 직접 나올 때만 원고 관련 요청으로 본다 */
+      const seen = new Set();
+      (titleTxt.match(/[가-힣]{2,}/g) || []).forEach(t => {
+        if (seen.has(t)) return; seen.add(t);
+        if (ALERT_GENERIC_KO.has(t)) return;
+        if (head.includes(t)) score += 2;
+      });
+      return score;
+    }
+
+    function buildPostAlerts(){
+      postAlerts = {};
+      if (!Array.isArray(officeMsgs) || !officeMsgs.length || !postsCache.length) return;
+      const todayStart = startOfTodayKSTMs();
+      const latestByRef = {};
+      officeMsgs.forEach(m => {
+        if (!m) return;
+        const ref = String(m.ref_id || '').trim();
+        if (!ref || ref.startsWith('PUB:')) return;
+        latestByRef[ref] = m;   /* officeMsgs 는 시간 오름차순 → 마지막이 스레드의 최신 상태 */
+      });
+      const openBySlug = {}, resolvedBySlug = {};
+      Object.keys(latestByRef).forEach(ref => {
+        const m = latestByRef[ref];
+        const mt = parseTsMs(m.timestamp);
+        if (!isNaN(mt) && mt < todayStart) return;   /* 오늘 올라온 요청만 카드 배지로 */
+        const st = String(m.status || '').replace(/\s+/g, '');
+        const msgTxt = String(m.message || '');
+        const refIsFix = ref.startsWith('REV:') || /(?:^|[-_])FIX(?:$|[-_])/i.test(ref);
+        const isFix = refIsFix || /수정/.test(st) || (/수정/.test(msgTxt) && /요청|해주|해 주/.test(msgTxt));
+        const isCheck = /확인\s*필요/.test(st);
+        let best = -1, bestScore = 0;
+        postsCache.forEach((p, i) => {
+          const sc = postMatchScore(m, p);
+          if (sc > bestScore) { bestScore = sc; best = i; }
+        });
+        if (best < 0 || bestScore < 4) return;
+        const p = postsCache[best];
+        if (/완료/.test(st)) {
+          if (refIsFix) resolvedBySlug[p.slug] = { kind: 'resolved', at: m.timestamp, by: m.sender, msg: m.message, ref };
+          return;
+        }
+        if (!isFix && !isCheck) return;
+        const kind = isFix ? 'fix' : 'check';
+        const prev = openBySlug[p.slug];
+        const t = parseTsMs(m.timestamp) || 0;
+        const pt = prev ? (parseTsMs(prev.at) || 0) : -1;
+        if (!prev || t > pt || (t === pt && kind === 'fix' && prev.kind !== 'fix')) {
+          openBySlug[p.slug] = { kind, at: m.timestamp, by: m.sender, msg: m.message, ref, status: m.status };
+        }
+      });
+      postAlerts = Object.assign({}, resolvedBySlug, openBySlug);
+    }
+
+    function postBadgesHtml(p){
+      if (!p) return '';
+      const badges = [];
+      const al = postAlerts[p.slug];
+      if (al) {
+        const meta = `${al.by || ''} · ${formatKST(al.at)} · ${clipText(al.msg || '', 150)}`;
+        if (al.kind === 'fix') badges.push(`<span class="status-badge fix" title="${gateEsc(meta)}">🔧 수정요청</span>`);
+        else if (al.kind === 'resolved') badges.push(`<span class="status-badge resolved" title="${gateEsc(meta)}">✅ 수정반영</span>`);
+        else badges.push(`<span class="status-badge check" title="${gateEsc(meta)}">🔔 확인필요</span>`);
+      }
+      if (p._gate && p._gate.status === 'fail') {
+        badges.push(`<span class="status-badge fail" title="${gateEsc((p._gate.issues || []).map(x => x.msg).join('\n'))}">❌ 검수 실패</span>`);
+      }
+      if (p._chars != null && p._chars > 3500) {
+        badges.push(`<span class="status-badge over" title="3,500자 초과 — 2,800~4,200자 기준 안인지 한 번 확인해 주세요">⚠️ ${fmtNum(p._chars)}자 검수</span>`);
+      }
+      return badges.join('');
+    }
+
+    function pendingIdx(){ return postsCache.map((p, i) => i).filter(i => matchesPostCat(postsCache[i]) && !isPublished(postsCache[i])); }
 
     function renderSchedule(slotByIx){
       const bar = document.getElementById('slotBar');
@@ -1614,9 +1995,10 @@
     }
 
     function setCounts(){
-      const total = postsCache.length;
+      const list = postsCache.filter(matchesPostCat);
+      const total = list.length;
       let done = 0;
-      postsCache.forEach(p => { if (isPublished(p)) done++; });
+      list.forEach(p => { if (isPublished(p)) done++; });
       const pe = document.getElementById('pendingCount');
       const de = document.getElementById('doneCount');
       if (pe) pe.textContent = `${total - done}편`;
@@ -1625,11 +2007,18 @@
       if (ch) ch.textContent = doneOpen ? '▴ 접기' : '▾ 펼치기';
       const dl = document.getElementById('pillsDone');
       if (dl) dl.style.display = doneOpen ? 'flex' : 'none';
+      const counts = { all: postsCache.length, factory: 0, news: 0, food: 0 };
+      postsCache.forEach(p => { const k = postCatKey(p); counts[k] = (counts[k] || 0) + 1; });
+      Object.keys(counts).forEach(k => { const el = document.getElementById('catCnt-' + k); if (el) el.textContent = counts[k]; });
     }
 
     function renderPostPills() {
+      buildPostAlerts();
       const pend = [], done = [];
-      postsCache.forEach((p, i) => (isPublished(p) ? done : pend).push(i));
+      postsCache.forEach((p, i) => {
+        if (!matchesPostCat(p)) return;
+        (isPublished(p) ? done : pend).push(i);
+      });
       const slots = publishSlots(pend.length);
       const slotByIx = {};
       pend.forEach((ix, n) => { slotByIx[ix] = slots[n]; });
@@ -1643,17 +2032,18 @@
         const slotTxt = (!pub && slotByIx[i]) ? `<span class="slot">⏰ ${slotLabel(slotByIx[i], false)}</span>` : '';
         return `
         <button class="post-pill ${i === activePostIdx ? 'active' : ''} ${pub ? 'done' : ''}" onclick="renderPostDetail(${i})">
-          ${p.short_title || p.title}${pub ? '<span class="pb">발행</span>' : ''}
+          <span class="pill-top"><span class="pill-title">${gateEsc(p.short_title || p.title)}${pub ? '<span class="pb">발행</span>' : ''}</span>${postBadgesHtml(p)}</span>
           <small>${p.date || ''} · 이미지 ${(p.images || []).length}장${gateTxt}${charTxt} ${slotTxt}</small>
         </button>`;
       };
 
+      const catLabel = postCatFilter === 'all' ? '' : (postCatFilter === 'factory' ? '공장 ' : (postCatFilter === 'news' ? '부동산뉴스 ' : '맛집·일상 '));
       document.getElementById('pillsPending').innerHTML = pend.length
         ? pend.map(pill).join('')
-        : '<div class="pill-empty">발행 대기 글이 없습니다 — 오늘 원고는 모두 발행 완료!</div>';
+        : `<div class="pill-empty">${catLabel}발행 대기 글이 없습니다${postCatFilter === 'all' ? ' — 오늘 원고는 모두 발행 완료!' : '.'}</div>`;
       document.getElementById('pillsDone').innerHTML = done.length
         ? done.map(pill).join('')
-        : '<div class="pill-empty">아직 발행 완료로 표시한 글이 없습니다.</div>';
+        : `<div class="pill-empty">${catLabel}발행 완료로 표시한 글이 없습니다.</div>`;
       setCounts();
       renderSchedule(slotByIx);
     }
@@ -1759,6 +2149,13 @@
       if(!p._gate || p._gate.chars !== chars) p._gate = checkPostGate(p, bodyText, chars);
       const gate = p._gate;
       const cb = charBadge(chars);
+      const alert = p && p.slug ? postAlerts[p.slug] : null;
+      const alertHtml = alert ? `
+        <div class="post-alert ${alert.kind}">
+          <span class="post-alert-tag">${alert.kind === 'fix' ? '🔧 수정요청' : alert.kind === 'resolved' ? '✅ 수정반영' : '🔔 확인필요'}</span>
+          <span class="post-alert-meta">${gateEsc(alert.by || '')} · ${formatKST(alert.at)}${alert.ref ? ' · ' + gateEsc(alert.ref) : ''}</span>
+          <div class="post-alert-msg">${gateEsc(clipText(alert.msg || '', 300))}</div>
+        </div>` : '';
       detail.innerHTML = `
         <div class="status-bar ${pub ? 'done' : ''}">
           <div>
@@ -1770,6 +2167,8 @@
           </div>
           <button class="btn-pub ${pub ? 'undo' : ''}" onclick="togglePublished()">${pub ? '↩️ 발행 대기로 되돌리기' : '✅ 발행 완료 처리'}</button>
         </div>
+
+        ${alertHtml}
 
         <div class="revise-box">
           <div class="revise-head">
@@ -2100,6 +2499,16 @@
     }
 
     loadOffice();
+
+    /* 🔄 에이전트 상태판 실시간 자동 갱신 — 30초마다, 화면이 보일 때만 조용히 다시 불러온다 */
+    setInterval(() => {
+      if (document.hidden) return;
+      if (document.getElementById('officeWrap').style.display === 'none') return;
+      loadOffice(true);
+    }, 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && document.getElementById('officeWrap').style.display !== 'none') loadOffice(true);
+    });
   </script>
 </body>
 </html>
