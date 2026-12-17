@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>우리부동산 임대차 계약 위임장 양식</title>
+<meta name="description" content="임대차 계약 위임장을 값만 넣어 A4 한 장으로 바로 인쇄·PDF 저장하는 우리부동산 실무 도구. 부동산 표시·계약 조건·위임 사항·위임인/수임인 정보를 입력하면 미리보기에 실시간 반영됩니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%96%8B%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+
+<!-- ═══════════════ 화면(도구) 스타일 ═══════════════ -->
+<style>
+  :root{
+    --navy:#1e3a8a; --royal:#2563eb; --royal-dark:#1e40af;
+    --blue-soft:#eff6ff; --blue-line:#bfdbfe;
+    --gold:#f59e0b; --gold-soft:#fef3c7;
+    --ink:#1e293b; --ink2:#475569; --muted:#64748b;
+    --line:#e2e8f0; --bg:#f6f8fc; --card:#ffffff;
+    --ok:#059669;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px; line-height:1.5; -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  .topbar{
+    position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px;
+    padding:10px 16px; background:#fff; border-bottom:1px solid var(--line);
+    box-shadow:0 2px 14px rgba(30,64,175,.05);
+  }
+  .brand{display:flex; align-items:center; gap:9px; min-width:0;}
+  .logo{
+    flex:0 0 auto; width:34px; height:34px; border-radius:10px;
+    background:linear-gradient(140deg,#3B82F6,#1D4ED8); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:17px;
+    box-shadow:0 4px 12px rgba(37,99,235,.26);
+  }
+  .brand b{display:block; font-size:15px; font-weight:900; color:var(--navy); letter-spacing:-.4px; white-space:nowrap;}
+  .brand small{display:block; font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:-.1px;}
+  .topActions{display:flex; align-items:center; gap:7px; margin-left:auto;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    font-family:inherit; font-size:13px; font-weight:800; letter-spacing:-.2px;
+    padding:9px 13px; border-radius:10px; border:1px solid var(--line);
+    background:#fff; color:var(--ink2); cursor:pointer; white-space:nowrap;
+    transition:background .12s, border-color .12s, color .12s;
+  }
+  .btn:hover{background:#f8fafc; border-color:#cbd5e1;}
+  .btn:active{transform:translateY(1px);}
+  .btn.primary{background:linear-gradient(140deg,#3B82F6,#1D4ED8); color:#fff; border-color:#1D4ED8; box-shadow:0 4px 12px rgba(37,99,235,.24);}
+  .btn.primary:hover{background:linear-gradient(140deg,#2f74e8,#1a45c2);}
+  .btn.ghost{background:#f8fafc;}
+
+  .wrap{max-width:1440px; margin:0 auto; padding:16px 16px 40px;}
+  .hero{padding:2px 2px 14px;}
+  .hero .tag{
+    display:inline-block; background:#fff; border:1.5px solid var(--blue-line); color:var(--royal);
+    font-weight:900; font-size:11.5px; padding:4px 11px; border-radius:999px; margin-bottom:9px;
+    box-shadow:0 4px 12px rgba(37,99,235,.07);
+  }
+  .hero h1{margin:0 0 7px; font-size:22px; line-height:1.3; letter-spacing:-.7px; color:var(--navy);}
+  .hero p{margin:0; font-size:13.5px; color:var(--ink2); line-height:1.6; max-width:820px;}
+  .hero p b{color:var(--navy); font-weight:800;}
+  .pvJump{display:none; margin-top:11px;}
+  @media (max-width:1080px){ .pvJump{display:block;} }
+
+  /* 작업실(iframe) 안에서 열렸을 때 — 중복 머리글·문구 생략 */
+  html.embedded .topbar{position:static;}
+  html.embedded .hero{display:none;}
+  html.embedded #lnkStudio{display:none;}
+  html.embedded .wrap{padding-top:12px;}
+
+  .layout{display:grid; grid-template-columns:minmax(0,430px) minmax(0,1fr); gap:16px; align-items:start;}
+  .panelCol{min-width:0; display:flex; flex-direction:column; gap:12px;}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px;}
+  .card h3{
+    display:flex; align-items:center; gap:8px; margin:0 0 11px;
+    font-size:13.5px; font-weight:900; color:var(--navy); letter-spacing:-.4px;
+  }
+  .card h3 .n{
+    flex:0 0 auto; width:20px; height:20px; border-radius:7px; background:var(--blue-soft);
+    border:1px solid var(--blue-line); color:var(--royal); font-size:11.5px; font-weight:900;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card h3 .opt{margin-left:auto; font-size:11px; font-weight:800; color:var(--muted); letter-spacing:0;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+  .fld{display:flex; flex-direction:column; gap:4px; margin-bottom:9px;}
+  .fld:last-child{margin-bottom:0;}
+  .fld label{font-size:11.5px; font-weight:800; color:#475569; letter-spacing:-.2px;}
+  .fld label .req{color:#e11d48; margin-left:2px;}
+  .fld input[type=text],.fld input[type=date],.fld input[type=number],.fld select, .fld textarea{
+    width:100%; font-family:inherit; font-size:13.5px; font-weight:600; color:var(--ink);
+    padding:9px 11px; border:1.4px solid #dbe3ef; border-radius:10px; background:#fff;
+  }
+  .fld input::placeholder, .fld textarea::placeholder{color:#a7b3c4; font-weight:600;}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{
+    outline:none; border-color:var(--royal); box-shadow:0 0 0 3px rgba(37,99,235,.12);
+  }
+  .fld .hint{font-size:10.5px; font-weight:700; color:#8fa0b6; letter-spacing:-.1px;}
+  .check{
+    display:flex; align-items:flex-start; gap:8px; padding:8px 9px; border:1px solid var(--line);
+    border-radius:10px; background:#fcfdff; cursor:pointer; font-size:12.5px; font-weight:700; color:var(--ink2);
+    line-height:1.45;
+  }
+  .check + .check{margin-top:6px;}
+  .check input{margin:2px 0 0; width:15px; height:15px; accent-color:var(--royal); flex:0 0 auto;}
+  .check.on{background:#eff6ff; border-color:var(--blue-line); color:var(--navy);}
+  .subrow{margin:6px 0 0 23px; padding:9px 10px; border-left:2.5px solid var(--blue-line); background:#f8fbff; border-radius:0 10px 10px 0;}
+  .subrow[hidden]{display:none;}
+
+  .panelFoot{display:flex; flex-wrap:wrap; gap:7px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:11px;}
+  .panelFoot .save{margin-left:auto; font-size:10.5px; font-weight:800; color:#94a3b8; letter-spacing:-.1px;}
+
+  /* 미리보기 */
+  .pvCol{min-width:0; position:sticky; top:66px;}
+  .pvCard{background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden;}
+  .pvHead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:11px 13px; border-bottom:1px solid var(--line); background:#fff;}
+  .pvHead b{font-size:13px; font-weight:900; color:var(--navy); letter-spacing:-.3px;}
+  .pvHead .chip{
+    font-size:10.5px; font-weight:900; color:#0e7490; background:#ecfeff; border:1px solid #a5f3fc;
+    border-radius:999px; padding:3px 8px;
+  }
+  .pvHead .spacer{margin-left:auto;}
+  .stage{
+    background:#eef2f8; padding:14px; overflow:auto;
+    background-image:radial-gradient(rgba(37,99,235,.09) 1px, transparent 1px);
+    background-size:14px 14px;
+  }
+  .scaleHost{position:relative; margin:0 auto;}
+  .scaleBox{transform-origin:top left; will-change:transform;}
+  .pvNote{padding:9px 13px; border-top:1px solid var(--line); font-size:11px; font-weight:700; color:var(--muted); line-height:1.5;}
+
+  @media (max-width:1080px){
+    .layout{grid-template-columns:minmax(0,1fr);}
+    .pvCol{position:static;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:12px 11px 30px;}
+    .hero h1{font-size:19px;}
+    .topbar{padding:9px 11px;}
+    .brand small{display:none;}
+    .btn{padding:8px 10px; font-size:12px;}
+    .btn .hideSm{display:none;}
+    .grid2{grid-template-columns:1fr;}
+  }
+</style>
+
+<!-- ═══════════════ 인쇄(A4 위임장) 스타일 — 팝업 인쇄에도 그대로 복사됩니다 ═══════════════ -->
+<style id="sheetCss">
+  @page{ size:A4; margin:0; }
+
+  .sheet{
+    width:209.6mm; height:296.6mm; padding:13mm 15mm 10mm; margin:0 auto; background:#fff;
+    display:flex; flex-direction:column;
+    font-family:"Pretendard","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#111827; font-size:10pt; line-height:1.5; letter-spacing:-0.01em;
+    box-shadow:0 10px 34px rgba(15,23,42,.16);
+  }
+  .sheet *{ box-sizing:border-box; }
+
+  .sheet .title{ text-align:center; margin:0 0 2.4mm; }
+  .sheet .title h1{
+    margin:0; font-size:23pt; font-weight:800; letter-spacing:0.34em; text-indent:0.34em;
+    color:#0f172a; line-height:1.2;
+  }
+  .sheet .title .sub{ margin-top:1.2mm; font-size:9pt; font-weight:600; color:#4b5563; letter-spacing:0.06em; }
+  .sheet .rules{ margin:2.6mm 0 3.2mm; }
+  .sheet .rules .r1{ height:1.1pt; background:#0f172a; }
+  .sheet .rules .r2{ height:0.5pt; background:#0f172a; margin-top:1.1mm; }
+  .sheet .lead{ font-size:9.6pt; font-weight:600; color:#1f2937; margin:0 0 3mm; }
+
+  .sheet section{ margin:0 0 2.9mm; }
+  .sheet h2{
+    display:flex; align-items:center; gap:2.2mm; margin:0 0 1.7mm;
+    font-size:10pt; font-weight:800; color:#111827; letter-spacing:-0.01em;
+  }
+  .sheet h2 .num{
+    flex:0 0 auto; width:5.1mm; height:5.1mm; border-radius:0.9mm;
+    display:flex; align-items:center; justify-content:center;
+    background:#1e3a8a; color:#fff; font-size:8pt; font-weight:800; letter-spacing:0;
+  }
+
+  .sheet table{ width:100%; border-collapse:collapse; table-layout:fixed; }
+  .sheet .kv th, .sheet .kv td{
+    border:0.5pt solid #b9c0cb; padding:1.5mm 2.5mm; vertical-align:middle;
+    font-size:9.4pt; line-height:1.45;
+  }
+  .sheet .kv th{
+    background:#f3f5f9; font-weight:700; color:#1f2937; text-align:left;
+    width:29mm; letter-spacing:-0.03em; white-space:nowrap;
+  }
+  .sheet .kv td{ color:#111827; font-weight:500; }
+  .sheet .kv td b{ font-weight:800; }
+  .sheet .sm{ font-size:8.6pt; color:#4b5563; font-weight:500; margin-left:1.2mm; }
+
+  /* 빈칸 표시 */
+  .sheet .v.blank{
+    display:inline-block; min-width:58mm; border-bottom:0.6pt dotted #9aa3af; vertical-align:-0.6mm;
+  }
+  .sheet .v.blank.nm{ min-width:32mm; }
+  .sheet .v.blank.tel{ min-width:42mm; }
+  .sheet .v.blank.day{ min-width:16mm; }
+
+  .sheet ul.duties{ margin:0; padding:0; list-style:none; }
+  .sheet ul.duties li{
+    position:relative; padding:1.3mm 0 1.3mm 6.4mm; font-size:9.4pt; line-height:1.5;
+    border-bottom:0.4pt dashed #cfd5de;
+  }
+  .sheet ul.duties li:last-child{ border-bottom:0; }
+  .sheet ul.duties li b{ font-weight:700; }
+  .sheet ul.duties .mk{ position:absolute; left:0; top:1.3mm; font-weight:800; color:#1e3a8a; font-size:9.6pt; }
+  .sheet .duties-box{ border:0.5pt solid #b9c0cb; padding:0.8mm 2.5mm; }
+  .sheet .duties-box .none{ padding:2mm 0; font-size:9pt; color:#6b7280; }
+
+  .sheet .sign{ margin-top:auto; padding-top:3.4mm; }
+  .sheet .sign .closing{ font-size:9.8pt; font-weight:600; color:#1f2937; margin:0 0 2.4mm; }
+  .sheet .sign .row{ display:flex; align-items:flex-end; justify-content:flex-end; margin-bottom:1.6mm; }
+  .sheet .sign .date{ font-size:11pt; font-weight:600; letter-spacing:0.02em; }
+  .sheet .sign .date .u{
+    display:inline-block; width:16mm; margin:0 1.6mm; border-bottom:0.7pt solid #111827; vertical-align:-0.5mm;
+  }
+  .sheet .sign .who{ display:flex; align-items:center; justify-content:flex-end; gap:4mm; margin-bottom:1.5mm; }
+  .sheet .sign .lbl{ font-size:10pt; font-weight:700; color:#374151; }
+  .sheet .sign .nm{ font-size:12pt; font-weight:800; letter-spacing:0.26em; }
+  .sheet .sign .stamp{
+    width:14mm; height:14mm; border:0.5pt dashed #9aa3af; border-radius:1.2mm;
+    display:flex; align-items:center; justify-content:center;
+    font-size:9pt; font-weight:700; color:#6b7280;
+  }
+  .sheet .sign .note{ text-align:right; font-size:8.4pt; color:#6b7280; margin-top:0.6mm; }
+
+  .sheet .foot{ margin-top:3mm; border-top:0.5pt solid #cfd5de; padding-top:2mm; }
+  .sheet .foot p{ margin:0 0 0.9mm; font-size:8pt; line-height:1.5; color:#4b5563; }
+  .sheet .foot p:last-child{ margin-bottom:0; }
+  .sheet .foot .k{ font-weight:800; color:#374151; }
+</style>
+
+<!-- 인쇄할 때는 A4 위임장 한 장만 -->
+<style>
+  @media print{
+    @page{ size:A4; margin:0; }
+    html,body{ background:#fff !important; height:auto !important; }
+    .topbar, .hero, .panelCol, .pvHead, .pvNote{ display:none !important; }
+    .wrap{ padding:0 !important; margin:0 !important; max-width:none !important; }
+    .layout{ display:block !important; }
+    .pvCol{ position:static !important; }
+    .pvCard{ border:0 !important; border-radius:0 !important; overflow:visible !important; }
+    .stage{ padding:0 !important; background:#fff !important; overflow:visible !important; height:auto !important; }
+    .scaleHost{ margin:0 !important; height:auto !important; }
+    .scaleBox{ transform:none !important; }
+    .sheet{ box-shadow:none !important; margin:0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🖋️</div>
+    <div>
+      <b>임대차 계약 위임장 양식</b>
+      <small>값만 넣으면 A4 한 장으로 바로 인쇄·PDF</small>
+    </div>
+  </div>
+  <div class="topActions">
+    <button type="button" class="btn primary" id="btnPrint">🖨️ <span class="hideSm">인쇄 / </span>PDF 저장</button>
+    <a class="btn ghost" href="./studio.html" id="lnkStudio">작업실로</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">부동산 임대차 계약용 · A4 1장</span>
+    <h1>공동소유자 중 한 분만 계약에 나올 때 쓰는 위임장</h1>
+    <p>왼쪽 칸에 <b>부동산·계약 조건·위임인/수임인</b> 정보를 넣으면 오른쪽 A4 양식이 바로 바뀝니다.
+       <b>[인쇄 / PDF 저장]</b>을 누르고 인쇄 대상에서 <b>[PDF로 저장]</b>을 고르면 파일로도 남길 수 있어요.
+       입력한 내용은 이 브라우저에만 자동 저장되고 어디로도 전송되지 않습니다.</p>
+    <div class="pvJump"><button type="button" class="btn" id="btnJumpPv">👁 A4 미리보기 보기</button></div>
+  </section>
+
+  <div class="layout">
+
+    <!-- ─────────── 입력 ─────────── -->
+    <form class="panelCol" id="form" autocomplete="off">
+
+      <div class="card">
+        <h3><span class="n">1</span>부동산 표시</h3>
+        <div class="fld">
+          <label for="fAddr">소재지</label>
+          <input type="text" id="fAddr" placeholder="예: ○○시 ○○구 ○○동 123-4, 1층 및 2층 일부">
+        </div>
+        <div class="fld">
+          <label for="fAddrNote">위치 참고 <span style="font-weight:700;color:#94a3b8;">(선택)</span></label>
+          <input type="text" id="fAddrNote" placeholder="예: 공장을 바라보고 왼쪽 동">
+        </div>
+        <div class="grid2">
+          <div class="fld">
+            <label for="fShareW">위임인 지분</label>
+            <input type="text" id="fShareW" placeholder="예: 1/2">
+          </div>
+          <div class="fld">
+            <label for="fShareS">수임인 지분</label>
+            <input type="text" id="fShareS" placeholder="예: 1/2">
+          </div>
+        </div>
+        <div class="fld" style="margin-bottom:0;">
+          <span class="hint">공동소유가 아니면 지분은 비워 두세요. (단독소유면 임대차는 위임 없이 가능)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">2</span>계약 조건 요약</h3>
+        <div class="grid2">
+          <div class="fld">
+            <label for="fDeposit">보증금</label>
+            <input type="text" id="fDeposit" placeholder="예: 2,800만 원">
+          </div>
+          <div class="fld">
+            <label for="fRent">월 차임</label>
+            <input type="text" id="fRent" placeholder="예: 280만 원">
+          </div>
+        </div>
+        <div class="fld">
+          <span class="hint">숫자만 넣으면(예: 28000000) 자동으로 ‘2,800만 원(₩28,000,000)’으로 표기됩니다.</span>
+        </div>
+        <label class="check" id="wrapVat" style="margin-top:2px;">
+          <input type="checkbox" id="fVat"><span>부가세 별도</span>
+        </label>
+        <label class="check" id="wrapPost">
+          <input type="checkbox" id="fPost"><span>후불</span>
+        </label>
+        <div class="grid2" style="margin-top:9px;">
+          <div class="fld">
+            <label for="fTermFrom">잔금일</label>
+            <input type="date" id="fTermFrom">
+          </div>
+          <div class="fld">
+            <label for="fTermMonths">계약기간(개월)</label>
+            <input type="number" id="fTermMonths" min="1" max="240" placeholder="예: 36">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">3</span>위임 사항</h3>
+        <label class="check" id="wrapC1">
+          <input type="checkbox" id="fC1"><span>임대차 계약 체결 및 계약서 작성·날인</span>
+        </label>
+        <label class="check" id="wrapC2">
+          <input type="checkbox" id="fC2"><span>보증금·월 차임 수령 및 영수증 교부</span>
+        </label>
+        <div class="subrow" id="subAcct">
+          <label class="check" id="wrapC2a" style="border:0;background:transparent;padding:0;">
+            <input type="checkbox" id="fC2a"><span>수임인 명의 계좌로 받는 것 포함</span>
+          </label>
+          <div class="grid2" style="margin-top:8px;">
+            <div class="fld" style="margin-bottom:0;">
+              <label for="fBank">은행</label>
+              <input type="text" id="fBank" placeholder="예: 수협은행">
+            </div>
+            <div class="fld" style="margin-bottom:0;">
+              <label for="fHolder">예금주</label>
+              <input type="text" id="fHolder" placeholder="예: 홍길동">
+            </div>
+          </div>
+          <div class="fld" style="margin:8px 0 0;">
+            <label for="fAcct">계좌번호</label>
+            <input type="text" id="fAcct" placeholder="예: 000-00-000000">
+          </div>
+        </div>
+        <label class="check" id="wrapC3">
+          <input type="checkbox" id="fC3"><span>기타 계약 이행에 부수되는 제반 사항</span>
+        </label>
+        <div class="fld" style="margin-top:9px; margin-bottom:0;">
+          <label for="fExtra">추가 위임 사항 <span style="font-weight:700;color:#94a3b8;">(선택)</span></label>
+          <input type="text" id="fExtra" placeholder="예: 관리비·공과금 정산에 관한 사항">
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">4</span>위임인 (공동소유자)</h3>
+        <div class="grid2">
+          <div class="fld">
+            <label for="fWName">성명</label>
+            <input type="text" id="fWName" placeholder="예: 홍길동">
+          </div>
+          <div class="fld">
+            <label for="fWRrn">주민등록번호 앞 6자리</label>
+            <input type="text" id="fWRrn" inputmode="numeric" maxlength="6" placeholder="예: 900101">
+          </div>
+        </div>
+        <div class="fld">
+          <label for="fWAddr">주소</label>
+          <input type="text" id="fWAddr" placeholder="예: 인천광역시 남동구 ○○로 1, 101동 101호">
+        </div>
+        <div class="fld" style="margin-bottom:0;">
+          <label for="fWTel">연락처</label>
+          <input type="text" id="fWTel" inputmode="tel" placeholder="예: 010-0000-0000">
+        </div>
+        <div class="fld" style="margin:8px 0 0;">
+          <span class="hint">주민등록번호 뒷자리는 양식에 빈칸으로 두고 손으로 적습니다.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">5</span>수임인 (대리인)</h3>
+        <div class="grid2">
+          <div class="fld">
+            <label for="fSName">성명</label>
+            <input type="text" id="fSName" placeholder="예: 김영희">
+          </div>
+          <div class="fld">
+            <label for="fSRrn">주민등록번호 앞 6자리</label>
+            <input type="text" id="fSRrn" inputmode="numeric" maxlength="6" placeholder="예: 620202">
+          </div>
+        </div>
+        <div class="fld">
+          <label for="fSAddr">주소</label>
+          <input type="text" id="fSAddr" placeholder="예: 경기도 수원시 ○○구 ○○로 1">
+        </div>
+        <div class="grid2">
+          <div class="fld">
+            <label for="fSTel">연락처</label>
+            <input type="text" id="fSTel" inputmode="tel" placeholder="예: 010-0000-0001">
+          </div>
+          <div class="fld">
+            <label for="fSRel">위임인과의 관계</label>
+            <input type="text" id="fSRel" placeholder="예: 모">
+          </div>
+        </div>
+        <label class="check" id="wrapSShare" style="margin-top:2px;">
+          <input type="checkbox" id="fSShare"><span>수임인도 공동소유자 (양식에 ‘공동소유자’로 표기)</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">6</span>날짜·안내 문구</h3>
+        <div class="grid2">
+          <div class="fld">
+            <label for="fYear">작성 연도</label>
+            <input type="number" id="fYear" min="2000" max="2100" placeholder="2026">
+          </div>
+          <div class="fld">
+            <label for="fMonth">작성 월</label>
+            <input type="number" id="fMonth" min="1" max="12" placeholder="12">
+          </div>
+        </div>
+        <div class="fld">
+          <label for="fAttach">첨부서류 안내</label>
+          <input type="text" id="fAttach">
+        </div>
+        <div class="fld" style="margin-bottom:0;">
+          <label for="fOffice">중개사무소 안내</label>
+          <input type="text" id="fOffice">
+        </div>
+      </div>
+
+      <div class="panelFoot">
+        <button type="button" class="btn primary" id="btnPrint2">🖨️ 인쇄 / PDF 저장</button>
+        <button type="button" class="btn" id="btnSample">📋 샘플 채우기</button>
+        <button type="button" class="btn" id="btnBlank">🧹 빈 양식 초기화</button>
+        <span class="save" id="saveNote">입력 내용은 이 브라우저에 자동 저장됩니다</span>
+      </div>
+
+    </form>
+
+    <!-- ─────────── A4 미리보기 ─────────── -->
+    <aside class="pvCol">
+      <div class="pvCard">
+        <div class="pvHead">
+          <b>A4 미리보기</b>
+          <span class="chip">210 × 297mm · 1장</span>
+          <span class="spacer"></span>
+          <button type="button" class="btn" id="btnZoomOut" title="축소">−</button>
+          <span class="chip" id="zoomVal" style="background:#f1f5fb;border-color:#dbe3ef;color:#475569;">100%</span>
+          <button type="button" class="btn" id="btnZoomIn" title="확대">+</button>
+        </div>
+        <div class="stage" id="stage">
+          <div class="scaleHost" id="scaleHost">
+            <div class="scaleBox" id="scaleBox">
+              <div class="sheet" id="sheet">
+
+                <div class="title">
+                  <h1>위 임 장</h1>
+                  <div class="sub">부동산 임대차 계약용</div>
+                </div>
+                <div class="rules"><div class="r1"></div><div class="r2"></div></div>
+
+                <p class="lead">본인은 아래 표시 부동산의 공동소유자로서, 수임인에게 그 임대차 계약에 관한 권한을 다음과 같이 위임합니다.</p>
+
+                <section>
+                  <h2><span class="num">1</span>위임하는 부동산의 표시</h2>
+                  <table class="kv">
+                    <tr>
+                      <th>소 재 지</th>
+                      <td><span class="v" id="sAddr"></span><span class="sm" id="sAddrNoteWrap">(<span id="sAddrNote"></span>)</span></td>
+                    </tr>
+                    <tr>
+                      <th>소유권 지분</th>
+                      <td id="sShare"></td>
+                    </tr>
+                  </table>
+                </section>
+
+                <section>
+                  <h2><span class="num">2</span>계약 조건 요약</h2>
+                  <table class="kv">
+                    <tr><th>보 증 금</th><td><span id="sDeposit"></span></td></tr>
+                    <tr><th>월 차 임</th><td><span id="sRent"></span></td></tr>
+                    <tr><th>계 약 기 간</th><td><span id="sTerm"></span></td></tr>
+                  </table>
+                </section>
+
+                <section>
+                  <h2><span class="num">3</span>위임 사항</h2>
+                  <div class="duties-box">
+                    <ul class="duties" id="sDuties"></ul>
+                  </div>
+                </section>
+
+                <section>
+                  <h2><span class="num">4</span>위임인 (공동소유자)</h2>
+                  <table class="kv">
+                    <tr><th>성 명</th><td><span class="v nm" id="sWName"></span></td></tr>
+                    <tr><th>주민등록번호</th><td><span class="v nm" id="sWRrn"></span> - ( <span class="v nm" style="min-width:20mm;" id="sWRrn2"></span> ) <span class="sm">뒷자리 직접 기재</span></td></tr>
+                    <tr><th>주 소</th><td><span class="v" id="sWAddr"></span></td></tr>
+                    <tr><th>연락처</th><td><span class="v tel" id="sWTel"></span></td></tr>
+                  </table>
+                </section>
+
+                <section>
+                  <h2><span class="num">5</span><span id="sSHead">수임인 (대리인)</span></h2>
+                  <table class="kv">
+                    <tr><th>성 명</th><td><span class="v nm" id="sSName"></span></td></tr>
+                    <tr><th>주민등록번호</th><td><span class="v nm" id="sSRrn"></span> - ( <span class="v nm" style="min-width:20mm;" id="sSRrn2"></span> ) <span class="sm">뒷자리 직접 기재</span></td></tr>
+                    <tr><th>주 소</th><td><span class="v" id="sSAddr"></span></td></tr>
+                    <tr><th>연락처</th><td><span class="v tel" id="sSTel"></span></td></tr>
+                    <tr><th>위임인과의 관계</th><td><span class="v nm" id="sSRel"></span></td></tr>
+                  </table>
+                </section>
+
+                <div class="sign">
+                  <p class="closing">위와 같이 위임합니다.</p>
+                  <div class="row">
+                    <div class="date"><span id="sYear">2026</span>년 <span id="sMonth">1</span>월 <span class="u"></span>일</div>
+                  </div>
+                  <div class="who">
+                    <span class="lbl">위임인</span>
+                    <span class="nm" id="sSignName">　</span>
+                    <span class="stamp">(인)</span>
+                  </div>
+                  <div class="note">※ 인감도장 날인 또는 본인서명</div>
+                </div>
+
+                <div class="foot">
+                  <p><span class="k">※ 첨부서류 :</span> <span id="sAttach"></span></p>
+                  <p><span class="k">※ 중개사무소 :</span> <span id="sOffice"></span></p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pvNote">인쇄 창에서 용지를 <b>A4</b>, 여백을 <b>없음</b>(또는 기본)으로 두고 인쇄 대상을 <b>[PDF로 저장]</b>으로 고르면 파일로 저장됩니다. 미리보기는 화면용이라 실제 인쇄는 A4 원본 크기로 나옵니다.</div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var K_DRAFT = 'woori.poa.draft.v1';
+  var EMBEDDED = (window.self !== window.top);
+  if (EMBEDDED) document.documentElement.classList.add('embedded');
+
+  var DEFAULT_ATTACH = "① 위임인 인감증명서 1통 (또는 본인서명사실확인서 1통)  ② 위임인 신분증 사본 1부";
+  var DEFAULT_OFFICE = "우리부동산 공인중개사사무소 (인천 서구 건지로 167, 등록번호 28260-2023-00082)";
+
+  /* ── 금액 표기 ───────────────────────────── */
+  function koreanWon(n){
+    var eok = Math.floor(n / 1e8), man = Math.floor((n % 1e8) / 1e4), won = n % 1e4, s = '';
+    if (eok) s += eok.toLocaleString('en-US') + '억 ';
+    if (man) s += man.toLocaleString('en-US') + '만 ';
+    if (won) s += won.toLocaleString('en-US') + '원'; else s += '원';
+    return s.trim();
+  }
+  function moneyParts(raw){
+    var v = String(raw || '').trim();
+    if (!v) return null;
+    if (/^[\d,]+$/.test(v)) {
+      var n = parseInt(v.replace(/,/g, ''), 10);
+      if (!isNaN(n) && n > 0) return { ko: koreanWon(n), num: n.toLocaleString('en-US') };
+    }
+    return { ko: v, num: null };
+  }
+  function moneyText(raw, prefix){
+    var m = moneyParts(raw);
+    if (!m) return null;
+    return (prefix ? '금 ' : '') + m.ko + (m.num ? ' (₩' + m.num + ')' : '');
+  }
+
+  /* ── 값 읽기/넣기 ─────────────────────────── */
+  function val(id){ var el = $(id); return el ? String(el.value || '').trim() : ''; }
+  function chk(id){ var el = $(id); return !!(el && el.checked); }
+
+  function setV(el, text, blankClass){
+    if (!el) return;
+    var t = (text == null ? '' : String(text)).trim();
+    el.textContent = t;
+    el.classList.remove('blank');
+    if (!t) { el.classList.add('blank'); if (blankClass) el.classList.add(blankClass); }
+  }
+  function setVHtml(el, html){
+    if (!el) return;
+    el.innerHTML = html;
+  }
+
+  /* ── 미리보기 갱신 ───────────────────────── */
+  function sync(){
+    var wName = val('fWName'), sName = val('fSName');
+
+    /* 1. 부동산 */
+    setV($('sAddr'), val('fAddr'));
+    var note = val('fAddrNote');
+    $('sAddrNoteWrap').style.display = note ? '' : 'none';
+    $('sAddrNote').textContent = note;
+
+    var shareW = val('fShareW'), shareS = val('fShareS');
+    if (shareW || shareS) {
+      $('sShare').innerHTML =
+        '위임인 <b>' + esc(wName || '　') + '</b> 지분 ' + esc(shareW || '　') +
+        ' &nbsp;·&nbsp; 수임인 <b>' + esc(sName || '　') + '</b> 지분 ' + esc(shareS || '　');
+    } else {
+      $('sShare').innerHTML = '위임인 <b>' + esc(wName || '　') + '</b> &nbsp;·&nbsp; 수임인 <b>' + esc(sName || '　') + '</b>';
+    }
+
+    /* 2. 계약 조건 */
+    var dep = moneyText(val('fDeposit'), true);
+    $('sDeposit').innerHTML = dep ? esc(dep) : '<span class="v blank" style="min-width:58mm;display:inline-block;border-bottom:0.6pt dotted #9aa3af;"></span>';
+
+    var rent = moneyText(val('fRent'), true);
+    var tail = [];
+    if (chk('fVat')) tail.push('부가세 별도');
+    if (chk('fPost')) tail.push('후불');
+    $('sRent').innerHTML = rent
+      ? esc(rent) + (tail.length ? ' <span class="sm">· ' + esc(tail.join(', ')) + '</span>' : '')
+      : '<span class="v blank" style="min-width:58mm;display:inline-block;border-bottom:0.6pt dotted #9aa3af;"></span>';
+
+    /* 계약기간 */
+    var months = parseInt(val('fTermMonths'), 10);
+    var from = val('fTermFrom');
+    var fromTxt = from ? '잔금일(' + dateKo(from) + ')로부터' : '잔금일로부터';
+    var termTxt = months > 0
+      ? fromTxt + ' ' + months + '개월' + (months % 12 === 0 ? '(' + (months / 12) + '년)' : '')
+      : fromTxt;
+    $('sTerm').textContent = termTxt;
+
+    /* 3. 위임 사항 */
+    var items = [];
+    if (chk('fC1')) items.push('상기 표시 부동산에 관한 <b>임대차 계약의 체결 및 계약서 작성·날인</b>에 관한 일체의 권한');
+    if (chk('fC2')) {
+      var bank = val('fBank'), acct = val('fAcct'), holder = val('fHolder');
+      var acctTxt = '';
+      if (chk('fC2a') && (bank || acct || holder)) {
+        var who = holder ? '수임인 ' + esc(holder) + ' 명의 ' : '수임인 명의 ';
+        var acc = [bank, acct].filter(Boolean).map(esc).join(' ');
+        if (acc || who) acctTxt = '<br><span class="sm" style="font-size:9pt;color:#4b5563;">— ' + who + acc + ' 계좌로 수령하는 것을 포함한다.</span>';
+      }
+      items.push('<b>보증금(계약금·잔금) 및 월 차임의 수령과 영수증 교부</b>에 관한 권한' + acctTxt);
+    }
+    if (chk('fC3')) items.push('기타 위 임대차 계약의 이행에 부수되는 제반 사항');
+    var extra = val('fExtra');
+    if (extra) items.push(esc(extra));
+
+    var MK = ['①','②','③','④','⑤','⑥'];
+    var ul = $('sDuties');
+    if (!items.length) {
+      ul.innerHTML = '<li style="border:0;padding-left:0;color:#6b7280;">(아래 항목에서 위임할 사항을 체크하세요)</li>';
+    } else {
+      ul.innerHTML = items.map(function(t, i){
+        return '<li><span class="mk">' + (MK[i] || '·') + '</span>' + t + '</li>';
+      }).join('');
+    }
+
+    /* 4·5. 위임인 / 수임인 */
+    setV($('sWName'), wName, 'nm');
+    setV($('sWRrn'), val('fWRrn').replace(/\D/g, ''), 'nm');
+    setV($('sWRrn2'), '', 'nm');
+    setV($('sWAddr'), val('fWAddr'));
+    setV($('sWTel'), val('fWTel'), 'tel');
+
+    $('sSHead').textContent = chk('fSShare') ? '수임인 (대리인 · 공동소유자)' : '수임인 (대리인)';
+    setV($('sSName'), sName, 'nm');
+    setV($('sSRrn'), val('fSRrn').replace(/\D/g, ''), 'nm');
+    setV($('sSRrn2'), '', 'nm');
+    setV($('sSAddr'), val('fSAddr'));
+    setV($('sSTel'), val('fSTel'), 'tel');
+    setV($('sSRel'), val('fSRel'), 'nm');
+
+    /* 날짜 */
+    $('sYear').textContent = val('fYear') || new Date().getFullYear();
+    $('sMonth').textContent = val('fMonth') || (new Date().getMonth() + 1);
+    $('sSignName').textContent = wName ? spaced(wName) : '　';
+
+    /* 안내 문구 */
+    $('sAttach').textContent = val('fAttach') || DEFAULT_ATTACH;
+    $('sOffice').textContent = val('fOffice') || DEFAULT_OFFICE;
+
+    /* 체크 상태 시각 표시 */
+    [['wrapC1','fC1'],['wrapC2','fC2'],['wrapC3','fC3'],['wrapVat','fVat'],['wrapPost','fPost'],['wrapSShare','fSShare']].forEach(function(p){
+      var w = $(p[0]); if (w) w.classList.toggle('on', chk(p[1]));
+    });
+    $('subAcct').hidden = !chk('fC2');
+    $('fC2a').disabled = !chk('fC2');
+
+    /* 크기 맞추기 */
+    fit();
+  }
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function spaced(name){ return String(name).split('').join(' '); }
+  function dateKo(iso){
+    var p = String(iso).split('-');
+    if (p.length !== 3) return iso;
+    return p[0] + '년 ' + parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일';
+  }
+
+  /* ── 미리보기 배율 ───────────────────────── */
+  var PX_PER_MM = 96 / 25.4;
+  var zoom = 0;              /* 0 = 자동(폭 맞춤) */
+  function fit(){
+    var stage = $('stage'), host = $('scaleHost'), box = $('scaleBox');
+    if (!stage || !host || !box) return;
+    var sheetW = 210 * PX_PER_MM, sheetH = 297 * PX_PER_MM;
+    var availW = Math.max(240, stage.clientWidth - 28);
+    var auto = Math.min(1, availW / sheetW);
+    var s = zoom > 0 ? zoom : auto;
+    box.style.transform = 'scale(' + s + ')';
+    box.style.width = sheetW + 'px';
+    box.style.height = sheetH + 'px';
+    host.style.width = (sheetW * s) + 'px';
+    host.style.height = (sheetH * s) + 'px';
+    $('zoomVal').textContent = Math.round(s * 100) + '%';
+    window.__poaScale = s;
+  }
+  window.addEventListener('resize', fit);
+  $('btnZoomIn').addEventListener('click', function(){
+    zoom = Math.min(1.6, (window.__poaScale || 0.6) + 0.1); fit();
+  });
+  $('btnZoomOut').addEventListener('click', function(){
+    zoom = Math.max(0.3, (window.__poaScale || 0.6) - 0.1); fit();
+  });
+
+  /* ── 저장/복원 ───────────────────────────── */
+  var TEXT_FIELDS = ['fAddr','fAddrNote','fShareW','fShareS','fDeposit','fRent','fTermFrom','fTermMonths',
+    'fBank','fAcct','fHolder','fExtra','fWName','fWRrn','fWAddr','fWTel','fSName','fSRrn','fSAddr','fSTel',
+    'fSRel','fYear','fMonth','fAttach','fOffice'];
+  var CHECK_FIELDS = ['fC1','fC2','fC2a','fC3','fVat','fPost','fSShare'];
+
+  function collect(){
+    var o = {};
+    TEXT_FIELDS.forEach(function(id){ o[id] = val(id); });
+    CHECK_FIELDS.forEach(function(id){ o[id] = chk(id); });
+    return o;
+  }
+  function apply(o){
+    if (!o) return;
+    TEXT_FIELDS.forEach(function(id){ if (typeof o[id] === 'string') $(id).value = o[id]; });
+    CHECK_FIELDS.forEach(function(id){ if (typeof o[id] === 'boolean') $(id).checked = o[id]; });
+    sync();
+  }
+  var saveTimer = null;
+  function save(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){
+      try {
+        localStorage.setItem(K_DRAFT, JSON.stringify(collect()));
+        var d = new Date();
+        $('saveNote').textContent = '초안 자동 저장됨 · ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+      } catch(e){}
+    }, 250);
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(K_DRAFT);
+      if (!raw) return false;
+      apply(JSON.parse(raw));
+      return true;
+    } catch(e){ return false; }
+  }
+
+  /* ── 초기 상태 ───────────────────────────── */
+  function blank(keepOffice){
+    TEXT_FIELDS.forEach(function(id){ if ($(id)) $(id).value = ''; });
+    CHECK_FIELDS.forEach(function(id){ if ($(id)) $(id).checked = false; });
+    $('fC1').checked = true; $('fC2').checked = true; $('fC3').checked = true;
+    $('fAttach').value = DEFAULT_ATTACH;
+    $('fOffice').value = keepOffice === false ? '' : DEFAULT_OFFICE;
+    var now = new Date();
+    $('fYear').value = now.getFullYear();
+    $('fMonth').value = now.getMonth() + 1;
+    sync();
+  }
+
+  function sample(){
+    /* 전부 가상의 예시 — 실제 개인정보 아님 */
+    blank();
+    $('fAddr').value = '서울특별시 종로구 관철동 1-1, 1층 일부';
+    $('fAddrNote').value = '정문을 바라보고 오른쪽';
+    $('fShareW').value = '1/2';
+    $('fShareS').value = '1/2';
+    $('fDeposit').value = '30000000';
+    $('fRent').value = '1500000';
+    $('fVat').checked = true;
+    $('fPost').checked = true;
+    $('fTermMonths').value = '24';
+    $('fC1').checked = true; $('fC2').checked = true; $('fC3').checked = true;
+    $('fC2a').checked = true;
+    $('fBank').value = '○○은행';
+    $('fAcct').value = '000-0000-0000';
+    $('fHolder').value = '김영희';
+    $('fWName').value = '홍길동';
+    $('fWRrn').value = '900101';
+    $('fWAddr').value = '서울특별시 종로구 청계천로 1, 101동 101호';
+    $('fWTel').value = '010-0000-0000';
+    $('fSName').value = '김영희';
+    $('fSRrn').value = '620202';
+    $('fSAddr').value = '경기도 수원시 팔달구 ○○로 1';
+    $('fSTel').value = '010-0000-0001';
+    $('fSRel').value = '모';
+    $('fSShare').checked = true;
+    sync(); save();
+  }
+
+  /* ── 인쇄 ─────────────────────────────────── */
+  function printTitle(){
+    var nm = val('fWName') || '양식';
+    var d = new Date();
+    var stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    return '위임장_' + nm + '_' + stamp;
+  }
+  function printDoc(){
+    sync();
+    var title = printTitle();
+    if (window.self === window.top) {
+      var old = document.title;
+      document.title = title;
+      try { window.print(); } catch(e){}
+      setTimeout(function(){ document.title = old; }, 1500);
+      return;
+    }
+    /* 작업실 안(iframe)에서는 A4 양식만 담은 창을 새로 열어 인쇄 */
+    var css = $('sheetCss').textContent;
+    var html = $('sheet').outerHTML;
+    var w = window.open('', '_blank');
+    if (!w) { try { window.print(); } catch(e){} return; }
+    w.document.open();
+    w.document.write(
+      '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + title + '</title>' +
+      '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">' +
+      '<style>html,body{margin:0;padding:0;background:#eef2f8;}' +
+      '.sheet{margin:14px auto !important;}' +
+      '.pbar{position:sticky;top:0;z-index:9;display:flex;gap:10px;align-items:center;justify-content:center;padding:11px 12px;background:#172e6c;color:#fff;font:800 14px/1.4 "Malgun Gothic",sans-serif;}' +
+      '.pbar button{font:800 13.5px "Malgun Gothic",sans-serif;padding:9px 16px;border-radius:9px;border:0;background:#fff;color:#172e6c;cursor:pointer;}' +
+      '.pbar span{opacity:.85;font-weight:600;font-size:12.5px;}' +
+      '@page{size:A4;margin:0;}' +
+      '@media print{.pbar{display:none !important;} html,body{background:#fff;} .sheet{margin:0 !important;box-shadow:none !important;}}' +
+      css + '</style></head><body>' +
+      '<div class="pbar"><button type="button" onclick="window.print()">🖨️ 인쇄 · PDF로 저장</button>' +
+      '<span>인쇄 대상에서 [PDF로 저장]을 고르세요</span></div>' + html + '</body></html>'
+    );
+    w.document.close();
+    setTimeout(function(){ try { w.focus(); w.print(); } catch(e){} }, 700);
+  }
+
+  /* ── 이벤트 ───────────────────────────────── */
+  $('form').addEventListener('input', function(){ sync(); save(); });
+  $('form').addEventListener('change', function(){ sync(); save(); });
+  $('btnPrint').addEventListener('click', printDoc);
+  $('btnPrint2').addEventListener('click', printDoc);
+  $('btnSample').addEventListener('click', function(){ sample(); });
+  $('btnBlank').addEventListener('click', function(){
+    if (!confirm('입력한 내용을 모두 지우고 빈 양식으로 돌아갑니다. 계속할까요?')) return;
+    try { localStorage.removeItem(K_DRAFT); } catch(e){}
+    blank();
+    $('saveNote').textContent = '빈 양식으로 초기화했습니다';
+  });
+  window.addEventListener('beforeprint', sync);
+  $('btnJumpPv').addEventListener('click', function(){
+    var pv = document.querySelector('.pvCol');
+    if (pv) pv.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* 시작 */
+  blank();
+  if (!load()) { /* 저장된 초안 없으면 빈 양식 그대로 */ }
+  fit();
+  setTimeout(fit, 120);
+  setTimeout(fit, 600);
+})();
+</script>
+</body>
+</html>
