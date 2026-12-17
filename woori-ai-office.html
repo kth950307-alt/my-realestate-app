@@ -1815,8 +1815,13 @@
       }catch(e){ return (raw || '').replace(/\n/g, '').length; }
     }
     function fmtNum(n){ return (n == null) ? '' : Number(n).toLocaleString('ko-KR'); }
-    function charBadge(n){
+    function charBadge(n, type){
       if(n == null) return { cls: '', short: '', label: '' };
+      if(type === 'factory'){   /* 🏭 공장·창고 원고는 스펙표 이미지가 본문 안에 들어가 1,500자부터 적정 */
+        if(n < 1500) return { cls: 'short', short: '⚠️ 짧음', label: '⚠️ 짧음 (공장 기준 1,500자 미만)' };
+        if(n > 3500) return { cls: '', short: '길게 씀', label: '길게 씀 (공장 기준 3,500자 초과)' };
+        return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (공장·매물 기준)' };
+      }
       if(n > 4300) return { cls: 'over', short: '⚠️ 김', label: '⚠️ 김 (초과)' };
       if(n < 2500) return { cls: 'short', short: '⚠️ 짧음', label: '⚠️ 짧음' };
       return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (3,500자 안팎)' };
@@ -2250,7 +2255,7 @@
       const pill = (i) => {
         const p = postsCache[i];
         const pub = isPublished(p);
-        const cb = charBadge(p._chars);
+        const cb = charBadge(p._chars, postCatKey(p));
         const charTxt = (p._chars != null) ? ` · <span class="char-badge ${cb.cls}" style="padding:1px 7px;font-size:10.5px;">${fmtNum(p._chars)}자 ${cb.short}</span>` : '';
         const gateTxt = p._gate ? ` · ${gateBadgeHtml(p._gate)}` : '';
         const slotTxt = (!pub && slotByIx[i]) ? `<span class="slot">⏰ ${slotLabel(slotByIx[i], false)}</span>` : '';
@@ -2374,7 +2379,7 @@
       if(p._chars == null) p._chars = chars;
       if(!p._gate || p._gate.chars !== chars) p._gate = checkPostGate(p, bodyText, chars);
       const gate = p._gate;
-      const cb = charBadge(chars);
+      const cb = charBadge(chars, postCatKey(p));
       const alert = p && p.slug ? postAlerts[p.slug] : null;
       const alertHtml = alert ? `
         <div class="post-alert ${alert.kind}">
