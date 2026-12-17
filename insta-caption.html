@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>📸 맛집 인스타 캡션 5초 변환 — @matzip.in.incheon 오마주 · 우리부동산 작업실</title>
+<meta name="description" content="맛집 블로그 원고나 현장 메모를 붙여넣으면 첫 줄 후킹 → 매장 정보 → 김소장 한 줄 팁 → 지역·메뉴 해시태그 → 카드뉴스 썸네일 2줄까지, 인스타에 그대로 올릴 캡션을 5초 만에 만들어 주는 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%93%B8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#123c33; --green:#059669; --green-d:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --ink:#1e293b; --ink2:#475569; --muted:#64748b; --line:#e2e8f0; --bg:#f5f8f7; --card:#fff;
+    --warn:#b45309; --warn-soft:#fffbeb; --warn-line:#fde68a;
+    --bad:#b3261e; --bad-soft:#fef2f2; --bad-line:#fecaca;
+    --pink:#be185d; --pink-soft:#fdf2f8; --pink-line:#fbcfe8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%; padding-bottom:40px;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 12px;}
+
+  .head{position:sticky; top:0; z-index:20; color:#fff;
+    background:linear-gradient(140deg,#0b3b31,#047857 82%);
+    padding:12px 14px 13px; box-shadow:0 6px 20px rgba(4,120,87,.20);}
+  .head .row1{display:flex; align-items:center; gap:9px;}
+  .head h1{margin:0; font-size:17px; font-weight:900; letter-spacing:-.6px; min-width:0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .head .sp{margin-left:auto; display:flex; gap:6px;}
+  .hbtn{font-family:inherit; font-size:12px; font-weight:900; padding:8px 11px; border-radius:9px;
+    border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.14); color:#fff; cursor:pointer; white-space:nowrap;}
+  .hbtn.solid{background:#fff; color:var(--green-d); border-color:#fff;}
+  .head .sub{margin-top:6px; font-size:11.5px; font-weight:700; color:#c7f5e4; line-height:1.5;}
+  @media (max-width:560px){
+    .head h1{font-size:13.5px;}
+    .hbtn{padding:7px 9px; font-size:11px;}
+  }
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:13px 14px; margin-top:11px;
+    box-shadow:0 2px 10px rgba(15,23,42,.035);}
+  .card>h2{margin:0 0 4px; font-size:14.5px; font-weight:900; letter-spacing:-.4px; color:var(--navy);
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .card>h2 .n{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:7px;
+    background:var(--green-soft); color:var(--green-d); font-size:11.5px; font-weight:900; border:1px solid var(--green-line);}
+  .card>h2 .sub{font-size:11.5px; font-weight:800; color:var(--muted);}
+  .lead{margin:4px 0 10px; font-size:12.5px; color:var(--ink2); line-height:1.65;}
+
+  .chiprow{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{font-family:inherit; font-size:12.5px; font-weight:900; padding:8px 12px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink2);}
+  .chip[aria-pressed="true"]{background:var(--green-d); border-color:var(--green-d); color:#fff;}
+
+  .btn{font-family:inherit; font-size:12.5px; font-weight:900; padding:9px 13px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink);}
+  .btn:active{transform:translateY(1px);}
+  .btn.primary{background:var(--green-d); border-color:var(--green-d); color:#fff; box-shadow:0 3px 10px rgba(4,120,87,.20);}
+  .btn.ghost{background:var(--green-soft); border-color:var(--green-line); color:var(--green-d);}
+  .btn.mini{font-size:11.5px; padding:6px 9px; border-radius:8px;}
+  .btn.pink{background:var(--pink-soft); border-color:var(--pink-line); color:var(--pink);}
+
+  .inbox{width:100%; min-height:170px; font-family:inherit; font-size:13px; line-height:1.7; padding:11px 12px;
+    border-radius:11px; border:1px solid var(--line); background:#fff; color:var(--ink); resize:vertical;}
+  .outbox{width:100%; min-height:260px; font-family:inherit; font-size:13px; line-height:1.75; padding:11px 12px;
+    border-radius:11px; border:1px solid var(--green-line); background:#fcfffd; color:var(--ink); resize:vertical;}
+
+  .meta{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px; margin-top:9px;}
+  .meta label{display:block; font-size:10.5px; font-weight:900; color:var(--muted); margin-bottom:2px;}
+  .meta input{width:100%; font-family:inherit; font-size:12.5px; padding:8px 9px; border-radius:9px;
+    border:1px solid var(--line); background:#fff; color:var(--ink);}
+  @media (max-width:560px){ .meta{grid-template-columns:1fr 1fr;} }
+
+  .rowbtn{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+
+  .banner{margin-top:10px; padding:10px 12px; border-radius:11px; font-size:12.3px; font-weight:700; line-height:1.6;
+    border:1px solid var(--green-line); background:var(--green-soft); color:var(--navy);}
+  .banner.warn{border-color:var(--warn-line); background:var(--warn-soft); color:#8a5a07;}
+  .banner.pink{border-color:var(--pink-line); background:var(--pink-soft); color:var(--pink);}
+
+  .blk{border:1px solid var(--line); border-radius:12px; padding:10px 11px; margin-top:8px; background:#fff;}
+  .blk-h{display:flex; align-items:center; gap:6px; margin-bottom:4px;}
+  .blk-h b{font-size:12px; font-weight:900; color:var(--navy); letter-spacing:-.3px;}
+  .blk-h .num{display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; border-radius:6px;
+    background:var(--green-soft); border:1px solid var(--green-line); color:var(--green-d); font-size:10.5px; font-weight:900;}
+  .blk-h .sp{margin-left:auto; display:flex; gap:5px;}
+  .blk pre{margin:2px 0 0; font-family:inherit; font-size:12.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word;
+    color:var(--ink); background:#fbfdfc; border:1px dashed var(--line); border-radius:9px; padding:8px 9px;}
+  .blk .alt{margin-top:5px; font-size:11.5px; color:var(--muted); font-weight:700; cursor:pointer;
+    text-decoration:underline; text-underline-offset:2px; display:inline-block;}
+
+  .thumbs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px; margin-top:8px;}
+  .thumb{border:1px solid var(--line); border-radius:11px; padding:9px; background:#fbfdfc;}
+  .thumb .l1{font-size:13px; font-weight:900; letter-spacing:-.5px; color:var(--navy); line-height:1.35; word-break:keep-all;}
+  .thumb .l2{font-size:12.5px; font-weight:900; color:var(--green-d); letter-spacing:-.4px; margin-top:3px; line-height:1.35; word-break:keep-all;}
+  .thumb .cp{margin-top:6px;}
+  @media (max-width:620px){ .thumbs{grid-template-columns:1fr;} }
+
+  .statusbar{margin-top:8px; font-size:11.5px; font-weight:800; color:var(--muted); line-height:1.55;}
+  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px);
+    background:#0f2f27; color:#fff; font-size:12.5px; font-weight:900; padding:11px 16px; border-radius:12px;
+    box-shadow:0 10px 28px rgba(15,42,35,.30); opacity:0; visibility:hidden; transition:.22s; z-index:60; max-width:92vw; text-align:center;}
+  .toast.on{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
+  footer{padding:20px 14px 8px; text-align:center; font-size:11px; color:#94a3b8; font-weight:700;}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="row1">
+    <h1>📸 맛집 인스타 캡션 5초</h1>
+    <div class="sp">
+      <button type="button" class="hbtn" id="btnEx">📂 예시</button>
+      <button type="button" class="hbtn solid" id="btnConvert">⚡ 5초 변환</button>
+    </div>
+  </div>
+  <div class="sub">@matzip.in.incheon 오마주 — <b>첫 줄 후킹 → 매장 정보 → 김소장 한 줄 팁 → 해시태그 → 썸네일 2줄</b>까지 한 번에. 붙여넣고 버튼만 누르면 됩니다.</div>
+</header>
+
+<div class="wrap">
+
+  <section class="card">
+    <h2><span class="n">1</span> 원고 붙여넣기 <span class="sub">맛집 블로그 원고·현장 메모 아무거나</span></h2>
+    <p class="lead" style="margin-bottom:7px;">네이버 블로그 원고를 그대로 붙여넣으세요. <b>[사진 1]</b> 같은 표시와 사진 파일명은 알아서 걸러 냅니다.</p>
+    <div class="chiprow" id="typeChips" style="margin-bottom:8px;">
+      <button type="button" class="chip" data-type="auto" aria-pressed="true">자동 판별</button>
+      <button type="button" class="chip" data-type="matzip" aria-pressed="false">🍽️ 맛집</button>
+      <button type="button" class="chip" data-type="cafe" aria-pressed="false">☕ 카페·디저트</button>
+      <button type="button" class="chip" data-type="review" aria-pressed="false">🎁 체험단</button>
+    </div>
+    <textarea class="inbox" id="body" spellcheck="false" placeholder="예)&#10;안녕하세요. 맛집과 일상을 기록하는 김소장입니다.&#10;역곡역 근처에서 … 1993년부터 자리를 지켜온 김밥 보석비빔밥 역곡역점인데 …&#10;📍 매장 정보&#10;상호 : 김밥 보석비빔밥 역곡역점&#10;주소 : 경기 부천시 원미구 부일로 740 (역곡동 81)&#10;위치 : 1호선 역곡역 2번 출구 인근&#10;영업시간 : 매일 00:00 ~ 24:00 (24시간 연중무휴)&#10;주차 : 별도 전용 주차장 없음&#10;메뉴는 원조김밥 3,500원, 묵은지참치김밥 6,000원입니다."></textarea>
+    <div class="meta">
+      <div><label for="mStore">매장명 (비우면 원고에서)</label><input id="mStore" placeholder="김밥 보석비빔밥 역곡역점"></div>
+      <div><label for="mArea">지역 (비우면 원고에서)</label><input id="mArea" placeholder="역곡동"></div>
+      <div><label for="mMenu">대표메뉴 (비우면 원고에서)</label><input id="mMenu" placeholder="묵은지참치김밥"></div>
+    </div>
+    <div class="rowbtn">
+      <button type="button" class="btn primary" id="btnConvert2">⚡ 5초 변환</button>
+      <button type="button" class="btn" id="btnSample1">📂 예시 1 (김밥집)</button>
+      <button type="button" class="btn" id="btnSample2">📂 예시 2 (카페)</button>
+      <button type="button" class="btn" id="btnClear">지우기</button>
+    </div>
+    <div class="statusbar" id="status">원고를 넣고 <b>[⚡ 5초 변환]</b>을 누르세요.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span> 완성 캡션 <span class="sub">이대로 복사해서 인스타에</span></h2>
+    <textarea class="outbox" id="out" spellcheck="false" placeholder="[⚡ 5초 변환]을 누르면 여기에 완성 캡션이 나옵니다."></textarea>
+    <div class="rowbtn">
+      <button type="button" class="btn primary" id="btnCopyAll">📋 캡션 전체 복사</button>
+      <button type="button" class="btn pink" id="btnCopyTags">#️⃣ 해시태그만</button>
+      <button type="button" class="btn" id="btnHook">🔁 다른 후킹</button>
+      <button type="button" class="btn" id="btnThumb">🖼️ 썸네일 복사</button>
+    </div>
+    <div class="statusbar" id="outStatus"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span> 한 덩이씩 보기 <span class="sub">마음에 안 드는 부분만 따로 복사</span></h2>
+    <div id="blocks"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">4</span> 오마주 포맷 <span class="sub">@matzip.in.incheon</span></h2>
+    <p class="lead" style="margin-bottom:6px;">
+      ① <b>첫 줄 후킹</b> — 스크롤을 멈추게 하는 한 줄(짧게, 숫자·지역 먼저)<br>
+      ② <b>매장 정보</b> — 매장명·위치·대표메뉴 가격·영업시간·주차·결제수단을 <b>·</b>로 깔끔하게<br>
+      ③ <b>김소장 한 줄 팁</b> — 실제로 가서 느낀 한 가지만<br>
+      ④ <b>해시태그</b> — 지역 + 메뉴 + 매장, 8~10개<br>
+      ⑤ <b>썸네일 2줄 문구</b> — 카드뉴스에 그대로 얹는 짧은 두 줄
+    </p>
+    <div class="banner warn">⚠️ 숫자(가격·영업시간)와 <b>체험단 고지</b>는 꼭 원고와 대조하세요. 체험단 원고에는 ‘제공받아 작성’ 문구가 자동으로 들어갑니다.</div>
+    <div class="banner">🏭 공장·청약·부동산 글은 이 화면이 아니라 작업실 <b>[✨ 스레드·인스타 변환]</b>에서 만드세요. 이 화면은 맛집·카페 전용입니다.</div>
+  </section>
+
+</div>
+
+<footer>우리부동산 사장님 작업실 · 맛집 인스타 캡션 5초 변환 (@matzip.in.incheon 오마주)</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var LS = 'woori.instacap.v1';
+
+  function trim(v){ return String(v == null ? '' : v).replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim(); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+  function len(s){ return Array.from(String(s||'')).length; }
+  function cut(s, n){
+    var a = Array.from(trim(s));
+    if(a.length <= n) return a.join('');
+    return a.slice(0, n).join('').replace(/[ ,·.…]+$/,'') + '…';
+  }
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+  }
+  function copyText(text){
+    if(!trim(text)){ toast('복사할 내용이 없습니다'); return; }
+    var done = function(){ toast('📋 복사했습니다 — 인스타에 붙여넣으세요'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ if(fb(text)) done(); });
+      return;
+    }
+    if(fb(text)) done();
+  }
+  function fb(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    }catch(e){ return false; }
+  }
+
+  /* ───────── 종류 ───────── */
+  var TYPES = {
+    kimbap:{ label:'김밥·분식', emoji:'🍙', tags:['김밥맛집','분식맛집','가성비분식'], words:/김밥|분식|떡볶이|라면|컵밥|튀김|어묵/ },
+    cafe:{ label:'카페·디저트', emoji:'☕', tags:['카페추천','디저트맛집','카페스타그램'], words:/카페|커피|아메리카노|라떼|디저트|모찌|케이크|베이커리|빵|식빵|마카롱/ },
+    fish:{ label:'횟집·해산물', emoji:'🐟', tags:['횟집','회포장','해산물맛집'], words:/횟집|회떡|광어|우럭|연어|조개|해산물|물회|사시미|회를|회 한/ },
+    bbq:{ label:'고기·족발·보쌈', emoji:'🥩', tags:['고기맛집','족발맛집','보쌈맛집'], words:/족발|보쌈|삼겹|목살|갈비|고기|구이|화덕|숯불/ },
+    chicken:{ label:'치킨·피자·맥주', emoji:'🍕', tags:['치킨맛집','피자맛집','치맥'], words:/치킨|피자|맥주|호프|수제맥주|안주|펍|탭하우스/ },
+    soup:{ label:'국밥·찌개·탕', emoji:'🍲', tags:['국밥맛집','찌개맛집','해장맛집'], words:/국밥|찌개|곰탕|설렁탕|순대|해장|국수|칼국수/ },
+    bakery:{ label:'빵·베이커리', emoji:'🥐', tags:['빵맛집','베이커리','디저트'], words:/베이커리|제과|식빵|크루아상|소금빵|빵집/ },
+    asian:{ label:'중식·일식·아시안', emoji:'🥢', tags:['맛집','중식맛집','일식맛집'], words:/중식|일식|초밥|돈코츠|라멘|마라|쌀국수|커리|태국/ },
+    etc:{ label:'맛집', emoji:'🍽️', tags:['맛집추천','동네맛집'], words:/.+/ }
+  };
+
+  function detectType(text, forced){
+    if(forced && forced !== 'auto' && forced !== 'review'){
+      if(forced === 'cafe' && TYPES.cafe) return 'cafe';
+      if(forced === 'matzip') return bestType(text) || 'etc';
+    }
+    return bestType(text);
+  }
+  function bestType(text){
+    var best = null, bestScore = 0;
+    Object.keys(TYPES).forEach(function(k){
+      if(k === 'etc') return;
+      var w = TYPES[k].words;
+      var g = new RegExp('(' + w.source + ')', 'g');
+      var m = String(text||'').match(g);
+      var sc = m ? m.length : 0;
+      if(sc > bestScore){ bestScore = sc; best = k; }
+    });
+    return best || 'etc';
+  }
+
+  /* ───────── 원고 다듬기 ───────── */
+  function cleanLine(l){
+    return String(l||'')
+      .replace(/\[사진[^\]]*\]/g,' ')
+      .replace(/\[이미지[^\]]*\]/g,' ')
+      .replace(/\b\d{8}_\d{6}(_\d+)?\.(jpg|jpeg|png|heic)\b/gi,' ')
+      .replace(/!\[[^\]]*\]\([^)]*\)/g,' ')
+      .replace(/<[^>]+>/g,' ')
+      .replace(/\*+|__/g,'')
+      .replace(/^#{1,6}\s*/,'')
+      .replace(/^[>▶●■◆•·○◦※\-]\s*/,'')
+      .replace(/\s+/g,' ')
+      .trim();
+  }
+  function rawLines(text){
+    return String(text||'').replace(/\r/g,'').split('\n').map(cleanLine).filter(function(l){ return l && len(l) > 1; });
+  }
+
+  /* ───────── 정보 뽑기 ───────── */
+  function findField(lines, keys){
+    var k = keys.join('|');
+    var re = new RegExp('^(?:' + k + ')\\s*[:：]\\s*(.+)$');
+    for(var i=0;i<lines.length;i++){
+      var m = lines[i].match(re);
+      if(m) return trim(m[1]);
+    }
+    /* 줄 안에 '상호 :' 처럼 붙어 있는 경우 */
+    var re2 = new RegExp('(?:' + k + ')\\s*[:：]\\s*([^\\n]+)');
+    var flat = lines.join(' ');
+    var m2 = flat.match(re2);
+    return m2 ? trim(m2[1]) : '';
+  }
+  function pickPhone(text){
+    var m = String(text).match(/(0\d{1,2}[-.\s]\d{3,4}[-.\s]\d{4})/);
+    return m ? m[1].replace(/\s/g,'') : '';
+  }
+  function pickAddress(lines){
+    var a = findField(lines, ['주소','도로명주소','지번주소']);
+    if(a) return a;
+    var re = /((?:서울|인천|경기|부산|대구|광주|대전|울산|세종|충북|충남|전북|전남|경북|경남|제주|강원)\s*[가-힣]*\s*[가-힣0-9]*[시군구]?[^\n]{0,40}?(?:로|길)\s?\d{1,4}(?:번길)?[^\n]{0,20})/;
+    for(var i=0;i<lines.length;i++){
+      var m = lines[i].match(re);
+      if(m && !/^(주소|영업시간)/.test(lines[i])) return trim(m[1]);
+    }
+    return '';
+  }
+  function pickStation(text){
+    var m = String(text).match(/([가-힣]{2,6}역)(?:\s*(\d\s*번\s*출구))?/);
+    if(!m) return { station:'', exit:'' };
+    return { station:m[1], exit: m[2] ? trim(m[2]).replace(/\s/g,'') : '' };
+  }
+  function pickDistance(text){
+    var m = String(text).match(/(도보\s*\d+\s*분|\d+\s*(?:m|미터))(?:\s*거리)?/);
+    return m ? trim(m[1]) : '';
+  }
+  function pickArea(text, address){
+    var m = String(text).match(/([가-힣]{2,5}동)(?=[\s,.)\]]|$|에서|에|은|는|이|가|의|도|과|와|~|,)/);
+    if(m) return m[1];
+    var a = String(address||'').match(/\(([가-힣]{2,5}동)/);
+    if(a) return a[1];
+    var st = pickStation(text).station;
+    if(st) return st.replace(/역$/,'') + '동';
+    return '';
+  }
+  function pickCity(text){
+    var m = String(text).match(/(서울|인천|부천|시흥|안양|광명|고양|수원|성남|용인|화성|평택|청주|천안|대전)/);
+    return m ? m[1] : '';
+  }
+  function pickStore(lines, text){
+    var f = findField(lines, ['상호','매장명','가게명','상호명','업체명']);
+    if(f) return f.replace(/\s*\(.*\)$/,'').trim();
+    var m = String(text).match(/([가-힣A-Za-z0-9·&\s]{2,22}?(?:본점|지점|역점|호점|점))(?=[\s,.)\]!?]|$)/);
+    if(m) return trim(m[1]).replace(/^[,.\s]+/,'');
+    var t = String(text).match(/^([^\n]{2,30})[!.]/);
+    return t ? trim(t[1]) : '';
+  }
+  function pickHours(lines, text){
+    var f = findField(lines, ['영업시간','운영시간','영업 시','영업시','브레이크타임','휴무일','휴무']);
+    if(f) return f;
+    var flat = String(text);
+    var m = flat.match(/((?:매일|평일|주말|월~?[일화수목금토]|[월화수목금토일]\s*~\s*[월화수목금토일])[^.\n]{0,40}?\d{1,2}:\d{2}\s*[~\-]\s*\d{1,2}:\d{2}[^.\n]{0,20})/);
+    if(m) return trim(m[1]);
+    if(/24시간/.test(flat)) return '24시간 연중무휴';
+    return '';
+  }
+  function pickParking(lines, text){
+    var f = findField(lines, ['주차','주차장']);
+    if(f) return f;
+    var m = String(text).match(/([^\n.]{0,20}주차[^\n.]{0,30})/);
+    return m ? trim(m[1]) : '';
+  }
+  function pickPay(text){
+    var out = [];
+    if(/온누리/.test(text)) out.push('온누리상품권');
+    if(/부천페이/.test(text)) out.push('부천페이');
+    if(/제로페이/.test(text)) out.push('제로페이');
+    if(/지역화폐|지역사랑상품권/.test(text)) out.push('지역화폐');
+    return out;
+  }
+
+  /* 메뉴·가격 */
+  var PRICE_STOP = /^(주차|배달|최소|예약|포장|세트|1인|인당|기본|추가|할인|적립|가격|메뉴|음료|사이드)$/;
+  function pickMenus(text){
+    var out = [], seen = {};
+    var re = /([가-힣A-Za-z0-9][가-힣A-Za-z0-9()·\s]{0,18}?)\s*([0-9][0-9,]{2,6})\s*원/g, m;
+    var flat = String(text).replace(/\n/g, ' ');
+    while((m = re.exec(flat))){
+      var name = trim(m[1])
+        .replace(/^.*(?:메뉴는|메뉴|가격은|가격|바로|총|약|각|개당|한\s*줄에|부터|까지)\s*/, '')
+        .replace(/^(그리고|또한|이|저|그|저희|여기)\s+/, '')
+        .replace(/[·,]$/,'');
+      if(!name || len(name) < 2) continue;
+      if(PRICE_STOP.test(name)) continue;
+      if(/^(원|만원|천원)$/.test(name)) continue;
+      var key = name.replace(/\s/g,'');
+      if(seen[key]) continue;
+      seen[key] = 1;
+      out.push({ name: (len(name) > 18 ? cut(name, 18) : name), price: m[2].replace(/^0+/,'') + '원', num: parseInt(m[2].replace(/,/g,''),10) });
+    }
+    return out.slice(0, 12);
+  }
+  function rankMenus(menus, text, titleHint){
+    var t = String(text), hint = String(titleHint||'');
+    return menus.map(function(m, i){
+      var sc = 0;
+      if(hint && hint.indexOf(m.name) >= 0) sc += 5;
+      if(t.indexOf('시그니처') >= 0 && t.indexOf(m.name) > 0 && Math.abs(t.indexOf(m.name) - t.indexOf('시그니처')) < 60) sc += 3;
+      if(t.indexOf('대표') >= 0 && t.indexOf(m.name) > 0 && Math.abs(t.indexOf(m.name) - t.indexOf('대표')) < 60) sc += 2;
+      if(/(주문|먹어|포장|시켜|시킨)/.test(t) && t.indexOf(m.name) > 0 && Math.abs(t.indexOf(m.name) - t.indexOf('주문')) < 80) sc += 2;
+      if(/김밥|비빔밥|아메리카노|라떼|족발|피자|회|국밥/.test(m.name)) sc += 1;
+      return { m:m, sc:sc, i:i };
+    }).sort(function(a, b){ return b.sc - a.sc || a.i - b.i; }).map(function(x){ return x.m; });
+  }
+
+  /* 문장 고르기 */
+  var SKIP_RE = /(안녕하세요|반갑습니다|이웃님|공감|댓글|서이추|맞구독|구독|알림|블로그|포스팅|본문|사진|총평|해시태그|지도|첨부|읽어|봐 주|오늘도|방문해|정보 얻어)/;
+  function sentences(lines){
+    var out = [];
+    lines.forEach(function(l){
+      if(/^[#]/.test(l)) return;
+      if(/^(상호|주소|위치|전화|영업시간|주차|휴무|메뉴)\s*[:：]/.test(l)) return;
+      if(/^📍|^🍽️|^☎|^🚗|^⏰/.test(l)) return;
+      var parts = l.replace(/([.!?])\s+/g, '$1\u0001').split('\u0001');
+      parts.forEach(function(p){
+        p = trim(p);
+        if(len(p) < 14) return;
+        if(SKIP_RE.test(p) && len(p) < 70) return;
+        if(/^\d{8}_\d{6}/.test(p)) return;
+        out.push(p);
+      });
+    });
+    return out;
+  }
+  var TASTE_RE = /(맛있|촉촉|바삭|고소|담백|깔끔|든든|푸짐|신선|진하|진해|부드|쫀득|달콤|알차|두툼|도톰|시원|얼큰|감칠|풍미|향긋|가성비|친절|넉넉)/;
+  var INFO_RE = /(24시간|연중무휴|주차|온누리|부천페이|제로페이|키오스크|포장|배달|예약|영업|출구|도보|㎡|평|결제)/;
+
+  function pickTaste(list){
+    var best = null, bestSc = -1;
+    list.forEach(function(s, i){
+      var sc = 0;
+      var g = s.match(new RegExp(TASTE_RE.source, 'g'));
+      sc += g ? g.length * 2 : 0;
+      if(!INFO_RE.test(s)) sc += 1;
+      if(len(s) <= 60) sc += 2;
+      if(len(s) > 90) sc -= 2;
+      if(sc > bestSc){ bestSc = sc; best = { s:s, i:i }; }
+    });
+    return best;
+  }
+  function pickInfoLine(list){
+    for(var i=0;i<list.length;i++){
+      if(INFO_RE.test(list[i]) && len(list[i]) <= 70) return list[i];
+    }
+    return '';
+  }
+  function pickBody(list, tasteIdx){
+    var picked = [], used = {};
+    if(tasteIdx != null && list[tasteIdx]){ picked.push(list[tasteIdx]); used[tasteIdx] = 1; }
+    for(var i=0;i<list.length && picked.length < 3;i++){
+      if(used[i]) continue;
+      if(len(list[i]) > 85) continue;
+      if(!TASTE_RE.test(list[i]) && !INFO_RE.test(list[i])) continue;
+      if(i === tasteIdx) continue;
+      picked.push(list[i]); used[i] = 1;
+    }
+    if(!picked.length) picked = list.slice(0, 2);
+    return picked.slice(0, 3);
+  }
+  function wrapLine(s, width){
+    var words = String(s).split(/\s+/);
+    var out = [], cur = '';
+    words.forEach(function(w){
+      if(!cur) cur = w;
+      else if(len(cur + ' ' + w) <= width) cur += ' ' + w;
+      else { out.push(cur); cur = w; }
+    });
+    if(cur) out.push(cur);
+    return out.join('\n');
+  }
+
+  /* ───────── 후킹 ───────── */
+  function buildHooks(ctx){
+    var t = TYPES[ctx.type] || TYPES.etc;
+    var area = ctx.area || ctx.station || ctx.city || '';
+    var menu = ctx.mainMenu ? ctx.mainMenu.name : '';
+    var price = ctx.mainMenu ? ctx.mainMenu.price : '';
+    var cheap = ctx.menus.length && ctx.menus[ctx.menus.length-1] ? Math.min.apply(null, ctx.menus.map(function(m){ return m.num; })) : 0;
+    var hooks = [];
+
+    if(ctx.open24 && area){
+      hooks.push(t.emoji + ' ' + area + '에서 24시간 불 안 끄는 ' + t.label + (menu ? ', ' + menu + ' ' + price : ''));
+    }
+    if(ctx.years && area){
+      hooks.push(t.emoji + ' ' + area + '에서 ' + ctx.years + '년 넘게 사랑받는 ' + t.label + (menu ? ' (' + menu + ' ' + price + ')' : ''));
+    }
+    if(cheap && cheap <= 6000 && area){
+      hooks.push(t.emoji + ' ' + area + '에서 ' + cheap.toLocaleString('ko-KR') + '원' + (menu ? ' ' + menu : '' ) + ', 이건 실화입니다');
+    }
+    if(menu && area){
+      hooks.push(t.emoji + ' ' + area + ', ' + menu + ' 하나로 소문난 ' + t.label + (price ? ' — ' + price : ''));
+    }
+    if(ctx.station && menu){
+      hooks.push(t.emoji + ' ' + ctx.station + ' ' + (ctx.exit ? ctx.exit + ' ' : '') + '나오면 바로, ' + menu + ' ' + price);
+    }
+    hooks.push(t.emoji + ' ' + (area || '여기') + '에서 요즘 제일 손이 많이 가는 ' + t.label + ' — 저장해 두세요');
+    hooks.push(t.emoji + ' ' + (area || '') + ' ' + t.label + (menu ? ', ' + menu + ' ' + price + '부터' : '') + ' — 줄 서기 전에 가세요');
+
+    /* 중복 제거 + 길이 정리 */
+    var out = [], seen = {};
+    hooks.forEach(function(h){
+      h = trim(h).replace(/\s+,/g, ',');
+      if(!h || seen[h]) return;
+      seen[h] = 1;
+      out.push(len(h) > 42 ? cut(h, 42) : h);
+    });
+    return out.slice(0, 5);
+  }
+
+  /* ───────── 해시태그 ───────── */
+  function normTag(s){ return '#' + String(s||'').replace(/^#/,'').replace(/[^0-9A-Za-z가-힣]/g,''); }
+  function buildTags(ctx){
+    var t = TYPES[ctx.type] || TYPES.etc;
+    var tags = [], seen = {};
+    function push(x){
+      var g = normTag(x);
+      if(!g || g === '#' || len(g) < 3 || seen[g] || len(g) > 16) return;
+      seen[g] = 1; tags.push(g);
+    }
+    var area = ctx.area || '';
+    var station = ctx.station || '';
+    if(station) push(station + '맛집');
+    if(area){
+      push(area + '맛집');
+      if(ctx.type === 'cafe') push(area + '카페');
+      push(area + (ctx.type === 'cafe' ? '디저트' : '맛집추천'));
+    }
+    if(ctx.city && ctx.city !== area) push(ctx.city + '맛집');
+    t.tags.forEach(push);
+    /* 매장명 토큰 */
+    var store = String(ctx.store||'').replace(/(주식회사|\(주\))/g,'');
+    var token = store.split(/\s+/).filter(function(w){ return len(w) >= 2 && !/(본점|지점|역점|호점|점)$/.test(w); }).pop();
+    if(token) push(token);
+    var simple = store.replace(/\s/g,'');
+    if(simple && len(simple) <= 12) push(simple);
+    /* 메뉴 */
+    if(ctx.mainMenu) push(ctx.mainMenu.name.replace(/\s/g,''));
+    if(ctx.open24) push((area||ctx.city||'') + '24시맛집');
+    push('내돈내산');
+    return tags.slice(0, 10);
+  }
+
+  /* ───────── 썸네일 2줄 ───────── */
+  function buildThumbs(ctx){
+    var area = ctx.area || ctx.station || ctx.city || '동네';
+    var menu = ctx.mainMenu ? ctx.mainMenu.name : (ctx.store || TYPES[ctx.type].label);
+    var price = ctx.mainMenu ? ctx.mainMenu.price : '';
+    var out = [];
+    var feat = ctx.open24 ? '24시간' : (ctx.pay.length ? ctx.pay[0] : (ctx.parking && /무료|가능/.test(ctx.parking) ? '주차 가능' : TYPES[ctx.type].label));
+    out.push({ l1: cut(area + ' ' + menu, 15), l2: cut((price ? price + ' · ' : '') + feat, 18) });
+    out.push({ l1: cut(TYPES[ctx.type].emoji + ' ' + (ctx.store || menu), 15), l2: cut((price ? price + '부터 · ' : '') + (ctx.station ? ctx.station + ' 인근' : area), 18) });
+    out.push({ l1: cut(area + ' ' + TYPES[ctx.type].label, 15), l2: cut(menu + (price ? ' ' + price : ''), 18) });
+    return out;
+  }
+
+  /* ───────── 조립 ───────── */
+  var last = null;
+
+  function analyze(){
+    var raw = $('body').value;
+    var forced = currentType;
+    var lines = rawLines(raw);
+    var text = lines.join(' ');
+    var type = detectType(raw, forced);
+    var address = pickAddress(lines);
+    var store = trim($('mStore').value) || pickStore(lines, raw);
+    var area = trim($('mArea').value) || pickArea(raw, address);
+    var city = pickCity(raw + ' ' + address);
+    var st = pickStation(raw + ' ' + address);
+    var hours = pickHours(lines, raw);
+    var parking = pickParking(lines, raw);
+    var pay = pickPay(raw);
+    var menus = pickMenus(raw);
+    var titleLine = lines[0] || '';
+    var ranked = rankMenus(menus, raw, titleLine);
+    var mainMenu = ranked[0] || null;
+    var manualMenu = trim($('mMenu').value);
+    if(manualMenu){
+      mainMenu = { name: manualMenu, price: (menus.filter(function(m){ return m.name.indexOf(manualMenu) >= 0; })[0] || {}).price || '', num: 0 };
+    }
+    var years = '';
+    var ym = raw.match(/(\d{4})년부터|(\d{2,3})년\s*(?:넘게|째|동안|가까이)/);
+    if(ym) years = ym[1] ? (new Date().getFullYear() - parseInt(ym[1],10)) : ym[2];
+    var sents = sentences(lines);
+    var taste = pickTaste(sents);
+    var body = pickBody(sents, taste ? taste.i : null);
+    var infoLine = pickInfoLine(sents);
+    var isReview = /체험단|제공받아|제공받은|리뷰노트|서비스를 제공/.test(raw) || forced === 'review';
+    var ctx = {
+      raw: raw, type: type, store: store, area: area, city: city,
+      station: st.station, exit: st.exit, distance: pickDistance(raw),
+      address: address, hours: hours, parking: parking, pay: pay,
+      menus: menus, ranked: ranked, mainMenu: mainMenu,
+      open24: /24시간|연중무휴/.test(raw), years: years,
+      body: body, taste: taste, infoLine: infoLine, isReview: isReview,
+      tipKey: (taste ? taste.s : '')
+    };
+    return ctx;
+  }
+
+  function buildCaption(ctx, hookIdx){
+    var t = TYPES[ctx.type];
+    var hooks = buildHooks(ctx);
+    var hook = hooks[hookIdx % hooks.length] || (t.emoji + ' ' + (ctx.area || '동네') + ' ' + t.label);
+
+    /* ① 후킹 */
+    var lines = [hook, ''];
+
+    /* ② 감각 2~3줄 */
+    var body = ctx.body.slice(0, 3).map(function(s){
+      s = s.replace(/^["'“”]+|["'“”]+$/g,'').replace(/[.。]+$/,'');
+      return wrapLine(cut(s, 46), 26);
+    });
+    if(body.length) lines.push(body.join('\n'));
+
+    /* ③ 실용 한 줄 */
+    var practical = [];
+    if(ctx.open24) practical.push('24시간 연중무휴라 언제 들러도 OK');
+    if(ctx.pay.length) practical.push(ctx.pay.join('·') + ' 결제 가능');
+    if(ctx.parking && /없/.test(ctx.parking)) practical.push('전용 주차는 없어요');
+    else if(ctx.parking && /(무료|가능|있)/.test(ctx.parking)) practical.push('주차 가능');
+    if(ctx.distance && ctx.station) practical.push(ctx.station + ' ' + ctx.distance);
+    if(!practical.length && ctx.infoLine) practical.push(cut(ctx.infoLine, 46));
+    if(practical.length) lines.push('', practical.slice(0, 2).join(' · '));
+
+    /* ④ 매장 정보 블록 */
+    lines.push('');
+    lines.push('📍 ' + (ctx.store || t.label));
+    var addr = ctx.address || '';
+    var where = [addr];
+    if(ctx.station) where.push(ctx.station + (ctx.exit ? ' ' + ctx.exit : '') + (ctx.distance ? ' ' + ctx.distance : ' 인근'));
+    if(trim(where.join(' '))) lines.push('· ' + cut(where.filter(Boolean).join(' ('), 58) + (where.filter(Boolean).length > 1 ? ')' : ''));
+    if(ctx.hours) lines.push('· ' + cut(ctx.hours, 52));
+    if(ctx.mainMenu && ctx.mainMenu.price) lines.push('· ' + ctx.mainMenu.name + ' ' + ctx.mainMenu.price +
+      (ctx.ranked[1] && ctx.ranked[1].price ? ' / ' + ctx.ranked[1].name + ' ' + ctx.ranked[1].price : ''));
+    if(ctx.parking) lines.push('· ' + cut(/(주차)/.test(ctx.parking) ? ctx.parking : ('주차 ' + ctx.parking), 52));
+    if(ctx.pay.length) lines.push('· ' + ctx.pay.join('·') + ' 결제');
+
+    /* ⑤ 김소장 한 줄 팁 */
+    var tip = ctx.taste ? cut(ctx.taste.s.replace(/^["'“”]+|["'“”]+$/g,''), 58) : '';
+    if(tip){
+      lines.push('');
+      lines.push('💡 김소장 한 줄 — ' + tip);
+    }
+
+    /* ⑥ 체험단 고지 */
+    if(ctx.isReview){
+      lines.push('');
+      lines.push('본 포스팅은 업체로부터 제공받아 작성했습니다.');
+    }
+
+    /* ⑦ 해시태그 */
+    lines.push('');
+    lines.push(buildTags(ctx).join(' '));
+
+    return { text: lines.join('\n'), hooks: hooks, hook: hook };
+  }
+
+  /* ───────── 화면 ───────── */
+  var currentType = 'auto';
+  var hookIdx = 0;
+
+  function paintBlocks(ctx, hooks, caption){
+    var t = TYPES[ctx.type];
+    var box = $('blocks');
+    var html = '';
+
+    html += block(1, '첫 줄 후킹', hooks.join('\n\n'), '📋 후킹 복사', 'hooks');
+    html += block(2, '매장 정보', infoBlock(ctx), '📋 매장정보 복사', 'info');
+    html += block(3, '김소장 한 줄 팁', ctx.taste ? ctx.taste.s : '(원고에서 팁이 될 문장을 못 찾았습니다 — 한 줄 직접 적어 주세요)', '📋 팁 복사', 'tip');
+    html += '<div class="blk"><div class="blk-h"><span class="num">4</span><b>해시태그</b><span class="sp"><button type="button" class="btn mini" data-cp="tags">#️⃣ 복사</button></span></div>' +
+      '<pre>' + esc(buildTags(ctx).join(' ')) + '</pre></div>';
+
+    var thumbs = buildThumbs(ctx);
+    html += '<div class="blk"><div class="blk-h"><span class="num">5</span><b>카드뉴스 썸네일 2줄</b><span class="sp"></span></div>' +
+      '<div class="thumbs">' + thumbs.map(function(th, i){
+        return '<div class="thumb"><div class="l1">' + esc(th.l1) + '</div><div class="l2">' + esc(th.l2) + '</div>' +
+          '<div class="cp"><button type="button" class="btn mini" data-cp="thumb" data-i="' + i + '">📋 2줄 복사</button></div></div>';
+      }).join('') + '</div></div>';
+
+    box.innerHTML = html;
+
+    function block(n, title, body, btn, key){
+      return '<div class="blk"><div class="blk-h"><span class="num">' + n + '</span><b>' + esc(title) + '</b>' +
+        '<span class="sp"><button type="button" class="btn mini" data-cp="' + key + '">' + esc(btn) + '</button></span></div>' +
+        '<pre>' + esc(body) + '</pre></div>';
+    }
+  }
+  function infoBlock(ctx){
+    var out = [];
+    if(ctx.store) out.push('매장명 : ' + ctx.store);
+    if(ctx.address) out.push('주소 : ' + ctx.address);
+    if(ctx.station) out.push('위치 : ' + ctx.station + (ctx.exit ? ' ' + ctx.exit : '') + (ctx.distance ? ' ' + ctx.distance : ''));
+    if(ctx.hours) out.push('영업시간 : ' + ctx.hours);
+    if(ctx.parking) out.push('주차 : ' + ctx.parking);
+    if(ctx.pay.length) out.push('결제 : ' + ctx.pay.join('·'));
+    if(ctx.mainMenu) out.push('대표메뉴 : ' + ctx.mainMenu.name + (ctx.mainMenu.price ? ' ' + ctx.mainMenu.price : ''));
+    return out.length ? out.join('\n') : '(원고에서 매장 정보를 못 찾았습니다 — 📍 매장 정보 형태로 적어 주세요)';
+  }
+
+  function run(){
+    var raw = $('body').value;
+    if(!trim(raw)){ toast('원고를 먼저 붙여넣어 주세요'); $('body').focus(); return; }
+    var ctx = analyze();
+    var cap = buildCaption(ctx, hookIdx);
+    last = { ctx: ctx, hooks: cap.hooks, caption: cap.text };
+    $('out').value = cap.text;
+    paintBlocks(ctx, cap.hooks, cap.text);
+    var tags = buildTags(ctx);
+    $('outStatus').innerHTML = '글자 ' + len(cap.text) + '자 · 해시태그 ' + tags.length + '개 · 후킹 ' + (hookIdx % cap.hooks.length + 1) + '/' + cap.hooks.length +
+      ' · <b>' + esc(TYPES[ctx.type].label) + '</b>' + (ctx.store ? ' · ' + esc(ctx.store) : '');
+    $('status').innerHTML = '변환 완료 — 인스타는 첫 두 줄까지만 보입니다. <b>첫 줄 후킹</b>이 마음에 안 들면 [🔁 다른 후킹]을 누르세요.';
+    save();
+    toast('⚡ 캡션을 만들었습니다');
+  }
+
+  function save(){
+    try{
+      localStorage.setItem(LS, JSON.stringify({
+        body: $('body').value, store: $('mStore').value, area: $('mArea').value, menu: $('mMenu').value,
+        type: currentType, hookIdx: hookIdx
+      }));
+    }catch(e){}
+  }
+  function load(){
+    var o = null;
+    try{ o = JSON.parse(localStorage.getItem(LS) || 'null'); }catch(e){}
+    if(!o) return false;
+    $('body').value = o.body || '';
+    $('mStore').value = o.store || '';
+    $('mArea').value = o.area || '';
+    $('mMenu').value = o.menu || '';
+    if(o.type) currentType = o.type;
+    hookIdx = o.hookIdx || 0;
+    return !!trim(o.body);
+  }
+
+  /* 예시 2종 */
+  var SAMPLES = {
+    s1: [
+      '안녕하세요. 맛집과 일상을 기록하는 김소장입니다.',
+      '역곡역 근처에서 이동하다가 간단하게 한 줄 챙겨 먹고 싶을 때 늘 눈에 띄는 집이 있습니다. 1993년부터 자리를 지켜온 김밥 보석비빔밥 역곡역점인데, 오랜만에 묵은지참치김밥 포장하러 들렀습니다.',
+      '역곡역 2번 출구에서 가깝고 24시간 영업을 해서 아침 출근길이나 늦은 밤 야식 생각날 때도 부담 없이 들르기 좋습니다. 노란 인테리어가 멀리서도 한눈에 들어오는 동네 단골 분식집 느낌입니다.',
+      '📍 매장 정보',
+      '상호 : 김밥 보석비빔밥 역곡역점',
+      '주소 : 경기 부천시 원미구 부일로 740 (역곡동 81)',
+      '위치 : 1호선 역곡역 2번 출구 인근',
+      '전화 : 032-346-7719',
+      '영업시간 : 매일 00:00 ~ 24:00 (24시간 연중무휴)',
+      '주차 : 별도 전용 주차장 없음 (인근 유료주차장 또는 대중교통 이용)',
+      '메뉴는 원조김밥 3,500원, 계란김밥·보석김밥·치즈김밥 5,000원, 참치김밥 5,500원, 묵은지참치김밥 6,000원입니다. 매장 입간판과 키오스크 기준으로 보석비빔밥 7,000원, 돌솥비빔밥 8,000원대까지 식사 메뉴도 다양합니다.',
+      '카운터 옆 쇼케이스에는 이 집 대표 메뉴 중 하나인 계란말이 김밥이 따로 진열돼 있습니다. 안내문에도 맛과 모양을 유지하려고 냉장 보관한다는 설명이 붙어 있어 한 번 더 눈길이 갑니다.',
+      '묵은지참치김밥 한 줄이 이렇게 묵직할 일인가요. 참치마요의 고소함을 묵은지가 깔끔하게 잡아줘서 마지막 한 점까지 느끼함 없이 든든합니다.',
+      '생선살 70% 이상 고급어묵도 1,000원에 따로 챙길 수 있어 국물이 진하고 시원합니다.',
+      '혼자 먹기 좋은 창가 바 자리부터 2~4인 테이블까지 깔끔하게 놓여 있고, 주문은 입구 키오스크에서 바로 해서 포장 손님도 오래 기다리지 않습니다.',
+      '24시간 불을 끄지 않는 집이라 출근길에도 야식 생각날 때도 부담 없이 들를 수 있습니다.'
+    ].join('\n'),
+    s2: [
+      '안녕하세요. 맛집과 일상을 기록하는 김소장입니다.',
+      '역곡에서 요즘 제일 손이 많이 가는 과일모찌집, 카페카라멜 본점에 다녀왔습니다.',
+      '얇고 쫀득한 찹쌀피 안에 생과일이랑 요거트크림이 꽉 차 있어요. 블루베리·통골드키위·샤인요거트 3종을 포장해 왔는데 한 입 베어 물면 과즙이 톡 터져서 끝까지 안 물립니다.',
+      '평일엔 아침 7시 반부터 새벽 1시까지 열어서 퇴근길 디저트나 가벼운 선물용으로도 딱이에요.',
+      '📍 매장 정보',
+      '상호 : 카페카라멜 본점',
+      '주소 : 경기 부천시 원미구 부일로763번길 35 1층 (역곡동)',
+      '위치 : 역곡역 2번 출구 도보 3분',
+      '영업시간 : 평일 07:30~01:00 / 주말 08:00~01:00',
+      '주차 : 매장 앞 2대 가능',
+      '과일모찌 개당 5,800원, 아메리카노 1,800원입니다. 부천페이와 온누리상품권 결제도 됩니다.',
+      '자리는 6석 정도라 포장 위주로 이용하는 게 편하고, 원하는 모찌는 미리 전화하면 챙겨 주십니다.'
+    ].join('\n')
+  };
+
+  /* ───────── 이벤트 ───────── */
+  function setPressed(container, attr, val){
+    Array.prototype.forEach.call(document.querySelectorAll('#' + container + ' .chip'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false');
+    });
+  }
+
+  function wire(){
+    var had = load();
+    setPressed('typeChips', 'data-type', currentType);
+
+    ['body','mStore','mArea','mMenu'].forEach(function(id){
+      $(id).addEventListener('input', save);
+    });
+
+    $('typeChips').addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      currentType = b.dataset.type;
+      setPressed('typeChips', 'data-type', currentType);
+      hookIdx = 0;
+      save();
+      if(trim($('body').value)) run();
+    });
+
+    $('btnConvert').addEventListener('click', function(){ hookIdx = 0; run(); });
+    $('btnConvert2').addEventListener('click', function(){ hookIdx = 0; run(); });
+
+    $('btnHook').addEventListener('click', function(){
+      if(!last) run();
+      if(!last) return;
+      hookIdx++;
+      run();
+    });
+
+    $('btnCopyAll').addEventListener('click', function(){ copyText($('out').value); });
+    $('btnCopyTags').addEventListener('click', function(){
+      var tags = ($('out').value.match(/#[^\s#]+/g) || []);
+      copyText(tags.join(' '));
+    });
+    $('btnThumb').addEventListener('click', function(){
+      if(!last) run();
+      if(!last) return;
+      var th = buildThumbs(last.ctx)[0];
+      copyText(th.l1 + '\n' + th.l2);
+    });
+    $('btnEx').addEventListener('click', function(){
+      $('body').value = SAMPLES.s1; $('mStore').value = ''; $('mArea').value = ''; $('mMenu').value = '';
+      hookIdx = 0; run();
+    });
+    $('btnSample1').addEventListener('click', function(){
+      $('body').value = SAMPLES.s1; $('mStore').value = ''; $('mArea').value = ''; $('mMenu').value = '';
+      hookIdx = 0; run();
+    });
+    $('btnSample2').addEventListener('click', function(){
+      $('body').value = SAMPLES.s2; $('mStore').value = ''; $('mArea').value = ''; $('mMenu').value = '';
+      hookIdx = 0; run();
+    });
+    $('btnClear').addEventListener('click', function(){
+      $('body').value = ''; $('mStore').value = ''; $('mArea').value = ''; $('mMenu').value = '';
+      $('out').value = ''; $('blocks').innerHTML = ''; last = null; hookIdx = 0; save();
+      $('outStatus').textContent = ''; $('status').textContent = '원고를 넣고 [⚡ 5초 변환]을 누르세요.';
+      toast('지웠습니다');
+    });
+
+    $('blocks').addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('button[data-cp]');
+      if(!b) return;
+      if(!last) return;
+      var kind = b.dataset.cp;
+      if(kind === 'hooks') copyText(last.hooks.join('\n\n'));
+      else if(kind === 'info') copyText(infoBlock(last.ctx));
+      else if(kind === 'tip') copyText(last.ctx.taste ? last.ctx.taste.s : '');
+      else if(kind === 'tags') copyText(buildTags(last.ctx).join(' '));
+      else if(kind === 'thumb'){
+        var th = buildThumbs(last.ctx)[parseInt(b.dataset.i,10)] || buildThumbs(last.ctx)[0];
+        copyText(th.l1 + '\n' + th.l2);
+      }
+    });
+
+    window.addEventListener('message', function(e){
+      var d = e.data;
+      if(!d || d.type !== 'studio:prefill' || !d.payload) return;
+      if(d.payload.body){ $('body').value = d.payload.body; run(); }
+    });
+
+    if(had && trim($('body').value)) run();
+  }
+
+  wire();
+
+  /* 배포 점검용 */
+  window.__instacap = {
+    set: function(text, type){ $('body').value = text; if(type) currentType = type; hookIdx = 0; run(); return $('out').value; },
+    get last(){ return last; },
+    hooks: function(){ return last ? last.hooks : []; },
+    tags: function(){ return last ? buildTags(last.ctx) : []; },
+    thumbs: function(){ return last ? buildThumbs(last.ctx) : []; },
+    samples: SAMPLES
+  };
+})();
+</script>
+</body>
+</html>

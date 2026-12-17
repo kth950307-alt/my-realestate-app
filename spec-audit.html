@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>🔍 매물 스펙 자동 검수 — 시트·홈페이지 반영 직전 10초 점검 · 우리부동산 작업실</title>
+<meta name="description" content="공개 매물 시트를 그대로 불러와 전용평수 공란(카드 60평 오표기)·용도지역 날짜 오기·층고·전력·화장실 수·위반건축물·부가세 누락처럼 홈페이지에 그대로 나가면 안 되는 실수를 시트 반영 직전에 자동으로 짚어 주는 검수기">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#123c33; --green:#059669; --green-d:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --ink:#1e293b; --ink2:#475569; --muted:#64748b; --line:#e2e8f0; --bg:#f5f8f7; --card:#fff;
+    --warn:#b45309; --warn-soft:#fffbeb; --warn-line:#fde68a;
+    --bad:#b3261e; --bad-soft:#fef2f2; --bad-line:#fecaca;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%; padding-bottom:40px;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 12px;}
+
+  .head{position:sticky; top:0; z-index:20; color:#fff;
+    background:linear-gradient(140deg,#0b3b31,#047857 80%);
+    padding:12px 14px 13px; box-shadow:0 6px 20px rgba(4,120,87,.20);}
+  .head .row1{display:flex; align-items:center; gap:9px;}
+  .head h1{margin:0; font-size:17px; font-weight:900; letter-spacing:-.6px; min-width:0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .head .sp{margin-left:auto; display:flex; gap:6px;}
+  .hbtn{font-family:inherit; font-size:12px; font-weight:900; padding:8px 11px; border-radius:9px;
+    border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.14); color:#fff; cursor:pointer; white-space:nowrap;}
+  .hbtn.solid{background:#fff; color:var(--green-d); border-color:#fff;}
+  .head .sub{margin-top:6px; font-size:11.5px; font-weight:700; color:#c7f5e4; line-height:1.5;}
+  @media (max-width:560px){
+    .head h1{font-size:13.5px;}
+    .hbtn{padding:7px 9px; font-size:11px;}
+  }
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:13px 14px; margin-top:11px;
+    box-shadow:0 2px 10px rgba(15,23,42,.035);}
+  .card>h2{margin:0 0 4px; font-size:14.5px; font-weight:900; letter-spacing:-.4px; color:var(--navy);
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .card>h2 .n{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:7px;
+    background:var(--green-soft); color:var(--green-d); font-size:11.5px; font-weight:900; border:1px solid var(--green-line);}
+  .card>h2 .sub{font-size:11.5px; font-weight:800; color:var(--muted);}
+  .lead{margin:4px 0 10px; font-size:12.5px; color:var(--ink2); line-height:1.65;}
+
+  .chiprow{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{font-family:inherit; font-size:12.5px; font-weight:900; padding:8px 12px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink2);}
+  .chip[aria-pressed="true"]{background:var(--green-d); border-color:var(--green-d); color:#fff;
+    box-shadow:0 3px 10px rgba(4,120,87,.22);}
+  .chip .c{display:inline-block; margin-left:5px; font-size:11px; font-weight:900; padding:1px 5px; border-radius:6px;
+    background:rgba(15,23,42,.07);}
+  .chip[aria-pressed="true"] .c{background:rgba(255,255,255,.22);}
+
+  .btn{font-family:inherit; font-size:12.5px; font-weight:900; padding:9px 13px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink);}
+  .btn:active{transform:translateY(1px);}
+  .btn.primary{background:var(--green-d); border-color:var(--green-d); color:#fff; box-shadow:0 3px 10px rgba(4,120,87,.20);}
+  .btn.ghost{background:var(--green-soft); border-color:var(--green-line); color:var(--green-d);}
+  .btn.mini{font-size:11.5px; padding:6px 9px; border-radius:8px;}
+  .btn.bad{background:var(--bad-soft); border-color:var(--bad-line); color:var(--bad);}
+  .btn.warn{background:var(--warn-soft); border-color:var(--warn-line); color:brown;}
+
+  .banner{margin-top:10px; padding:10px 12px; border-radius:11px; font-size:12.5px; font-weight:700; line-height:1.6;
+    border:1px solid var(--green-line); background:var(--green-soft); color:var(--navy);}
+  .banner.bad{border-color:var(--bad-line); background:var(--bad-soft); color:var(--bad);}
+  .banner.warn{border-color:var(--warn-line); background:var(--warn-soft); color:#8a5a07;}
+  .banner b{font-weight:900;}
+
+  /* 요약 숫자 */
+  .stats{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:7px; margin-top:10px;}
+  .stat{border:1px solid var(--line); border-radius:11px; padding:9px 8px; text-align:center; background:#fff;}
+  .stat .k{font-size:10.5px; font-weight:900; color:var(--muted); letter-spacing:-.2px;}
+  .stat .v{font-size:19px; font-weight:900; letter-spacing:-.8px; margin-top:1px; line-height:1.15;}
+  .stat.bad{border-color:var(--bad-line); background:var(--bad-soft);}
+  .stat.bad .v{color:var(--bad);}
+  .stat.warn{border-color:var(--warn-line); background:var(--warn-soft);}
+  .stat.warn .v{color:#a16207;}
+  .stat.ok .v{color:var(--green-d);}
+  @media (max-width:430px){
+    .stats{grid-template-columns:repeat(2, minmax(0,1fr));}
+    .stat .v{font-size:17px;}
+  }
+
+  /* 검색 */
+  .search{display:flex; gap:6px; margin-top:9px;}
+  .search input{flex:1; min-width:0; font-family:inherit; font-size:13px; padding:9px 11px; border-radius:10px;
+    border:1px solid var(--line); background:#fff; color:var(--ink);}
+
+  /* 결과 목록 */
+  .rows{margin-top:10px;}
+  .rowcard{border:1px solid var(--line); border-radius:13px; background:#fff; margin-top:8px; overflow:hidden;
+    box-shadow:0 2px 8px rgba(15,23,42,.03);}
+  .rowcard.has-bad{border-color:var(--bad-line);}
+  .rc-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 12px; background:#fbfdfc; border-bottom:1px solid var(--line);}
+  .rowcard.has-bad .rc-head{background:var(--bad-soft);}
+  .rc-id{font-size:12.5px; font-weight:900; color:var(--navy); letter-spacing:-.2px;}
+  .rc-dong{font-size:11.5px; font-weight:900; color:var(--green-d); background:var(--green-soft); border:1px solid var(--green-line);
+    padding:2px 7px; border-radius:7px;}
+  .rc-title{flex:1; min-width:140px; font-size:12px; color:var(--ink2); font-weight:700;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .rc-badge{font-size:11px; font-weight:900; padding:3px 8px; border-radius:8px; white-space:nowrap;}
+  .rc-badge.bad{background:#fee2e2; color:var(--bad); border:1px solid #fca5a5;}
+  .rc-badge.warn{background:#fef3c7; color:#92400e; border:1px solid #fcd34d;}
+  .rc-badge.ok{background:var(--green-soft); color:var(--green-d); border:1px solid var(--green-line);}
+
+  .iss{padding:9px 12px 10px; border-bottom:1px dashed var(--line);}
+  .iss:last-child{border-bottom:0;}
+  .iss-top{display:flex; align-items:flex-start; gap:7px;}
+  .iss-dot{width:9px; height:9px; border-radius:50%; margin-top:5px; flex:none;}
+  .iss.bad .iss-dot{background:#dc2626; box-shadow:0 0 0 3px #fee2e2;}
+  .iss.warn .iss-dot{background:#f59e0b; box-shadow:0 0 0 3px #fef3c7;}
+  .iss-body{flex:1; min-width:0;}
+  .iss-t{font-size:12.5px; font-weight:900; letter-spacing:-.2px;}
+  .iss.bad .iss-t{color:var(--bad);}
+  .iss.warn .iss-t{color:#92400e;}
+  .iss-d{margin-top:2px; font-size:11.5px; color:var(--ink2); line-height:1.55;}
+  .cellref{display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; font-weight:800;
+    background:#eef2f5; color:#334155; border:1px solid #dbe3ea; padding:1px 5px; border-radius:5px; margin-right:5px; vertical-align:1px;}
+  .iss-fix{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; align-items:center;}
+  .iss-fix input{width:92px; font-family:inherit; font-size:12px; padding:6px 8px; border-radius:8px; border:1px solid var(--line);}
+  .iss-fix .hint{font-size:10.5px; font-weight:800; color:var(--muted);}
+
+  .empty{padding:18px 10px; text-align:center; font-size:12.5px; color:var(--muted); font-weight:700;}
+
+  /* 접이식 */
+  details.more{margin-top:11px; border:1px solid var(--line); border-radius:13px; background:#fff; padding:0;}
+  details.more>summary{cursor:pointer; list-style:none; padding:11px 13px; font-size:13px; font-weight:900; color:var(--navy);
+    display:flex; align-items:center; gap:7px;}
+  details.more>summary::-webkit-details-marker{display:none;}
+  details.more>summary::after{content:'▾'; margin-left:auto; color:var(--muted); font-size:13px;}
+  details.more[open]>summary::after{content:'▴';}
+  details.more .inner{padding:0 13px 13px;}
+
+  .frm{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:7px;}
+  .frm label{display:block; font-size:10.5px; font-weight:900; color:var(--muted); margin-bottom:2px; letter-spacing:-.2px;}
+  .frm input, .frm select{width:100%; font-family:inherit; font-size:12.5px; padding:8px 9px; border-radius:9px;
+    border:1px solid var(--line); background:#fff; color:var(--ink);}
+  .frm .wide{grid-column:span 4;}
+  @media (max-width:640px){
+    .frm{grid-template-columns:repeat(2, minmax(0,1fr));}
+    .frm .wide{grid-column:span 2;}
+  }
+
+  .paste{width:100%; min-height:110px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px;
+    padding:10px; border-radius:10px; border:1px solid var(--line); background:#fff; resize:vertical;}
+
+  .statusbar{margin-top:9px; font-size:11.5px; font-weight:800; color:var(--muted); line-height:1.55;}
+
+  footer{padding:20px 14px 8px; text-align:center; font-size:11px; color:#94a3b8; font-weight:700;}
+
+  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px);
+    background:#0f2f27; color:#fff; font-size:12.5px; font-weight:900; padding:11px 16px; border-radius:12px;
+    box-shadow:0 10px 28px rgba(15,42,35,.30); opacity:0; visibility:hidden; transition:.22s; z-index:60; max-width:92vw; text-align:center;}
+  .toast.on{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="row1">
+    <h1>🔍 매물 스펙 자동 검수</h1>
+    <div class="sp">
+      <button type="button" class="hbtn" id="btnReload">🔄 다시 검사</button>
+      <button type="button" class="hbtn solid" id="btnSummary">📋 요약 복사</button>
+    </div>
+  </div>
+  <div class="sub">시트·홈페이지에 올리기 <b>직전 10초 점검</b> — 전용평수 공란(카드 60평 오표기)·용도지역 날짜 오기·층고/전력/화장실 수/위반건축물/부가세 누락을 한 번에 짚어 드립니다.</div>
+</header>
+
+<div class="wrap">
+
+  <section class="card">
+    <h2><span class="n">1</span> 무엇을 검사할까요 <span class="sub">공개 시트 그대로 / 붙여넣기 / 오늘 오류 샘플</span></h2>
+    <div class="chiprow" id="srcChips">
+      <button type="button" class="chip" data-src="sheet" aria-pressed="true">📄 공개 시트</button>
+      <button type="button" class="chip" data-src="paste" aria-pressed="false">📋 붙여넣기</button>
+      <button type="button" class="chip" data-src="sample" aria-pressed="false">🧪 오류 샘플 4건</button>
+      <button type="button" class="chip" data-src="form" aria-pressed="false">✏️ 한 건 미리 검사</button>
+    </div>
+
+    <div id="panePaste" hidden style="margin-top:10px;">
+      <p class="lead" style="margin-bottom:6px;">구글 시트에서 <b>A~Z열</b>을 복사해 그대로 붙여넣으세요(첫 줄은 머리글). 표 밑에 있는 <b>🧪 오류 샘플</b>로 먼저 눌러 보셔도 됩니다.</p>
+      <textarea class="paste" id="pasteBox" spellcheck="false" placeholder="등록일자&#9;매물번호&#9;거래구분&#9;권역 ... (시트에서 복사한 줄을 그대로)"></textarea>
+      <div style="display:flex; gap:6px; margin-top:7px; flex-wrap:wrap;">
+        <button type="button" class="btn primary" id="btnPasteRun">📋 이 내용 검사</button>
+        <button type="button" class="btn" id="btnPasteSample">🧪 샘플 채우기</button>
+      </div>
+    </div>
+
+    <div id="paneForm" hidden style="margin-top:10px;">
+      <p class="lead" style="margin-bottom:6px;"><b>새 매물을 올리기 전</b>에 여기에 먼저 넣어 보세요. 시트에 넣기 전에 미리 막을 수 있습니다.</p>
+      <div class="frm" id="formFields">
+        <div><label for="fId">매물번호</label><input id="fId" placeholder="W-261217-1010"></div>
+        <div><label for="fDong">동네</label><input id="fDong" placeholder="송현동"></div>
+        <div><label for="fDeal">거래구분</label>
+          <select id="fDeal"><option value="공장임대">공장임대</option><option value="공장매매">공장매매</option></select>
+        </div>
+        <div><label for="fArea">전용평수</label><input id="fArea" inputmode="numeric" placeholder="230"></div>
+        <div><label for="fOffice">사무실평수</label><input id="fOffice" inputmode="numeric" placeholder=""></div>
+        <div><label for="fHeight">층고</label><input id="fHeight" placeholder="7m"></div>
+        <div><label for="fPower">전력(kW)</label><input id="fPower" placeholder="100"></div>
+        <div><label for="fHoist">호이스트</label><input id="fHoist" placeholder="있음 / 없음"></div>
+        <div><label for="fRoad">도로조건</label><input id="fRoad" placeholder="40ft 츄레라 진입"></div>
+        <div><label for="fZone">용도지역</label><input id="fZone" placeholder="일반공업지역"></div>
+        <div><label for="fDep">보증금(만)</label><input id="fDep" inputmode="numeric" placeholder="3000"></div>
+        <div><label for="fRent">월세(만)</label><input id="fRent" inputmode="numeric" placeholder="300"></div>
+        <div><label for="fBath">화장실 수</label><input id="fBath" inputmode="numeric" placeholder="2"></div>
+        <div><label for="fViol">위반건축물</label>
+          <select id="fViol"><option value="해당없음">해당없음</option><option value="확인중">확인중</option><option value="해당">해당(사실 기재)</option></select>
+        </div>
+        <div><label for="fVat">부가세</label>
+          <select id="fVat"><option value="별도">별도</option><option value="포함">포함</option></select>
+        </div>
+        <div><label for="fPhoto">대표사진</label>
+          <select id="fPhoto"><option value="있음">있음</option><option value="없음">없음</option></select>
+        </div>
+        <div class="wide"><label for="fFeature">핵심특징 (시트 Y열에 들어갈 문구)</label><input id="fFeature" placeholder="40ft 츄레라 진입 · 호이스트 5톤 2기 · 화장실 2개 · 부가세 별도 · 위반건축물 해당없음"></div>
+      </div>
+      <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+        <button type="button" class="btn primary" id="btnFormRun">✏️ 이 매물 검사</button>
+        <button type="button" class="btn" id="btnFormClear">지우기</button>
+      </div>
+    </div>
+
+    <div class="chiprow" id="periodChips" style="margin-top:10px;">
+      <button type="button" class="chip" data-period="30" aria-pressed="true">최근 30일만</button>
+      <button type="button" class="chip" data-period="90" aria-pressed="false">최근 90일</button>
+      <button type="button" class="chip" data-period="all" aria-pressed="false">전체</button>
+    </div>
+    <div class="statusbar" id="statusBar">공개 시트를 불러오는 중…</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span> 검수 결과 <span class="sub">빨간색은 손님에게 잘못 나가는 것</span></h2>
+    <div class="stats" id="stats">
+      <div class="stat ok"><div class="k">검사한 매물</div><div class="v" id="sTotal">-</div></div>
+      <div class="stat bad"><div class="k">🔴 즉시 수정</div><div class="v" id="sBad">-</div></div>
+      <div class="stat warn"><div class="k">🟠 표시 누락</div><div class="v" id="sWarn">-</div></div>
+      <div class="stat ok"><div class="k">✅ 통과</div><div class="v" id="sOk">-</div></div>
+    </div>
+    <div id="verdict"></div>
+
+    <div class="chiprow" id="filterChips" style="margin-top:10px;">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">전체 보기</button>
+      <button type="button" class="chip" data-filter="bad" aria-pressed="false">🔴 즉시 수정만</button>
+      <button type="button" class="chip" data-filter="warn" aria-pressed="false">🟠 표시 누락만</button>
+    </div>
+    <div class="search">
+      <input id="q" type="search" placeholder="매물번호·동네로 찾기 (예: W-261215 / 송현동)" autocomplete="off">
+    </div>
+
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span> 이렇게 쓰세요 <span class="sub">30초</span></h2>
+    <p class="lead" style="margin-bottom:6px;">
+      ① <b>매물 10초 등록</b>으로 물건을 장부에 넣습니다 → ② 이 화면에서 <b>[공개 시트]</b>를 눌러 검사합니다 →
+      ③ 빨간 항목의 <b>셀 주소(K7 같은 것)</b>를 보고 시트에서 그 칸만 고칩니다 → ④ <b>[요약 복사]</b>로 남은 것을 부비·피클에게 보냅니다.
+    </p>
+    <div class="banner warn" style="margin-top:8px;">⚠️ <b>위반건축물은 ‘확인중’이 아니라 ‘해당없음’</b>으로 적습니다(실제 위반일 때만 사실대로). <b>부가세는 별도</b>가 기본입니다. 화장실 수는 지어내지 말고 대장·현장에서 확인한 숫자만 적습니다.</div>
+  </section>
+
+  <details class="more">
+    <summary>📌 검사 항목 자세히 보기 (무엇을 왜 보는지)</summary>
+    <div class="inner">
+      <p class="lead" style="margin-top:0;">
+        <b>🔴 즉시 수정</b> — 손님 화면에 틀린 정보가 그대로 나가는 것<br>
+        · <b>전용평수 공란</b>: 홈페이지 카드가 기본값 <b>60평</b>으로 표시됩니다(송현동 3건이 이 경우였습니다).<br>
+        · <b>용도지역에 날짜</b>: 사용승인일이 용도지역 칸에 들어간 것(가좌동 도금공장 W-261210-1247).<br>
+        · <b>위반건축물 ‘확인중’</b>: ‘해당없음’으로 적어야 합니다.<br>
+        · <b>공개 시트에 상세지번·건물주</b>: 손님에게 그대로 보입니다(민감 3열은 전 행 공란).<br>
+        · <b>가격 공란</b>, <b>매물번호 중복</b>.<br><br>
+        <b>🟠 표시 누락</b> — 부동산광고법·손님 확인 항목<br>
+        · 층고·전력·호이스트·도로조건이 비면 카드에 ‘확인문의’로 나갑니다.<br>
+        · 핵심특징에 <b>화장실(욕실) 수</b>, <b>위반건축물</b>, <b>부가세 별도</b>가 없으면 표·광고에서 빠집니다.<br>
+        · 대표사진이 없으면 기본 사진이 나갑니다.
+      </p>
+    </div>
+  </details>
+
+</div>
+
+<footer>우리부동산 사장님 작업실 · 매물 스펙 자동 검수 (시트 반영 직전 점검)</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var PUBLIC_SHEET = '1OofGenPy_CCWUz4GVNrmUPEOXkEcaCoQxEoAiMLQS5w';  /* 공개 홈페이지 시트(읽기 전용) */
+
+  var COLS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+  var HEAD = {
+    regDate:0, id:1, deal:2, dong:3, floor:4, exposure:5, title:6, priceText:7,
+    deposit:8, rent:9, area:10, office:11, height:12, power:13, hoist:14, hoistSpec:15,
+    road:16, moveIn:17, biz:18, jibun:19, ownerName:20, ownerPhone:21, zone:22, approval:23, feature:24, photo:25
+  };
+
+  var state = {
+    source:'sheet', period:'30', filter:'all', q:'',
+    rows:[],           /* {cells:[], sheetRow:n, from:'sheet'|'paste'|'sample'|'form'} */
+    issuesByRow:{},
+    counts:{bad:0, warn:0, ok:0, total:0},
+    loadedAt:null,
+    sheetNote:''
+  };
+
+  /* ───────── 공통 ───────── */
+  function trim(v){ return String(v == null ? '' : v).replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim(); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+  }); }
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2800);
+  }
+  function copyText(text){
+    if(!trim(text)){ toast('복사할 내용이 없습니다'); return; }
+    var done = function(){ toast('📋 복사했습니다 — 시트에 붙여넣으세요'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ if(fb(text)) done(); });
+      return;
+    }
+    if(fb(text)) done();
+  }
+  function fb(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  function hasNum(s){ return /\d/.test(String(s||'')); }
+  function num(s){ var m = String(s||'').replace(/[^0-9.]/g,''); return m ? parseFloat(m) : NaN; }
+  function isDate(s){ return /^\s*\d{4}\s*[-./]\s*\d{1,2}\s*[-./]\s*\d{1,2}/.test(String(s||'')); }
+  function cellRef(row, idx){
+    return COLS[idx] + (row.sheetRow || '?');
+  }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function stamp(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') +
+      ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
+
+  /* ───────── 파일 읽기 ───────── */
+  function makeRow(cells, sheetRow, from){
+    var r = { cells:[], sheetRow:sheetRow, from:from || 'sheet' };
+    for(var i=0;i<26;i++) r.cells[i] = trim(cells[i] || '');
+    return r;
+  }
+  function gvizRows(res){
+    var out = [];
+    if(!res || !res.table || !res.table.rows) return out;
+    res.table.rows.forEach(function(r, idx){
+      var cells = [];
+      for(var i=0;i<26;i++){
+        var c = r.c && r.c[i];
+        var v = '';
+        if(c){
+          if(c.f != null && c.f !== '') v = c.f;
+          else if(c.v != null) v = (typeof c.v === 'string' && /^Date\(/.test(c.v)) ? '' : c.v;
+        }
+        cells.push(v);
+      }
+      /* 머리글 줄·빈 줄은 건너뜀 */
+      if(!trim(cells[1]) && !trim(cells[0])) return;
+      if(trim(cells[0]) === '등록일자' || trim(cells[1]) === '매물번호') return;
+      out.push(makeRow(cells, idx + 2, 'sheet'));
+    });
+    return out;
+  }
+  function parsePaste(text){
+    var lines = String(text||'').replace(/\r/g,'').split('\n').filter(function(l){ return trim(l); });
+    if(!lines.length) return [];
+    var rows = lines.map(function(l){
+      /* 탭 우선, 없으면 쉼표(따옴표 지원) */
+      if(l.indexOf('\t') >= 0) return l.split('\t');
+      var out = [], cur = '', q = false;
+      for(var i=0;i<l.length;i++){
+        var ch = l[i];
+        if(ch === '"'){ if(q && l[i+1] === '"'){ cur += '"'; i++; } else q = !q; }
+        else if(ch === ',' && !q){ out.push(cur); cur = ''; }
+        else cur += ch;
+      }
+      out.push(cur);
+      return out;
+    });
+    if(rows.length && (trim(rows[0][0]) === '등록일자' || trim(rows[0][1]) === '매물번호')) rows.shift();
+    return rows.map(function(c, i){ return makeRow(c, i + 2, 'paste'); });
+  }
+
+  /* ───────── 오늘 실제 오류 샘플 ───────── */
+  function sampleRows(){
+    function blank(){ var a = []; for(var i=0;i<26;i++) a[i] = ''; return a; }
+    function mk(o){
+      var a = blank();
+      a[0] = o.reg || '2026-12-15';
+      a[1] = o.id; a[2] = o.deal || '공장임대'; a[3] = o.dong; a[4] = o.floor || '1층';
+      a[5] = '노출(공개)'; a[6] = o.title || ''; a[7] = o.price || '보증금 3,000만 / 월 300만';
+      a[8] = o.dep || '3000'; a[9] = o.rent || '300';
+      a[10] = o.area != null ? o.area : ''; a[11] = o.office || '';
+      a[12] = o.height || '7m'; a[13] = o.power || '100'; a[14] = o.hoist || '있음'; a[15] = o.hoistSpec || '5톤 2기';
+      a[16] = o.road || '40ft 츄레라 진입'; a[17] = '즉시'; a[18] = '제조·물류';
+      a[19] = o.jibun || ''; a[20] = o.owner || ''; a[21] = o.ownerPhone || '';
+      a[22] = o.zone || '일반공업지역 / 철골조'; a[23] = o.approval || '2005-04-01';
+      a[24] = o.feature || '40ft 츄레라 진입 · 호이스트 5톤 2기 · 동력 100kW · 화장실 2개 · 부가세 별도 · 위반건축물 해당없음';
+      a[25] = o.photo === false ? '' : 'data:image/jpeg;base64,AAAA';
+      return a;
+    }
+    var list = [
+      mk({ id:'W-261215-1010', dong:'송현동', floor:'1층', title:'송현동 1층 230평 공장 임대 (호이스트 5톤 2기·동력 100kW)', height:'7m', power:'100' }),
+      mk({ id:'W-261215-1050', dong:'송현동', floor:'2층', title:'송현동 2층 103평 크린룸 공장 임대 (에어샤워·동력 50kW)', height:'5m', power:'50' }),
+      mk({ id:'W-261215-1650', dong:'송현동', floor:'3층', title:'송현동 3층 103평 공장·창고 임대 (동력 30kW·화물승강기 2톤)', height:'5m', power:'30' }),
+      mk({ id:'W-261210-1247', dong:'가좌동', floor:'1층', title:'가좌동 도금공장 200평 임대', zone:'2020-06-02', feature:'도금공장 시설 그대로 · 폐수처리 인허가 승계 · 화장실 2개' })
+    ];
+    return list.map(function(c, i){ return makeRow(c, i + 2, 'sample'); });
+  }
+
+  /* ───────── 검사 규칙 ───────── */
+  var ZONE_RE = /(공업|준공업|일반공업|계획관리|생산관리|보전관리|자연녹지|주거|상업|유통|농림|관리지역|지역)/;
+
+  function checkRow(r, opts){
+    opts = opts || {};
+    var c = r.cells;
+    var out = [];
+    var id = c[HEAD.id] || '(번호없음)';
+    var deal = c[HEAD.deal] || '';
+    var isRent = /임대/.test(deal);
+    var area = c[HEAD.area];
+
+    function add(sev, colIdx, key, title, detail, fixes){
+      out.push({
+        sev: sev, colIdx: colIdx, key: key,
+        ref: colIdx == null ? '' : cellRef(r, colIdx),
+        title: title, detail: detail || '',
+        fixes: fixes || []
+      });
+    }
+
+    /* 1. 전용평수 */
+    if(!hasNum(area) || !(num(area) > 0)){
+      add('bad', HEAD.area, 'area',
+        '전용평수 칸이 비어 있습니다',
+        '이대로 올리면 홈페이지 카드에 기본값 <b>60평</b>으로 표시됩니다. 실제 평수를 넣어 주세요.',
+        [{ type:'input', label:'실제 평수', placeholder:'230', copyLabel:'✏️ 평수 복사' }]);
+    }else if(num(area) < 5 || num(area) > 5000){
+      add('bad', HEAD.area, 'area', '전용평수가 이상합니다 (' + esc(area) + ')',
+        '평 단위가 맞는지 확인해 주세요.', [{ type:'copy', text:area, label:'값 복사' }]);
+    }
+
+    /* 2. 사무실평수 */
+    if(trim(c[HEAD.office]) && (!hasNum(c[HEAD.office]) || isNaN(num(c[HEAD.office])))){
+      add('warn', HEAD.office, 'office', '사무실평수가 숫자가 아닙니다 (' + esc(c[HEAD.office]) + ')', '숫자만 넣거나 비워 두세요.');
+    }else if(hasNum(area) && hasNum(c[HEAD.office]) && num(c[HEAD.office]) > num(area)){
+      add('warn', HEAD.office, 'office', '사무실평수가 전용평수보다 큽니다',
+        '전용 ' + esc(area) + '평 / 사무실 ' + esc(c[HEAD.office]) + '평 — 두 칸이 바뀌지 않았는지 보세요.');
+    }
+
+    /* 3. 용도지역 */
+    var zone = trim(c[HEAD.zone]);
+    if(isDate(zone)){
+      add('bad', HEAD.zone, 'zone_date', '용도지역 칸에 날짜가 들어갔습니다 (' + esc(zone) + ')',
+        '사용승인일이 잘못 들어간 경우입니다. 날짜는 <b>사용승인일(X열)</b>로 옮기고, 용도지역은 건축물대장 기준으로 다시 적어 주세요.',
+        [
+          { type:'copy', text:zone, label:'📅 날짜만 복사(→ X열)' },
+          { type:'copy', text:'확인필요', label:'용도지역은 확인필요로' }
+        ]);
+    }else if(!zone){
+      add('warn', HEAD.zone, 'zone_blank', '용도지역이 비어 있습니다',
+        '카드에 기본값(일반공업지역)으로 표시됩니다. 대장에서 확인해 주세요.');
+    }else if(!ZONE_RE.test(zone)){
+      add('warn', HEAD.zone, 'zone_odd', '용도지역에 지역명이 없습니다 (' + esc(zone) + ')',
+        '‘일반공업지역 / 철골조’처럼 지역명이 들어가야 합니다. 지금은 구조만 적힌 것으로 보입니다.');
+    }else if(/확인\s*필요/.test(zone)){
+      add('warn', HEAD.zone, 'zone_need', '용도지역이 ‘확인필요’입니다',
+        '대장 확인 후 실제 지역명으로 바꿔 주세요.');
+    }
+
+    /* 4. 층고 */
+    var h = trim(c[HEAD.height]);
+    if(!h || h === '-' || /확인\s*(필요|문의|중)/.test(h)){
+      add('warn', HEAD.height, 'height', '층고가 비어 있습니다',
+        '카드에 ‘확인문의’로 나갑니다. 공장 임대는 층고가 첫 번째 확인 항목입니다.');
+    }
+
+    /* 5. 전력 */
+    var p = trim(c[HEAD.power]);
+    if(!p || p === '-' || /확인\s*(필요|문의|중)/.test(p) || !hasNum(p)){
+      add('warn', HEAD.power, 'power', '계약전력이 비어 있습니다',
+        '카드에 ‘확인문의’로 나갑니다. 숫자만 넣으면 자동으로 kW가 붙습니다.');
+    }
+
+    /* 6. 호이스트 */
+    var ho = trim(c[HEAD.hoist]);
+    if(!ho || /확인\s*(필요|문의|중)/.test(ho)){
+      add('warn', HEAD.hoist, 'hoist', '호이스트 유무가 비어 있습니다', '‘있음/없음’ 중 하나로 적어 주세요.');
+    }
+
+    /* 7. 도로조건 */
+    if(!trim(c[HEAD.road])){
+      add('warn', HEAD.road, 'road', '도로조건이 비어 있습니다',
+        '츄레라 진입 가능 여부는 공장 손님이 가장 먼저 보는 항목입니다.');
+    }
+
+    /* 8. 가격 */
+    var dep = c[HEAD.deposit], rent = c[HEAD.rent], priceTxt = c[HEAD.priceText];
+    if(!hasNum(dep) && !hasNum(rent) && !hasNum(priceTxt)){
+      add('bad', HEAD.deposit, 'price', '가격이 비어 있습니다',
+        '보증금·월세 또는 가격설명 중 하나는 있어야 합니다.',
+        [{ type:'input', label:'보증금(만)', placeholder:'3000', copyLabel:'보증금 복사' }]);
+    }
+
+    /* 9. 핵심특징 */
+    var feat = trim(c[HEAD.feature]);
+    if(!feat){
+      add('warn', HEAD.feature, 'feat_blank', '핵심특징(매물특징)이 비어 있습니다',
+        '시트·홈페이지 설명이 기본 문구로 나갑니다. 강점 한 줄을 적어 주세요.');
+    }else{
+      if(!/(화장실|욕실|WC)/i.test(feat)){
+        add('warn', HEAD.feature, 'feat_bath', '핵심특징에 화장실(욕실) 수가 없습니다',
+          '공장·상가 법정 필수 표시 항목입니다. 현장에서 확인한 숫자만 적어 주세요.',
+          [{ type:'input', label:'화장실 수', placeholder:'2', copyLabel:'🪄 “화장실 N개” 복사', template:'화장실 {v}개' }]);
+      }
+      if(/위반\s*건축물\s*[:\-]?\s*확인\s*중/.test(feat)){
+        add('bad', HEAD.feature, 'feat_viol_check', '위반건축물이 ‘확인중’입니다',
+          '‘확인중’ 대신 <b>해당없음</b>으로 적습니다(실제 위반일 때만 사실대로).',
+          [{ type:'copy', text:'위반건축물 해당없음', label:'🪄 “위반건축물 해당없음” 복사' }]);
+      }else if(!/위반/.test(feat)){
+        add('warn', HEAD.feature, 'feat_viol', '핵심특징에 위반건축물 표기가 없습니다',
+          '‘위반건축물 해당없음’을 넣어 두면 표·광고에서 빠지지 않습니다.',
+          [{ type:'copy', text:'위반건축물 해당없음', label:'🪄 “위반건축물 해당없음” 복사' }]);
+      }
+      if(isRent && !/부가세/.test(feat)){
+        add('warn', HEAD.feature, 'feat_vat', '핵심특징에 ‘부가세 별도’가 없습니다',
+          '임대는 부가세 별도가 기본입니다.',
+          [{ type:'copy', text:'부가세 별도', label:'🪄 “부가세 별도” 복사' }]);
+      }
+    }
+
+    /* 10. 대표사진 */
+    var ph = trim(c[HEAD.photo]);
+    if(!/^(https?:|data:image)/i.test(ph)){
+      add('warn', HEAD.photo, 'photo', '대표사진이 없습니다',
+        '카드에 기본 사진이 나갑니다. Z열에 사진 주소를 넣어 주세요.');
+    }
+
+    /* 11. 매물번호·등록일 */
+    if(!trim(c[HEAD.id])){
+      add('warn', HEAD.id, 'id_blank', '매물번호가 비어 있습니다', '자동 번호로 대신 표시됩니다. W-YYMMDD-HHMM으로 넣어 주세요.');
+    }
+    if(trim(c[HEAD.regDate]) && !/^\d{4}-\d{2}-\d{2}/.test(trim(c[HEAD.regDate]))){
+      add('warn', HEAD.regDate, 'reg_fmt', '등록일자 형식이 이상합니다 (' + esc(c[HEAD.regDate]) + ')', 'YYYY-MM-DD 형식으로 맞춰 주세요.');
+    }
+
+    /* 12. 공개 시트 민감 3열 (전체 검사) */
+    var leaks = [];
+    if(trim(c[HEAD.jibun])) leaks.push('상세지번(T열)');
+    if(trim(c[HEAD.ownerName])) leaks.push('건물주성함(U열)');
+    if(trim(c[HEAD.ownerPhone])) leaks.push('건물주연락처(V열)');
+    if(leaks.length){
+      add('bad', HEAD.jibun, 'privacy', '공개 시트에 ' + leaks.join('·') + '이 들어 있습니다',
+        '손님 화면에 그대로 보입니다. 공개 시트의 민감 3열은 <b>전 행 공란</b>이어야 합니다.',
+        [{ type:'copy', text:'(공란)', label:'지우기 안내 복사' }]);
+    }
+
+    return out;
+  }
+
+  function dupIds(rows){
+    var seen = {}, dup = {};
+    rows.forEach(function(r){
+      var id = trim(r.cells[HEAD.id]);
+      if(!id) return;
+      if(seen[id]) { dup[id] = true; }
+      seen[id] = 1;
+    });
+    return dup;
+  }
+
+  /* ───────── 검사 실행 ───────── */
+  function runAudit(rows, note){
+    var ids = dupIds(rows);
+    var periodDays = state.period === 'all' ? 0 : parseInt(state.period, 10);
+    var since = '';
+    if(periodDays){
+      var d = new Date();
+      d.setDate(d.getDate() - periodDays);
+      since = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+
+    var byRow = {};
+    var cnt = { bad:0, warn:0, ok:0, total:0, inspected:0 };
+    var recentCount = 0;
+
+    rows.forEach(function(r, i){
+      var reg = trim(r.cells[HEAD.regDate]);
+      var inPeriod = !since || (reg && reg >= since);
+      var issues = checkRow(r);
+      /* 매물번호 중복은 전체 기준으로 한 번만 붙인다 */
+      var id = trim(r.cells[HEAD.id]);
+      if(id && ids[id]){
+        issues.push({
+          sev:'bad', colIdx:HEAD.id, key:'id_dup', ref:cellRef(r, HEAD.id),
+          title:'매물번호가 중복됩니다 (' + esc(id) + ')',
+          detail:'같은 번호가 두 줄 이상 있습니다. 홈페이지에서 한 건만 보이거나 덮어써질 수 있습니다.',
+          fixes:[]
+        });
+      }
+      if(inPeriod) recentCount++;
+
+      /* 기간 밖이면 치명(privacy·중복)만 남긴다 */
+      var shown = inPeriod ? issues : issues.filter(function(x){ return x.key === 'privacy' || x.key === 'id_dup'; });
+      if(!shown.length) { if(inPeriod) cnt.ok++; return; }
+
+      var bad = shown.filter(function(x){ return x.sev === 'bad'; }).length;
+      var warn = shown.length - bad;
+      cnt.bad += bad; cnt.warn += warn;
+      byRow['r' + i] = { row:r, index:i, issues:shown, bad:bad, warn:warn };
+      if(inPeriod) cnt.total++;
+    });
+    cnt.inspected = recentCount;
+
+    state.rows = rows;
+    state.issuesByRow = byRow;
+    state.counts = cnt;
+    state.loadedAt = stamp();
+    state.sheetNote = note || '';
+    state.recentCount = recentCount;
+    paint();
+  }
+
+  /* ───────── 화면 ───────── */
+  function paintStats(){
+    var c = state.counts;
+    $('sTotal').textContent = (c.inspected || 0);
+    $('sBad').textContent = c.bad;
+    $('sWarn').textContent = c.warn;
+    $('sOk').textContent = c.ok || 0;
+
+    var v = $('verdict');
+    if(!state.rows.length){
+      v.innerHTML = '<div class="banner warn">검사할 매물이 없습니다 — [📄 공개 시트]를 누르거나 [🧪 오류 샘플]로 먼저 확인해 보세요.</div>';
+      return;
+    }
+    if(c.bad > 0){
+      v.innerHTML = '<div class="banner bad">🔴 <b>' + c.total + '건</b>에서 고칠 것이 있습니다 — 빨간 항목 <b>' + c.bad + '개</b>는 손님에게 틀린 정보가 나가는 것입니다. 아래 셀 주소를 보고 시트에서 그 칸만 고치세요.</div>';
+      return;
+    }
+    if(c.warn > 0){
+      v.innerHTML = '<div class="banner warn">🟠 치명 오류는 없습니다. 표시 누락 <b>' + c.warn + '개</b>만 채우면 됩니다(층고·전력·화장실 수·위반건축물·부가세).</div>';
+      return;
+    }
+    v.innerHTML = '<div class="banner">✅ <b>이대로 시트·홈페이지에 반영해도 됩니다.</b> 빨간 항목 0건입니다.</div>';
+  }
+
+  function paintRows(){
+    var box = $('rows');
+    var list = Object.keys(state.issuesByRow).map(function(k){ return state.issuesByRow[k]; });
+    list.sort(function(a, b){
+      if(b.bad !== a.bad) return b.bad - a.bad;
+      var ra = a.row.cells[HEAD.regDate] || '', rb = b.row.cells[HEAD.regDate] || '';
+      return rb < ra ? -1 : (rb > ra ? 1 : 0);
+    });
+    if(state.filter === 'bad') list = list.filter(function(x){ return x.bad > 0; });
+    if(state.filter === 'warn') list = list.filter(function(x){ return x.bad === 0; });
+    if(state.q){
+      var q = state.q.toLowerCase();
+      list = list.filter(function(x){
+        var hay = (x.row.cells.join(' ')).toLowerCase();
+        return hay.indexOf(q) >= 0;
+      });
+    }
+
+    if(!list.length){
+      box.innerHTML = '<div class="empty">' + (state.rows.length ? '이 조건에 걸리는 매물이 없습니다 ✓' : '아직 검사한 매물이 없습니다') + '</div>';
+      return;
+    }
+
+    var html = '';
+    list.slice(0, 120).forEach(function(ent){
+      var r = ent.row, c = r.cells;
+      var title = c[HEAD.title] || '';
+      var issues = ent.issues;
+      html += '<div class="rowcard' + (ent.bad ? ' has-bad' : '') + '">' +
+        '<div class="rc-head">' +
+          '<span class="rc-id">' + esc(c[HEAD.id] || '(번호없음)') + '</span>' +
+          '<span class="rc-dong">' + esc(c[HEAD.dong] || '-') + '</span>' +
+          '<span class="rc-title">' + esc(title || (c[HEAD.floor] || '')) + '</span>' +
+          (ent.bad ? '<span class="rc-badge bad">🔴 ' + ent.bad + '</span>' : '') +
+          (ent.warn ? '<span class="rc-badge warn">🟠 ' + ent.warn + '</span>' : '') +
+        '</div>';
+      issues.forEach(function(it, ii){
+        html += '<div class="iss ' + it.sev + '">' +
+          '<div class="iss-top"><span class="iss-dot"></span><div class="iss-body">' +
+            '<div class="iss-t">' + (it.ref ? '<span class="cellref">' + esc(it.ref) + '</span>' : '') + it.title + '</div>' +
+            (it.detail ? '<div class="iss-d">' + it.detail + '</div>' : '') +
+            '<div class="iss-fix" data-row="' + ent.index + '" data-issue="' + ii + '">' + fixButtons(it, ent.index, ii) + '</div>' +
+          '</div></div>' +
+        '</div>';
+      });
+      /* 핵심특징 한 번에 보정 */
+      if(hasAdLawGap(issues)){
+        html += '<div class="iss">' +
+          '<div class="iss-fix" style="margin-top:0;" data-bulk="' + ent.index + '">' +
+            '<button type="button" class="btn ghost mini" data-act="bulk-feature" data-row="' + ent.index + '" data-issue="bulk">🪄 기본값까지 넣은 핵심특징 복사</button>' +
+            '<span class="hint">위반건축물 해당없음 · 부가세 별도</span>' +
+          '</div>' +
+        '</div>';
+      }
+      html += '</div>';
+    });
+
+    if(list.length > 120){
+      html += '<div class="empty">앞의 120건만 보여 드립니다 — 검색으로 좁혀 주세요.</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function fixButtons(it, rowIdx, issIdx){
+    var out = '';
+    (it.fixes || []).forEach(function(f, fi){
+      if(f.type === 'copy'){
+        out += '<button type="button" class="btn mini" data-act="copy" data-row="' + rowIdx + '" data-issue="' + issIdx + '" data-fix="' + fi + '">' + esc(f.label || '복사') + '</button>';
+      }else if(f.type === 'input'){
+        out += '<label class="hint" for="fx' + rowIdx + '_' + issIdx + '_' + fi + '">' + esc(f.label || '') + '</label>' +
+          '<input id="fx' + rowIdx + '_' + issIdx + '_' + fi + '" data-input="' + rowIdx + '_' + issIdx + '_' + fi + '" inputmode="decimal" placeholder="' + esc(f.placeholder || '') + '">' +
+          '<button type="button" class="btn mini primary" data-act="input-copy" data-row="' + rowIdx + '" data-issue="' + issIdx + '" data-fix="' + fi + '">' + esc(f.copyLabel || '복사') + '</button>';
+      }
+    });
+    return out || '<span class="hint">시트에서 직접 고쳐 주세요</span>';
+  }
+
+  function hasAdLawGap(issues){
+    return issues.some(function(x){ return x.key === 'feat_bath' || x.key === 'feat_vat' || x.key === 'feat_viol' || x.key === 'feat_blank'; });
+  }
+
+  function paint(){
+    paintStats();
+    paintRows();
+    var st = $('statusBar');
+    var srcName = state.source === 'sheet' ? '공개 시트' : (state.source === 'paste' ? '붙여넣은 내용' : (state.source === 'sample' ? '오류 샘플' : '한 건 미리 검사'));
+    var periodName = state.period === 'all' ? '전체' : ('최근 ' + state.period + '일');
+    st.innerHTML = '📄 <b>' + srcName + '</b> · ' + esc(periodName) + ' · ' + (state.rows.length || 0) + '건 읽음' +
+      ' · 기간 안 ' + (state.counts.inspected || 0) + '건 검사' +
+      (state.source === 'paste' ? ' · <span style="color:#b45309;">셀 주소는 붙여넣은 순서 기준</span>' : '') +
+      (state.loadedAt ? ' · 마지막 검사 ' + esc(state.loadedAt) : '') +
+      (state.source === 'sample' ? ' · <span style="color:#b45309;">연습용 샘플입니다(실제 시트 아님)</span>' : '');
+  }
+
+  /* ───────── 요약 복사 ───────── */
+  function buildSummary(){
+    var rows = state.rows;
+    if(!rows.length) return '';
+    var lines = [];
+    lines.push('[매물 스펙 검수] ' + stamp() + ' · ' + (state.source === 'sheet' ? '공개 시트' : '붙여넣기') + ' ' + rows.length + '건');
+    lines.push('🔴 ' + state.counts.bad + '건 · 🟠 ' + state.counts.warn + '건 · 고칠 매물 ' + state.counts.total + '건');
+    var list = Object.keys(state.issuesByRow).map(function(k){ return state.issuesByRow[k]; });
+    list.sort(function(a, b){ return b.bad - a.bad; });
+    list.forEach(function(ent){
+      var c = ent.row.cells;
+      var head = '· ' + (c[HEAD.id] || '(번호없음)') + ' ' + (c[HEAD.dong] || '') + (c[HEAD.floor] ? ' ' + c[HEAD.floor] : '');
+      ent.issues.forEach(function(it){
+        lines.push(head + ' — ' + plain(it.title) + (it.ref ? ' (' + it.ref + ')' : ''));
+      });
+    });
+    if(state.counts.bad === 0 && state.counts.warn === 0) lines.push('✅ 빨간·주황 0건 — 그대로 반영 가능');
+    return lines.join('\n');
+  }
+  function plain(s){
+    return String(s||'').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"');
+  }
+
+  /* ───────── 시트 읽기 ───────── */
+  function loadSheet(){
+    $('statusBar').textContent = '공개 시트를 불러오는 중…';
+    var cb = '__specSheetCb' + Date.now();
+    var done = false;
+    var timer = setTimeout(function(){
+      if(done) return;
+      done = true;
+      try{ delete window[cb]; }catch(e){ window[cb] = null; }
+      $('statusBar').innerHTML = '시트를 불러오지 못했습니다 — [📋 붙여넣기]로 시트 내용을 붙여 검사해 주세요.';
+      toast('시트를 불러오지 못했습니다');
+    }, 12000);
+
+    window[cb] = function(res){
+      if(done) return;
+      done = true;
+      clearTimeout(timer);
+      var rows = gvizRows(res);
+      try{ delete window[cb]; }catch(e){ window[cb] = null; }
+      if(!rows.length){
+        $('statusBar').textContent = '시트에 읽을 매물이 없습니다.';
+        return;
+      }
+      state.source = 'sheet';
+      runAudit(rows, '공개 시트');
+      toast('공개 시트 ' + rows.length + '건을 검사했습니다');
+    };
+    var s = document.createElement('script');
+    s.src = 'https://docs.google.com/spreadsheets/d/' + PUBLIC_SHEET +
+      '/gviz/tq?sheet=properties&tqx=responseHandler:' + cb + '&t=' + Date.now();
+    s.onerror = function(){
+      if(done) return;
+      done = true;
+      clearTimeout(timer);
+      $('statusBar').innerHTML = '시트를 불러오지 못했습니다 — [📋 붙여넣기]로 검사해 주세요.';
+    };
+    document.head.appendChild(s);
+  }
+
+  /* ───────── 이벤트 ───────── */
+  function setPressed(container, attr, val){
+    Array.prototype.forEach.call(document.querySelectorAll('#' + container + ' .chip'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false');
+    });
+  }
+
+  function runFormCheck(){
+    var a = []; for(var i=0;i<26;i++) a[i] = '';
+    a[0] = todayStr(); a[1] = trim($('fId').value) || 'W-' + todayStr().replace(/-/g,'').slice(2); a[2] = $('fDeal').value;
+    a[3] = trim($('fDong').value); a[5] = '노출(공개)'; a[6] = trim($('fDong').value) + ' ' + trim($('fArea').value) + '평 공장';
+    a[8] = trim($('fDep').value); a[9] = trim($('fRent').value);
+    a[10] = trim($('fArea').value); a[11] = trim($('fOffice').value);
+    a[12] = trim($('fHeight').value); a[13] = trim($('fPower').value); a[14] = trim($('fHoist').value);
+    a[16] = trim($('fRoad').value); a[22] = trim($('fZone').value);
+    a[24] = trim($('fFeature').value);
+    a[25] = $('fPhoto').value === '있음' ? 'data:image/jpeg;base64,AAAA' : '';
+    /* 폼에서 받은 화장실·위반·부가세를 핵심특징 문구로 접어서 검사 */
+    var extra = [];
+    if(trim($('fBath').value)) extra.push('화장실 ' + trim($('fBath').value) + '개');
+    extra.push('위반건축물 ' + $('fViol').value);
+    if($('fVat').value === '별도') extra.push('부가세 별도');
+    a[24] = (a[24] ? a[24] + ' · ' : '') + extra.join(' · ');
+    state.source = 'form';
+    runAudit([makeRow(a, 2, 'form')], '한 건 미리 검사');
+    toast('한 건 검사했습니다 — 결과는 아래 [검수 결과]에 나옵니다');
+    document.getElementById('rows').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function wire(){
+    $('srcChips').addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      var src = b.dataset.src;
+      state.source = src;
+      setPressed('srcChips', 'data-src', src);
+      $('panePaste').hidden = src !== 'paste';
+      $('paneForm').hidden = src !== 'form';
+      if(src === 'sheet') loadSheet();
+      else if(src === 'sample'){
+        runAudit(sampleRows(), 'sample');
+        toast('오늘 실제로 나온 오류 4건으로 연습합니다');
+      }else if(src === 'paste'){
+        $('pasteBox').focus();
+      }
+      paint();
+    });
+
+    $('periodChips').addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      state.period = b.dataset.period;
+      setPressed('periodChips', 'data-period', state.period);
+      runAudit(state.rows, state.sheetNote);
+    });
+
+    $('filterChips').addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      state.filter = b.dataset.filter;
+      setPressed('filterChips', 'data-filter', state.filter);
+      paintRows();
+    });
+
+    $('q').addEventListener('input', function(){
+      state.q = trim(this.value);
+      paintRows();
+    });
+
+    $('btnReload').addEventListener('click', function(){
+      if(state.source === 'paste' && trim($('pasteBox').value)){ runAudit(parsePaste($('pasteBox').value), 'paste'); return; }
+      if(state.source === 'sample'){ runAudit(sampleRows(), 'sample'); return; }
+      if(state.source === 'form'){ runFormCheck(); return; }
+      state.source = 'sheet'; setPressed('srcChips','data-src','sheet');
+      $('panePaste').hidden = true; $('paneForm').hidden = true;
+      loadSheet();
+    });
+
+    $('btnSummary').addEventListener('click', function(){
+      var s = buildSummary();
+      if(!s){ toast('먼저 검사를 해 주세요'); return; }
+      copyText(s);
+    });
+
+    $('btnPasteRun').addEventListener('click', function(){
+      var rows = parsePaste($('pasteBox').value);
+      if(!rows.length){ toast('붙여넣은 내용이 없습니다'); return; }
+      state.source = 'paste';
+      runAudit(rows, 'paste');
+      toast(rows.length + '건을 검사했습니다');
+    });
+    $('btnPasteSample').addEventListener('click', function(){
+      var s = sampleRows();
+      $('pasteBox').value = s.map(function(r){ return r.cells.join('\t'); }).join('\n');
+      state.source = 'paste';
+      runAudit(parsePaste($('pasteBox').value), 'paste');
+    });
+
+    $('btnFormRun').addEventListener('click', runFormCheck);
+    $('btnFormClear').addEventListener('click', function(){
+      ['fId','fDong','fArea','fOffice','fHeight','fPower','fHoist','fRoad','fZone','fDep','fRent','fBath','fFeature'].forEach(function(id){ $(id).value = ''; });
+      $('fViol').value = '해당없음'; $('fVat').value = '별도'; $('fPhoto').value = '있음'; $('fDeal').value = '공장임대';
+      toast('지웠습니다');
+    });
+
+    /* 결과 영역 클릭 (복사·입력 후 복사·일괄 보정) */
+    $('rows').addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('button[data-act]');
+      if(!b) return;
+      var act = b.dataset.act;
+      var rowIdx = parseInt(b.dataset.row, 10);
+      var ent = state.issuesByRow['r' + rowIdx];
+      if(!ent){ toast('다시 검사해 주세요'); return; }
+      var c = ent.row.cells;
+
+      if(act === 'copy'){
+        var it = ent.issues[parseInt(b.dataset.issue, 10)];
+        var f = it && it.fixes[parseInt(b.dataset.fix, 10)];
+        if(!f) return;
+        copyText(f.text);
+        return;
+      }
+      if(act === 'input-copy'){
+        var it2 = ent.issues[parseInt(b.dataset.issue, 10)];
+        var f2 = it2 && it2.fixes[parseInt(b.dataset.fix, 10)];
+        var key = rowIdx + '_' + b.dataset.issue + '_' + b.dataset.fix;
+        var inp = document.querySelector('input[data-input="' + key + '"]');
+        var v = inp ? trim(inp.value) : '';
+        if(!v){ toast('값을 먼저 입력해 주세요'); if(inp) inp.focus(); return; }
+        var text = f2 && f2.template ? f2.template.replace('{v}', v) : v;
+        copyText(text);
+        return;
+      }
+      if(act === 'bulk-feature'){
+        var feat = trim(c[HEAD.feature]);
+        var add = [];
+        if(!/부가세/.test(feat) && /임대/.test(c[HEAD.deal] || '')) add.push('부가세 별도');
+        if(!/위반/.test(feat)) add.push('위반건축물 해당없음');
+        var out = feat ? (feat + (add.length ? ' · ' + add.join(' · ') : '')) : add.join(' · ');
+        copyText(out);
+        return;
+      }
+    });
+
+    window.addEventListener('message', function(e){
+      var d = e.data;
+      if(!d || d.type !== 'studio:prefill' || !d.payload) return;
+      if(d.payload.rows && d.payload.rows.length){
+        state.source = 'paste';
+        runAudit(d.payload.rows, 'paste');
+      }
+    });
+  }
+
+  wire();
+  loadSheet();
+
+  /* 배포 점검용 */
+  window.__specaudit = {
+    run: function(rows){ runAudit(rows, 'test'); },
+    sample: function(){ runAudit(sampleRows(), 'sample'); return state.counts; },
+    sheet: function(){ loadSheet(); },
+    get state(){ return state; },
+    check: function(arr){
+      var r = makeRow(arr, 2, 'test');
+      return checkRow(r);
+    },
+    summary: buildSummary
+  };
+})();
+</script>
+</body>
+</html>
