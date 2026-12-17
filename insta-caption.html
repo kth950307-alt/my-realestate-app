@@ -228,15 +228,15 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
 
   /* ───────── 종류 ───────── */
   var TYPES = {
-    kimbap:{ label:'김밥·분식', emoji:'🍙', tags:['김밥맛집','분식맛집','가성비분식'], words:/김밥|분식|떡볶이|라면|컵밥|튀김|어묵/ },
-    cafe:{ label:'카페·디저트', emoji:'☕', tags:['카페추천','디저트맛집','카페스타그램'], words:/카페|커피|아메리카노|라떼|디저트|모찌|케이크|베이커리|빵|식빵|마카롱/ },
-    fish:{ label:'횟집·해산물', emoji:'🐟', tags:['횟집','회포장','해산물맛집'], words:/횟집|회떡|광어|우럭|연어|조개|해산물|물회|사시미|회를|회 한/ },
-    bbq:{ label:'고기·족발·보쌈', emoji:'🥩', tags:['고기맛집','족발맛집','보쌈맛집'], words:/족발|보쌈|삼겹|목살|갈비|고기|구이|화덕|숯불/ },
-    chicken:{ label:'치킨·피자·맥주', emoji:'🍕', tags:['치킨맛집','피자맛집','치맥'], words:/치킨|피자|맥주|호프|수제맥주|안주|펍|탭하우스/ },
-    soup:{ label:'국밥·찌개·탕', emoji:'🍲', tags:['국밥맛집','찌개맛집','해장맛집'], words:/국밥|찌개|곰탕|설렁탕|순대|해장|국수|칼국수/ },
-    bakery:{ label:'빵·베이커리', emoji:'🥐', tags:['빵맛집','베이커리','디저트'], words:/베이커리|제과|식빵|크루아상|소금빵|빵집/ },
-    asian:{ label:'중식·일식·아시안', emoji:'🥢', tags:['맛집','중식맛집','일식맛집'], words:/중식|일식|초밥|돈코츠|라멘|마라|쌀국수|커리|태국/ },
-    etc:{ label:'맛집', emoji:'🍽️', tags:['맛집추천','동네맛집'], words:/.+/ }
+    kimbap:{ label:'김밥·분식', noun:'김밥집', emoji:'🍙', tags:['김밥맛집','분식맛집','가성비분식'], words:/김밥|분식|떡볶이|라면|컵밥|튀김|어묵/ },
+    cafe:{ label:'카페·디저트', noun:'카페', emoji:'☕', tags:['카페추천','디저트맛집','카페스타그램'], words:/카페|커피|아메리카노|라떼|디저트|모찌|케이크|베이커리|빵|식빵|마카롱/ },
+    fish:{ label:'횟집·해산물', noun:'횟집', emoji:'🐟', tags:['횟집','회포장','해산물맛집'], words:/횟집|회떡|광어|우럭|연어|조개|해산물|물회|사시미|회를|회 한/ },
+    bbq:{ label:'고기·족발·보쌈', noun:'고깃집', emoji:'🥩', tags:['고기맛집','족발맛집','보쌈맛집'], words:/족발|보쌈|삼겹|목살|갈비|고기|구이|화덕|숯불/ },
+    chicken:{ label:'치킨·피자·맥주', noun:'치킨·피자집', emoji:'🍕', tags:['치킨맛집','피자맛집','치맥'], words:/치킨|피자|맥주|호프|수제맥주|안주|펍|탭하우스/ },
+    soup:{ label:'국밥·찌개·탕', noun:'국밥집', emoji:'🍲', tags:['국밥맛집','찌개맛집','해장맛집'], words:/국밥|찌개|곰탕|설렁탕|순대|해장|국수|칼국수/ },
+    bakery:{ label:'빵·베이커리', noun:'빵집', emoji:'🥐', tags:['빵맛집','베이커리','디저트'], words:/베이커리|제과|식빵|크루아상|소금빵|빵집/ },
+    asian:{ label:'중식·일식·아시안', noun:'맛집', emoji:'🥢', tags:['맛집','중식맛집','일식맛집'], words:/중식|일식|초밥|돈코츠|라멘|마라|쌀국수|커리|태국/ },
+    etc:{ label:'맛집', noun:'맛집', emoji:'🍽️', tags:['맛집추천','동네맛집'], words:/.+/ }
   };
 
   function detectType(text, forced){
@@ -306,9 +306,13 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     return '';
   }
   function pickStation(text){
-    var m = String(text).match(/([가-힣]{2,6}역)(?:\s*(\d\s*번\s*출구))?/);
-    if(!m) return { station:'', exit:'' };
-    return { station:m[1], exit: m[2] ? trim(m[2]).replace(/\s/g,'') : '' };
+    var all = [], re = /([가-힣]{2,6}역)(?:\s*(\d\s*번\s*출구))?/g, m;
+    while((m = re.exec(String(text)))){
+      all.push({ station:m[1], exit: m[2] ? trim(m[2]).replace(/\s/g,'') : '' });
+      if(all.length > 6) break;
+    }
+    for(var i=0;i<all.length;i++) if(all[i].exit) return all[i];
+    return all[0] || { station:'', exit:'' };
   }
   function pickDistance(text){
     var m = String(text).match(/(도보\s*\d+\s*분|\d+\s*(?:m|미터))(?:\s*거리)?/);
@@ -383,12 +387,16 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
   function rankMenus(menus, text, titleHint){
     var t = String(text), hint = String(titleHint||'');
     return menus.map(function(m, i){
+      var pos = t.indexOf(m.name);
       var sc = 0;
-      if(hint && hint.indexOf(m.name) >= 0) sc += 5;
-      if(t.indexOf('시그니처') >= 0 && t.indexOf(m.name) > 0 && Math.abs(t.indexOf(m.name) - t.indexOf('시그니처')) < 60) sc += 3;
-      if(t.indexOf('대표') >= 0 && t.indexOf(m.name) > 0 && Math.abs(t.indexOf(m.name) - t.indexOf('대표')) < 60) sc += 2;
-      if(/(주문|먹어|포장|시켜|시킨)/.test(t) && t.indexOf(m.name) > 0 && Math.abs(t.indexOf(m.name) - t.indexOf('주문')) < 80) sc += 2;
-      if(/김밥|비빔밥|아메리카노|라떼|족발|피자|회|국밥/.test(m.name)) sc += 1;
+      if(hint && hint.indexOf(m.name) >= 0) sc += 6;
+      if(pos >= 0){
+        sc += Math.max(0, 6 - Math.floor(pos / 180));      /* 원고 앞에서 나온 메뉴를 우선 */
+        var near = t.slice(Math.max(0, pos - 45), pos + 70);
+        if(/먹|맛|포장|시켜|시킨|주문|골랐|담아/.test(near)) sc += 3;
+        if(/시그니처|대표|인기|베스트|추천/.test(near)) sc += 3;
+      }
+      if(/(세트|추가|사이드|음료|샷|공기밥)/.test(m.name)) sc -= 2;
       return { m:m, sc:sc, i:i };
     }).sort(function(a, b){ return b.sc - a.sc || a.i - b.i; }).map(function(x){ return x.m; });
   }
@@ -436,16 +444,51 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
   }
   function pickBody(list, tasteIdx){
     var picked = [], used = {};
-    if(tasteIdx != null && list[tasteIdx]){ picked.push(list[tasteIdx]); used[tasteIdx] = 1; }
-    for(var i=0;i<list.length && picked.length < 3;i++){
+    /* 팁으로 쓰는 문장은 본문에서 뺀다(중복 방지) */
+    if(tasteIdx != null) used[tasteIdx] = 1;
+    for(var i=0;i<list.length && picked.length < 4;i++){
       if(used[i]) continue;
-      if(len(list[i]) > 85) continue;
+      if(len(list[i]) > 90) continue;
       if(!TASTE_RE.test(list[i]) && !INFO_RE.test(list[i])) continue;
-      if(i === tasteIdx) continue;
       picked.push(list[i]); used[i] = 1;
     }
-    if(!picked.length) picked = list.slice(0, 2);
-    return picked.slice(0, 3);
+    if(!picked.length){
+      for(var j=0;j<list.length && picked.length < 2;j++){ if(!used[j]) picked.push(list[j]); }
+    }
+    return picked;
+  }
+
+  /* 문장을 인스타용 짧은 줄로 — 쉼표에서 끊고, 말줄임표 없이 */
+  function toLines(sents, maxLines, width){
+    width = width || 26;
+    var out = [];
+    for(var i=0;i<sents.length && out.length < maxLines;i++){
+      var s = String(sents[i]).replace(/^["'“”]+|["'“”]+$/g,'').replace(/[.。]+$/,'');
+      var parts = s.split(/\s*[,·]\s*/).filter(Boolean);
+      var buf = '';
+      parts.forEach(function(p){
+        p = trim(p);
+        if(!p) return;
+        if(len(p) > width){
+          if(buf){ out.push(buf); buf = ''; }
+          var words = p.split(' '), line = '';
+          words.forEach(function(w){
+            if(!line){ line = w; return; }
+            if(len(line + ' ' + w) <= width) line += ' ' + w;
+            else { out.push(line); line = w; }
+          });
+          if(line) buf = line;
+          return;
+        }
+        if(!buf) buf = p;
+        else if(len(buf + ' ' + p) <= width) buf += ' ' + p;
+        else { out.push(buf); buf = p; }
+      });
+      if(buf) out.push(buf);
+    }
+    var uniq = [], seen = {};
+    out.forEach(function(l){ if(!seen[l]){ seen[l] = 1; uniq.push(l); } });
+    return uniq.slice(0, maxLines);
   }
   function wrapLine(s, width){
     var words = String(s).split(/\s+/);
@@ -462,34 +505,33 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
   /* ───────── 후킹 ───────── */
   function buildHooks(ctx){
     var t = TYPES[ctx.type] || TYPES.etc;
+    var noun = t.noun || t.label;
     var area = ctx.area || ctx.station || ctx.city || '';
     var menu = ctx.mainMenu ? ctx.mainMenu.name : '';
     var price = ctx.mainMenu ? ctx.mainMenu.price : '';
-    var cheap = ctx.menus.length && ctx.menus[ctx.menus.length-1] ? Math.min.apply(null, ctx.menus.map(function(m){ return m.num; })) : 0;
-    var hooks = [];
+    var hook = [];
 
     if(ctx.open24 && area){
-      hooks.push(t.emoji + ' ' + area + '에서 24시간 불 안 끄는 ' + t.label + (menu ? ', ' + menu + ' ' + price : ''));
+      hook.push(t.emoji + ' ' + area + '에서 24시간 불 안 끄는 ' + noun + (menu ? ', ' + menu + ' ' + price : ''));
     }
     if(ctx.years && area){
-      hooks.push(t.emoji + ' ' + area + '에서 ' + ctx.years + '년 넘게 사랑받는 ' + t.label + (menu ? ' (' + menu + ' ' + price + ')' : ''));
+      hook.push(t.emoji + ' ' + area + '에서 ' + ctx.years + '년 넘게 사랑받는 ' + noun + (menu ? ' — ' + menu + ' ' + price : ''));
     }
-    if(cheap && cheap <= 6000 && area){
-      hooks.push(t.emoji + ' ' + area + '에서 ' + cheap.toLocaleString('ko-KR') + '원' + (menu ? ' ' + menu : '' ) + ', 이건 실화입니다');
+    if(menu && price && parseInt(price.replace(/[^0-9]/g,''),10) <= 7000 && area){
+      hook.push(t.emoji + ' ' + area + '에서 ' + price + ' ' + menu + ', 이건 실화입니다');
     }
     if(menu && area){
-      hooks.push(t.emoji + ' ' + area + ', ' + menu + ' 하나로 소문난 ' + t.label + (price ? ' — ' + price : ''));
+      hook.push(t.emoji + ' ' + area + ', ' + menu + ' 하나로 소문난 ' + noun + (price ? ' — ' + price : ''));
     }
     if(ctx.station && menu){
-      hooks.push(t.emoji + ' ' + ctx.station + ' ' + (ctx.exit ? ctx.exit + ' ' : '') + '나오면 바로, ' + menu + ' ' + price);
+      hook.push(t.emoji + ' ' + ctx.station + (ctx.exit ? ' ' + ctx.exit : '') + ' 나오면 바로, ' + menu + (price ? ' ' + price : ''));
     }
-    hooks.push(t.emoji + ' ' + (area || '여기') + '에서 요즘 제일 손이 많이 가는 ' + t.label + ' — 저장해 두세요');
-    hooks.push(t.emoji + ' ' + (area || '') + ' ' + t.label + (menu ? ', ' + menu + ' ' + price + '부터' : '') + ' — 줄 서기 전에 가세요');
+    hook.push(t.emoji + ' ' + (area || '여기') + '에서 요즘 제일 손이 많이 가는 ' + noun + ' — 저장해 두세요');
+    hook.push(t.emoji + ' ' + (area || '') + ' ' + noun + (menu ? ', ' + menu + ' ' + price + '부터' : '') + ' — 줄 서기 전에 가세요');
 
-    /* 중복 제거 + 길이 정리 */
     var out = [], seen = {};
-    hooks.forEach(function(h){
-      h = trim(h).replace(/\s+,/g, ',');
+    hook.forEach(function(h){
+      h = trim(h).replace(/\s+,/g, ',').replace(/\s+—\s+—/g, ' —');
       if(!h || seen[h]) return;
       seen[h] = 1;
       out.push(len(h) > 42 ? cut(h, 42) : h);
@@ -596,11 +638,8 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     /* ① 후킹 */
     var lines = [hook, ''];
 
-    /* ② 감각 2~3줄 */
-    var body = ctx.body.slice(0, 3).map(function(s){
-      s = s.replace(/^["'“”]+|["'“”]+$/g,'').replace(/[.。]+$/,'');
-      return wrapLine(cut(s, 46), 26);
-    });
+    /* ② 감각 2~3줄 — 끊어 읽기 좋게, 말줄임표 없이 */
+    var body = toLines(ctx.body, 3, 26);
     if(body.length) lines.push(body.join('\n'));
 
     /* ③ 실용 한 줄 */
