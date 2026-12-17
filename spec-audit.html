@@ -248,8 +248,8 @@
     <div id="verdict"></div>
 
     <div class="chiprow" id="filterChips" style="margin-top:10px;">
-      <button type="button" class="chip" data-filter="all" aria-pressed="true">전체 보기</button>
-      <button type="button" class="chip" data-filter="bad" aria-pressed="false">🔴 즉시 수정만</button>
+      <button type="button" class="chip" data-filter="bad" aria-pressed="true">🔴 즉시 수정만</button>
+      <button type="button" class="chip" data-filter="all" aria-pressed="false">전체 보기</button>
       <button type="button" class="chip" data-filter="warn" aria-pressed="false">🟠 표시 누락만</button>
     </div>
     <div class="search">
@@ -311,7 +311,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
   };
 
   var state = {
-    source:'sheet', period:'30', filter:'all', q:'',
+    source:'sheet', period:'30', filter:'bad', q:'',
     rows:[],           /* {cells:[], sheetRow:n, from:'sheet'|'paste'|'sample'|'form'} */
     issuesByRow:{},
     counts:{bad:0, warn:0, ok:0, total:0},
@@ -489,15 +489,15 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
           { type:'copy', text:zone, label:'📅 날짜만 복사(→ X열)' },
           { type:'copy', text:'확인필요', label:'용도지역은 확인필요로' }
         ]);
+    }else if(/확인\s*필요/.test(zone)){
+      add('warn', HEAD.zone, 'zone_need', '용도지역이 ‘확인필요’입니다',
+        '대장 확인 후 ‘일반공업지역 / 철골조’처럼 실제 지역명으로 바꿔 주세요.');
     }else if(!zone){
       add('warn', HEAD.zone, 'zone_blank', '용도지역이 비어 있습니다',
         '카드에 기본값(일반공업지역)으로 표시됩니다. 대장에서 확인해 주세요.');
     }else if(!ZONE_RE.test(zone)){
       add('warn', HEAD.zone, 'zone_odd', '용도지역에 지역명이 없습니다 (' + esc(zone) + ')',
         '‘일반공업지역 / 철골조’처럼 지역명이 들어가야 합니다. 지금은 구조만 적힌 것으로 보입니다.');
-    }else if(/확인\s*필요/.test(zone)){
-      add('warn', HEAD.zone, 'zone_need', '용도지역이 ‘확인필요’입니다',
-        '대장 확인 후 실제 지역명으로 바꿔 주세요.');
     }
 
     /* 4. 층고 */
@@ -667,11 +667,12 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
       return;
     }
     if(c.bad > 0){
-      v.innerHTML = '<div class="banner bad">🔴 <b>' + c.total + '건</b>에서 고칠 것이 있습니다 — 빨간 항목 <b>' + c.bad + '개</b>는 손님에게 틀린 정보가 나가는 것입니다. 아래 셀 주소를 보고 시트에서 그 칸만 고치세요.</div>';
+      v.innerHTML = '<div class="banner bad">🔴 <b>' + c.bad + '개</b>는 손님에게 틀린 정보가 나가는 것입니다 — 아래에 매물별로 모았습니다. 셀 주소(K7 같은 것)를 보고 시트에서 그 칸만 고치세요.' +
+        (c.warn ? '<br><span style="font-weight:800; color:#92400e;">🟠 표시 누락 ' + c.warn + '개는 [🟠 표시 누락만]에서 따로 볼 수 있습니다.</span>' : '') + '</div>';
       return;
     }
     if(c.warn > 0){
-      v.innerHTML = '<div class="banner warn">🟠 치명 오류는 없습니다. 표시 누락 <b>' + c.warn + '개</b>만 채우면 됩니다(층고·전력·화장실 수·위반건축물·부가세).</div>';
+      v.innerHTML = '<div class="banner warn">✅ 치명 오류(빨간) <b>0건</b>입니다. 표시 누락 <b>' + c.warn + '개</b>만 채우면 됩니다(층고·전력·화장실 수·위반건축물·부가세) — [🟠 표시 누락만]을 누르세요.</div>';
       return;
     }
     v.innerHTML = '<div class="banner">✅ <b>이대로 시트·홈페이지에 반영해도 됩니다.</b> 빨간 항목 0건입니다.</div>';
@@ -686,7 +687,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
       return rb < ra ? -1 : (rb > ra ? 1 : 0);
     });
     if(state.filter === 'bad') list = list.filter(function(x){ return x.bad > 0; });
-    if(state.filter === 'warn') list = list.filter(function(x){ return x.bad === 0; });
+    if(state.filter === 'warn') list = list.filter(function(x){ return x.bad === 0 && x.warn > 0; });
     if(state.q){
       var q = state.q.toLowerCase();
       list = list.filter(function(x){
@@ -696,7 +697,9 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     }
 
     if(!list.length){
-      box.innerHTML = '<div class="empty">' + (state.rows.length ? '이 조건에 걸리는 매물이 없습니다 ✓' : '아직 검사한 매물이 없습니다') + '</div>';
+      box.innerHTML = '<div class="empty">' + (state.rows.length
+        ? (state.filter === 'bad' ? '🔴 즉시 수정할 매물이 없습니다 — 이대로 올려도 됩니다 ✓' : '이 조건에 걸리는 매물이 없습니다 ✓')
+        : '아직 검사한 매물이 없습니다') + '</div>';
       return;
     }
 
