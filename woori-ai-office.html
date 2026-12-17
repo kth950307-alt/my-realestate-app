@@ -1838,7 +1838,7 @@
       (titleTxt.match(/[가-힣]{2,}/g) || []).forEach(t => {
         if (seen.has(t)) return; seen.add(t);
         if (ALERT_GENERIC_KO.has(t)) return;
-        if (head.includes(t)) score += 2;
+        if (head.includes(t)) score += 3;
       });
       return score;
     }
