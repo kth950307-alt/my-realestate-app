@@ -388,8 +388,11 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     while((m = re.exec(flat))){
       var name = trim(m[1])
         .replace(/^.*(?:메뉴는|메뉴|가격은|가격|바로|총|약|각|개당|한\s*줄에|부터|까지)\s*/, '')
-        .replace(/^(그리고|또한|이|저|그|저희|여기)\s+/, '')
-        .replace(/[·,]$/,'');
+        .replace(/^(?:그리고|또한|이|저|그|저희|여기)\s+/, '')
+        .replace(/^(?:이상|이하|정도|개당|부터|까지)\s+/, '')
+        .replace(/[·,]$/, '');
+      if(/이상|이하|정도|개당|부터|까지/.test(name)) continue;
+      if(/도$/.test(name) && name.indexOf(' ') < 0 && len(name) > 2) name = name.slice(0, -1);   /* ‘고급어묵도’ → ‘고급어묵’ */
       if(!name || len(name) < 2) continue;
       if(PRICE_STOP.test(name)) continue;
       if(/^(원|만원|천원)$/.test(name)) continue;
