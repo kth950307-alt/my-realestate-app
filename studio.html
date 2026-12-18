@@ -283,7 +283,7 @@
   <div class="modebar">
     <div class="gswitch" role="group" aria-label="업무 구분 선택">
       <button type="button" class="gbtn" data-group="factory" aria-pressed="true">
-        <span class="ico" aria-hidden="true">🏭</span><span class="nm">공장 업무</span><span class="cnt">20개</span>
+        <span class="ico" aria-hidden="true">🏭</span><span class="nm">공장 업무</span><span class="cnt">21개</span>
       </button>
       <button type="button" class="gbtn" data-group="blog" aria-pressed="false">
         <span class="ico" aria-hidden="true">✍️</span><span class="nm">블로그 업무</span><span class="cnt">8개</span>
@@ -315,7 +315,7 @@
 <div class="menuScrim" id="menuScrim" hidden></div>
 <nav class="tabbar" id="tabbar" aria-label="작업 도구 선택" hidden>
   <div class="menuHead">
-    <b id="menuTitle">🏭 공장 업무 · 20개 도구</b>
+    <b id="menuTitle">🏭 공장 업무 · 21개 도구</b>
     <span class="mhint">도구를 고르면 메뉴가 자동으로 접힙니다</span>
     <button type="button" class="btn mclose" id="btnMenuClose">✕ 닫기</button>
   </div>
@@ -641,6 +641,11 @@
     return tabsOf(currentGroup);
   }
 
+  /* 그룹 버튼의 도구 개수는 탭 수에서 바로 센다 (탭이 늘어도 안 어긋나게) */
+  gbtns.forEach(function(b){
+    var c = b.querySelector('.cnt');
+    if (c) c.textContent = tabsOf(b.dataset.group).length + '개';
+  });
   gbtns.forEach(function(b){
     b.addEventListener('click', function(){
       var g = b.dataset.group;
