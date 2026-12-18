@@ -422,6 +422,43 @@
     .post-pill.done.active { border-color: var(--brand); background: var(--mint-bg); opacity: 1; }
     .post-pill .pb { font-size: 10.5px; font-weight: 700; margin-left: 5px; color: var(--mint); }
 
+    /* 🔥 뉴스 추천 순위 · 마감 임박 정렬 */
+    .post-sort-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin: 0 0 10px;
+    }
+    .post-sort-bar .sort-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+    .sort-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .sort-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .rec-line { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+    .rec-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 800; border-radius: 999px;
+      padding: 1px 8px; white-space: nowrap; vertical-align: middle;
+      border: 1px solid transparent;
+    }
+    .rec-badge.rank { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+    .rec-badge.rank.top { background: linear-gradient(135deg, #f97316 0%, #dc2626 100%); color: #fff; border: none; }
+    .rec-badge.dday { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .rec-badge.dday.hot { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .rec-badge.dday.past { background: #eef2f0; color: #6b7280; border-color: var(--border); }
+    .rec-badge.urgent { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .rec-why {
+      display: block; margin-top: 3px; font-size: 11px; font-weight: 600;
+      color: #6b4e00; line-height: 1.45; white-space: normal;
+    }
+    .rec-detail {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b;
+      border-radius: 14px; padding: 10px 13px; margin-bottom: 14px;
+      font-size: 12.5px; color: #7c2d12; font-weight: 700; line-height: 1.5;
+    }
+    .rec-detail .rec-why { display: inline; margin: 0; color: #7c2d12; font-size: 12px; }
+
     /* 발행 상태 바 */
     .status-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -765,6 +802,11 @@
       <div class="posts-head" id="postsHead">
         <span class="posts-head-title" id="postsHeadTitle">📰 부동산 뉴스·청약·공공임대</span>
         <span class="posts-head-sub" id="postsHeadSub">불러오는 중...</span>
+      </div>
+      <div class="post-sort-bar" id="postSortBar" style="display:none;">
+        <span class="sort-label">정렬</span>
+        <button type="button" class="sort-btn active" id="sortRankBtn" onclick="setPostSort('rank')">🔥 추천·마감순</button>
+        <button type="button" class="sort-btn" id="sortLatestBtn" onclick="setPostSort('latest')">🕒 최신순</button>
       </div>
       <div class="post-group" id="groupPending">
         <div class="group-head">📝 발행 대기 <span class="cnt" id="pendingCount">-</span></div>
@@ -1712,6 +1754,8 @@
     let postsCache = [];
     let activePostIdx = 0;
     let postCatFilter = 'all';   /* all | news | food | factory — 상단 대분류 탭이 정한다 (공장·창고 글은 공장 탭에 모은다) */
+    let postSortMode = 'rank';   /* rank: 뉴스 추천·마감순(기본) | latest: 최신순 — localStorage에 유지 */
+    try { const sm0 = localStorage.getItem('woori_post_sort_mode'); if (sm0 === 'latest' || sm0 === 'rank') postSortMode = sm0; } catch (e) {}
     let postAlerts = {};         /* slug → 게시판 확인필요·수정요청·수정반영 상태 */
     let postsFetching = false;   /* posts/index.json 중복 요청 방지 */
 
@@ -1779,6 +1823,7 @@
       const s = document.getElementById('postsHeadSub');
       if (t) t.textContent = (postCatFilter === 'food') ? '🍽️ 맛집·카페·체험단·일상'
         : (postCatFilter === 'factory') ? '🏭 공장·창고·물류센터 매물' : '📰 부동산 뉴스·청약·공공임대';
+      renderPostSortBar();
       if (!s) return;
       if (!postsCache.length) { s.textContent = '불러오는 중...'; return; }
       const list = postsCache.filter(matchesPostCat);
@@ -1786,7 +1831,7 @@
       s.textContent = `${list.length}편 · 발행 대기 ${list.length - done}편 · 발행 완료 ${done}편`;
     }
     function showActiveForTab() {
-      const vis = postsCache.map((p, i) => i).filter(i => matchesPostCat(postsCache[i]));
+      const vis = orderedVisibleIndices();
       if (!vis.length) {
         document.getElementById('postDetail').innerHTML = '<div class="post-box">이 탭에 아직 올라온 원고가 없습니다 — 새 원고가 들어오면 여기에 나옵니다.</div>';
         return;
@@ -1820,8 +1865,8 @@
           }
         });
         updateTabBadges();
-        /* 이 탭(뉴스/맛집)에 있는 원고 중 발행 대기 첫 편을 연다 */
-        const vis = postsCache.map((q, i) => i).filter(i => matchesPostCat(postsCache[i]));
+        /* 이 탭(뉴스/맛집)에 있는 원고 중 발행 대기 첫 편(뉴스 탭은 추천·마감순 1순위)을 연다 */
+        const vis = orderedVisibleIndices();
         let idx = vis.includes(activePostIdx) ? activePostIdx : vis.find(i => !isPublished(postsCache[i]));
         if (idx == null && vis.length) idx = vis[0];
         if (idx == null || idx < 0) {
@@ -2035,6 +2080,149 @@
       if (cat === 'news' || cat === 'food' || cat === 'factory') switchMode(cat);
     }
 
+    /* ============================================================
+       🔥 부동산 뉴스 추천 순위 · 마감 D-day 자동 정렬
+       - deadline(YYYY-MM-DD): 청약·접수·계약·의견제출 등 기한이 있는 글
+         → 14일 안에 마감이면 최우선(마감 임박 순), 지난 마감은 맨 뒤
+       - priority_score(0~100): 없으면 제목 키워드로 관심도 자동 점수
+       - priority_reason: 카드에 붙는 한 줄 추천 이유
+       ============================================================ */
+    const URGENT_WINDOW_DAYS = 14;
+    const INTEREST_RULES = [
+      { re: /시세보다|시세\s*대비|시세차익|로또|분양가.*(?:싸|낮)|반값/, w: 26, tag: '시세차익' },
+      { re: /증발|급락|폭락|상승분 반납|하락 전환|매매.*하락|-0\.\d+%/, w: 24, tag: '실거래 급락' },
+      { re: /금리\s*역전|주담대|DSR|대출\s*한도|이주비대출|대출/, w: 22, tag: '대출·금리' },
+      { re: /전세|월세|갱신/, w: 20, tag: '전세·월세' },
+      { re: /철도|지하화|GTX|지하철|7호선|노선/, w: 22, tag: '철도·교통' },
+      { re: /특화단지|산단|대기업|R&D|반도체|바이오|조\s*\d/, w: 20, tag: '대형 개발' },
+      { re: /토허|토지거래허가|규제지역|규제/, w: 18, tag: '토허제·규제' },
+      { re: /청약|분양|모집공고|무순위|행복주택|장기전세/, w: 18, tag: '청약' },
+      { re: /재개발|재건축|재초환|정비사업/, w: 14, tag: '재개발·재건축' },
+      { re: /공시가격|양도세|취득세|세금|세제/, w: 14, tag: '세금·공시' },
+      { re: /인천|부천|검단|청라|송도|영종|계양|부평|서해구/, w: 8, tag: '인천·부천' }
+    ];
+    function todayKstYmd(){
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch (e) {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+    }
+    function ymdUtc(ymd){
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || '').trim());
+      return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
+    }
+    function ddayOf(p){
+      if (!p || !p.deadline) return null;
+      const a = ymdUtc(todayKstYmd()), b = ymdUtc(p.deadline);
+      if (isNaN(a) || isNaN(b)) return null;
+      const days = Math.round((b - a) / 86400000);
+      return { days: days, past: days < 0, today: days === 0 };
+    }
+    function interestHits(p){
+      const text = `${(p && p.short_title) || ''} ${(p && p.title) || ''}`;
+      const hits = [];
+      INTEREST_RULES.forEach(r => { if (r.re.test(text)) hits.push(r); });
+      return hits;
+    }
+    function interestScore(p){
+      if (p && typeof p.priority_score === 'number' && !isNaN(p.priority_score)) return Math.max(0, Math.min(100, p.priority_score));
+      let s = 55;
+      interestHits(p).forEach(h => { s += h.w; });
+      if (/이달 말|오늘|이번 주|D-\d/.test(`${(p && p.short_title) || ''} ${(p && p.title) || ''}`)) s += 5;
+      return Math.max(0, Math.min(100, s));
+    }
+    function interestReason(p){
+      if (p && p.priority_reason) return p.priority_reason;
+      const hits = interestHits(p).sort((a, b) => b.w - a.w).slice(0, 2).map(h => h.tag);
+      return hits.length ? `${hits.join('·')} 관심 몰리는 주제` : '최신 부동산 뉴스';
+    }
+    function newsSortBucket(p){
+      const dd = ddayOf(p);
+      if (dd && !dd.past && dd.days <= URGENT_WINDOW_DAYS) return { grp: 0, k: dd.days, s: interestScore(p) };
+      if (dd && dd.past) return { grp: 2, k: -dd.days, s: interestScore(p) };   /* 마감 지난 청약은 맨 뒤 */
+      return { grp: 1, k: 0, s: interestScore(p) };
+    }
+    function sortNewsPendingIndices(indices, forceRank){
+      const arr = indices.slice();
+      if (postSortMode === 'latest' && !forceRank) {
+        return arr.sort((a, b) => {
+          const da = String(postsCache[a].date || ''), db = String(postsCache[b].date || '');
+          if (da !== db) return db.localeCompare(da);
+          return a - b;
+        });
+      }
+      return arr.sort((a, b) => {
+        const A = newsSortBucket(postsCache[a]), B = newsSortBucket(postsCache[b]);
+        if (A.grp !== B.grp) return A.grp - B.grp;
+        if (A.grp === 0 || A.grp === 2) {
+          if (A.k !== B.k) return A.k - B.k;
+          if (A.s !== B.s) return B.s - A.s;
+        } else if (A.s !== B.s) {
+          return B.s - A.s;
+        }
+        const da = String(postsCache[a].date || ''), db = String(postsCache[b].date || '');
+        if (da !== db) return db.localeCompare(da);
+        return a - b;
+      });
+    }
+    function orderedVisibleIndices(){
+      const vis = postsCache.map((p, i) => i).filter(i => matchesPostCat(postsCache[i]));
+      if (postCatFilter !== 'news') return vis;
+      const pend = vis.filter(i => !isPublished(postsCache[i]));
+      const done = vis.filter(i => isPublished(postsCache[i])).sort((a, b) => {
+        const da = String(postsCache[a].date || ''), db = String(postsCache[b].date || '');
+        if (da !== db) return db.localeCompare(da);
+        return a - b;
+      });
+      return sortNewsPendingIndices(pend).concat(done);
+    }
+    function newsRankMap(){
+      const map = {};
+      if (postCatFilter !== 'news') return map;
+      const pend = postsCache.map((p, i) => i).filter(i => matchesPostCat(postsCache[i]) && !isPublished(postsCache[i]));
+      sortNewsPendingIndices(pend, true).forEach((ix, n) => { map[ix] = n + 1; });
+      return map;
+    }
+    function ddayBadgeHtml(p){
+      const dd = ddayOf(p);
+      if (!dd) return '';
+      const label = gateEsc(p.deadline_label || '마감');
+      const tip = `마감일 ${gateEsc(p.deadline)}${p.deadline_note ? ' · ' + gateEsc(p.deadline_note) : ''}`;
+      if (dd.past) return `<span class="rec-badge dday past" title="${tip}">⏰ ${label} 마감 지남</span>`;
+      if (dd.today) return `<span class="rec-badge dday hot" title="${tip}">⏰ ${label} D-DAY</span><span class="rec-badge urgent">🔥 오늘 마감</span>`;
+      const isHot = dd.days <= 3;
+      return `<span class="rec-badge dday ${isHot ? 'hot' : ''}" title="${tip}">⏰ ${label} D-${dd.days}</span>` + (isHot ? '<span class="rec-badge urgent">🔥 마감 임박</span>' : '');
+    }
+    function newsRecLineHtml(p, rank, isPending){
+      if (postCatKey(p) !== 'news') return '';
+      const out = [];
+      if (isPending && postSortMode === 'rank' && rank) out.push(`<span class="rec-badge rank ${rank <= 3 ? 'top' : ''}">🔥 추천 ${rank}위</span>`);
+      const dd = ddayBadgeHtml(p);
+      if (dd) out.push(dd);
+      if (!out.length) return '';
+      return `<span class="rec-line">${out.join('')}</span>`;
+    }
+    function newsRecWhyHtml(p, isPending){
+      if (postCatKey(p) !== 'news' || !isPending) return '';
+      return `<span class="rec-why">💡 ${gateEsc(interestReason(p))}</span>`;
+    }
+    function renderPostSortBar(){
+      const bar = document.getElementById('postSortBar');
+      if (!bar) return;
+      bar.style.display = (postCatFilter === 'news') ? 'flex' : 'none';
+      const rb = document.getElementById('sortRankBtn'), lb = document.getElementById('sortLatestBtn');
+      if (rb) rb.classList.toggle('active', postSortMode === 'rank');
+      if (lb) lb.classList.toggle('active', postSortMode === 'latest');
+    }
+    function setPostSort(mode){
+      postSortMode = (mode === 'latest') ? 'latest' : 'rank';
+      try { localStorage.setItem('woori_post_sort_mode', postSortMode); } catch (e) {}
+      renderPostSortBar();
+      if (postsCache.length) renderPostPills();
+    }
+
     /* 🔔 게시판(office_chat) 확인필요·수정요청을 원고 카드 상태 배지로 연결 */
     const ALERT_GENERIC_KO = new Set(['맛집','일상','부동산','뉴스','원고','이미지','오늘','내일','서울','인천','부천','청약','공고','정리','후기','수정','작성','자료','보고','공유','검수','발행','블로그','인스타','오전','오후','주제','소식','기사','지역','현장','매물','정보','가격','메뉴','추천','여기','거기','이번','그때','다시']);
     const ALERT_STOP_EN = new Set(['news','food','post','posts','check','write','fix','result','office','image','images','update','todo','final','edit','rev','pub','report','body']);
@@ -2131,7 +2319,10 @@
       return badges.join('');
     }
 
-    function pendingIdx(){ return postsCache.map((p, i) => i).filter(i => matchesPostCat(postsCache[i]) && !isPublished(postsCache[i])); }
+    function pendingIdx(){
+      const pend = postsCache.map((p, i) => i).filter(i => matchesPostCat(postsCache[i]) && !isPublished(postsCache[i]));
+      return (postCatFilter === 'news') ? sortNewsPendingIndices(pend) : pend;   /* 뉴스 탭 = 추천·마감순(또는 최신순) */
+    }
 
     function renderSchedule(slotByIx){
       const bar = document.getElementById('slotBar');
@@ -2150,7 +2341,7 @@
       bar.classList.remove('empty');
       bar.innerHTML =
         `⏰ 추천 예약: <b>${line}</b>` +
-        `<span class="slot-note">${tabName} 탭 남은 ${pend.length}편 기준 · ${SLOT_STEP === 150 ? '2시간 30분' : '2시간'} 간격 · 탭마다 따로 계산 · 발행 완료로 옮기면 자동 재계산${allToday ? '' : ' · 오늘 안에 다 못 넣어 다음 날로 넘어갑니다'}</span>`;
+        `<span class="slot-note">${tabName} 탭 남은 ${pend.length}편 기준 · ${SLOT_STEP === 150 ? '2시간 30분' : '2시간'} 간격 · 탭마다 따로 계산 · 발행 완료로 옮기면 자동 재계산${allToday ? '' : ' · 오늘 안에 다 못 넣어 다음 날로 넘어갑니다'}${postCatFilter === 'news' ? (postSortMode === 'rank' ? ' · 정렬: 🔥 추천·마감순' : ' · 정렬: 🕒 최신순') : ''}</span>`;
     }
 
     function savePublished(){
@@ -2287,11 +2478,22 @@
 
     function renderPostPills() {
       buildPostAlerts();
-      const pend = [], done = [];
+      let pend = [], done = [];
       postsCache.forEach((p, i) => {
         if (!matchesPostCat(p)) return;
         (isPublished(p) ? done : pend).push(i);
       });
+      /* 뉴스 탭: 발행 대기 = 추천·마감순(또는 최신순), 발행 완료 = 최신순 */
+      if (postCatFilter === 'news') {
+        pend = sortNewsPendingIndices(pend);
+        done = done.slice().sort((a, b) => {
+          const da = String(postsCache[a].date || ''), db = String(postsCache[b].date || '');
+          if (da !== db) return db.localeCompare(da);
+          return a - b;
+        });
+      }
+      const rankMap = {};
+      if (postCatFilter === 'news') pend.forEach((ix, n) => { rankMap[ix] = n + 1; });
       const slots = publishSlots(pend.length);
       const slotByIx = {};
       pend.forEach((ix, n) => { slotByIx[ix] = slots[n]; });
@@ -2304,9 +2506,13 @@
         const gateTxt = p._gate ? ` · ${gateBadgeHtml(p._gate)}` : '';
         const slotTxt = (!pub && slotByIx[i]) ? `<span class="slot">⏰ ${slotLabel(slotByIx[i], false)}</span>` : '';
         const catChip = (postCatKey(p) === 'factory') ? '<span class="cat-chip">🏭 공장</span>' : '';
+        const recLine = newsRecLineHtml(p, rankMap[i] || null, !pub);
+        const recWhy = newsRecWhyHtml(p, !pub);
         return `
         <button class="post-pill ${i === activePostIdx ? 'active' : ''} ${pub ? 'done' : ''}" onclick="renderPostDetail(${i})">
           <span class="pill-top"><span class="pill-title">${catChip}${gateEsc(p.short_title || p.title)}${pub ? '<span class="pb">발행</span>' : ''}</span>${postBadgesHtml(p)}</span>
+          ${recLine}
+          ${recWhy}
           <small>${p.date || ''} · 이미지 ${(p.images || []).length}장${gateTxt}${charTxt} ${slotTxt}</small>
         </button>`;
       };
@@ -2339,10 +2545,11 @@
       publishedSet.add(String(p.slug));
       savePublished();
       pushPubStatusToDB(p, true);
-      const next = postsCache.findIndex((q, i) => i !== activePostIdx && matchesPostCat(q) && !isPublished(q));
+      const next = orderedVisibleIndices().find(i => i !== activePostIdx && !isPublished(postsCache[i]));
+      const nextIdx = (next == null) ? -1 : next;
       renderPostPills();
-      if (next >= 0) {
-        renderPostDetail(next);
+      if (nextIdx >= 0) {
+        renderPostDetail(nextIdx);
         showToast('✅ 발행 완료! 다음 원고를 열었습니다 (기기 동기화)');
       } else {
         renderPostDetail(activePostIdx);
@@ -2657,6 +2864,14 @@
       const gate = p._gate;
       const cb = charBadge(chars, postCatKey(p));
       const alert = p && p.slug ? postAlerts[p.slug] : null;
+      const isNewsDetail = postCatKey(p) === 'news';
+      const rankNo = (!pub && isNewsDetail) ? (newsRankMap()[idx] || null) : null;
+      const recDetailHtml = (isNewsDetail && !pub) ? `
+        <div class="rec-detail">
+          ${rankNo ? `<span class="rec-badge rank ${rankNo <= 3 ? 'top' : ''}">🔥 추천 ${rankNo}위</span>` : ''}
+          ${ddayBadgeHtml(p)}
+          <span class="rec-why">💡 ${gateEsc(interestReason(p))}${p.deadline_note ? ` · ${gateEsc(p.deadline_note)}` : ''}</span>
+        </div>` : '';
       const alertHtml = alert ? `
         <div class="post-alert ${alert.kind}">
           <span class="post-alert-tag">${alert.kind === 'fix' ? '🔧 수정요청' : alert.kind === 'resolved' ? '✅ 수정반영' : '🔔 확인필요'}</span>
@@ -2674,6 +2889,8 @@
           </div>
           <button class="btn-pub ${pub ? 'undo' : ''}" onclick="togglePublished()">${pub ? '↩️ 발행 대기로 되돌리기' : '✅ 발행 완료 처리'}</button>
         </div>
+
+        ${recDetailHtml}
 
         ${alertHtml}
 
@@ -3169,6 +3386,7 @@
 
     /* 시작: 해시(#office · #news · #food)에 맞는 탭을 열고, 원고 탭 배지용으로 목록을 받아 둔다 */
     switchMode(modeFromHash());
+    renderPostSortBar();
     refreshTabBadges();
     window.addEventListener('hashchange', () => switchMode(modeFromHash(), true));
 
