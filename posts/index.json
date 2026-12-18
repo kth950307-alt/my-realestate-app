@@ -2776,5 +2776,70 @@
         "filename": "toheo-extension-slide-8.png"
       }
     ]
+  },
+  {
+    "slug": "2026-12-18-hillstate-godeok-elist",
+    "date": "2026-12-18",
+    "category": "부동산 뉴스",
+    "short_title": "고덕엘리스트 2,122 · 84㎡ +1.4억 / 58㎡ -4,200만",
+    "title": "힐스테이트 고덕엘리스트 2,122세대 — 84㎡는 시세보다 1억4,000만 원 싸고, 58㎡는 4,200만 원 비쌉니다",
+    "alt_titles": [
+      "힐스테이트 고덕엘리스트 3개 단지 다 넣어도 될까 — 발표일 1/4·1/5·1/6이 답입니다",
+      "실거주 3년 붙는 A31·A35, 안 붙는 A34 — 같은 브랜드인데 조건이 다릅니다",
+      "2,122세대 중 일반공급 550세대 — 힐스테이트 고덕엘리스트 12월 22일 특공부터"
+    ],
+    "body_url": "posts/2026-12-18-hillstate-godeok-elist/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-18-hillstate-godeok-elist/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-18-hillstate-godeok-elist/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-18-hillstate-godeok-elist/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-18-hillstate-godeok-elist/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-18-hillstate-godeok-elist/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-18-hillstate-godeok-elist/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-18-hillstate-godeok-elist/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-18-hillstate-godeok-elist/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-18-hillstate-godeok-elist/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-18-hillstate-godeok-elist/slide-8.png",
+        "filename": "slide-8.png"
+      }
+    ]
   }
 ]
