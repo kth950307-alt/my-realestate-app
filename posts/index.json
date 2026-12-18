@@ -2646,7 +2646,8 @@
     "priority_reason": "공인중개사 AI 무료 설명회 — 신청 12/28 19시 마감",
     "deadline": "2026-12-28",
     "deadline_label": "신청",
-    "deadline_note": "12/28 19:00 설명회 · 신청 ~12/28 19:00"
+    "deadline_note": "12/28 19:00 설명회 · 신청 ~12/28 19:00",
+    "deadline_priority": false
   },
   {
     "slug": "2026-12-16-yeokgok-cafe-caramel",

@@ -2155,8 +2155,9 @@
     }
     function newsSortBucket(p){
       const dd = ddayOf(p);
-      if (dd && !dd.past && dd.days <= URGENT_WINDOW_DAYS) return { grp: 0, k: dd.days, s: interestScore(p) };
-      if (dd && dd.past) return { grp: 2, k: -dd.days, s: interestScore(p) };   /* 마감 지난 청약은 맨 뒤 */
+      const urgentOk = !(p && p.deadline_priority === false);   /* 안내·신청 글은 배지만 표시하고 우선순위는 관심도로 */
+      if (dd && urgentOk && !dd.past && dd.days <= URGENT_WINDOW_DAYS) return { grp: 0, k: dd.days, s: interestScore(p) };
+      if (dd && urgentOk && dd.past) return { grp: 2, k: -dd.days, s: interestScore(p) };   /* 마감 지난 청약은 맨 뒤 */
       return { grp: 1, k: 0, s: interestScore(p) };
     }
     function sortNewsPendingIndices(indices, forceRank){
