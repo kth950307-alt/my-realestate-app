@@ -25,7 +25,7 @@
     font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
     -webkit-text-size-adjust:100%;
     display:flex; flex-direction:column; height:100vh; height:100dvh;
-    overflow:hidden;
+    overflow:hidden; position:relative;
   }
   a{color:inherit; text-decoration:none;}
 
@@ -110,24 +110,21 @@
   .btn.primary:hover{background:linear-gradient(140deg,#2f74e8,#1a45c2);}
   .btn .ico{font-size:13px; line-height:1;}
 
-  /* ───────── 업무 그룹 전환 ───────── */
-  .groupbar{
-    flex:0 0 auto; background:#fff; border-bottom:1px solid var(--line);
-    padding:11px 16px; position:relative; z-index:6;
-  }
-  .gswitch{display:flex; gap:10px; width:100%; max-width:780px; margin:0 auto;}
+  /* ───────── 업무 그룹 전환 · 현재 도구 · 전체 메뉴 (컴팩트 헤더) ───────── */
+  .modebar{display:flex; align-items:center; gap:8px; min-width:0; flex:1 1 auto;}
+  .gswitch{display:flex; gap:5px; flex:0 0 auto;}
   .gbtn{
-    flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; gap:9px;
-    font-family:inherit; font-size:16px; font-weight:900; letter-spacing:-.5px;
-    padding:14px 18px; border-radius:14px; border:1.5px solid #dce4f1;
-    background:#fff; color:#4b5b73; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    font-family:inherit; font-size:12.5px; font-weight:900; letter-spacing:-.3px;
+    padding:7px 11px; border-radius:10px; border:1.5px solid #dce4f1;
+    background:#fff; color:#4b5b73; cursor:pointer; white-space:nowrap;
     transition:background .14s, border-color .14s, color .14s, box-shadow .14s, transform .1s;
   }
-  .gbtn .ico{font-size:20px; line-height:1;}
-  .gbtn .nm{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .gbtn .ico{font-size:14px; line-height:1;}
+  .gbtn .nm{white-space:nowrap;}
   .gbtn .cnt{
-    flex:0 0 auto; font-size:11.5px; font-weight:800; color:#8798b0; letter-spacing:0;
-    background:#f1f5fb; border-radius:999px; padding:2px 7px;
+    flex:0 0 auto; font-size:10.5px; font-weight:800; color:#8798b0; letter-spacing:0;
+    background:#f1f5fb; border-radius:999px; padding:1px 6px;
     transition:background .14s, color .14s;
   }
   .gbtn:hover{border-color:#c3d3ee; background:#f8fbff; color:var(--navy);}
@@ -135,15 +132,34 @@
   .gbtn[aria-pressed="true"]{
     color:#fff; border-color:#1d4ed8;
     background:linear-gradient(140deg,#3B82F6,#1D4ED8);
-    box-shadow:0 6px 18px rgba(37,99,235,.26);
+    box-shadow:0 3px 10px rgba(37,99,235,.24);
   }
   .gbtn[aria-pressed="true"] .cnt{color:#fff; background:rgba(255,255,255,.22);}
-
-  /* ───────── 탭 — 16개를 2줄(더블 탭)로 ───────── */
-  .tabbar{
-    flex:0 0 auto; background:#fff; border-bottom:1px solid var(--line);
-    padding:9px 10px 7px; position:relative; z-index:4;
+  .curTool{
+    display:flex; align-items:center; gap:6px; min-width:0; max-width:250px;
+    padding:6px 10px; border-radius:10px; background:var(--blue-soft);
+    border:1px solid var(--blue-line); color:var(--navy);
+    font-size:12.5px; font-weight:900; letter-spacing:-.3px;
   }
+  .curTool .ico{flex:0 0 auto; font-size:14px; line-height:1;}
+  .curTool .nm{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .menuBtn{flex:0 0 auto;}
+  .menuBtn[aria-expanded="true"]{background:#1e40af; border-color:#1e40af; color:#fff;}
+
+  /* ───────── 전체 메뉴 — 헤더 아래에 겹쳐 펼쳐지는 드롭다운 패널 ───────── */
+  .tabbar{
+    position:absolute; left:0; right:0; top:var(--hdr, 58px); z-index:40;
+    background:#fff; border-bottom:1px solid var(--line);
+    box-shadow:0 16px 34px rgba(15,23,42,.16);
+    padding:10px 12px 12px; max-height:calc(100vh - var(--hdr, 58px) - 12px); overflow:auto;
+  }
+  .tabbar[hidden]{display:none;}
+  .menuHead{display:flex; align-items:center; gap:8px; max-width:1180px; margin:0 auto 8px;}
+  .menuHead b{font-size:12.5px; font-weight:900; color:var(--navy); letter-spacing:-.3px;}
+  .menuHead .mhint{font-size:11px; font-weight:700; color:#94a3b8;}
+  .menuHead .mclose{margin-left:auto; padding:6px 10px; font-size:11.5px;}
+  .menuScrim{position:fixed; inset:var(--hdr, 58px) 0 0 0; background:rgba(15,23,42,.28); z-index:35;}
+  .menuScrim[hidden]{display:none;}
   .tabs{
     display:grid;
     grid-template-columns:repeat(var(--cols,7), minmax(0,1fr));
@@ -201,20 +217,30 @@
   .stageStatus.show{opacity:1;}
 
   /* ───────── 작은 화면 ───────── */
+  @media (max-width:1100px){
+    .brandText p{display:none;}
+    .curTool{max-width:180px;}
+  }
+  @media (max-width:860px){
+    .topbar{flex-wrap:wrap; row-gap:7px;}
+    .modebar{order:5; flex:1 1 100%;}
+    .curTool{flex:1 1 auto; max-width:none;}
+  }
   @media (max-width:720px){
-    .topbar{padding:8px 11px; gap:8px;}
+    .topbar{padding:8px 11px; gap:7px 8px;}
     .logo{width:32px; height:32px; border-radius:10px; font-size:17px;}
     .brandText h1{font-size:14.5px;}
-    .brandText p{font-size:10.5px;}
     .btn{padding:8px 10px; font-size:11.5px; gap:4px;}
     .btn .label{display:none;}
-    .btn.primary .label{display:inline;}
-    .groupbar{padding:9px 10px;}
-    .gswitch{gap:8px;}
-    .gbtn{font-size:15px; padding:13px 10px; gap:7px; border-radius:13px;}
-    .gbtn .ico{font-size:18px;}
+    .btn.primary .label, .menuBtn .label{display:inline;}
+    .gswitch{gap:4px;}
+    .gbtn{font-size:11.5px; padding:6px 8px; gap:4px; border-radius:9px;}
+    .gbtn .ico{font-size:13px;}
     .gbtn .cnt{display:none;}
-    .tabbar{padding:8px 9px 6px;}
+    .curTool{font-size:11.5px; padding:5px 8px; gap:4px;}
+    .menuBtn{padding:6px 9px; font-size:11.5px;}
+    .tabbar{padding:8px 9px 10px;}
+    .menuHead .mhint{display:none;}
     .tabs{grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px;}
     .tab{
       font-size:11.5px; padding:9px 4px; gap:4px; border-radius:9px; letter-spacing:-.55px;
@@ -230,29 +256,45 @@
     .tab .txt{overflow:visible; text-overflow:clip;}
   }
   @media (max-width:520px){
-    .brandText p{display:none;}
     .brandText h1{font-size:13.5px; overflow:hidden; text-overflow:ellipsis;}
     .topActions{gap:5px;}
     .btn{padding:7px 9px; font-size:11px;}
-    .gbtn{font-size:14px; padding:12px 8px; gap:6px;}
-    .gbtn .ico{font-size:17px;}
+    .gbtn{font-size:11px; padding:6px 7px; gap:3px;}
+    .curTool{font-size:11px; padding:5px 7px;}
+    .menuBtn{padding:6px 8px; font-size:11px;}
     .tab{font-size:11px; padding:9px 3px; letter-spacing:-.6px;}
   }
   @media (max-width:380px){
     .tab .txt{font-size:10.5px;}
-    .gbtn{font-size:13px; letter-spacing:-.6px;}
+    .gbtn{font-size:10.5px; letter-spacing:-.4px;}
   }
 </style>
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="brand">
     <div class="logo" aria-hidden="true">🛠️</div>
     <div class="brandText">
       <h1>우리부동산 사장님 작업실</h1>
       <p>공장 업무·블로그 업무를 골라 쓰는 사장님 작업실</p>
     </div>
+  </div>
+  <div class="modebar">
+    <div class="gswitch" role="group" aria-label="업무 구분 선택">
+      <button type="button" class="gbtn" data-group="factory" aria-pressed="true">
+        <span class="ico" aria-hidden="true">🏭</span><span class="nm">공장 업무</span><span class="cnt">20개</span>
+      </button>
+      <button type="button" class="gbtn" data-group="blog" aria-pressed="false">
+        <span class="ico" aria-hidden="true">✍️</span><span class="nm">블로그 업무</span><span class="cnt">8개</span>
+      </button>
+    </div>
+    <div class="curTool" id="curTool" title="지금 열어 둔 도구">
+      <span class="ico" id="curIco" aria-hidden="true">🖋️</span><span class="nm" id="curNm">위임장 양식</span>
+    </div>
+    <button type="button" class="btn menuBtn" id="btnMenu" aria-expanded="false" aria-controls="tabbar" title="전체 도구 메뉴 열기 / 접기">
+      <span class="ico" id="menuIco" aria-hidden="true">▾</span><span class="label" id="menuLbl">전체 메뉴</span>
+    </button>
   </div>
   <div class="topActions">
     <button type="button" class="btn call" id="btnCall" title="오늘 전화·콜백할 손님을 엽니다">
@@ -270,18 +312,13 @@
   </div>
 </header>
 
-<div class="groupbar" role="group" aria-label="업무 구분 선택">
-  <div class="gswitch">
-    <button type="button" class="gbtn" data-group="factory" aria-pressed="true">
-      <span class="ico" aria-hidden="true">🏭</span><span class="nm">공장 업무</span><span class="cnt">20개</span>
-    </button>
-    <button type="button" class="gbtn" data-group="blog" aria-pressed="false">
-      <span class="ico" aria-hidden="true">✍️</span><span class="nm">블로그 업무</span><span class="cnt">8개</span>
-    </button>
+<div class="menuScrim" id="menuScrim" hidden></div>
+<nav class="tabbar" id="tabbar" aria-label="작업 도구 선택" hidden>
+  <div class="menuHead">
+    <b id="menuTitle">🏭 공장 업무 · 20개 도구</b>
+    <span class="mhint">도구를 고르면 메뉴가 자동으로 접힙니다</span>
+    <button type="button" class="btn mclose" id="btnMenuClose">✕ 닫기</button>
   </div>
-</div>
-
-<nav class="tabbar" aria-label="작업 도구 선택">
   <div class="tabs" role="tablist" id="tabs" style="--cols:8">
     <!-- 1줄째 · 매물·등록·고객·현황 (자주 쓰는 탭) -->
     <button type="button" class="tab" role="tab" data-group="factory" data-key="property" data-src="./properties-quick.html?v=20261215m">
@@ -328,7 +365,7 @@
     <button type="button" class="tab" role="tab" data-group="factory" data-key="contract" data-src="./contract-confirm.html?v=20261216b">
       <span class="em">📄</span><span class="txt">계약 확인서</span>
     </button>
-    <button type="button" class="tab" role="tab" data-group="factory" data-key="poa" data-src="./poa.html?v=20261217a">
+    <button type="button" class="tab" role="tab" data-group="factory" data-key="poa" data-src="./poa.html?v=20261218a">
       <span class="em">🖋️</span><span class="txt">위임장 양식</span>
     </button>
     <button type="button" class="tab" role="tab" data-group="factory" data-key="board" data-src="./contract-board.html">
@@ -419,6 +456,17 @@
   var wrap = document.getElementById('frameWrap');
   var loadingNote = document.getElementById('loadingNote');
   var statusEl = document.getElementById('stageStatus');
+  var topbarEl = document.getElementById('topbar');
+  var tabbarEl = document.getElementById('tabbar');
+  var btnMenu = document.getElementById('btnMenu');
+  var btnMenuClose = document.getElementById('btnMenuClose');
+  var menuScrim = document.getElementById('menuScrim');
+  var menuIco = document.getElementById('menuIco');
+  var menuLbl = document.getElementById('menuLbl');
+  var menuTitle = document.getElementById('menuTitle');
+  var curIco = document.getElementById('curIco');
+  var curNm = document.getElementById('curNm');
+  var menuOpen = false;
   var frames = {};              /* key → iframe (한 번 연 도구는 그대로 살려 둠) */
   var pendingMsgs = {};         /* key → 아직 화면이 준비되기 전에 받은 값 */
   var current = null;
@@ -435,6 +483,22 @@
 
   function storeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function storeSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+  /* 헤더 높이 → 전체 메뉴 드롭다운 위치와 스크림 시작점을 맞춤 */
+  function syncHdr(){
+    if (!topbarEl) return;
+    document.documentElement.style.setProperty('--hdr', topbarEl.offsetHeight + 'px');
+  }
+  /* 전체 메뉴 펼치기/접기 */
+  function setMenu(open){
+    menuOpen = !!open;
+    if (tabbarEl) tabbarEl.hidden = !menuOpen;
+    if (menuScrim) menuScrim.hidden = !menuOpen;
+    if (btnMenu) btnMenu.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
+    if (menuIco) menuIco.textContent = menuOpen ? '▴' : '▾';
+    if (menuLbl) menuLbl.textContent = menuOpen ? '메뉴 접기' : '전체 메뉴';
+    if (menuOpen) syncHdr();
+  }
 
   function tabByKey(k){
     for (var i = 0; i < tabs.length; i++) if (tabs[i].dataset.key === k) return tabs[i];
@@ -528,8 +592,12 @@
     }
 
     current = key;
+    var emEl = tab.querySelector('.em'), txtEl = tab.querySelector('.txt');
+    if (curIco) curIco.textContent = emEl ? emEl.textContent : '';
+    if (curNm) curNm.textContent = txtEl ? txtEl.textContent : '';
+    if (!opts.keepMenu) setMenu(false);
     storeSet(K_LAST + tab.dataset.group, key);
-    if (tab.scrollIntoView) {
+    if (tab.scrollIntoView && menuOpen) {
       try { tab.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}); } catch(e){}
     }
     if (!opts.silent && location.hash !== '#' + key) {
@@ -547,6 +615,7 @@
     /* 탭 수에 맞춰 줄을 고르게 나눈다 — 16개 = 8칸 2줄, 17개 = 6칸 3줄(마지막 줄 5개), 6개 = 6칸 1줄 (모바일은 CSS에서 3칸) */
     var shown = tabsOf(g).length;
     tabsEl.style.setProperty('--cols', String(colsFor(shown)));
+    if (menuTitle) menuTitle.textContent = (g === 'factory' ? '🏭 공장 업무' : '✍️ 블로그 업무') + ' · ' + shown + '개 도구';
     gbtns.forEach(function(b){
       b.setAttribute('aria-pressed', b.dataset.group === g ? 'true' : 'false');
     });
@@ -576,12 +645,19 @@
     b.addEventListener('click', function(){
       var g = b.dataset.group;
       if (g === currentGroup) {
-        activate(rememberKeyOf(g));
+        activate(rememberKeyOf(g), {keepMenu: menuOpen});
       } else {
-        setGroup(g, null);
+        setGroup(g, null, {keepMenu: menuOpen});
       }
     });
   });
+
+  if (btnMenu) btnMenu.addEventListener('click', function(){ setMenu(!menuOpen); });
+  if (btnMenuClose) btnMenuClose.addEventListener('click', function(){ setMenu(false); });
+  if (menuScrim) menuScrim.addEventListener('click', function(){ setMenu(false); });
+  window.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menuOpen) setMenu(false); });
+  window.addEventListener('resize', syncHdr);
+  if (window.ResizeObserver && topbarEl) { try { new ResizeObserver(syncHdr).observe(topbarEl); } catch(e){} }
 
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
@@ -598,7 +674,7 @@
       if (e.key === 'End')  next = list[list.length - 1];
       if (next) {
         e.preventDefault();
-        activate(next.dataset.key);
+        activate(next.dataset.key, {keepMenu: menuOpen});
         next.focus();
       }
     });
@@ -1103,6 +1179,7 @@
   /* 처음 열 때
      · 주소 끝(#clean 등)에 도구가 적혀 있으면 그 도구가 속한 업무로 바로
      · 없으면 마지막에 보던 업무(기본: 공장 업무)와 그때 보던 도구로 */
+  syncHdr();
   var startKey = (location.hash || '').replace('#', '');
   if (startKey && tabByKey(startKey)) {
     setGroup(groupOf(startKey), startKey, {silent:true});

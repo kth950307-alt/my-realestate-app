@@ -70,11 +70,11 @@
   .pvJump{display:none; margin-top:11px;}
   @media (max-width:1080px){ .pvJump{display:block;} }
 
-  /* 작업실(iframe) 안에서 열렸을 때 — 중복 머리글·문구 생략 */
-  html.embedded .topbar{position:static;}
+  /* 작업실(iframe) 안에서 열렸을 때 — 작업실 헤더가 도구 이름을 보여 주므로 중복 머리글·문구 생략 */
+  html.embedded .topbar{display:none;}
   html.embedded .hero{display:none;}
   html.embedded #lnkStudio{display:none;}
-  html.embedded .wrap{padding-top:12px;}
+  html.embedded .wrap{padding:10px 14px 12px;}
 
   .layout{display:grid; grid-template-columns:minmax(0,430px) minmax(0,1fr); gap:16px; align-items:start;}
   .panelCol{min-width:0; display:flex; flex-direction:column; gap:12px;}
@@ -122,8 +122,9 @@
   /* 미리보기 */
   .pvCol{min-width:0; position:sticky; top:66px;}
   .pvCard{background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden;}
-  .pvHead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:11px 13px; border-bottom:1px solid var(--line); background:#fff;}
+  .pvHead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:9px 13px; border-bottom:1px solid var(--line); background:#fff;}
   .pvHead b{font-size:13px; font-weight:900; color:var(--navy); letter-spacing:-.3px;}
+  .pvHead .btn{padding:7px 10px; font-size:12px;}
   .pvHead .chip{
     font-size:10.5px; font-weight:900; color:#0e7490; background:#ecfeff; border:1px solid #a5f3fc;
     border-radius:999px; padding:3px 8px;
@@ -137,6 +138,22 @@
   .scaleHost{position:relative; margin:0 auto;}
   .scaleBox{transform-origin:top left; will-change:transform;}
   .pvNote{padding:9px 13px; border-top:1px solid var(--line); font-size:11px; font-weight:700; color:var(--muted); line-height:1.5;}
+
+  /* ── 데스크톱: 헤더·여백을 최소화하고 좌우 패널이 각자 스크롤 ── */
+  @media (min-width:1081px){
+    html,body{height:100%;}
+    body{display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden;}
+    .topbar{flex:0 0 auto; position:static; padding:8px 16px;}
+    .wrap{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:column; padding:12px 16px 12px;}
+    .hero{flex:0 0 auto; padding:0 2px 10px;}
+    .layout{flex:1 1 auto; min-height:0; align-items:stretch; grid-template-rows:minmax(0,1fr);}
+    .panelCol{min-height:0; height:100%; overflow-y:auto; overscroll-behavior:contain; padding:1px 4px 14px 1px;}
+    .pvCol{position:static; top:auto; min-height:0; height:100%; display:flex; flex-direction:column;}
+    .pvCard{flex:1 1 auto; min-height:0; display:flex; flex-direction:column;}
+    .pvHead{flex:0 0 auto;}
+    .stage{flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain;}
+    .pvNote{flex:0 0 auto;}
+  }
 
   @media (max-width:1080px){
     .layout{grid-template-columns:minmax(0,1fr);}
@@ -247,13 +264,13 @@
 <style>
   @media print{
     @page{ size:A4; margin:0; }
-    html,body{ background:#fff !important; height:auto !important; }
+    html,body{ background:#fff !important; height:auto !important; display:block !important; overflow:visible !important; }
     .topbar, .hero, .panelCol, .pvHead, .pvNote{ display:none !important; }
-    .wrap{ padding:0 !important; margin:0 !important; max-width:none !important; }
-    .layout{ display:block !important; }
-    .pvCol{ position:static !important; }
-    .pvCard{ border:0 !important; border-radius:0 !important; overflow:visible !important; }
-    .stage{ padding:0 !important; background:#fff !important; overflow:visible !important; height:auto !important; }
+    .wrap{ display:block !important; padding:0 !important; margin:0 !important; max-width:none !important; }
+    .layout{ display:block !important; height:auto !important; }
+    .pvCol{ display:block !important; position:static !important; height:auto !important; }
+    .pvCard{ display:block !important; border:0 !important; border-radius:0 !important; overflow:visible !important; }
+    .stage{ display:block !important; padding:0 !important; background:#fff !important; overflow:visible !important; height:auto !important; flex:none !important; }
     .scaleHost{ margin:0 !important; height:auto !important; }
     .scaleBox{ transform:none !important; }
     .sheet{ box-shadow:none !important; margin:0 !important; }
@@ -479,6 +496,7 @@
           <b>A4 미리보기</b>
           <span class="chip">210 × 297mm · 1장</span>
           <span class="spacer"></span>
+          <button type="button" class="btn primary" id="btnPrintPv" title="인쇄 / PDF 저장">🖨️ <span class="hideSm">인쇄 / </span>PDF</button>
           <button type="button" class="btn" id="btnZoomOut" title="축소">−</button>
           <span class="chip" id="zoomVal" style="background:#f1f5fb;border-color:#dbe3ef;color:#475569;">100%</span>
           <button type="button" class="btn" id="btnZoomIn" title="확대">+</button>
@@ -892,6 +910,7 @@
   $('form').addEventListener('change', function(){ sync(); save(); });
   $('btnPrint').addEventListener('click', printDoc);
   $('btnPrint2').addEventListener('click', printDoc);
+  $('btnPrintPv').addEventListener('click', printDoc);
   $('btnSample').addEventListener('click', function(){ sample(); });
   $('btnBlank').addEventListener('click', function(){
     if (!confirm('입력한 내용을 모두 지우고 빈 양식으로 돌아갑니다. 계속할까요?')) return;
