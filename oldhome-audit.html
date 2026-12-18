@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>🏠 구홈페이지 사진·표기 일괄 점검 — 032-582-6200.com · 우리부동산 작업실</title>
+<meta name="description" content="구홈페이지(032-582-6200.com) 매물 전체를 스냅샷으로 불러와 대표사진(이미지_1) 누락(로고 노출)과 대지평(동 이름)·건평(층·평수) 표기 규칙 위반을 한눈에 점검하는 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#123c33; --green:#059669; --green-d:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --ink:#1e293b; --ink2:#475569; --muted:#64748b; --line:#e2e8f0; --bg:#f5f8f7; --card:#fff;
+    --warn:#b45309; --warn-soft:#fffbeb; --warn-line:#fde68a;
+    --bad:#b3261e; --bad-soft:#fef2f2; --bad-line:#fecaca;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%; padding-bottom:40px;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 12px;}
+
+  .head{position:sticky; top:0; z-index:20; color:#fff;
+    background:linear-gradient(140deg,#0b3b31,#047857 80%);
+    padding:12px 14px 13px; box-shadow:0 6px 20px rgba(4,120,87,.20);}
+  .head .row1{display:flex; align-items:center; gap:9px;}
+  .head h1{margin:0; font-size:17px; font-weight:900; letter-spacing:-.6px; min-width:0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .head .sp{margin-left:auto; display:flex; gap:6px;}
+  .hbtn{font-family:inherit; font-size:12px; font-weight:900; padding:8px 11px; border-radius:9px;
+    border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.14); color:#fff; cursor:pointer; white-space:nowrap;}
+  .hbtn.solid{background:#fff; color:var(--green-d); border-color:#fff;}
+  .head .sub{margin-top:6px; font-size:11.5px; font-weight:700; color:#c7f5e4; line-height:1.5;}
+  @media (max-width:560px){
+    .head h1{font-size:13.5px;}
+    .hbtn{padding:7px 9px; font-size:11px;}
+  }
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:13px 14px; margin-top:11px;
+    box-shadow:0 2px 10px rgba(15,23,42,.035);}
+  .card>h2{margin:0 0 4px; font-size:14.5px; font-weight:900; letter-spacing:-.4px; color:var(--navy);
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .card>h2 .n{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:7px;
+    background:var(--green-soft); color:var(--green-d); font-size:11.5px; font-weight:900; border:1px solid var(--green-line);}
+  .card>h2 .sub{font-size:11.5px; font-weight:800; color:var(--muted);}
+  .lead{margin:4px 0 10px; font-size:12.5px; color:var(--ink2); line-height:1.65;}
+
+  .chiprow{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{font-family:inherit; font-size:12.5px; font-weight:900; padding:8px 12px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink2);}
+  .chip[aria-pressed="true"]{background:var(--green-d); border-color:var(--green-d); color:#fff;
+    box-shadow:0 3px 10px rgba(4,120,87,.22);}
+  .chip .c{display:inline-block; margin-left:5px; font-size:11px; font-weight:900; padding:1px 5px; border-radius:6px;
+    background:rgba(15,23,42,.07);}
+  .chip[aria-pressed="true"] .c{background:rgba(255,255,255,.22);}
+
+  .btn{font-family:inherit; font-size:12.5px; font-weight:900; padding:9px 13px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink);}
+  .btn.primary{background:var(--green-d); border-color:var(--green-d); color:#fff; box-shadow:0 3px 10px rgba(4,120,87,.20);}
+  .btn.mini{font-size:11.5px; padding:6px 9px; border-radius:8px;}
+
+  .banner{margin-top:10px; padding:10px 12px; border-radius:11px; font-size:12.5px; font-weight:700; line-height:1.6;
+    border:1px solid var(--green-line); background:var(--green-soft); color:var(--navy);}
+  .banner.bad{border-color:var(--bad-line); background:var(--bad-soft); color:var(--bad);}
+  .banner.warn{border-color:var(--warn-line); background:var(--warn-soft); color:#8a5a07;}
+  .banner b{font-weight:900;}
+
+  .stats{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:7px; margin-top:10px;}
+  .stat{border:1px solid var(--line); border-radius:11px; padding:9px 8px; text-align:center; background:#fff;}
+  .stat .k{font-size:10.5px; font-weight:900; color:var(--muted); letter-spacing:-.2px;}
+  .stat .v{font-size:19px; font-weight:900; letter-spacing:-.8px; margin-top:1px; line-height:1.15;}
+  .stat.bad{border-color:var(--bad-line); background:var(--bad-soft);}
+  .stat.bad .v{color:var(--bad);}
+  .stat.warn{border-color:var(--warn-line); background:var(--warn-soft);}
+  .stat.warn .v{color:#a16207;}
+  .stat.ok .v{color:var(--green-d);}
+  @media (max-width:430px){
+    .stats{grid-template-columns:repeat(2, minmax(0,1fr));}
+    .stat .v{font-size:17px;}
+  }
+
+  .search{display:flex; gap:6px; margin-top:9px;}
+  .search input{flex:1; min-width:0; font-family:inherit; font-size:13px; padding:9px 11px; border-radius:10px;
+    border:1px solid var(--line); background:#fff; color:var(--ink);}
+
+  .rows{margin-top:10px;}
+  .rowcard{border:1px solid var(--line); border-radius:13px; background:#fff; margin-top:8px; overflow:hidden;
+    box-shadow:0 2px 8px rgba(15,23,42,.03);}
+  .rowcard.is-logo{border-color:var(--bad-line);}
+  .rc-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 12px; background:#fbfdfc; border-bottom:1px solid var(--line);}
+  .rowcard.is-logo .rc-head{background:var(--bad-soft);}
+  .rc-id{font-size:11.5px; font-weight:900; color:var(--navy); letter-spacing:-.2px;}
+  .rc-dong{font-size:11.5px; font-weight:900; color:var(--green-d); background:var(--green-soft); border:1px solid var(--green-line);
+    padding:2px 7px; border-radius:7px;}
+  .rc-title{flex:1; min-width:140px; font-size:12.5px; color:var(--ink); font-weight:800;}
+  .rc-badge{font-size:11px; font-weight:900; padding:3px 8px; border-radius:8px; white-space:nowrap;}
+  .rc-badge.bad{background:#fee2e2; color:var(--bad); border:1px solid #fca5a5;}
+  .rc-badge.warn{background:#fef3c7; color:#92400e; border:1px solid #fcd34d;}
+  .rc-badge.ok{background:var(--green-soft); color:var(--green-d); border:1px solid var(--green-line);}
+  .rc-badge.kind{background:#eef2f5; color:#334155; border:1px solid #dbe3ea;}
+
+  .rc-body{padding:9px 12px 11px;}
+  .kv{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px 12px;}
+  @media (max-width:560px){ .kv{grid-template-columns:1fr;} }
+  .kv .row{display:flex; gap:6px; font-size:12px; line-height:1.5;}
+  .kv .k{flex:none; width:46px; font-weight:900; color:var(--muted); font-size:11px;}
+  .kv .v{font-weight:700; color:var(--ink); word-break:break-word;}
+  .kv .v.bad{color:var(--bad);}
+  .kv .v.warn{color:#92400e;}
+  .iss{margin-top:7px; padding:7px 9px; border-radius:9px; font-size:11.5px; font-weight:800; line-height:1.55;}
+  .iss.bad{background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-line);}
+  .iss.warn{background:var(--warn-soft); color:#92400e; border:1px solid var(--warn-line);}
+  .iss.ok{background:var(--green-soft); color:var(--green-d); border:1px solid var(--green-line);}
+  .rc-links{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .rc-links a{font-size:11.5px; font-weight:900; padding:6px 9px; border-radius:8px; border:1px solid var(--line);
+    background:#fff; color:var(--green-d);}
+  .rc-links a.primary{background:var(--green-d); border-color:var(--green-d); color:#fff;}
+
+  .empty{padding:18px 10px; text-align:center; font-size:12.5px; color:var(--muted); font-weight:700;}
+
+  details.more{margin-top:11px; border:1px solid var(--line); border-radius:13px; background:#fff; padding:0;}
+  details.more>summary{cursor:pointer; list-style:none; padding:11px 13px; font-size:13px; font-weight:900; color:var(--navy);
+    display:flex; align-items:center; gap:7px;}
+  details.more>summary::-webkit-details-marker{display:none;}
+  details.more>summary::after{content:'▾'; margin-left:auto; color:var(--muted); font-size:13px;}
+  details.more[open]>summary::after{content:'▴';}
+  details.more .inner{padding:0 13px 13px;}
+
+  .statusbar{margin-top:9px; font-size:11.5px; font-weight:800; color:var(--muted); line-height:1.55;}
+  footer{padding:20px 14px 8px; text-align:center; font-size:11px; color:#94a3b8; font-weight:700;}
+  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px);
+    background:#0f2f27; color:#fff; font-size:12.5px; font-weight:900; padding:11px 16px; border-radius:12px;
+    box-shadow:0 10px 28px rgba(15,42,35,.30); opacity:0; visibility:hidden; transition:.22s; z-index:60; max-width:92vw; text-align:center;}
+  .toast.on{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="row1">
+    <h1>🏠 구홈페이지 사진·표기 일괄 점검</h1>
+    <div class="sp">
+      <button type="button" class="hbtn" id="btnReload">🔄 다시 불러오기</button>
+      <button type="button" class="hbtn solid" id="btnSummary">📋 요약 복사</button>
+    </div>
+  </div>
+  <div class="sub">구홈페이지(<b>032-582-6200.com</b>) 매물 전체 — 목록에 <b>로고만 뜨는 매물(이미지_1 없음)</b>과 <b>대지평(동 이름)·건평(층·평수)</b> 표기를 한눈에 점검합니다.</div>
+</header>
+
+<div class="wrap">
+
+  <section class="card">
+    <h2><span class="n">1</span> 무엇부터 볼까요 <span class="sub">스냅샷 기준 · 2026-12-18</span></h2>
+    <div class="chiprow" id="filterChips">
+      <button type="button" class="chip" data-filter="logo" aria-pressed="true">📷 로고 노출(사진 없음)<span class="c" id="cLogo">-</span></button>
+      <button type="button" class="chip" data-filter="warn" aria-pressed="false">🟠 표기 확인<span class="c" id="cWarn">-</span></button>
+      <button type="button" class="chip" data-filter="all" aria-pressed="false">전체 보기<span class="c" id="cAll">-</span></button>
+      <button type="button" class="chip" data-filter="rent" aria-pressed="false">🏭 임대만<span class="c" id="cRent">-</span></button>
+      <button type="button" class="chip" data-filter="sale" aria-pressed="false">💰 매매만<span class="c" id="cSale">-</span></button>
+    </div>
+    <div class="search">
+      <input id="q" type="search" placeholder="동네·평수·제목으로 찾기 (예: 가좌동 / 230평 / 도화동)" autocomplete="off">
+    </div>
+    <div class="statusbar" id="statusBar">스냅샷을 불러오는 중…</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span> 점검 결과 <span class="sub">빨간색 = 손님에게 로고가 나가는 매물</span></h2>
+    <div class="stats" id="stats">
+      <div class="stat ok"><div class="k">검사한 매물</div><div class="v" id="sTotal">-</div></div>
+      <div class="stat bad"><div class="k">📷 로고 노출</div><div class="v" id="sLogo">-</div></div>
+      <div class="stat warn"><div class="k">🟠 표기 확인</div><div class="v" id="sWarn">-</div></div>
+      <div class="stat ok"><div class="k">✅ 이상 없음</div><div class="v" id="sOk">-</div></div>
+    </div>
+    <div id="verdict"></div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span> 이렇게 쓰세요 <span class="sub">1분</span></h2>
+    <p class="lead" style="margin-bottom:6px;">
+      ① 빨간 카드(로고 노출)를 펼쳐 <b>제목·동네·평수</b>를 봅니다 → ② CRM 장부 대표사진이나 드라이브 <b>01_매물_현장사진</b>에서 그 매물 <b>내부 사진 1장</b>을 찾습니다 →
+      ③ <b>[관리자 편집]</b>을 눌러 워드프레스에서 매물 편집 → <b>이미지_1</b>에 사진을 넣고 <b>[업데이트]</b> → ④ 목록에서 사진이 뜨는지 봅니다.
+    </p>
+    <div class="banner warn">
+      📌 <b>표기 규칙(OLDHOME-PHOTO-AREA-RULE-20261217)</b> — <b>대지평</b>은 동 이름(+평수 가능. 예: <b>경서동 600평</b>, <b>송현동</b>), <b>건평</b>은 <b>층·평수</b>(예: <b>3층 103평</b>, <b>연 464평</b>). 목록 카드에는 워드프레스 ‘대표 이미지’가 아니라 <b>ACF 이미지_1</b>이 쓰이며, 비면 로고가 뜹니다.
+    </div>
+    <div class="banner" style="margin-top:8px;">
+      🔄 <b>최신으로 다시 뽑기</b> — 이 화면은 저장된 스냅샷(2026-12-18)을 보여줍니다. 구홈페이지가 503(트래픽 초과)일 때도 이 스냅샷으로 점검됩니다. 새로 뽑으려면 피클에게 <b>“구홈페이지 점검 새로 뽑아줘”</b>라고 말하면 됩니다.
+    </div>
+  </section>
+
+  <details class="more">
+    <summary>📌 점검 기준 자세히 보기 (무엇을 보고 있는지)</summary>
+    <div class="inner">
+      <p class="lead" style="margin-top:0;">
+        <b>📷 로고 노출</b> — 매물 상세의 <b>이미지_1</b>이 비어 목록 카드에 테마 기본 로고(WOORI Real Estate)가 나가는 매물입니다. 구홈페이지는 외부 사진을 올리지 않고 <b>내부 사진 딱 1장</b>만 씁니다.<br><br>
+        <b>🟠 표기 확인</b><br>
+        · 대지평이 비었거나 동 이름이 없음<br>
+        · 대지평에 ‘대지·나대지·식당’ 같은 말이 섞임(동 이름+평수만 권장)<br>
+        · 건평에 평수가 없거나 층 표기가 없음<br>
+        · 제목·주소의 동 이름과 대지평의 동 이름이 다름<br><br>
+        ※ 공개 목록에 노출된 값(제목·대지평·건평·가격·상태)만 담은 스냅샷입니다. 건물주 이름·연락처·상세 메모는 들어 있지 않습니다.
+      </p>
+    </div>
+  </details>
+
+</div>
+
+<footer>우리부동산 사장님 작업실 · 구홈페이지(032-582-6200.com) 사진·표기 일괄 점검</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+window.__pageErrors = [];
+window.addEventListener('error', function(e){ window.__pageErrors.push(String((e && e.message) || 'error')); });
+window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.push('unhandled: ' + String(e && e.reason)); });
+</script>
+<script>
+(function(){
+  'use strict';
+  var ITEMS = [], META = {};
+  var FILTER = 'logo', Q = '';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function toast(msg){
+    var t = $('toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('on'); }, 1800);
+  }
+
+  var DONG_RE = /([가-힣]{1,4}(?:동|구|읍|면|리))/;
+  var EXTRA_RE = /대지|나대지|식당|상가|창고|공장/;
+
+  function analyze(it){
+    var res = { logo: !!it.logo, flags: [] };
+    var daeji = String(it.daeji || '').trim();
+    var gun = String(it.gunpyeong || '').trim();
+    var m = daeji.match(DONG_RE);
+    if(!daeji){
+      res.flags.push({ lv:'bad', t:'대지평 비어 있음 — 동 이름을 넣으세요' });
+    } else if(!m){
+      res.flags.push({ lv:'bad', t:'대지평에 동 이름이 없음 — "' + daeji + '"' });
+    } else {
+      var rest = daeji.replace(m[1], '').replace(/[,]/g, '').trim();
+      if(rest && !/^[\d.\s]*평?$/.test(rest)){
+        res.flags.push({ lv:'warn', t:'대지평 표기 확인 — "' + daeji + '" (동 이름+평수만 권장)' });
+      }
+      var slug = String(it.slug || '') + ' ' + String(it.title || '');
+      var sm = slug.match(DONG_RE);
+      if(sm && sm[1] !== m[1]){
+        res.flags.push({ lv:'warn', t:'제목·주소의 동 이름(' + sm[1] + ')과 대지평(' + m[1] + ')이 다름' });
+      }
+    }
+    if(!gun){
+      res.flags.push({ lv:'bad', t:'건평 비어 있음 — 층·평수를 넣으세요' });
+    } else if(!/평/.test(gun)){
+      res.flags.push({ lv:'bad', t:'건평에 평수가 없음 — "' + gun + '"' });
+    } else if(!/층/.test(gun) && !/나대지|대지|부지/.test(gun)){
+      res.flags.push({ lv:'warn', t:'건평에 층 표기가 없음 — "' + gun + '"' });
+    }
+    res.hasBad = res.flags.some(function(f){ return f.lv === 'bad'; });
+    res.hasWarn = res.flags.some(function(f){ return f.lv === 'warn'; });
+    return res;
+  }
+
+  function matches(it, a){
+    if(FILTER === 'logo' && !it.logo) return false;
+    if(FILTER === 'warn' && !(a.hasWarn || a.hasBad)) return false;
+    if(FILTER === 'rent' && it.kind !== 'rent') return false;
+    if(FILTER === 'sale' && it.kind !== 'sale') return false;
+    if(Q){
+      var hay = [it.title, it.slug, it.daeji, it.gunpyeong, it.price, it.kind === 'rent' ? '임대' : '매매'].join(' ').toLowerCase();
+      if(hay.indexOf(Q.toLowerCase()) < 0) return false;
+    }
+    return true;
+  }
+
+  function adminLink(it){
+    if(it.post_id){
+      return 'http://032-582-6200.com/wp-admin/post.php?post=' + it.post_id + '&action=edit';
+    }
+    return 'http://032-582-6200.com/wp-admin/edit.php?post_type=trading&s=' + encodeURIComponent(it.title || it.slug || '');
+  }
+
+  function rowHtml(it, a){
+    var badges = '';
+    badges += '<span class="rc-badge kind">' + (it.kind === 'rent' ? '임대' : '매매') + '</span>';
+    if(it.logo) badges += '<span class="rc-badge bad">📷 로고 노출</span>';
+    if(a.hasBad) badges += '<span class="rc-badge bad">❌ 표기 오류</span>';
+    else if(a.hasWarn) badges += '<span class="rc-badge warn">🟠 표기 확인</span>';
+    if(it.photo_set) badges += '<span class="rc-badge ok">✅ 2026-12-18 사진 채움</span>';
+    if(!it.logo && !a.hasBad && !a.hasWarn && !it.photo_set) badges += '<span class="rc-badge ok">이상 없음</span>';
+
+    var issues = '';
+    if(it.logo) issues += '<div class="iss bad">📷 대표사진(이미지_1)이 비어 목록에 로고가 나갑니다 — 내부 사진 1장을 찾아 [관리자 편집]에서 이미지_1에 넣으세요.</div>';
+    if(a.flags.length){
+      issues += '<div class="iss ' + (a.hasBad ? 'bad' : 'warn') + '">' + a.flags.map(function(f){ return (f.lv === 'bad' ? '❌ ' : '⚠️ ') + esc(f.t); }).join('<br>') + '</div>';
+    }
+    if(it.photo_set) issues += '<div class="iss ok">✅ ' + esc(it.filled_at || '') + ' 사진 채움 — ' + esc(it.photo_source || '') + '</div>';
+
+    var dClass = (!it.daeji || !DONG_RE.test(it.daeji)) ? 'bad' : (EXTRA_RE.test(it.daeji) ? 'warn' : '');
+    var gClass = (!it.gunpyeong || !/평/.test(it.gunpyeong)) ? 'bad' : '';
+
+    return '' +
+      '<div class="rowcard ' + (it.logo ? 'is-logo' : '') + '">' +
+        '<div class="rc-head">' +
+          '<span class="rc-id">' + esc(it.slug.length > 24 ? it.slug.slice(0, 24) + '…' : it.slug) + '</span>' +
+          (it.daeji ? '<span class="rc-dong">' + esc((it.daeji.match(DONG_RE) || [it.daeji])[0]) + '</span>' : '') +
+          '<span class="rc-title">' + esc(it.title || it.slug) + '</span>' +
+          badges +
+        '</div>' +
+        '<div class="rc-body">' +
+          '<div class="kv">' +
+            '<div class="row"><span class="k">대지평</span><span class="v ' + dClass + '">' + (it.daeji ? esc(it.daeji) : '(비어 있음)') + '</span></div>' +
+            '<div class="row"><span class="k">건평</span><span class="v ' + gClass + '">' + (it.gunpyeong ? esc(it.gunpyeong) : '(비어 있음)') + '</span></div>' +
+            '<div class="row"><span class="k">가격</span><span class="v">' + (it.price ? esc(it.price) : '-') + '</span></div>' +
+            '<div class="row"><span class="k">상태</span><span class="v">' + esc(it.status || '-') + '</span></div>' +
+          '</div>' +
+          issues +
+          '<div class="rc-links">' +
+            '<a class="primary" href="' + esc(adminLink(it)) + '" target="_blank" rel="noopener">✏️ 관리자 편집' + (it.post_id ? ' (#' + it.post_id + ')' : ' 찾기') + '</a>' +
+            '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">🏠 구홈페이지에서 보기</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function render(){
+    if(!ITEMS.length) return;
+    var analyzed = ITEMS.map(function(it){ return { it: it, a: analyze(it) }; });
+    var logoN = analyzed.filter(function(x){ return x.it.logo; }).length;
+    var logoRent = analyzed.filter(function(x){ return x.it.logo && x.it.kind === 'rent'; }).length;
+    var logoSale = logoN - logoRent;
+    var warnN = analyzed.filter(function(x){ return x.a.hasWarn || x.a.hasBad; }).length;
+    var okN = analyzed.filter(function(x){ return !x.it.logo && !x.a.hasWarn && !x.a.hasBad; }).length;
+    var rentN = analyzed.filter(function(x){ return x.it.kind === 'rent'; }).length;
+    var saleN = analyzed.length - rentN;
+
+    $('sTotal').textContent = analyzed.length;
+    $('sLogo').textContent = logoN;
+    $('sWarn').textContent = warnN;
+    $('sOk').textContent = okN;
+    $('cLogo').textContent = logoN;
+    $('cWarn').textContent = warnN;
+    $('cAll').textContent = analyzed.length;
+    $('cRent').textContent = rentN;
+    $('cSale').textContent = saleN;
+
+    var v = $('verdict');
+    if(logoN){
+      v.innerHTML = '<div class="banner bad">📷 <b>로고 노출 ' + logoN + '건</b> (임대 ' + logoRent + ' · 매매 ' + logoSale + ') — 목록 카드에 사진 대신 로고가 나갑니다. 사진을 찾아 <b>이미지_1</b>에 넣어 주세요.</div>';
+    } else {
+      v.innerHTML = '<div class="banner">✅ 로고로 뜨는 매물이 없습니다.</div>';
+    }
+
+    var list = analyzed.filter(function(x){ return matches(x.it, x.a); });
+    if(!list.length){
+      $('rows').innerHTML = '<div class="empty">조건에 맞는 매물이 없습니다.</div>';
+    } else {
+      $('rows').innerHTML = list.map(function(x){ return rowHtml(x.it, x.a); }).join('');
+    }
+    var sb = $('statusBar');
+    if(sb){
+      var g = META.generated_at ? META.generated_at.replace('T', ' ').slice(0, 16) : '-';
+      sb.innerHTML = '스냅샷 <b>' + esc(g) + '</b> 기준 · 전체 ' + analyzed.length + '건(임대 ' + rentN + ' · 매매 ' + saleN + ') · 보이는 매물 ' + list.length + '건';
+    }
+  }
+
+  function summaryText(){
+    var analyzed = ITEMS.map(function(it){ return { it: it, a: analyze(it) }; });
+    var logo = analyzed.filter(function(x){ return x.it.logo; });
+    var warn = analyzed.filter(function(x){ return x.a.hasWarn || x.a.hasBad; });
+    var L = [];
+    L.push('[구홈페이지(032-582-6200.com) 사진·표기 점검 요약]');
+    L.push('기준: ' + (META.generated_at || '').replace('T', ' ').slice(0, 16) + ' 스냅샷 · 전체 ' + ITEMS.length + '건');
+    L.push('');
+    L.push('■ 로고 노출(이미지_1 없음) ' + logo.length + '건');
+    logo.slice(0, 40).forEach(function(x){
+      L.push(' - [' + (x.it.kind === 'rent' ? '임대' : '매매') + '] ' + x.it.title + ' | ' + x.it.daeji + ' / ' + x.it.gunpyeong + ' | ' + x.it.price);
+    });
+    if(logo.length > 40) L.push(' … 외 ' + (logo.length - 40) + '건');
+    L.push('');
+    L.push('■ 대지평·건평 표기 확인 ' + warn.length + '건');
+    warn.slice(0, 40).forEach(function(x){
+      L.push(' - [' + (x.it.kind === 'rent' ? '임대' : '매매') + '] ' + x.it.title + ' | 대지평: ' + (x.it.daeji || '(없음)') + ' | 건평: ' + (x.it.gunpyeong || '(없음)') + ' → ' + x.a.flags.map(function(f){ return f.t; }).join(' / '));
+    });
+    return L.join('\n');
+  }
+
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast('요약을 복사했습니다'); }, function(){ fallbackCopy(txt); });
+    } else { fallbackCopy(txt); }
+  }
+  function fallbackCopy(txt){
+    var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('요약을 복사했습니다'); }catch(e){ toast('복사에 실패했습니다'); }
+    ta.remove();
+  }
+
+  function bind(){
+    Array.prototype.forEach.call(document.querySelectorAll('#filterChips .chip'), function(ch){
+      ch.addEventListener('click', function(){
+        FILTER = ch.getAttribute('data-filter');
+        Array.prototype.forEach.call(document.querySelectorAll('#filterChips .chip'), function(x){
+          x.setAttribute('aria-pressed', x === ch ? 'true' : 'false');
+        });
+        render();
+      });
+    });
+    $('q').addEventListener('input', function(){ Q = this.value.trim(); render(); });
+    $('btnReload').addEventListener('click', function(){ load(); });
+    $('btnSummary').addEventListener('click', function(){ copyText(summaryText()); });
+  }
+
+  function load(){
+    $('statusBar').textContent = '스냅샷을 불러오는 중…';
+    fetch('./oldhome-audit.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d){
+        META = { generated_at: d.generated_at, counts: d.counts };
+        ITEMS = Array.isArray(d.items) ? d.items : [];
+        render();
+      })
+      .catch(function(e){
+        $('statusBar').textContent = '스냅샷을 불러오지 못했습니다: ' + e.message;
+        $('rows').innerHTML = '<div class="empty">oldhome-audit.json 을 읽지 못했습니다.</div>';
+      });
+  }
+
+  bind();
+  load();
+})();
+</script>
+</body>
+</html>

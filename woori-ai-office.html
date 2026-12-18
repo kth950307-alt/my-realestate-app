@@ -544,6 +544,50 @@
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .copy-btn:active { transform: scale(0.97); }
+
+    /* 🎯 뉴스 후킹 제목 5패턴 + 🧾 체험단 발행 체크리스트 */
+    .hook-rule { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .hook-warnrow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .hook-warn { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 8px; line-height: 1.45; }
+    .hook-warn.ok { background: var(--mint-bg); color: var(--brand); }
+    .hook-warn.warn { background: var(--amber-bg); color: var(--amber); }
+    .hook-warn.bad { background: #fff1f2; color: #be123c; }
+    .hook-cands { display: grid; gap: 6px; }
+    .hook-cand { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px;
+      background: var(--surface-soft); border: 1px solid var(--border); font-size: 12.5px; }
+    .hook-tag { flex: none; font-size: 10.5px; font-weight: 800; padding: 3px 7px; border-radius: 7px;
+      background: var(--mint-bg); color: var(--brand); white-space: nowrap; }
+    .hook-cand.twist .hook-tag { background: #eef2ff; color: #3730a3; }
+    .hook-cand.num .hook-tag { background: #eff6ff; color: #1d4ed8; }
+    .hook-cand.list .hook-tag { background: #fef3c7; color: #92400e; }
+    .hook-cand.deadline .hook-tag { background: #fee2e2; color: #b91c1c; }
+    .hook-text { flex: 1; min-width: 0; font-weight: 700; word-break: break-word; }
+    .hook-custom { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .hook-custom input { flex: 1; min-width: 170px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+      font-size: 12.5px; font-family: inherit; background: #fbfdfb; color: var(--text); }
+    .title-warn { display: flex; flex-wrap: wrap; gap: 5px; margin: -3px 0 7px 2px; }
+    .title-warn:empty { display: none; }
+    .title-warn .hook-warn { font-size: 11px; padding: 2px 7px; }
+    .food-cl-box .cl-row { display: flex; gap: 8px; padding: 9px 0; border-bottom: 1px dashed var(--border); }
+    .food-cl-box .cl-row:last-of-type { border-bottom: none; }
+    .cl-k { flex: none; width: 122px; font-size: 12px; font-weight: 800; color: var(--brand); }
+    .cl-v { flex: 1; min-width: 0; }
+    .cl-kwrow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .cl-kwrow input[type="text"] { flex: 1; min-width: 150px; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border);
+      font-size: 12.5px; font-family: inherit; background: #fbfdfb; }
+    .cl-times { font-size: 11.5px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+    .cl-times input { width: 46px; padding: 6px; border-radius: 8px; border: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .cl-kwres { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .cl-kw { font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-soft); }
+    .cl-kw.ok { background: var(--mint-bg); color: var(--brand); border-color: #a7f3d0; }
+    .cl-kw.warn { background: var(--amber-bg); color: var(--amber); border-color: #fcd34d; }
+    .cl-kw.bad { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .cl-hint { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 5px; }
+    .cl-check { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; font-size: 11.5px; font-weight: 700; color: var(--text); cursor: pointer; }
+    @media (max-width: 430px) {
+      .food-cl-box .cl-row { flex-direction: column; gap: 4px; }
+      .cl-k { width: auto; }
+    }
     .img-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 10px;
@@ -2355,6 +2399,238 @@
       }
     }
 
+    /* ============================================================
+       🎯 뉴스 후킹 제목 5패턴 도우미 (2026-12-17 NEWS-HOOK-STYLE-RULE)
+       손실경고 · 반전 · 숫자데드라인 · 리스트 · 시한부
+       + 보도자료체(~입니다) · ~될까? 반복 경고
+       ============================================================ */
+    const HOOK_PATTERNS = [
+      { key: 'loss',     label: '손실경고형',       tip: '놓치면 손해·후회를 직격' },
+      { key: 'twist',    label: '반전형',           tip: '예상과 다른 속사정 — 그런데' },
+      { key: 'num',      label: '숫자·데드라인형',  tip: '핵심 숫자·날짜를 제목 앞에' },
+      { key: 'list',     label: '리스트형',         tip: '…확인할 3가지 / 놓치면 후회할 이유 3가지' },
+      { key: 'deadline', label: '시한부형',         tip: '지금이 마지막 기회?' }
+    ];
+    function hookUniq(arr){
+      const out = [];
+      arr.forEach(x => { const t = String(x || '').replace(/\s+/g, ' ').trim(); if(t && !out.includes(t)) out.push(t); });
+      return out;
+    }
+    function hookExtract(title, body){
+      const t = String(title || '');
+      const b = String(body || '');
+      const dateRe = /\d{1,2}\s*월\s*\d{1,2}\s*일(?:\s*(?:오전|오후)?\s*\d{1,2}\s*시(?:\s*\d{1,2}\s*분)?)?/g;
+      const numRe = /\d[\d,.]*\s*(?:억|조\s*원|만\s*원|원|세대|가구|명|곳|개|배|%|㎡|평|층|개월|주)/g;
+      const datesT = hookUniq(t.match(dateRe) || []);
+      const datesB = hookUniq(b.slice(0, 1500).match(dateRe) || []);
+      const numsT = hookUniq(t.match(numRe) || []);
+      const numsB = hookUniq(b.slice(0, 1500).match(numRe) || []);
+      let kw = t.trim(), tail = '';
+      const m = t.match(/^(.{2,44}?)\s*[—–]\s*(.+)$/) || t.match(/^(.{2,44}?)\s+-\s+(.+)$/);
+      if(m){ kw = m[1].trim(); tail = m[2].trim(); }
+      else {
+        const c = t.search(/[,·:]/);
+        if(c > 5){ kw = t.slice(0, c).trim(); tail = t.slice(c + 1).trim(); }
+      }
+      if(kw.length > 40) kw = kw.slice(0, 39).trim() + '…';
+      return { kw, tail, date: datesT[0] || datesB[0] || '', num: numsT[0] || numsB[0] || '' };
+    }
+    function makeHookCandidates(title, body){
+      const x = hookExtract(title, body);
+      const kw = x.kw || String(title || '').trim();
+      const datePre = (x.date && kw.indexOf(x.date) < 0) ? x.date : '';
+      const numPre = (x.num && kw.indexOf(x.num) < 0) ? x.num : '';
+      return [
+        { key: 'loss', label: '손실경고형', text: (datePre ? datePre + ', ' : '') + kw + ' — 지금 놓치면 후회합니다' },
+        { key: 'twist', label: '반전형', text: kw + ' — 그런데 ' + (x.tail ? x.tail : (numPre ? numPre + '의 속사정' : '결론이 다릅니다')) },
+        { key: 'num', label: '숫자·데드라인형', text: (numPre ? numPre + ', ' : '') + (datePre ? datePre + ' — ' : '') + kw },
+        { key: 'list', label: '리스트형', text: kw + ' — 놓치면 후회할 이유 3가지' },
+        { key: 'deadline', label: '시한부형', text: (datePre || '이번 달') + ' 지나면 끝 — ' + kw + ', 지금이 마지막 기회?' }
+      ];
+    }
+    function hookTitleWarnings(title){
+      const t = String(title || '');
+      const out = [];
+      if(/입니다[.!?]?\s*$/.test(t) || /(^|\s)[가-힣]+입니다(\s|$)/.test(t)) out.push({ lv: 'bad', msg: '보도자료체(~입니다) 제목 — 빼세요' });
+      if(/될까/.test(t)) out.push({ lv: 'bad', msg: '`~될까?` 제목 — 다른 패턴으로 바꾸세요' });
+      if(/총정리/.test(t)) out.push({ lv: 'warn', msg: '`~총정리` 보도자료식 제목' });
+      if(t.length > 60) out.push({ lv: 'warn', msg: '제목 ' + t.length + '자 — 홈판에서 잘릴 수 있음' });
+      if(t && !/[가-힣]/.test(t)) out.push({ lv: 'warn', msg: '제목에 한글 키워드가 없습니다' });
+      return out;
+    }
+    function hookWarnings(title, body){
+      const t = String(title || ''), b = String(body || '');
+      const out = hookTitleWarnings(t);
+      const dkB = (b.match(/될까/g) || []).length;
+      if(dkB >= 3) out.push({ lv: 'warn', msg: '본문 `~될까?` ' + dkB + '회 — 같은 말 반복 금지' });
+      return out;
+    }
+    function hookWarnHtml(list){
+      if(!list.length) return '<span class="hook-warn ok">✅ 보도자료체·~될까? 반복 없음</span>';
+      return list.map(w => '<span class="hook-warn ' + w.lv + '">' + (w.lv === 'bad' ? '❌ ' : '⚠️ ') + gateEsc(w.msg) + '</span>').join('');
+    }
+    function hookTitleWarnHtml(list){
+      if(!list.length) return '';
+      return list.map(w => '<span class="hook-warn ' + w.lv + '">' + (w.lv === 'bad' ? '❌ ' : '⚠️ ') + gateEsc(w.msg) + '</span>').join('');
+    }
+    function hookCandHtml(cands){
+      return cands.map(c => `
+        <div class="hook-cand ${c.key}">
+          <span class="hook-tag">${gateEsc(c.label)}</span>
+          <span class="hook-text">${gateEsc(c.text)}</span>
+          <button type="button" class="copy-btn" data-hook-copy="${gateEsc(c.text)}">복사</button>
+        </div>`).join('');
+    }
+    function renderHookBox(p, body){
+      const title = p.title || '';
+      const warns = hookWarnings(title, body);
+      const cands = makeHookCandidates(title, body);
+      return `
+        <div class="post-box hook-box">
+          <div class="post-sec-title">
+            <span>🎯 뉴스 후킹 제목 5패턴</span>
+            <span class="hook-rule">손실경고 · 반전 · 숫자데드라인 · 리스트 · 시한부</span>
+          </div>
+          <div class="hook-warnrow" id="hookWarnCurrent">${hookWarnHtml(warns)}</div>
+          <div class="hook-cands" id="hookOut">${hookCandHtml(cands)}</div>
+          <div class="hook-custom">
+            <input id="hookInput" type="text" value="${gateEsc(title)}" placeholder="제목을 붙여넣으면 5패턴 후보로 바꿔 줍니다" onkeydown="if(event.key==='Enter')hookRegen()" />
+            <button type="button" class="btn-sub" onclick="hookRegen()">🔁 이 제목 5패턴으로 변환</button>
+          </div>
+          <div class="copy-hint">숫자·날짜는 제목과 본문에서 <b>그대로 뽑아</b> 씁니다. 팩트는 그대로 두고 문장만 다듬어 고르세요. <b>보도자료체(~입니다)</b>와 <b>~될까?</b>만 반복하지 말고 다섯 패턴을 번갈아 쓰면 됩니다.</div>
+        </div>`;
+    }
+    function hookRegen(){
+      const el = document.getElementById('hookInput');
+      const out = document.getElementById('hookOut');
+      const warnEl = document.getElementById('hookWarnCurrent');
+      if(!el || !out) return;
+      const title = el.value.trim();
+      const cur = window.__currentPost || {};
+      /* 지금 원고 제목이면 본문에서 숫자·날짜를 보충하고, 다른 제목으로 바꿨으면 그 제목 안의 숫자·날짜만 쓴다 */
+      const body = (title && title === String(cur.title || '').trim()) ? (window.__currentBody || '') : '';
+      out.innerHTML = hookCandHtml(makeHookCandidates(title, body));
+      if(warnEl) warnEl.innerHTML = hookWarnHtml(hookWarnings(title, body));
+      bindHookCopy(out); bindHookCopy(warnEl);
+    }
+    function bindHookCopy(root){
+      if(!root) return;
+      root.querySelectorAll('[data-hook-copy]').forEach(btn => {
+        if(btn._hookBound) return;
+        btn._hookBound = true;
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-hook-copy') || '', '후킹 제목'));
+      });
+    }
+
+    /* ============================================================
+       🧾 체험단 발행 체크리스트 — 필수 키워드 횟수 · 동영상 · 공정위 배너 · 네이버 지도
+       ============================================================ */
+    const FOOD_CL_KEY = 'woori_food_check_v1';
+    function foodClAll(){
+      try { const x = JSON.parse(localStorage.getItem(FOOD_CL_KEY) || '{}'); return (x && typeof x === 'object') ? x : {}; } catch { return {}; }
+    }
+    function foodClState(slug){
+      const all = foodClAll();
+      return Object.assign({ kws: '', times: 3, video: false, banner: false, map: false }, all[slug] || {});
+    }
+    function foodClSave(slug, state){
+      const all = foodClAll(); all[slug] = state;
+      try { localStorage.setItem(FOOD_CL_KEY, JSON.stringify(all)); } catch(e){}
+    }
+    function foodClDetect(body){
+      const b = String(body || '');
+      return {
+        videoSlot: /\[\s*(?:영상|동영상)[^\]]*\]|동영상|비디오|video/i.test(b),
+        bannerSlot: /\[\s*[^\]]*배너[^\]]*\]|스폰서\s*배너|배너\s*(?:삽입|첨부)/i.test(b),
+        disclosure: /제공\s*받아|제공받아|협찬|소정의\s*대가|대가를\s*받|원고료/.test(b),
+        map: /네이버\s*지도|naver\.me|지도\s*(?:첨부|삽입)/i.test(b)
+      };
+    }
+    function foodClCount(text, kw){
+      if(!kw) return 0;
+      const src = String(text || '').toLowerCase();
+      const k = String(kw).toLowerCase();
+      let n = 0, i = 0;
+      while((i = src.indexOf(k, i)) >= 0){ n++; i += k.length; }
+      return n;
+    }
+    function foodClKwHtml(body, title, state){
+      const kws = String(state.kws || '').split(/[,\n]/).map(s => s.trim()).filter(Boolean);
+      const times = Math.max(1, Number(state.times) || 3);
+      if(!kws.length) return '<div class="cl-hint">키워드를 쉼표로 넣고 <b>[횟수 세기]</b>를 누르면 제목+본문에 몇 번 들어갔는지 셉니다. (체험단은 보통 3회 이상)</div>';
+      let allOk = true;
+      const rows = kws.map(kw => {
+        const nb = foodClCount(body, kw), nt = foodClCount(title, kw), n = nb + nt;
+        if(n < times) allOk = false;
+        const cls = n >= times ? 'ok' : (n > 0 ? 'warn' : 'bad');
+        return `<span class="cl-kw ${cls}">${cls === 'ok' ? '✅' : '⚠️'} ${gateEsc(kw)} · ${n}회 (본문 ${nb}${nt ? ' · 제목 ' + nt : ''} / 목표 ${times}회)</span>`;
+      }).join('');
+      return `<div class="cl-kwres">${rows}</div>` + (allOk
+        ? '<div class="cl-hint" style="color:var(--brand);font-weight:700;">✅ 필수 키워드 목표 횟수를 모두 채웠습니다.</div>'
+        : '<div class="cl-hint" style="color:#b45309;font-weight:700;">⚠️ 목표 횟수에 못 미치는 키워드가 있습니다 — 본문에 자연스럽게 더 넣어 주세요.</div>');
+    }
+    function renderFoodChecklist(p, body){
+      const slug = String(p.slug || '');
+      const st = foodClState(slug);
+      const det = foodClDetect(body);
+      const items = [
+        { k: 'video', ico: '🎬', name: '동영상 첨부', lv: det.videoSlot ? 'warn' : 'warn',
+          auto: det.videoSlot ? '본문에 영상 자리 있음 — 실제 영상 올렸는지 확인' : '본문에 영상 자리 없음(필요하면 추가)' },
+        { k: 'banner', ico: '🏷️', name: '공정위 배너(제공 표시)', lv: (det.bannerSlot || det.disclosure) ? 'warn' : 'bad',
+          auto: det.bannerSlot ? '배너 자리 있음 — 실제 배너 붙였는지 확인' : (det.disclosure ? '대가 문구 있음 — 스폰서 배너 자리 확인' : '배너·제공 표시 없음') },
+        { k: 'map', ico: '🗺️', name: '네이버 지도 첨부', lv: det.map ? 'ok' : 'bad',
+          auto: det.map ? '본문에 지도·링크 있음' : '지도 첨부 없음' }
+      ];
+      const isExp = /체험단/.test(String(p.category || ''));
+      return `
+        <div class="post-box food-cl-box">
+          <div class="post-sec-title">
+            <span>🧾 체험단 발행 체크리스트</span>
+            <span class="hook-rule">${isExp ? '체험단 글' : '맛집·일상 글'} · 발행 직전 최종 확인</span>
+          </div>
+          <div class="cl-row">
+            <div class="cl-k">1️⃣ 필수 키워드 횟수</div>
+            <div class="cl-v">
+              <div class="cl-kwrow">
+                <input id="clKwInput" type="text" value="${gateEsc(st.kws || '')}" placeholder="키워드 쉼표로 구분 (예: 역곡 미용실, 가르마펌)" onkeydown="if(event.key==='Enter')clApplyKw()" />
+                <label class="cl-times">목표 <input id="clKwTimes" type="number" min="1" max="10" value="${Math.max(1, Number(st.times) || 3)}">회</label>
+                <button type="button" class="btn-sub" onclick="clApplyKw()">🔢 횟수 세기</button>
+              </div>
+              <div id="clKwOut">${foodClKwHtml(body, p.title, st)}</div>
+            </div>
+          </div>
+          ${items.map(it => `
+          <div class="cl-row">
+            <div class="cl-k">${it.ico} ${gateEsc(it.name)}</div>
+            <div class="cl-v">
+              <span class="hook-warn ${it.lv}">${it.lv === 'ok' ? '✅ ' : '⚠️ '}${gateEsc(it.auto)}</span>
+              <label class="cl-check"><input type="checkbox" ${st[it.k] ? 'checked' : ''} onchange="clToggle('${it.k}', this.checked)"> 확인했어요</label>
+            </div>
+          </div>`).join('')}
+          <div class="copy-hint">체크 표시와 키워드는 이 기기에 자동 저장됩니다. 키워드 횟수는 <b>제목+본문</b> 전체에서 셉니다(대소문자 무시).</div>
+        </div>`;
+    }
+    function clApplyKw(){
+      const p = window.__currentPost || {};
+      const slug = String(p.slug || '');
+      const inp = document.getElementById('clKwInput');
+      const timesEl = document.getElementById('clKwTimes');
+      const out = document.getElementById('clKwOut');
+      if(!inp || !out) return;
+      const st = foodClState(slug);
+      st.kws = inp.value;
+      st.times = Math.max(1, Number(timesEl && timesEl.value) || 3);
+      foodClSave(slug, st);
+      out.innerHTML = foodClKwHtml(window.__currentBody || '', p.title || '', st);
+    }
+    function clToggle(k, on){
+      const p = window.__currentPost || {};
+      const slug = String(p.slug || '');
+      const st = foodClState(slug);
+      st[k] = !!on;
+      foodClSave(slug, st);
+    }
+
     async function renderPostDetail(idx) {
       activePostIdx = idx;
       renderPostPills();
@@ -2416,6 +2692,7 @@
             <button type="button" class="revise-chip" onclick="fillRevisePreset('숫자·날짜·팩트 크로스체크 다시 해주세요')">🔍 팩트 재확인</button>
             <button type="button" class="revise-chip" onclick="fillRevisePreset('말투랑 가독성 좀 더 자연스럽게 다듬어주세요')">✍️ 말투·가독성 다듬기</button>
             <button type="button" class="revise-chip" onclick="fillRevisePreset('제목이나 썸네일 문구 좀 더 당기게 바꿔주세요')">🖼️ 제목·썸네일 수정</button>
+            ${gate.type === 'news' ? `<button type="button" class="revise-chip" onclick="fillRevisePreset('제목을 손실경고·반전·숫자데드라인·리스트·시한부 5패턴 후보로 다시 뽑아주세요. 보도자료체(~입니다)·~될까? 반복 금지')">🎯 제목 5패턴 재요청</button>` : ''}
           </div>
           <div class="revise-row">
             <input id="reviseInput" class="revise-input" type="text" placeholder="수정할 내용을 적고 누르면 게시판에 바로 올라갑니다..." onkeydown="if(event.key==='Enter')sendReviseRequest()" />
@@ -2434,10 +2711,14 @@
           ${titles.map((t, n) => `
             <div class="title-item ${t.rec ? 'rec' : ''}">
               <span><strong>[${t.label}]</strong> ${t.text}</span>
-              <button class="copy-btn" onclick="copyText(${JSON.stringify(t.text)}, '제목')">복사</button>
+              <button class="copy-btn" data-copy-title="${gateEsc(t.text)}" onclick="copyText(this.getAttribute('data-copy-title')||'', '제목')">복사</button>
             </div>
+            ${gate.type === 'news' ? `<div class="title-warn">${hookTitleWarnHtml(hookTitleWarnings(t.text))}</div>` : ''}
           `).join('')}
         </div>
+
+        ${gate.type === 'news' ? renderHookBox(p, bodyText) : ''}
+        ${gate.type === 'food' ? renderFoodChecklist(p, bodyText) : ''}
 
         <div class="post-box">
           <div class="post-sec-title">
@@ -2488,6 +2769,7 @@
       if (p.insta_caption && document.getElementById('instaPreview')) {
         document.getElementById('instaPreview').textContent = p.insta_caption;
       }
+      bindHookCopy(detail);
     }
 
     function copyInstaCaption(){
