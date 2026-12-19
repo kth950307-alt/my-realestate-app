@@ -2858,7 +2858,7 @@ const MAG_COLOR = { white:'#FFFFFF', gold:'#F7D266', red:'#FF7B7B', mint:'#7DF0C
 /* 주제별 배경 12종 — 클릭 한 번으로 배경 교체 (assets/magazine-bg, 텍스트·워터마크 없음) */
 const MAG_BG_DIR = './assets/magazine-bg/';
 const MAG_PRESETS = [
-  { f:'01-apt-day',          lb:'신축 아파트' },
+  { f:'01-apt-day',          lb:'신축 아파트(반복 금지)' },
   { f:'02-apt-night',        lb:'아파트 야경' },
   { f:'03-subway-gtx',       lb:'지하철·GTX' },
   { f:'04-modelhouse',       lb:'모델하우스' },
@@ -2872,6 +2872,21 @@ const MAG_PRESETS = [
   { f:'12-incheon-cheongna', lb:'인천 청라' }
 ];
 const MAG_PRESET_CACHE = {};
+
+/* ── 같은 배경 반복 차단 (2026-12-19) ─────────────────────────────────
+   최근 10장에서 쓴 배경을 다시 고르면 한 번 더 확인을 받는다.
+   목록에 글이 쌓였을 때 썸네일이 다 똑같아 보이는 걸 막는 장치. */
+const PRESET_LOG_KEY = 'woori_thumb_preset_log';
+function presetLog(){
+  try { const v = JSON.parse(localStorage.getItem(PRESET_LOG_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+  catch(e){ return []; }
+}
+function presetUsedRecently(f){ return presetLog().slice(-10).indexOf(f) >= 0; }
+function pushPresetLog(f){
+  const log = presetLog().filter(function(x){ return x !== f; });
+  log.push(f);
+  try { localStorage.setItem(PRESET_LOG_KEY, JSON.stringify(log.slice(-10))); } catch(e){}
+}
 
 function presetInfo(f){
   for (let i = 0; i < MAG_PRESETS.length; i++) if (MAG_PRESETS[i].f === f) return MAG_PRESETS[i];
@@ -2917,6 +2932,11 @@ function applyMagPreset(f, silent){
   const p = presetInfo(f);
   if (!p) return;
   const fill = function(img){
+    if (!silent && presetUsedRecently(f)){
+      const ok = confirm('최근 10장 안에 쓴 배경입니다.\n같은 배경이 반복되면 블로그 목록에서 다 비슷해 보입니다.\n그래도 이 배경으로 할까요?');
+      if (!ok) return;
+    }
+    if (!silent) pushPresetLog(f);
     S.magImg = img;
     S.magPreset = f;
     MOS.regions.mag = []; mosTouch();

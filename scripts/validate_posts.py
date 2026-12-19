@@ -28,6 +28,12 @@
   [맛집·일상]
     - 이미지 보통 10~20장 (벗어나면 WARN)
     - 본문 비어 있지 않음 · 자리 표시 금지 (공통)
+  [썸네일] (2026-12-19 추가)
+    - index.json 이 가리키는 썸네일 파일이 있는가 (FAIL)
+    - 다른 글과 파일 해시·지각 해시가 같은 썸네일이 있는가 (FAIL)
+    - 최근 10편과 같은 배경 사진을 다시 썼는가 (FAIL)
+    - 앞 글과 같은 썸네일 템플릿인가 (FAIL)
+    ※ 판정은 scripts/thumb_guard.py 가 한다.
   [공장·매물]
     - `작업홀` 금칙어 금지 (FAIL)
     - `부가세 별도` 언급 (없으면 WARN)
@@ -358,6 +364,27 @@ def print_report(reports: list[Report]) -> None:
         print("✅ 전체 검수 통과 — 그대로 올려도 됩니다.")
 
 
+def attach_thumb_checks(reports: list[Report], root: Path) -> list[str]:
+    """썸네일 중복 차단 결과를 원고별 검수 항목으로 붙인다."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import thumb_guard  # type: ignore
+    except Exception as exc:  # pragma: no cover
+        for r in reports:
+            r.add("warn", f"썸네일 검사기를 불러오지 못했습니다: {exc}")
+        return []
+    result = thumb_guard.audit(root)
+    problems = result["problems"]
+    for r in reports:
+        msgs = [m for lvl, m in problems.get(r.slug, []) if lvl == "fail"]
+        if msgs:
+            for m in msgs[:3]:
+                r.add("fail", f"썸네일: {m}")
+        else:
+            r.add("pass", "썸네일 중복·연속 배치 없음")
+    return result.get("unregistered", [])
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description="우리부동산 원고·이미지함 자동 검수 게이트 (posts/index.json 검사)"
@@ -400,6 +427,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
     reports = [validate_post(root, p) for p in posts]
+    unregistered = attach_thumb_checks(reports, root)
 
     if args.json:
         out = {
@@ -409,6 +437,7 @@ def main(argv: list[str] | None = None) -> int:
                 "warn": sum(1 for r in reports if r.status == "warn"),
                 "fail": sum(1 for r in reports if r.status == "fail"),
             },
+            "thumb_unregistered": unregistered,
             "posts": [
                 {
                     "slug": r.slug,

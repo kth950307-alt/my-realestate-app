@@ -64,7 +64,10 @@
       }
     ],
     "priority_score": 96,
-    "priority_reason": "압구정 36억 증발·강남 급매 — 전국구 화제성 최상"
+    "priority_reason": "압구정 36억 증발·강남 급매 — 전국구 화제성 최상",
+    "thumb_template": "chart",
+    "thumb_template_label": "④ 실사·데이터 차트형",
+    "thumb_bg": "chart:red"
   },
   {
     "slug": "2026-12-18-yongsan-slamdunk-popup",
@@ -205,7 +208,10 @@
       }
     ],
     "priority_score": 72,
-    "priority_reason": "송도 앰코 2,661억 준공 — 인천·송도 실수요 검색"
+    "priority_reason": "송도 앰코 2,661억 준공 — 인천·송도 실수요 검색",
+    "thumb_template": "split",
+    "thumb_template_label": "③ 좌우·상하 분할형",
+    "thumb_bg": "photo:cleanroom"
   },
   {
     "slug": "2026-12-18-geomdan-seohae-grandble",
@@ -274,7 +280,10 @@
     "priority_reason": "검단 84㎡ 5억8천 — 인천 청약 대기자 최대 관심",
     "deadline": "2026-12-30",
     "deadline_label": "청약",
-    "deadline_note": "12/28 특공 · 12/29 1순위 · 12/30 2순위"
+    "deadline_note": "12/28 특공 · 12/29 1순위 · 12/30 2순위",
+    "thumb_template": "map",
+    "thumb_template_label": "① 지도·구역 그래픽형",
+    "thumb_bg": "map:ocean"
   },
   {
     "slug": "2026-12-18-seoul-gyeonggi-toheo-6m",
@@ -504,7 +513,10 @@
       }
     ],
     "priority_score": 88,
-    "priority_reason": "변동 6.75% vs 고정 6.18% 역전 — 대출 갈아타기 수요 직격"
+    "priority_reason": "변동 6.75% vs 고정 6.18% 역전 — 대출 갈아타기 수요 직격",
+    "thumb_template": "chart",
+    "thumb_template_label": "④ 실사·데이터 차트형",
+    "thumb_bg": "chart:navy"
   },
   {
     "slug": "2026-12-18-seoul-sale-drop-jeonse-97w",
@@ -571,7 +583,10 @@
       }
     ],
     "priority_score": 87,
-    "priority_reason": "매매 -0.10% 최대 낙폭 vs 전세 97주 — 매매·전세 양극화"
+    "priority_reason": "매매 -0.10% 최대 낙폭 vs 전세 97주 — 매매·전세 양극화",
+    "thumb_template": "magazine",
+    "thumb_template_label": "② 매거진 화이트/그린 카드형",
+    "thumb_bg": "magazine:teal"
   },
   {
     "slug": "2026-12-18-gyeongin-line-underground",
@@ -638,7 +653,10 @@
       }
     ],
     "priority_score": 95,
-    "priority_reason": "경인선 지하화 9.5조 — 인천·부천 홈그라운드 최대 관심"
+    "priority_reason": "경인선 지하화 9.5조 — 인천·부천 홈그라운드 최대 관심",
+    "thumb_template": "map",
+    "thumb_template_label": "① 지도·구역 그래픽형",
+    "thumb_bg": "map:navy"
   },
   {
     "slug": "2026-12-18-yeongjong-bio-cluster",
@@ -705,7 +723,10 @@
       }
     ],
     "priority_score": 78,
-    "priority_reason": "영종 148만㎡ 특화단지 12/21 심의 — 발표 앞두고 검색 몰림"
+    "priority_reason": "영종 148만㎡ 특화단지 12/21 심의 — 발표 앞두고 검색 몰림",
+    "thumb_template": "split",
+    "thumb_template_label": "③ 좌우·상하 분할형",
+    "thumb_bg": "photo:vacant-land"
   },
   {
     "slug": "2026-12-18-dsr-income-avg-2027",
@@ -772,7 +793,10 @@
       }
     ],
     "priority_score": 92,
-    "priority_reason": "1/1 시행 DSR 소득산정 — 한도 7,500만↓ 대출 수요자 필독"
+    "priority_reason": "1/1 시행 DSR 소득산정 — 한도 7,500만↓ 대출 수요자 필독",
+    "thumb_template": "chart",
+    "thumb_template_label": "④ 실사·데이터 차트형",
+    "thumb_bg": "chart:violet"
   },
   {
     "slug": "2026-12-18-incheon-bucheon-unranked",
@@ -839,7 +863,10 @@
       }
     ],
     "priority_score": 70,
-    "priority_reason": "인천·부천 무순위 0.42대1 — 미달 원인·다음 청약 실전"
+    "priority_reason": "인천·부천 무순위 0.42대1 — 미달 원인·다음 청약 실전",
+    "thumb_template": "magazine",
+    "thumb_template_label": "② 매거진 화이트/그린 카드형",
+    "thumb_bg": "magazine:coral"
   },
   {
     "slug": "2026-12-18-seoul-jeonse-800m-gyeyang",
@@ -906,7 +933,10 @@
       }
     ],
     "priority_score": 88,
-    "priority_reason": "서울 국평 전세 8.4억 vs 계양 대안 — 전세 수요자 클릭"
+    "priority_reason": "서울 국평 전세 8.4억 vs 계양 대안 — 전세 수요자 클릭",
+    "thumb_template": "split",
+    "thumb_template_label": "③ 좌우·상하 분할형",
+    "thumb_bg": "photo:apt-dusk"
   },
   {
     "slug": "2026-12-18-relocation-loan-after-value",
@@ -973,7 +1003,10 @@
       }
     ],
     "priority_score": 76,
-    "priority_reason": "이주비대출 1/25 한도 4억→5.2억 — 재개발 조합원 관심"
+    "priority_reason": "이주비대출 1/25 한도 4억→5.2억 — 재개발 조합원 관심",
+    "thumb_template": "chart",
+    "thumb_template_label": "④ 실사·데이터 차트형",
+    "thumb_bg": "chart:slate"
   },
   {
     "slug": "2026-12-18-housing-pension-trust-2027",
@@ -1040,7 +1073,10 @@
       }
     ],
     "priority_score": 86,
-    "priority_reason": "주택연금+월세 189만 — 1/1 시행 앞두고 노후·자산 관심"
+    "priority_reason": "주택연금+월세 189만 — 1/1 시행 앞두고 노후·자산 관심",
+    "thumb_template": "magazine",
+    "thumb_template_label": "② 매거진 화이트/그린 카드형",
+    "thumb_bg": "magazine:lime"
   },
   {
     "slug": "2026-12-18-metropolitan-housing-supply-2026",
@@ -1107,7 +1143,10 @@
       }
     ],
     "priority_score": 60,
-    "priority_reason": "수도권 착공 4만 미달 — 공급 부족 전망"
+    "priority_reason": "수도권 착공 4만 미달 — 공급 부족 전망",
+    "thumb_template": "chart",
+    "thumb_template_label": "④ 실사·데이터 차트형",
+    "thumb_bg": "chart:amber"
   },
   {
     "slug": "2026-12-17-seoknam-3f",
@@ -1586,7 +1625,10 @@
       }
     ],
     "priority_score": 74,
-    "priority_reason": "국토부 30조 전월세 대책 — 전세난 관심층"
+    "priority_reason": "국토부 30조 전월세 대책 — 전세난 관심층",
+    "thumb_template": "split",
+    "thumb_template_label": "③ 좌우·상하 분할형",
+    "thumb_bg": "photo:street-shops"
   },
   {
     "slug": "2026-12-17-jaechohwan-banpo",
@@ -1656,7 +1698,10 @@
     "priority_reason": "반포현대 재초환 179억·12/30 시한 — 재건축 조합원 직격",
     "deadline": "2026-12-30",
     "deadline_label": "시한",
-    "deadline_note": "서초구 재초환 부과 시한 12/30"
+    "deadline_note": "서초구 재초환 부과 시한 12/30",
+    "thumb_template": "chart",
+    "thumb_template_label": "④ 실사·데이터 차트형",
+    "thumb_bg": "chart:red"
   },
   {
     "slug": "2026-12-17-seocho-artpalace-1st",
@@ -1723,7 +1768,10 @@
       }
     ],
     "priority_score": 48,
-    "priority_reason": "서초 아트팰리스 경쟁률 결과 — 이미 끝난 청약"
+    "priority_reason": "서초 아트팰리스 경쟁률 결과 — 이미 끝난 청약",
+    "thumb_template": "map",
+    "thumb_template_label": "① 지도·구역 그래픽형",
+    "thumb_bg": "map:coral"
   },
   {
     "slug": "2026-12-17-gwacheon-juam-c2",
@@ -1963,7 +2011,10 @@
     "priority_reason": "하남 장기전세 월세 0원 — 12/21 접수 시작, 서류 준비",
     "deadline": "2026-12-23",
     "deadline_label": "접수",
-    "deadline_note": "12/21 우선1순위 · 12/22 2·3순위 · 12/23 일반"
+    "deadline_note": "12/21 우선1순위 · 12/22 2·3순위 · 12/23 일반",
+    "thumb_template": "magazine",
+    "thumb_template_label": "② 매거진 화이트/그린 카드형",
+    "thumb_bg": "magazine:forest"
   },
   {
     "slug": "2026-12-17-seoul-longterm-review",
@@ -2030,7 +2081,10 @@
       }
     ],
     "priority_score": 52,
-    "priority_reason": "서울 장기전세 개편은 미확정 — 오해 정리"
+    "priority_reason": "서울 장기전세 개편은 미확정 — 오해 정리",
+    "thumb_template": "split",
+    "thumb_template_label": "③ 좌우·상하 분할형",
+    "thumb_bg": "photo:river-skyline"
   },
   {
     "slug": "2026-12-17-cheongna-line7-plan",
@@ -2164,7 +2218,10 @@
       }
     ],
     "priority_score": 83,
-    "priority_reason": "위반건축물 18개월 양성화 — 건물주·중개사 실무 최대 관심"
+    "priority_reason": "위반건축물 18개월 양성화 — 건물주·중개사 실무 최대 관심",
+    "thumb_template": "magazine",
+    "thumb_template_label": "② 매거진 화이트/그린 카드형",
+    "thumb_bg": "magazine:amber"
   },
   {
     "slug": "2026-12-17-siheung-geomo-a10",
@@ -2436,7 +2493,10 @@
     "priority_reason": "도시정비법 입법예고 — 재개발 조합원 의견 제출",
     "deadline": "2027-01-25",
     "deadline_label": "의견제출",
-    "deadline_note": "입법예고 의견 12/16~2027/1/25"
+    "deadline_note": "입법예고 의견 12/16~2027/1/25",
+    "thumb_template": "magazine",
+    "thumb_template_label": "② 매거진 화이트/그린 카드형",
+    "thumb_bg": "magazine:forest"
   },
   {
     "slug": "2026-12-16-gongsi-2027",
@@ -2506,7 +2566,10 @@
     "priority_reason": "2027 공시가격안 인천 1.30% — 보유세·재산세 관심",
     "deadline": "2027-01-04",
     "deadline_label": "의견제출",
-    "deadline_note": "열람·의견제출 12/16~1/4"
+    "deadline_note": "열람·의견제출 12/16~1/4",
+    "thumb_template": "chart",
+    "thumb_template_label": "④ 실사·데이터 차트형",
+    "thumb_bg": "chart:ocean"
   },
   {
     "slug": "2026-12-16-yongin-raon",
@@ -2576,7 +2639,10 @@
     "priority_reason": "용인 반도체클러스터 라온프라이빗 — 청약 마감",
     "deadline": "2026-12-17",
     "deadline_label": "청약",
-    "deadline_note": "12/16 1순위 · 12/17 2순위"
+    "deadline_note": "12/16 1순위 · 12/17 2순위",
+    "thumb_template": "map",
+    "thumb_template_label": "① 지도·구역 그래픽형",
+    "thumb_bg": "map:navy"
   },
   {
     "slug": "2026-12-16-ai-broker-edu",
@@ -2647,7 +2713,10 @@
     "deadline": "2026-12-28",
     "deadline_label": "신청",
     "deadline_note": "12/28 19:00 설명회 · 신청 ~12/28 19:00",
-    "deadline_priority": false
+    "deadline_priority": false,
+    "thumb_template": "split",
+    "thumb_template_label": "③ 좌우·상하 분할형",
+    "thumb_bg": "photo:office-interior"
   },
   {
     "slug": "2026-12-16-yeokgok-cafe-caramel",
@@ -2847,7 +2916,10 @@
       }
     ],
     "priority_score": 56,
-    "priority_reason": "서울 국평 84㎡ vs 59㎡ 쏠림 — 청약 전략"
+    "priority_reason": "서울 국평 84㎡ vs 59㎡ 쏠림 — 청약 전략",
+    "thumb_template": "magazine",
+    "thumb_template_label": "② 매거진 화이트/그린 카드형",
+    "thumb_bg": "magazine:mint"
   },
   {
     "slug": "2026-12-16-pangjours-sangdong",
@@ -3187,8 +3259,8 @@
     "images": [
       {
         "label": "대표 썸네일",
-        "url": "posts/2026-12-16-forecast-2027/forecast-2027-thumb.png",
-        "filename": "forecast-2027-thumb.png"
+        "url": "posts/2026-12-16-forecast-2027/thumb.png",
+        "filename": "thumb.png"
       },
       {
         "label": "요약 슬라이드",
@@ -3237,7 +3309,10 @@
       }
     ],
     "priority_score": 58,
-    "priority_reason": "2027 집값 전망 3~4.5% — 두 기관 전망 비교"
+    "priority_reason": "2027 집값 전망 3~4.5% — 두 기관 전망 비교",
+    "thumb_template": "chart",
+    "thumb_template_label": "④ 실사·데이터 차트형",
+    "thumb_bg": "chart:forest"
   },
   {
     "slug": "2026-12-16-seoul-jeonse",
@@ -3253,8 +3328,8 @@
     "images": [
       {
         "label": "대표 썸네일",
-        "url": "posts/2026-12-16-seoul-jeonse/seoul-jeonse-thumb.png",
-        "filename": "seoul-jeonse-thumb.png"
+        "url": "posts/2026-12-16-seoul-jeonse/thumb.png",
+        "filename": "thumb.png"
       },
       {
         "label": "요약 슬라이드",
@@ -3303,7 +3378,10 @@
       }
     ],
     "priority_score": 68,
-    "priority_reason": "서울 전셋값 역대 최고 — 5억 이하 도봉 1곳"
+    "priority_reason": "서울 전셋값 역대 최고 — 5억 이하 도봉 1곳",
+    "thumb_template": "map",
+    "thumb_template_label": "① 지도·구역 그래픽형",
+    "thumb_bg": "map:violet"
   },
   {
     "slug": "2026-12-16-lh-incheon-4t",

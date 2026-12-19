@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "generator": "scripts/thumbgen.py",
+  "posts": {
+    "2026-12-16-urban-redev": {
+      "template": "magazine",
+      "palette": "forest",
+      "variant": "list",
+      "bg_id": "magazine:list:forest",
+      "thumb_url": "posts/2026-12-16-urban-redev/thumb.png",
+      "thumb_sha256": "f7ab238ff21b78f4cc04ccaa1a5778c0a1508735b3461fa41d0452e8fc0f9f62",
+      "thumb_dhash": 7035538976627561829
+    },
+    "2026-12-16-gongsi-2027": {
+      "template": "chart",
+      "palette": "ocean",
+      "variant": null,
+      "bg_id": "chart:bars:ocean",
+      "thumb_url": "posts/2026-12-16-gongsi-2027/thumb.png",
+      "thumb_sha256": "0bf75c97ee75a0a3ad0c0a40f5cd5a5a142eb81c317d4f9d24a2fccdbe790f09",
+      "thumb_dhash": 7314174735843001703
+    },
+    "2026-12-16-yongin-raon": {
+      "template": "map",
+      "palette": "navy",
+      "variant": null,
+      "bg_id": "map:navy:['31191']",
+      "thumb_url": "posts/2026-12-16-yongin-raon/thumb.png",
+      "thumb_sha256": "055a82be9e3ddede9542b9d88841d83f60abf3c861a4829aba5a886822b9bf7f",
+      "thumb_dhash": 7307475008887538019
+    },
+    "2026-12-16-ai-broker-edu": {
+      "template": "split",
+      "palette": "slate",
+      "variant": "right",
+      "bg_id": "photo:office-interior",
+      "thumb_url": "posts/2026-12-16-ai-broker-edu/thumb.png",
+      "bg_sha256": "1b1d57ca7fd3ee4beb6fe8494851fb24e246839daa53f38db50828f01e37c956",
+      "bg_dhash": 15820103082365065,
+      "thumb_sha256": "7524a0c6ef242d7f105759e3329bee1cca8b11f377b30598d5f623eaa4bcd01c",
+      "thumb_dhash": 11429826323956816474
+    },
+    "2026-12-16-seoul-84-decline": {
+      "template": "magazine",
+      "palette": "mint",
+      "variant": "cards",
+      "bg_id": "magazine:cards:mint",
+      "thumb_url": "posts/2026-12-16-seoul-84-decline/thumb.png",
+      "thumb_sha256": "5834f848adbee9b12ad306d32735985e03fcd487b2ac239fc406149b9252184b",
+      "thumb_dhash": 6990027978108374337
+    },
+    "2026-12-16-forecast-2027": {
+      "template": "chart",
+      "palette": "forest",
+      "variant": null,
+      "bg_id": "chart:bars:forest",
+      "thumb_url": "posts/2026-12-16-forecast-2027/thumb.png",
+      "thumb_sha256": "4a61d2b1f53af841aa86e8c66694c624afa91287225eb31223e247a9b47bccaa",
+      "thumb_dhash": 8197443211101539663
+    },
+    "2026-12-16-seoul-jeonse": {
+      "template": "map",
+      "palette": "violet",
+      "variant": null,
+      "bg_id": "map:violet:['11100']",
+      "thumb_url": "posts/2026-12-16-seoul-jeonse/thumb.png",
+      "thumb_sha256": "0fab4f54996235742733f0e21af74925c60cd56e1c6bb55d99b07519307661b7",
+      "thumb_dhash": 8231903492202269043
+    },
+    "2026-12-17-molit-jeonse-plan": {
+      "template": "split",
+      "palette": "forest",
+      "variant": "top",
+      "bg_id": "photo:street-shops",
+      "thumb_url": "posts/2026-12-17-molit-jeonse-plan/thumb.png",
+      "bg_sha256": "2bca11694bb27286336df0068ef270dbb11cf3b8c68cd15652b464f246867fd7",
+      "bg_dhash": 17540946436291316748,
+      "thumb_sha256": "dfdfda3f3cba458a023a7b1de0f7947f91795005bd3da8b2ddb4d81e568754e8",
+      "thumb_dhash": 10826247663978892812
+    },
+    "2026-12-17-jaechohwan-banpo": {
+      "template": "chart",
+      "palette": "red",
+      "variant": null,
+      "bg_id": "chart:timeline:red",
+      "thumb_url": "posts/2026-12-17-jaechohwan-banpo/thumb.png",
+      "thumb_sha256": "0026bf63caf533c387333b74b4f6d88acfa7a7ad6ef169191b4d8f2c0b825980",
+      "thumb_dhash": 8323075203385345487
+    },
+    "2026-12-17-seocho-artpalace-1st": {
+      "template": "map",
+      "palette": "coral",
+      "variant": null,
+      "bg_id": "map:coral:['11220']",
+      "thumb_url": "posts/2026-12-17-seocho-artpalace-1st/thumb.png",
+      "thumb_sha256": "13f87dd55336f96a1220e9da307496023352a87c30e9bf41be546219606a70fd",
+      "thumb_dhash": 8671279389462825285
+    },
+    "2026-12-17-hanam-longterm-jeonse": {
+      "template": "magazine",
+      "palette": "forest",
+      "variant": "big",
+      "bg_id": "magazine:big:forest",
+      "thumb_url": "posts/2026-12-17-hanam-longterm-jeonse/thumb.png",
+      "thumb_sha256": "403299dfdc9a2bb640cdd093924d5c4822835f97d73116935a3889468a2fba1b",
+      "thumb_dhash": 7318660596015647047
+    },
+    "2026-12-17-seoul-longterm-review": {
+      "template": "split",
+      "palette": "navy",
+      "variant": "left",
+      "bg_id": "photo:river-skyline",
+      "thumb_url": "posts/2026-12-17-seoul-longterm-review/thumb.png",
+      "bg_sha256": "8ab9fad6552cd119744b39782fb4e8e89195eccdf8a8de8b4330f7a042dffc84",
+      "bg_dhash": 14418327504268234511,
+      "thumb_sha256": "3e850ab2c0413ea79592908755c3350ffa44add644aff19d34d533001fa76ff0",
+      "thumb_dhash": 7233139875638552099
+    },
+    "2026-12-17-legalize-illegal-building": {
+      "template": "magazine",
+      "palette": "amber",
+      "variant": "list",
+      "bg_id": "magazine:list:amber",
+      "thumb_url": "posts/2026-12-17-legalize-illegal-building/thumb.png",
+      "thumb_sha256": "8c9ba90c150db402b406d1f49abc86cca2594f8ad38329476adf67ed660cee94",
+      "thumb_dhash": 7315364720327609667
+    },
+    "2026-12-18-apgujeong-36b-drop": {
+      "template": "chart",
+      "palette": "red",
+      "variant": null,
+      "bg_id": "chart:line_down:red",
+      "thumb_url": "posts/2026-12-18-apgujeong-36b-drop/thumb.png",
+      "thumb_sha256": "88290adf8a6a2563ebcf1748d12bcf8d767b59ee5441cb1edfb598d6854ff28b",
+      "thumb_dhash": 8197097021191161669
+    },
+    "2026-12-18-amkor-songdo-test-fab": {
+      "template": "split",
+      "palette": "forest",
+      "variant": "right",
+      "bg_id": "photo:cleanroom",
+      "thumb_url": "posts/2026-12-18-amkor-songdo-test-fab/thumb.png",
+      "bg_sha256": "a5ff1188d32f956aef10b4b3b428cb9cdd3f3a5ec536dc8925e34e98503039cd",
+      "bg_dhash": 14106340293760207974,
+      "thumb_sha256": "e3978eda48868d809b632de1b740a0202cf8fdf7de19c24bea0fa888a8ec9dbc",
+      "thumb_dhash": 11447861600252263193
+    },
+    "2026-12-18-geomdan-seohae-grandble": {
+      "template": "map",
+      "palette": "ocean",
+      "variant": null,
+      "bg_id": "map:ocean:['23080']",
+      "thumb_url": "posts/2026-12-18-geomdan-seohae-grandble/thumb.png",
+      "thumb_sha256": "504268037c923ebcaec72030c41c7875827eead5093da8153cf0fc5eebed5553",
+      "thumb_dhash": 8175596327288917349
+    },
+    "2026-12-18-rate-reversal-498": {
+      "template": "chart",
+      "palette": "navy",
+      "variant": null,
+      "bg_id": "chart:cross:navy",
+      "thumb_url": "posts/2026-12-18-rate-reversal-498/thumb.png",
+      "thumb_sha256": "59e97e7722b359d2ecc6899c8b14f6ddcdcf32563567a48c7c4d5fe20a458528",
+      "thumb_dhash": 7188168067481675109
+    },
+    "2026-12-18-seoul-sale-drop-jeonse-97w": {
+      "template": "magazine",
+      "palette": "teal",
+      "variant": "big",
+      "bg_id": "magazine:big:teal",
+      "thumb_url": "posts/2026-12-18-seoul-sale-drop-jeonse-97w/thumb.png",
+      "thumb_sha256": "f52fc6540c3c4c6fe848f430d75aefa4bf81b455c2459d90bb7b7591b5b29ccd",
+      "thumb_dhash": 8179408911776433473
+    },
+    "2026-12-18-gyeongin-line-underground": {
+      "template": "map",
+      "palette": "navy",
+      "variant": null,
+      "bg_id": "map:navy:{'phase': '인천역~온수역 17개 역 · 인천 몫 13.9km 11개 역', 'stations': [{'name': '인천', 'sub': '출발'}, {'name': '부평', 'sub': '인천'}, {'name': '부개', 'sub': '인천'}, {'name': '부천', 'sub': '경기', 'on': False}, {'name': '역곡', 'sub': '경기', 'on': False}, {'name': '온수', 'sub': '서울', 'on': False}]}",
+      "thumb_url": "posts/2026-12-18-gyeongin-line-underground/thumb.png",
+      "thumb_sha256": "dfbe9aafa0164ea3e7299601b05a9c5d96426992f71781ec4b409cd0e0a07842",
+      "thumb_dhash": 8241949157465853281
+    },
+    "2026-12-18-yeongjong-bio-cluster": {
+      "template": "split",
+      "palette": "forest",
+      "variant": "top",
+      "bg_id": "photo:vacant-land",
+      "thumb_url": "posts/2026-12-18-yeongjong-bio-cluster/thumb.png",
+      "bg_sha256": "9728ddb58207b733369f05434f54a655eb112afa10aa0289901960b04dd78110",
+      "bg_dhash": 2022741203279937536,
+      "thumb_sha256": "1141ed5c3c80d386553e681b190b34e428cd1899477b58ecc8fe7e620366bcae",
+      "thumb_dhash": 10690026359950542848
+    },
+    "2026-12-18-dsr-income-avg-2027": {
+      "template": "chart",
+      "palette": "violet",
+      "variant": null,
+      "bg_id": "chart:steps:violet",
+      "thumb_url": "posts/2026-12-18-dsr-income-avg-2027/thumb.png",
+      "thumb_sha256": "41a0a0a84c6999c006ecc4618858081f09adce5efbe9cf2cab53bc23f84d9638",
+      "thumb_dhash": 7030649031971636679
+    },
+    "2026-12-18-incheon-bucheon-unranked": {
+      "template": "magazine",
+      "palette": "coral",
+      "variant": "cards",
+      "bg_id": "magazine:cards:coral",
+      "thumb_url": "posts/2026-12-18-incheon-bucheon-unranked/thumb.png",
+      "thumb_sha256": "6c6b3971bceb73b6d6b4dde197f52c59739e2738f983ea85519f5c1d8221a874",
+      "thumb_dhash": 7287813110773654883
+    },
+    "2026-12-18-seoul-jeonse-800m-gyeyang": {
+      "template": "split",
+      "palette": "slate",
+      "variant": "right",
+      "bg_id": "photo:apt-dusk",
+      "thumb_url": "posts/2026-12-18-seoul-jeonse-800m-gyeyang/thumb.png",
+      "bg_sha256": "35d87a935acf646e4ea7de472a0a2a6d9f8fa01e9e14a33069e98b28b78a6416",
+      "bg_dhash": 3907640871044587520,
+      "thumb_sha256": "f2b8dca496d808ed39b18a168bce24e56a5368a6d819a6f6d3b35f750e5df06f",
+      "thumb_dhash": 11048360935179270235
+    },
+    "2026-12-18-relocation-loan-after-value": {
+      "template": "chart",
+      "palette": "slate",
+      "variant": null,
+      "bg_id": "chart:bars:slate",
+      "thumb_url": "posts/2026-12-18-relocation-loan-after-value/thumb.png",
+      "thumb_sha256": "efff12ae5c78497b150ad29116bbdb62dd5ab3da2fe6e41b7637e2ebdcb51e07",
+      "thumb_dhash": 8197591675403339111
+    },
+    "2026-12-18-housing-pension-trust-2027": {
+      "template": "magazine",
+      "palette": "lime",
+      "variant": "big",
+      "bg_id": "magazine:big:lime",
+      "thumb_url": "posts/2026-12-18-housing-pension-trust-2027/thumb.png",
+      "thumb_sha256": "aa393c719a04c70b9a765211ff0d8dd11217c16dfbb65fd94ebe31081ceead42",
+      "thumb_dhash": 8325213034033532225
+    },
+    "2026-12-18-metropolitan-housing-supply-2026": {
+      "template": "chart",
+      "palette": "amber",
+      "variant": null,
+      "bg_id": "chart:bars:amber",
+      "thumb_url": "posts/2026-12-18-metropolitan-housing-supply-2026/thumb.png",
+      "thumb_sha256": "dde2663f9a833866963c00969f0d082405a181cee96caf15ee5dd377b2cab94b",
+      "thumb_dhash": 8467096238840452423
+    }
+  }
+}
