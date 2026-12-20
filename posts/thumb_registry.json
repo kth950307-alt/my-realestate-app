@@ -2,6 +2,15 @@
   "version": 1,
   "generator": "scripts/thumbgen.py",
   "posts": {
+    "2026-12-21-lh-gyeonggi-north-youth-rental": {
+      "template": "map",
+      "palette": "forest",
+      "variant": null,
+      "bg_id": "map:forest:['31230', '31200', '31101', '31103', '31104', '31080', '31130', '31120', '31180']",
+      "thumb_url": "posts/2026-12-21-lh-gyeonggi-north-youth-rental/thumb.png",
+      "thumb_sha256": "105fe5a338acc1926272e9555b45ec8efe75ea99528e432d4d37a06c3c7ae068",
+      "thumb_dhash": 5570166824589137253
+    },
     "2026-12-16-urban-redev": {
       "template": "magazine",
       "palette": "forest",
