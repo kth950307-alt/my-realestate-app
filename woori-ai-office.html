@@ -774,6 +774,10 @@
       border-radius: 12px; padding: 14px; font-size: 13.5px; line-height: 1.65;
       white-space: pre-wrap; word-break: break-word; max-height: 460px; overflow-y: auto;
     }
+    /* 원고 본문 미리보기: 복사본과 같은 서식 — 소제목 굵게(font-weight:700) (2026-12-21) */
+    .body-preview p { margin: 0; }
+    .body-preview strong { font-weight: 700; }
+    .body-preview table { max-width: 100%; }
     .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* 원고·이미지함 : 서식 복사 · 이미지 일괄 저장 */
@@ -980,8 +984,10 @@
 
     var HEAD_MAX = 45;
     var QHEAD_MAX = 70;
+    var NUM_HEAD_MAX = 70;   /* 번호 소제목: 뉴스·공장 소제목은 ~습니다로 끝나도 굵게 (2026-12-21) */
     var EMOJI_HEAD_MAX = 30;
     var EMOJI_HEAD_LONG = 60;
+    var CHECK_MARK_HEAD = /^[\u2714\u2705\u2611]/;   /* ✔·✅·☑ 한 줄 요약은 짧을 때만 소제목 */
     var FIXED_HEAD = /^(?:김소장\s*)?(?:총평|한줄\s*총평|마무리|마치며|정리|요약)$|^(?:매물|현장)\s*(?:문의|정보|안내)(?:\s*(?:및|·)\s*[가-힣\s]{1,14})?$/;
 
     var EMOJI_RE = null;
@@ -1023,14 +1029,18 @@
       if(/^\[[^\]]{1,40}\]$/.test(t)) return true;
       if(/^[Qq]\d{0,2}[.)]\s*\S/.test(t)) return t.length <= QHEAD_MAX;
       if(/^(?:\d{1,3}[.)](?!\d)|\(\d{1,3}\)|[①-⑳])\s*\S/.test(t)){
-        if(t.length > HEAD_MAX) return false;
+        if(t.length > NUM_HEAD_MAX) return false;
         if(/[?？!！]$/.test(t)) return false;
-        if(SENT_END_KO.test(core)) return false;
         return true;
       }
       if(startsEmoji(t)){
-        if(t.length <= EMOJI_HEAD_MAX) return true;
-        if(t.length <= EMOJI_HEAD_LONG && !SENT_END_PUNCT.test(t) && !SENT_END_KO.test(core)) return true;
+        if(CHECK_MARK_HEAD.test(t)){
+          if(t.length <= EMOJI_HEAD_MAX) return true;
+          if(t.length <= EMOJI_HEAD_LONG && !SENT_END_PUNCT.test(t) && !SENT_END_KO.test(core)) return true;
+          return false;
+        }
+        /* 이모지 소제목(📍🍽️📝💰 등): 60자 안이면 ~어요/~습니다로 끝나도 굵게 (2026-12-21) */
+        if(t.length <= EMOJI_HEAD_LONG) return true;
         return false;
       }
       if(/[:：]$/.test(t)) return t.length <= HEAD_MAX;
@@ -3752,7 +3762,12 @@
         </div>
         ` : ''}
       `;
-      document.getElementById('bodyPreview').textContent = bodyText;
+      /* 원고 본문 미리보기도 복사본과 같은 서식(소제목 굵게 포함)으로 렌더 (2026-12-21) */
+      const bpEl = document.getElementById('bodyPreview');
+      if (bpEl) {
+        try { bpEl.innerHTML = window.WooriBlogFmt.format(bodyText, 'pc').html; }
+        catch (e) { bpEl.textContent = bodyText; }
+      }
       if (p.insta_caption && document.getElementById('instaPreview')) {
         document.getElementById('instaPreview').textContent = p.insta_caption;
       }

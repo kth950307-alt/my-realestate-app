@@ -19,6 +19,7 @@
     - body.txt 존재·비어 있지 않음
     - 본문 내 이미지 자리 표시 금지: (이미지 1), (사진 1), (요약 사진), [사진 1] 등
       ※ 맛집 원고의 `[사진 1 - 설명] 파일명` 줄은 사진 배치 양식이므로 허용
+    - `body.txt` 평문에 `**` 별표 기호 노출 금지 (FAIL — 소제목은 별표 없이 쓰면 원고함이 굵게 처리)
     - 해시태그(#...) 5개 이상
     - 총평/마무리 문단 존재
     - index.json 에 등록된 이미지 파일이 실제 경로에 존재
@@ -32,8 +33,10 @@
     - 본문 비어 있지 않음 · 자리 표시 금지 (공통)
   [카테고리 분리 가드] (2026-12-21 추가)
     - 일상·맛집·체험단 글에 분수형 소제목(`1/8` 등 숫자/숫자), 번호형 소제목(`1.`),
-      뉴스식 `핵심 요약` 도입부, `**` 별표, AI 말투(`더군요`·`만석`·`웨이팅이 많다` 등),
-      이모지 없는 소제목, 국기 이모지가 있으면 FAIL
+      뉴스식 `핵심 요약` 도입부, AI 말투(`더군요`·`만석`·`웨이팅이 많다` 등),
+      올드한 홈쇼핑·전단지식 감탄사(`입맛을 확 돋워`·`끝내줍니다`·`정말 맛있습니다`·
+      `환상적`·`예술입니다`·`말이 필요 없`·`군침이`·`엄지척`·`일품`·`황홀`·`무조건 가야` 등),
+      느낌표 남발(4개 이상), 이모지 없는 소제목, 국기 이모지가 있으면 FAIL
     - 부동산 뉴스·청약·정책 글에 분수형 소제목(`1/8` 등)이 있으면 FAIL (`1.` 번호형만 허용)
   [썸네일] (2026-12-19 추가)
     - index.json 이 가리키는 썸네일 파일이 있는가 (FAIL)
@@ -100,6 +103,19 @@ FOOD_NEWS_CORE_RE = re.compile(r"핵심\s*요약")
 FOOD_AI_CLICHE_RE = re.compile(
     r"더군요|만석|웨이팅이\s*(?:많|꽤)|(?:식욕|입맛)을\s*돋|지나치기\s*어려운|대조해\s*정리|대조하여\s*정리"
 )
+# 일상·맛집 금지 표현 (AI 말투·상투 과장·조사 보고 말투)
+FOOD_AI_CLICHE_RE = re.compile(
+    r"더군요|만석|웨이팅이\s*(?:많|꽤)|지나치기\s*어려운|대조해\s*정리|대조하여\s*정리"
+)
+# 올드한 홈쇼핑·전단지식 감탄사 (2026-12-21 대표님 지시 — 맛집·일상 올드 말투 금지)
+FOOD_OLD_CLICHE_RE = re.compile(
+    r"입맛을\s*확\s*돋|입맛을\s*돋|식욕을\s*돋"
+    r"|끝내줍|끝내줘|끝내준|끝내주"
+    r"|정말\s*맛있|진짜\s*맛있"
+    r"|환상적|예술입니다|예술이|말이\s*필요\s*없"
+    r"|군침|엄지척|무조건\s*가야|꿀맛|최고의\s*맛|감탄|황홀|일품|입안에서|사르르"
+)
+FOOD_EXCLAIM_MAX = 3  # 맛집·일상 느낌표는 3개까지 허용, 4개 이상은 남발로 FAIL
 EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF]")
 # 국기 이모지(🇹🇭 등)는 네이버 에디터에서 `TH` 글자로 깨져 보여 금지
 FLAG_EMOJI_RE = re.compile("[\U0001F1E6-\U0001F1FF]{2}")
@@ -282,6 +298,12 @@ def validate_post(root: Path, post: dict) -> Report:
         else:
             rep.add("pass", "[사진 N] 자리 표시 없음")
 
+    # ---- 공통: `**` 별표 기호 평문 노출 금지 (2026-12-21) --------------------
+    if "**" in body:
+        rep.add("fail", "`**` 별표 기호가 body.txt 평문에 노출됨 → 별표 없이 소제목만 쓰면 원고함이 굵게 처리")
+    else:
+        rep.add("pass", "`**` 별표 기호 없음")
+
     # ---- 카테고리 분리 가드 (2026-12-21) ----------------------------------
     frac_lines = FRACTION_HEADING_RE.findall(body)
     num_lines = NUMBER_HEADING_RE.findall(body)
@@ -303,16 +325,26 @@ def validate_post(root: Path, post: dict) -> Report:
             rep.add("fail", "부동산 뉴스식 `핵심 요약` 도입부가 들어 있음 → 일상·맛집 양식에서는 삭제")
         else:
             rep.add("pass", "뉴스식 `핵심 요약` 없음")
-        if "**" in body:
-            rep.add("fail", "`**` 별표 잔여 기호 있음 → 제거")
-        else:
-            rep.add("pass", "`**` 별표 없음")
         cliche = FOOD_AI_CLICHE_RE.findall(body)
         if cliche:
             sample = ", ".join(dict.fromkeys(cliche))
             rep.add("fail", f"일상·맛집 금지 표현 {len(cliche)}건: {sample}")
         else:
             rep.add("pass", "AI 말투·상투 과장 표현 없음")
+        old_cliche = FOOD_OLD_CLICHE_RE.findall(body)
+        if old_cliche:
+            sample = ", ".join(dict.fromkeys(old_cliche))
+            rep.add(
+                "fail",
+                f"올드 감탄사·홈쇼핑식 과장 표현 {len(old_cliche)}건: {sample} → 담백한 구어체로 교체",
+            )
+        else:
+            rep.add("pass", "올드 감탄사·홈쇼핑식 과장 표현 없음")
+        bangs = body.count("!") + body.count("！")
+        if bangs > FOOD_EXCLAIM_MAX:
+            rep.add("fail", f"느낌표 남발 {bangs}개 (최대 {FOOD_EXCLAIM_MAX}개) → 담담하게 정리")
+        else:
+            rep.add("pass", f"느낌표 적정 ({bangs}개)")
         flags = FLAG_EMOJI_RE.findall(body)
         if flags:
             rep.add("fail", f"국기 이모지 {len(flags)}건({', '.join(flags[:3])}) → 에디터에서 글자로 깨져 보임, 일반 이모지로 교체")
