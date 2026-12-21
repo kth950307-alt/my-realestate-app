@@ -305,7 +305,7 @@
     }
     .tab-badge.zero { background: #eef2f0; color: var(--muted); }
     .mode-btn.active .tab-badge { background: rgba(255,255,255,0.22); color: #fff; }
-    @media (max-width: 760px) {
+    @media (max-width: 860px) {
       .mode-bar { grid-template-columns: 1fr 1fr; }
       .mode-btn[data-mode="office"] { grid-column: 1 / -1; }
     }
@@ -334,15 +334,16 @@
     .thumb-frame {
       display: block; width: 100%; border: 1px solid var(--border); border-radius: 16px;
       background: #F5F7FB; box-shadow: var(--shadow);
-      height: calc(100vh - 215px); min-height: 620px;
+      height: calc(100vh - 260px); min-height: 600px;
     }
-    @media (max-width: 760px) {
-      .thumb-open-btn { width: 100%; }
-      .thumb-frame { height: calc(100vh - 300px); min-height: 540px; border-radius: 14px; }
+    @media (max-width: 860px) {
+      .thumb-head-sub { display: none; }
+      .thumb-frame { height: calc(100vh - 400px); min-height: 520px; border-radius: 14px; }
     }
     @media (max-width: 560px) {
       .thumb-head { padding: 10px 12px; }
-      .thumb-frame { height: calc(100vh - 330px); height: calc(100dvh - 330px); min-height: 520px; }
+      .thumb-open-btn { width: 100%; }
+      .thumb-frame { height: calc(100vh - 430px); height: calc(100dvh - 430px); min-height: 480px; }
     }
 
     /* 탭 머리말 (원고함 대분류 표시) */
