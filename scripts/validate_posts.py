@@ -30,6 +30,11 @@
   [맛집·일상]
     - 이미지 보통 10~20장 (벗어나면 WARN)
     - 본문 비어 있지 않음 · 자리 표시 금지 (공통)
+  [카테고리 분리 가드] (2026-12-21 추가)
+    - 일상·맛집·체험단 글에 분수형 소제목(`1/8` 등 숫자/숫자), 번호형 소제목(`1.`),
+      뉴스식 `핵심 요약` 도입부, `**` 별표, AI 말투(`더군요`·`만석`·`웨이팅이 많다` 등),
+      이모지 없는 소제목, 국기 이모지가 있으면 FAIL
+    - 부동산 뉴스·청약·정책 글에 분수형 소제목(`1/8` 등)이 있으면 FAIL (`1.` 번호형만 허용)
   [썸네일] (2026-12-19 추가)
     - index.json 이 가리키는 썸네일 파일이 있는가 (FAIL)
     - 다른 글과 파일 해시·지각 해시가 같은 썸네일이 있는가 (FAIL)
@@ -77,6 +82,27 @@ PLACEHOLDER_RE = re.compile(
 
 # 뉴스·청약 본문에서 금지하는 `[사진 N - ...]` 줄 (맛집 양식의 사진 라벨)
 NEWS_BRACKET_PHOTO_RE = re.compile(r"^\s*\[(?:사진|이미지|영상)\s*\d+[^\]]*\].*$", re.M)
+
+# ---- 카테고리 분리 가드 (2026-12-21: 일상·맛집 vs 부동산 뉴스 양식 혼입 차단) ----
+# 분수형 소제목: `1/8`, `📌 2/8 제목`, `**3/8**` 처럼 줄머리(이모지·기호 허용)에 오는 \d+/\d+.
+# 본문 속 날짜(`12/23`)·비율(`2/3`)은 줄머리가 아니면 걸리지 않는다.
+FRACTION_HEADING_RE = re.compile(
+    r"(?m)^[ \t]*(?:[^\w\s가-힣]+[ \t]*)?\d+[ \t]*/[ \t]*\d+[ \t]*(?:[.)])?[ \t]+\S"
+    r"|^[ \t]*(?:[^\w\s가-힣]+[ \t]*)?\d+[ \t]*/[ \t]*\d+[ \t]*$"
+)
+# 번호형 소제목: `1. 제목`, `**1. 제목**` (뉴스·공장은 허용, 일상·맛집은 금지)
+NUMBER_HEADING_RE = re.compile(
+    r"(?m)^[ \t]*(?:[^\w\s가-힣]+[ \t]*)?\d+\.(?:\*\*)?[ \t]+\S"
+)
+# 일상·맛집에 들어가면 안 되는 부동산 뉴스 도입부
+FOOD_NEWS_CORE_RE = re.compile(r"핵심\s*요약")
+# 일상·맛집 금지 표현 (AI 말투·상투 과장·조사 보고 말투)
+FOOD_AI_CLICHE_RE = re.compile(
+    r"더군요|만석|웨이팅이\s*(?:많|꽤)|(?:식욕|입맛)을\s*돋|지나치기\s*어려운|대조해\s*정리|대조하여\s*정리"
+)
+EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF]")
+# 국기 이모지(🇹🇭 등)는 네이버 에디터에서 `TH` 글자로 깨져 보여 금지
+FLAG_EMOJI_RE = re.compile("[\U0001F1E6-\U0001F1FF]{2}")
 
 HASHTAG_RE = re.compile(r"(?:^|\s)#([^\s#]+)")
 TOTAL_REVIEW_RE = re.compile(r"총평|마무리|마치며|정리하며")
@@ -131,6 +157,23 @@ def extract_hashtags(body: str) -> list[str]:
             seen.add(tag)
             tags.append(tag)
     return tags
+
+
+def find_food_subheadings(body: str) -> list[str]:
+    """`[사진`·`[영상` 줄 바로 앞에 오는 짧은 제목 줄을 소제목으로 본다."""
+    lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
+    subs: list[str] = []
+    for i, ln in enumerate(lines[:-1]):
+        if not lines[i + 1].startswith(("[사진", "[영상")):
+            continue
+        if ln.startswith(("[사진", "[영상", "[", "#", "http", "- ", "※", "·", "✔")):
+            continue
+        if len(ln) > 60 or ln.endswith((".", "?", "!")):
+            continue
+        if ":" in ln[:10]:
+            continue
+        subs.append(ln)
+    return subs
 
 
 def detect_type(post: dict, body: str) -> str:
@@ -238,6 +281,50 @@ def validate_post(root: Path, post: dict) -> Report:
             rep.add("fail", f"[사진 N] 자리 표시 줄 {len(bracket_lines)}건: {sample}")
         else:
             rep.add("pass", "[사진 N] 자리 표시 없음")
+
+    # ---- 카테고리 분리 가드 (2026-12-21) ----------------------------------
+    frac_lines = FRACTION_HEADING_RE.findall(body)
+    num_lines = NUMBER_HEADING_RE.findall(body)
+    if ptype in ("food", "news"):
+        if frac_lines:
+            sample = ", ".join(l.strip()[:30] for l in frac_lines[:3])
+            fix = "이모지 후킹 소제목" if ptype == "food" else "`1.` 번호형 소제목"
+            rep.add("fail", f"분수형 소제목 {len(frac_lines)}건: {sample} → {fix}으로 교체")
+        else:
+            rep.add("pass", "분수형 소제목(1/8 등) 없음")
+
+    if ptype == "food":
+        if num_lines:
+            sample = ", ".join(l.strip()[:30] for l in num_lines[:3])
+            rep.add("fail", f"번호형 소제목 {len(num_lines)}건: {sample} → 이모지 후킹 소제목으로 교체")
+        else:
+            rep.add("pass", "번호형 소제목(1. 등) 없음")
+        if FOOD_NEWS_CORE_RE.search(body):
+            rep.add("fail", "부동산 뉴스식 `핵심 요약` 도입부가 들어 있음 → 일상·맛집 양식에서는 삭제")
+        else:
+            rep.add("pass", "뉴스식 `핵심 요약` 없음")
+        if "**" in body:
+            rep.add("fail", "`**` 별표 잔여 기호 있음 → 제거")
+        else:
+            rep.add("pass", "`**` 별표 없음")
+        cliche = FOOD_AI_CLICHE_RE.findall(body)
+        if cliche:
+            sample = ", ".join(dict.fromkeys(cliche))
+            rep.add("fail", f"일상·맛집 금지 표현 {len(cliche)}건: {sample}")
+        else:
+            rep.add("pass", "AI 말투·상투 과장 표현 없음")
+        flags = FLAG_EMOJI_RE.findall(body)
+        if flags:
+            rep.add("fail", f"국기 이모지 {len(flags)}건({', '.join(flags[:3])}) → 에디터에서 글자로 깨져 보임, 일반 이모지로 교체")
+        else:
+            rep.add("pass", "국기 이모지 없음")
+        subs = find_food_subheadings(body)
+        no_emoji = [s for s in subs if not EMOJI_RE.search(s)]
+        if no_emoji:
+            sample = ", ".join(s[:25] for s in no_emoji[:3])
+            rep.add("fail", f"이모지 없는 소제목 {len(no_emoji)}건: {sample}")
+        else:
+            rep.add("pass", f"소제목 {len(subs)}개 모두 이모지 포함")
 
     # ---- 공통: 해시태그 ≥ 5 ------------------------------------------------
     hashtags = extract_hashtags(body)
