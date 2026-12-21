@@ -1,5 +1,78 @@
 [
   {
+    "slug": "2026-12-21-today-public-rental-4",
+    "date": "2026-12-21",
+    "category": "부동산 뉴스",
+    "short_title": "공공임대주택 4곳 12/21 접수 · 서울 매입임대 215호·동작 신혼 4세대는 오프라인만",
+    "title": "공공임대주택 4곳 12월 21일 접수 시작, 서울 매입임대 215호·동작 신혼 4세대는 인터넷으로 못 넣습니다",
+    "alt_titles": [
+      "공공임대주택 4곳 12월 21일 접수 — 서울 매입임대 215호는 주민센터, 동작 신혼 4세대는 등기우편",
+      "LH 서울 일반 매입임대 215호·동작구 신혼부부 공공임대 4세대, 오늘부터 접수",
+      "공공임대주택 예비입주자 4곳 동시 접수 — 서울 215호·부천 420명·하남 50호·동작 4세대"
+    ],
+    "body_url": "posts/2026-12-21-today-public-rental-4/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-21-today-public-rental-4/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-21-today-public-rental-4/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-21-today-public-rental-4/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-21-today-public-rental-4/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-21-today-public-rental-4/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-21-today-public-rental-4/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-21-today-public-rental-4/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-21-today-public-rental-4/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-21-today-public-rental-4/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-21-today-public-rental-4/slide-8.png",
+        "filename": "slide-8.png"
+      }
+    ],
+    "priority_score": 96,
+    "priority_reason": "공공임대 4곳 12/21 접수 — 서울 매입임대 215호·동작 신혼 4세대는 방문·등기우편만",
+    "deadline": "2026-12-23",
+    "deadline_label": "접수",
+    "deadline_note": "서울 1순위 12/21~22·2순위 23일 방문 · 부천·하남 12/23 16시 · 동작 2027.1.4 등기우편",
+    "thumb_template": "magazine",
+    "thumb_template_label": "② 매거진 화이트/그린 카드형",
+    "thumb_bg": "magazine:cards:forest"
+  },
+  {
     "slug": "2026-12-21-lh-gyeonggi-north-youth-rental",
     "date": "2026-12-21",
     "category": "부동산 뉴스",

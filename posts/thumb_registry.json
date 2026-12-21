@@ -2,6 +2,15 @@
   "version": 1,
   "generator": "scripts/thumbgen.py",
   "posts": {
+    "2026-12-21-today-public-rental-4": {
+      "template": "magazine",
+      "palette": "forest",
+      "variant": "cards",
+      "bg_id": "magazine:cards:forest",
+      "thumb_url": "posts/2026-12-21-today-public-rental-4/thumb.png",
+      "thumb_sha256": "89a6fe8cd088340a840caf7e75cf08d6b63e90d1eeb37930c27972b82e82e7d8",
+      "thumb_dhash": 8235264479453324643
+    },
     "2026-12-21-lh-gyeonggi-north-youth-rental": {
       "template": "map",
       "palette": "forest",
