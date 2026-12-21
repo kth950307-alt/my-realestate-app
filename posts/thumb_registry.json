@@ -2,6 +2,15 @@
   "version": 1,
   "generator": "scripts/thumbgen.py",
   "posts": {
+    "2026-12-21-sadang21-redevelopment-cancel": {
+      "template": "chart",
+      "palette": "coral",
+      "variant": null,
+      "bg_id": "chart:bars:coral",
+      "thumb_url": "posts/2026-12-21-sadang21-redevelopment-cancel/thumb.png",
+      "thumb_sha256": "c5f9c29b8fcb22c85c45d8de7d1cdcb8bce0a7de10c8aaa3c905abbe65da76f8",
+      "thumb_dhash": 685587496916813127
+    },
     "2026-12-21-today-public-rental-4": {
       "template": "magazine",
       "palette": "forest",

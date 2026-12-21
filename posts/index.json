@@ -1,5 +1,75 @@
 [
   {
+    "slug": "2026-12-21-sadang21-redevelopment-cancel",
+    "date": "2026-12-21",
+    "category": "부동산 뉴스",
+    "short_title": "사당21구역 재개발 후보지 취소 · 반대율 27%에 반년 만에",
+    "title": "재개발 후보지 취소 사당21구역 2,300가구, 반대율 27%에 반년 만에 무너진 이유 3가지",
+    "alt_titles": [
+      "재개발 후보지 취소 사당21구역, 빌라 평균 4억2,488만→6억2,689만 오른 뒤 반년 만에 빠졌습니다",
+      "신속통합기획 후보지 취소 사당21구역 2,300가구, 반대율 15%가 27%로 오른 6개월",
+      "재개발 후보지 취소 사당21구역, 858가구 중 523가구 다세대…임대수입·분담금 부담에 반대"
+    ],
+    "body_url": "posts/2026-12-21-sadang21-redevelopment-cancel/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-21-sadang21-redevelopment-cancel/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-21-sadang21-redevelopment-cancel/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-21-sadang21-redevelopment-cancel/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-21-sadang21-redevelopment-cancel/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-21-sadang21-redevelopment-cancel/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-21-sadang21-redevelopment-cancel/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-21-sadang21-redevelopment-cancel/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-21-sadang21-redevelopment-cancel/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-21-sadang21-redevelopment-cancel/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-21-sadang21-redevelopment-cancel/slide-8.png",
+        "filename": "slide-8.png"
+      }
+    ],
+    "priority_score": 82,
+    "priority_reason": "사당21구역 후보지 취소 — 반대율 27%·반년 만에·빌라 거래 2.4배",
+    "thumb_template": "chart",
+    "thumb_template_label": "④ 실사·데이터 차트형",
+    "thumb_bg": "chart:bars:coral"
+  },
+  {
     "slug": "2026-12-21-today-public-rental-4",
     "date": "2026-12-21",
     "category": "부동산 뉴스",
