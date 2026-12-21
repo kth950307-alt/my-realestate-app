@@ -3233,6 +3233,13 @@
         showToast('↩️ 발행 대기로 되돌렸습니다 (기기 동기화)');
         return;
       }
+      /* 🔁 기발행 글과 유사한 원고를 실수로 발행 완료 처리하지 않도록 한 번 확인 */
+      const dupHits = dupMatches(p);
+      if (dupHits.length) {
+        const h0 = dupHits[0];
+        const ok = confirm(`⚠️ 기발행 유사 원고입니다.\n\n이미 발행된 블로그 글:\n· ${h0.title} (${h0.date || h0.addDate || ''})\n\n같은 글을 다시 발행하려는 게 아니라면 취소를 눌러 주세요.\n그래도 '발행 완료'로 표시할까요?`);
+        if (!ok) return;
+      }
       publishedSet.add(String(p.slug));
       pubTimes[String(p.slug)] = new Date().toISOString();   /* 🛡️ 발행 템포 가드 — 발행 완료 누른 시각 기록 */
       savePublished();
