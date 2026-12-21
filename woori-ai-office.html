@@ -569,6 +569,49 @@
     .kw-fix-label { flex: none; font-size: 10.5px; font-weight: 800; color: var(--brand); background: var(--mint-bg); border-radius: 7px; padding: 2px 7px; }
     .kw-fix-text { flex: 1; min-width: 160px; font-weight: 700; word-break: break-word; }
 
+    /* 🔁 기발행 글 자동 중복 차단기 (2026-12-21 DUP-GUARD) */
+    .gate-badge.dup { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .status-badge.dup { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .status-badge.dup.ok { background: var(--mint-bg); color: var(--brand); border-color: #a7f3d0; }
+    .tempo-guard.dup-warn { border-left-color: #be123c; background: #fffafa; }
+    .dup-pill-line {
+      display: block; width: 100%; margin-top: 5px; padding-top: 5px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px; font-weight: 700; color: #be123c; line-height: 1.45;
+      word-break: break-word;
+    }
+    .dup-pill-line .dup-arrow { color: var(--muted); font-weight: 700; }
+    .dup-link { color: var(--brand); text-decoration: underline; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .dup-post-link {
+      color: #be123c; text-decoration: underline; font-weight: 800; cursor: pointer;
+      background: none; border: none; padding: 0; font-family: inherit; font-size: inherit; text-align: left;
+    }
+    .dup-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 260px; overflow-y: auto; }
+    .dup-hit {
+      background: #fff; border: 1px solid #fecdd3; border-radius: 10px;
+      padding: 7px 9px; font-size: 11.5px; line-height: 1.45; word-break: break-word;
+    }
+    .dup-hit .dup-arrow { color: var(--muted); font-weight: 700; margin: 0 2px; }
+    .dup-hit .dup-hit-blog { font-weight: 700; color: var(--text); text-decoration: none; }
+    .dup-hit .dup-hit-blog:hover { text-decoration: underline; }
+    .dup-hit .dup-hit-meta { color: var(--muted); font-weight: 600; font-size: 11px; margin-left: 4px; white-space: nowrap; }
+    .dup-hit .dup-hit-tokens { display: block; color: var(--muted); font-size: 10.5px; font-weight: 600; margin-top: 2px; }
+    .dup-guard-box {
+      border: 1px solid #fecdd3; border-left: 4px solid #be123c;
+      background: #fffafa; border-radius: 14px; padding: 11px 13px; margin-bottom: 14px;
+      font-size: 12.5px; line-height: 1.55; color: var(--text); box-shadow: var(--shadow);
+    }
+    .dup-guard-box.done { border-color: #a7f3d0; border-left-color: var(--brand); background: #f6fdf9; }
+    .dup-guard-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; font-size: 13px; font-weight: 800; color: #be123c; }
+    .dup-guard-box.done .dup-guard-head { color: var(--brand); }
+    .dup-guard-row { font-size: 12px; font-weight: 600; color: #7f1d1d; margin-bottom: 6px; }
+    .dup-guard-box.done .dup-guard-row { color: var(--text); }
+    .dup-match { display: block; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; margin-top: 6px; font-size: 12px; line-height: 1.5; }
+    .dup-match .dup-match-title { font-weight: 800; color: var(--text); }
+    .dup-match .dup-match-meta { color: var(--muted); font-size: 11px; font-weight: 600; word-break: break-all; }
+    .dup-match .dup-match-tokens { color: #be123c; font-size: 11px; font-weight: 700; margin-top: 2px; display: block; }
+    .dup-match a { color: var(--brand); font-weight: 800; text-decoration: underline; white-space: nowrap; }
+
     /* ✏️ 원고 수정·재요청 바 */
     .revise-box {
       background: var(--surface); border: 1px solid var(--border);
@@ -854,6 +897,7 @@
         <span class="posts-head-sub" id="postsHeadSub">불러오는 중...</span>
       </div>
       <div class="tempo-guard" id="tempoGuard">🛡️ 발행 템포 가드 불러오는 중...</div>
+      <div class="tempo-guard dup-guard" id="dupGuard">🔁 중복 발행 체크 불러오는 중...</div>
       <div class="post-sort-bar" id="postSortBar" style="display:none;">
         <span class="sort-label">정렬</span>
         <button type="button" class="sort-btn active" id="sortRankBtn" onclick="setPostSort('rank')">🔥 추천·마감순</button>
@@ -1910,11 +1954,13 @@
         const res = await fetch(`posts/index.json?t=${Date.now()}`);
         if (!res.ok) throw new Error('no index');
         postsCache = await res.json();
+        await loadPublishedBlog();   /* 🔁 기발행 글 중복 차단기 — 대조 기준 먼저 받아옴 */
         if (!postsCache.length) {
           document.getElementById('pillsPending').innerHTML = '<div class="pill-empty">아직 올라온 완성 원고가 없습니다.</div>';
           document.getElementById('pillsDone').innerHTML = '';
           setCounts();
           renderTempoGuard();
+          renderDupGuard();
           detail.innerHTML = '';
           return;
         }
@@ -2099,6 +2145,7 @@
           <span class="tempo-pill ${dayCls === 'over' ? 'over' : dayCls === 'warn' ? 'warn' : ''}">오늘 ${today}편 · ${dayTxt}</span>
           ${gapPill}
           ${kwPill}
+          ${dupPill()}
         </div>
         <div class="tempo-grid">
           <div class="tempo-cell ${dayCls}"><span class="k">오늘 발행 편수</span><span class="v">${today}편</span><span class="s">${daySub}</span></div>
@@ -2194,6 +2241,324 @@
               <button type="button" class="copy-btn" data-kw-copy="${gateEsc(r.fixed)}" onclick="copyText(this.getAttribute('data-kw-copy')||'', '제목')">복사</button>
             </div>`).join('')}
         </div>`;
+    }
+
+
+    /* ============================================================
+       🔁 기발행 글 자동 중복 차단기 (2026-12-21 DUP-GUARD)
+       - posts/published_blog_titles.json (scripts/sync_blog_titles.py 생성) 과 대조
+       - scripts/dup_guard.py 와 같은 가중치·규칙
+         (완전 일치 · 2-gram · 핵심 문구 · 핵심 토큰 2개 이상)
+       - 발행 완료로 표시한 글은 경고 집계에서 제외하고, 대기 원고만 ⚠️ 기발행 유사 표시
+       ============================================================ */
+    const DUP_STOP = new Set(`후기 솔직 내돈내산 맛집 추천 리뷰 정리 총정리 가이드 확인 체크 비교 방법 이유 안내 일정 정보 꿀팁
+      방문 개봉기 사용기 먹고온 실착 완벽 핵심 요약 정석 기준 최고 최신 속보 단독 오늘 내일 어제 지금 진짜
+      정말 너무 가장 매우 특히 또한 그리고 하지만 그래서 그러면 이제 이런 그런 어떤 무슨 어느 누가 언제 어디
+      왜 어떻게 몇몇 여러 많은 적은 큰 작은 새로운 오래된 좋은 나쁜 높은 낮은 빠른 느린 합니다 입니다 습니다
+      됩니다 아닙니다 없습니다 있습니다 놓치면 넘어갑니다 확인할 될까 될까요 사는 하는 하는데 이게 이것 하나
+      한번 다시 보면 위해 위한 대한 통해 통한 관련 그냥 이번 올해 내년 지난 이달 것 같은 같이 모두 아직 이미
+      경우 때 전 후 중 등 및 vs 찐 찐후기 솔직후기 방문기 체험기 나들이 데이트 모임 혼밥 가성비 가심비 인생
+      신상 신메뉴 오픈 오픈런 웨이팅 예약 주차 주차장 무료 유료 위치 주소 영업시간 메뉴 가격 가격대 할인 세일
+      득템 구입 구매 지름 분위기 음식 식당 매장 브랜드 명성 맛집추천 추천상품 내돈 후기글 블로그 포스팅 정리글`.split(/\s+/));
+    const DUP_DOMAIN = new Set(`공장 창고 임대 매매 사무실 역세권 대로변 마당 화장실 호이스트 화물승강기 화물리프트 승강기 아파트
+      청약 분양 분양가 전세 월세 대출 금리 주담대 보증금 입주 모집 접수 공고 공급 세대 가구 특별공급 특공
+      무순위 행복주택 공공주택 공공임대 매입임대 장기전세 국평 재개발 재건축 토지거래허가구역 토허구역 토허제
+      시행 발표 개통 착공 조합 단지 시세 거래 상승 하락 기록 전망 공시가격 공시가격안 주택 주거 신축 구축 매물
+      물건 급매 분양권 청년 신혼 신혼부부 생애최초 소득 자격 조건 한도 금액 이자 대출금리 기준금리 코픽스
+      변동금리 고정금리 주택연금 안심신탁 재초환 재건축초과이익환수제 도시정비법 양성화 위반건축물 근생빌라
+      방쪼개기 공인중개사 설명회 교육 무료설명회 특화단지 산업단지 클러스터 공공분양 국민임대 영구임대 전월세
+      월세전환 전세대출 갱신 계약 만기 입주자 모집공고 사업비 용역비 예산 공정률 착공 목표`.split(/\s+/));
+    const DUP_FOOD = new Set(`마라탕 떡볶이 김밥 피자 파스타 뇨끼 족발 감자탕 해장국 김치찌개 비빔밥 국밥 카츠 돈까스 초밥 횟집 고기
+      삼겹살 곱창 닭갈비 쭈꾸미 양꼬치 훠궈 와플 타르트 식빵 과자 케이크 디저트 카페 미용실 헤어샵 바버샵 세차
+      농구화 국수 칼국수 짜장 짜장면 짬뽕 중국집 분식 분식집 커트 펌 다운펌 가르마펌 염색 탈색 파카 패딩 맨투맨
+      운동화 명함 펜션 숙소 바비큐 타이 음식점 태국음식점 고깃집 밥집 술집 회식 점심 저녁 아침 메뉴판 본점 지점 역점`.split(/\s+/));
+    const DUP_REGION = new Set(`서울 경기 인천 부천 청라 검단 송도 영종 계양 부평 서구 동구 미추홀구 석남동 가좌동 원창동 송현동 가정동
+      루원시티 상동 중동 신중동 송내 역곡 구월동 용산 강남 서초 잠실 여의도 마포 용인 수원 과천 하남 시흥 고양
+      파주 일산 김포 광명 안양 성남 분당 판교 동탄 남양주 왕숙 대장 대장동 반포 압구정 강동 송파 노원 도봉 중랑
+      응암 은평 가평 청평 대성리 춘의 도당동 원미 심곡 약대 연희동 경서동 청천동 효성동 산곡동 계산 작전 갈산
+      삼산 부개 일신동 도화동 주안동 제물포 송림동 만석동 연수 논현 월곶 배곧 장현 거모 대야 정왕 목감 주암 미사
+      감일 위례 강일 고덕 대치 은마 공덕 이촌 한남 홍대 합정 연남 상암 다산 별내 퇴계원 호평 평내 창릉 대곡 원흥
+      삼송 지축 운정 교하 한강 수지 기흥 동백 구성 광교 영통 매탄 권선 평촌 범계 산본 군포 의왕 정자 수도권 강남3구`.split(/\s+/));
+    const DUP_UNIT_RX = /(억|만원|세대|평|호|호선|%|㎡|m2|km|가구|개|명|원|대|건|곳|톤|t|종|년|월|일|시|분|초|g|kg|cm)$/;
+    const DUP_YEAR_RX = /^(?:19|20)\d{2}년$/;
+    const DUP_MONTH_DAY_RX = /^\d{1,2}(?:월|일)$/;
+    const DUP_FLOOR_RX = /^\d{1,2}층$/;
+    const DUP_ETC_NUM_RX = /^\d+가지$|^\d+분$/;
+    const DUP_DIGITS_RX = /^\d+$/;
+    const DUP_VERB_END_RX = /(습니다|입니다|합니다|됩니다|어요|아요|해요|까요|는데|지만|면서|니까|도록|해서|하고|하며|하여|하면|되면|어서|아서|이다|한다|랍니다|네요|지요|군요|있습니다|없습니다)$/;
+
+    let publishedBlog = null;        /* { meta, posts:[{..., _feat}] } */
+    let publishedBlogError = '';
+    let publishedBlogLoading = false;
+
+    function dupClean(s){
+      let t = String(s == null ? '' : s).normalize('NFKC').toLowerCase();
+      while(/(\d),(\d)/.test(t)) t = t.replace(/(\d),(\d)/g, '$1$2');
+      t = t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2190}-\u{21FF}]/gu, ' ');
+      t = t.replace(/[^0-9a-z가-힣]+/g, ' ');
+      return t.trim();
+    }
+    function dupCompact(s){ return dupClean(s).replace(/\s+/g, ''); }
+    function dupTokens(s){ return dupClean(s).split(/\s+/).filter(t => t.length >= 2); }
+    function dupWeight(t){
+      if (DUP_STOP.has(t)) return 0;
+      if (DUP_FOOD.has(t)) return 0.35;
+      if (DUP_DOMAIN.has(t)) return 0.15;
+      if (DUP_REGION.has(t)) return 0.35;
+      if (DUP_YEAR_RX.test(t) || DUP_MONTH_DAY_RX.test(t)) return 0.1;
+      if (DUP_FLOOR_RX.test(t)) return 0.4;
+      if (DUP_ETC_NUM_RX.test(t)) return 0.05;
+      if (/^\d/.test(t) && DUP_UNIT_RX.test(t)) return 1.0;
+      if (DUP_DIGITS_RX.test(t)) return 0.05;
+      if (DUP_VERB_END_RX.test(t)) return 0.15;
+      if (t.length === 1) return 0.05;
+      if (t.length === 2) return 0.7;
+      return 1.0;
+    }
+    function dupBigrams(s){
+      const c = dupCompact(s);
+      const out = new Set();
+      for(let i = 0; i < c.length - 1; i++) out.add(c.slice(i, i + 2));
+      return out;
+    }
+    function dupFeatures(raw){
+      const txt = String(raw == null ? '' : raw);
+      const tok = {};
+      let totalW = 0;
+      dupTokens(txt).forEach(t => {
+        const w = dupWeight(t);
+        if (w <= 0) return;
+        if (tok[t] == null) { tok[t] = w; totalW += w; }
+        else if (w > tok[t]) { totalW += (w - tok[t]); tok[t] = w; }
+      });
+      return { raw: txt, compact: dupCompact(txt), bigrams: dupBigrams(txt), tok: tok, totalW: totalW };
+    }
+    function dupLcs(a, b){
+      if (!a || !b) return { len: 0, sub: '' };
+      let prev = new Array(b.length + 1).fill(0), best = 0, pos = 0;
+      for(let i = 1; i <= a.length; i++){
+        const cur = new Array(b.length + 1).fill(0);
+        const ai = a.charCodeAt(i - 1);
+        for(let j = 1; j <= b.length; j++){
+          if (ai === b.charCodeAt(j - 1)){
+            const v = prev[j - 1] + 1;
+            cur[j] = v;
+            if (v > best) { best = v; pos = i - v; }
+          }
+        }
+        prev = cur;
+      }
+      return { len: best, sub: a.slice(pos, pos + best) };
+    }
+    function dupCompare(fa, fb){
+      if (!fa || !fb || !fa.compact || !fb.compact) return null;
+      let inter = 0;
+      fa.bigrams.forEach(x => { if (fb.bigrams.has(x)) inter++; });
+      const union = fa.bigrams.size + fb.bigrams.size - inter;
+      const bg = union ? inter / union : 0;
+      const shared = [];
+      let sharedW = 0;
+      Object.keys(fa.tok).forEach(t => {
+        const w = fa.tok[t];
+        if (fb.tok[t] != null){
+          const mw = Math.min(w, fb.tok[t]);
+          shared.push([t, mw]); sharedW += mw;
+        } else if (t.length >= 3 && w >= 0.8 && !/^\d/.test(t)){
+          const keys = Object.keys(fb.tok);
+          for(let k = 0; k < keys.length; k++){
+            const u = keys[k], uw = fb.tok[u];
+            if (u.length >= 3 && uw >= 0.8 && !/^\d/.test(u) && (u.indexOf(t) >= 0 || t.indexOf(u) >= 0)){
+              const mw = Math.min(w, uw) * 0.9;
+              shared.push([t, mw]); sharedW += mw; break;
+            }
+          }
+        }
+      });
+      const totalMin = Math.min(fa.totalW, fb.totalW);
+      const ratio = sharedW / Math.max(0.5, totalMin);
+      const strong = shared.filter(x => x[1] >= 0.8).map(x => x[0]);
+      let lcsLen = 0, lcsSub = '', lcsRatio = 0;
+      if (bg >= 0.25){
+        const L = dupLcs(fa.compact, fb.compact);
+        lcsLen = L.len; lcsSub = L.sub;
+        lcsRatio = lcsLen / Math.max(1, Math.min(fa.compact.length, fb.compact.length));
+      }
+      const reasons = [];
+      if (bg >= 0.999) reasons.push('exact');
+      else if (bg >= 0.5) reasons.push('bg');
+      else if (lcsLen >= 14 && lcsRatio >= 0.45) reasons.push('phrase');
+      else if (ratio >= 0.45 && strong.length >= 2) reasons.push('tokens');
+      else if (ratio >= 0.35 && strong.length >= 3) reasons.push('tokens3');
+      if (!reasons.length) return null;
+      const score = Math.round((bg * 4 + ratio * 3 + Math.min(strong.length, 4) * 0.5 + (lcsLen >= 14 ? lcsRatio * 2 : 0)) * 100) / 100;
+      const sharedSorted = shared.slice().sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
+      return {
+        score, reasons,
+        bg: Math.round(bg * 1000) / 1000,
+        lcs: lcsLen,
+        lcsRatio: Math.round(lcsRatio * 100) / 100,
+        lcsSub,
+        ratio: Math.round(ratio * 100) / 100,
+        strong: strong.slice(0, 8),
+        shared: sharedSorted
+      };
+    }
+
+    async function loadPublishedBlog(){
+      if (publishedBlog) return publishedBlog;
+      if (publishedBlogLoading) return null;
+      publishedBlogLoading = true;
+      try {
+        const r = await fetch(`posts/published_blog_titles.json?t=${Date.now()}`);
+        if (!r.ok) throw new Error('http ' + r.status);
+        const data = await r.json();
+        const items = Array.isArray(data) ? data : (data.posts || []);
+        items.forEach(it => { it._feat = dupFeatures(it.title || ''); });
+        publishedBlog = { meta: (data && !Array.isArray(data)) ? data : {}, posts: items };
+        publishedBlogError = '';
+        (postsCache || []).forEach(p => { delete p._dup; });
+      } catch (e) {
+        publishedBlogError = '블로그 목록 불러오기 실패';
+      } finally {
+        publishedBlogLoading = false;
+      }
+      return publishedBlog;
+    }
+
+    function dupMatches(p){
+      if (!p) return [];
+      if (p._dup) return p._dup;
+      if (!publishedBlog || !publishedBlog.posts || !publishedBlog.posts.length) return [];
+      const variants = [];
+      if (p.title) variants.push({ label: '추천', feat: dupFeatures(p.title) });
+      if (p.short_title) variants.push({ label: '짧은 제목', feat: dupFeatures(p.short_title) });
+      (p.alt_titles || []).forEach((t, n) => { if (t) variants.push({ label: `대안 ${n + 1}`, feat: dupFeatures(t) }); });
+      const byLog = {};
+      publishedBlog.posts.forEach(it => {
+        let best = null;
+        variants.forEach(v => {
+          const m = dupCompare(v.feat, it._feat);
+          if (m && (!best || m.score > best.m.score)) best = { label: v.label, m: m };
+        });
+        if (!best) return;
+        const logNo = String(it.logNo || '');
+        const hit = {
+          logNo: logNo, title: it.title || '', date: it.date || '', addDate: it.addDate || '',
+          url: it.url || `https://blog.naver.com/woorirealestate__/${logNo}`,
+          via: best.label, score: best.m.score, reasons: best.m.reasons,
+          shared: best.m.shared, strong: best.m.strong, bg: best.m.bg, lcs: best.m.lcs
+        };
+        if (!byLog[logNo] || hit.score > byLog[logNo].score) byLog[logNo] = hit;
+      });
+      let hits = Object.values(byLog).sort((a, b) => b.score - a.score);
+      /* 2순위 이하는 1순위와 비슷할 때만 남긴다 (약하게 스친 다른 단지·기사 제외) */
+      if (hits.length > 1) {
+        const top = hits[0].score;
+        hits = hits.filter((h, i) => i === 0 || h.score >= top * 0.6);
+      }
+      hits = hits.slice(0, 3);
+      p._dup = hits;
+      return hits;
+    }
+
+    function dupSuspectSummary(){
+      const pend = [], pub = [];
+      (postsCache || []).forEach(p => {
+        const hits = dupMatches(p);
+        if (!hits.length) return;
+        if (isPublished(p)) pub.push({ p, hits });
+        else pend.push({ p, hits });
+      });
+      return { pend, pub };
+    }
+
+    function dupPill() {
+      if (!publishedBlog) {
+        return `<span class="tempo-pill muted">🔁 ${publishedBlogError ? '중복 체크 불가' : '중복 체크 중'}</span>`;
+      }
+      const s = dupSuspectSummary();
+      return s.pend.length
+        ? `<span class="tempo-pill over">🔁 기발행 유사 ${s.pend.length}건</span>`
+        : '<span class="tempo-pill">🔁 중복 없음</span>';
+    }
+
+    function dupPillLineHtml(p, h){
+      const title = clipText(h.title || '', 46);
+      const when = h.date || h.addDate || '';
+      return `<span class="dup-pill-line">⚠️ 기발행 유사: ${gateEsc(title)}${when ? ' · ' + gateEsc(when) : ''} <span class="dup-link" data-dup-url="${gateEsc(h.url)}" onclick="event.stopPropagation(); window.open(this.getAttribute('data-dup-url')||'','_blank')">원문 보기</span></span>`;
+    }
+
+    function dupGuardBoxHtml(p, pub){
+      const hits = dupMatches(p);
+      if (!hits.length) return '';
+      const rows = hits.map(h => `
+        <div class="dup-match">
+          <div><span class="status-badge ${pub ? 'dup ok' : 'dup'}">${pub ? '✅ 기발행 확인' : '⚠️ 기발행 유사'}</span> <span class="dup-match-title">${gateEsc(h.title)}</span></div>
+          <div class="dup-match-meta">${gateEsc(h.date || h.addDate || '')} · <a href="${gateEsc(h.url)}" target="_blank" rel="noopener">원문 보기 ↗</a> · 맞은 제목: [${gateEsc(h.via)}]${h.score != null ? ' · 점수 ' + h.score : ''}</div>
+          ${h.strong && h.strong.length ? `<span class="dup-match-tokens">겹친 핵심 토큰: ${gateEsc(h.strong.slice(0, 6).join(', '))}</span>` : ''}
+        </div>`).join('');
+      const head = pub
+        ? `<div class="dup-guard-head"><span>🔁 기발행 글 대조</span><span class="status-badge dup ok">✅ 기발행 확인 ${hits.length}건</span></div>
+           <div class="dup-guard-row">이 원고는 발행 완료로 표시되어 있고, 아래 기발행 글과 제목·토큰이 일치합니다. 실수로 다시 발행하지 않도록 그대로 두세요.</div>`
+        : `<div class="dup-guard-head"><span>🔁 기발행 글 대조 — 중복 발행 주의</span><span class="status-badge dup">⚠️ 기발행 유사 ${hits.length}건</span></div>
+           <div class="dup-guard-row">이미 블로그에 발행된 글과 제목·핵심 토큰이 겹칩니다. 같은 글이면 발행하지 말고, 다른 글이면 제목을 바꿔 주세요.</div>`;
+      return `<div class="dup-guard-box ${pub ? 'done' : ''}">${head}${rows}</div>`;
+    }
+
+    function openPostBySlug(slug){
+      const i = (postsCache || []).findIndex(p => String(p.slug || '') === String(slug || ''));
+      if (i < 0) return;
+      const cat = postCatKey(postsCache[i]);
+      if (postCatFilter !== cat) switchMode(cat);
+      renderPostDetail(i);
+      const d = document.getElementById('postDetail');
+      if (d && d.scrollIntoView) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderDupGuard(){
+      const el = document.getElementById('dupGuard');
+      if (!el) return;
+      if (!publishedBlog) {
+        el.className = 'tempo-guard';
+        el.innerHTML = `<div class="tempo-head"><span class="tempo-title">🔁 중복 발행 체크</span><span class="tempo-pill muted">${publishedBlogError ? '블로그 목록 불러오기 실패' : '불러오는 중...'}</span></div>`;
+        return;
+      }
+      const meta = publishedBlog.meta || {};
+      const total = publishedBlog.posts.length;
+      const s = dupSuspectSummary();
+      const n = s.pend.length;
+      const synced = meta.syncedDateKst || String(meta.syncedAt || '').slice(0, 16).replace('T', ' ');
+      const range = (meta.oldestDate && meta.newestDate) ? `${meta.oldestDate} ~ ${meta.newestDate}` : '';
+      const pill = n > 0
+        ? `<span class="tempo-pill over">⚠️ 중복 의심 ${n}건</span>`
+        : '<span class="tempo-pill">✅ 중복 없음</span>';
+      let body = '';
+      if (!n) {
+        const pendAll = (postsCache || []).filter(p => !isPublished(p)).length;
+        body = `<div class="tempo-foot" style="color:var(--brand);font-weight:700;">✅ 중복 없음 — 발행 대기 ${pendAll}편이 블로그 최근 ${total}건과 겹치지 않습니다.${s.pub.length ? ` (발행 완료로 표시된 글 ${s.pub.length}편은 기발행 글과 일치 확인됨)` : ''}</div>`;
+      } else {
+        body = `<div class="dup-list">` + s.pend.map(({ p, hits }) => {
+          const h = hits[0];
+          const more = hits.length > 1 ? `<span class="dup-hit-meta">외 ${hits.length - 1}건</span>` : '';
+          const tok = (h.strong && h.strong.length) ? `<span class="dup-hit-tokens">겹친 핵심 토큰: ${gateEsc(h.strong.slice(0, 5).join(', '))}</span>` : '';
+          return `<div class="dup-hit">
+            <button type="button" class="dup-post-link dup-hit-post" onclick="openPostBySlug('${gateEsc(String(p.slug || ''))}')">📝 ${gateEsc(p.short_title || p.title || p.slug)}</button>
+            <span class="dup-arrow">↔</span>
+            <a class="dup-hit-blog" href="${gateEsc(h.url)}" target="_blank" rel="noopener">기발행: ${gateEsc(h.title)}</a>
+            <span class="dup-hit-meta">${gateEsc(h.date || h.addDate || '')}${more}</span>${tok}
+          </div>`;
+        }).join('') + `</div>
+        <div class="tempo-foot">이미 블로그에 발행된 글과 제목·핵심 토큰이 겹칩니다 — 같은 글이면 발행하지 말고, 다른 글이면 제목을 바꿔 주세요. (발행 완료로 표시한 글은 집계에서 제외)</div>`;
+      }
+      el.className = 'tempo-guard dup-guard' + (n > 0 ? ' dup-warn' : '');
+      el.innerHTML = `
+        <div class="tempo-head">
+          <span class="tempo-title">🔁 중복 발행 체크</span>
+          ${pill}
+          <span class="tempo-pill muted">블로그 최근 ${total}건 기준${synced ? ' · ' + gateEsc(synced) + ' 동기화' : ''}</span>
+        </div>
+        ${range ? `<div class="tempo-foot" style="margin-top:0;margin-bottom:${n ? '4px' : '0'};">대조 범위: ${gateEsc(range)} 기발행 글 ${total}건</div>` : ''}
+        ${body}`;
     }
 
     /* ---------- 글자수(네이버에 붙여질 본문 기준, 공백 포함) ---------- */
@@ -2825,12 +3190,17 @@
         const catChip = (postCatKey(p) === 'factory') ? '<span class="cat-chip">🏭 공장</span>' : '';
         const recLine = newsRecLineHtml(p, rankMap[i] || null, !pub);
         const recWhy = newsRecWhyHtml(p, !pub);
+        /* 🔁 기발행 글 자동 중복 차단기 — 대기 원고가 기발행 글과 겹치면 배지 + 기발행 글 링크 */
+        const dupHits = dupMatches(p);
+        const dupBadge = (!pub && dupHits.length) ? `<span class="gate-badge dup" title="이미 발행된 블로그 글과 제목·핵심 토큰이 겹칩니다">⚠️ 기발행 유사</span>` : '';
+        const dupLine = (!pub && dupHits.length) ? dupPillLineHtml(p, dupHits[0]) : '';
         return `
         <button class="post-pill ${i === activePostIdx ? 'active' : ''} ${pub ? 'done' : ''}" onclick="renderPostDetail(${i})">
-          <span class="pill-top"><span class="pill-title">${catChip}${gateEsc(p.short_title || p.title)}${pub ? '<span class="pb">발행</span>' : ''}</span>${postBadgesHtml(p)}</span>
+          <span class="pill-top"><span class="pill-title">${catChip}${gateEsc(p.short_title || p.title)}${pub ? '<span class="pb">발행</span>' : ''}</span>${dupBadge}${postBadgesHtml(p)}</span>
           ${recLine}
           ${recWhy}
           <small>${p.date || ''} · 이미지 ${(p.images || []).length}장${gateTxt}${charTxt} ${slotTxt}</small>
+          ${dupLine}
         </button>`;
       };
 
@@ -2845,6 +3215,7 @@
       setCounts();
       renderSchedule(slotByIx);
       renderTempoGuard();
+      renderDupGuard();
     }
 
     /* ✅ 발행 완료 처리 / ↩️ 발행 대기로 되돌리기 */
@@ -3192,6 +3563,7 @@
       const alert = p && p.slug ? postAlerts[p.slug] : null;
       const isNewsDetail = postCatKey(p) === 'news';
       const kwBox = (!pub && isNewsDetail) ? kwGuardBoxHtml(p) : '';   /* 🏷️ 정식 키워드 전진 배치 체크 */
+      const dupBox = dupGuardBoxHtml(p, pub);                         /* 🔁 기발행 글 중복 대조 */
       const rankNo = (!pub && isNewsDetail) ? (newsRankMap()[idx] || null) : null;
       const recDetailHtml = (isNewsDetail && !pub) ? `
         <div class="rec-detail">
@@ -3218,6 +3590,8 @@
         </div>
 
         ${kwBox}
+
+        ${dupBox}
 
         ${recDetailHtml}
 

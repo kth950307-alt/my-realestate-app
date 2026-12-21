@@ -11,6 +11,8 @@
     python3 scripts/validate_posts.py --strict   # FAIL이 있으면 exit 1
     python3 scripts/validate_posts.py --json     # JSON 결과 출력
     python3 scripts/validate_posts.py --post 2026-12-16-lh-incheon-4t
+    python3 scripts/validate_posts.py --block-dup  # 기발행 중복 의심이 있으면 exit 1 (차단 모드)
+    python3 scripts/validate_posts.py --no-dup     # 기발행 중복 대조 생략
 
 검수 기준 (woori-ai-office.html 의 클라이언트 검수 배지와 동일 규칙):
   [공통]
@@ -34,6 +36,12 @@
     - 최근 10편과 같은 배경 사진을 다시 썼는가 (FAIL)
     - 앞 글과 같은 썸네일 템플릿인가 (FAIL)
     ※ 판정은 scripts/thumb_guard.py 가 한다.
+  [기발행 중복] (2026-12-21 추가 — 🛡️ DUP-GUARD)
+    - 네이버 블로그 기발행 제목 목록(posts/published_blog_titles.json)과
+      제목·부제·대안 제목이 겹치면 WARN + `[DUP]` 표시 (FAIL 아님 → --strict 유지)
+    - `--block-dup` 옵션을 주면 중복 의심이 하나라도 있을 때 exit 1 로 차단
+    - 판정은 scripts/dup_guard.py 가 한다. (원고함 화면에서 발행 완료로 표시된
+      글은 브라우저가 제외해 보여 준다 — CLI 는 index.json 전체를 대조한다.)
   [공장·매물]
     - `작업홀` 금칙어 금지 (FAIL)
     - `부가세 별도` 언급 (없으면 WARN)
@@ -364,6 +372,34 @@ def print_report(reports: list[Report]) -> None:
         print("✅ 전체 검수 통과 — 그대로 올려도 됩니다.")
 
 
+def attach_dup_checks(reports: list[Report], root: Path, posts: list[dict]) -> dict:
+    """기발행 블로그 글과의 중복 대조 결과를 원고별 검수 항목에 붙인다."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import dup_guard  # type: ignore
+    except Exception as exc:  # pragma: no cover
+        return {"available": False, "error": str(exc), "matches": {}, "total_suspects": 0}
+    res = dup_guard.audit(root, posts)
+    if not res.get("available"):
+        for r in reports:
+            r.add("warn", "기발행 목록 없음 — scripts/sync_blog_titles.py 를 먼저 실행하세요")
+        return res
+    for r in reports:
+        hits = res["matches"].get(r.slug) or []
+        if not hits:
+            r.add("pass", f"기발행 중복 없음 (블로그 최근 {res['count']}건 기준)")
+            continue
+        top = hits[0]
+        when = top.get("date") or top.get("addDate") or ""
+        msg = f"기발행 유사: {top['title']} ({when})"
+        if len(hits) > 1:
+            msg += f" 외 {len(hits) - 1}건"
+        if top.get("strong"):
+            msg += f" · 겹친 토큰: {', '.join(top['strong'][:5])}"
+        r.add("warn", f"[DUP] {msg} → {top['url']}")
+    return res
+
+
 def attach_thumb_checks(reports: list[Report], root: Path) -> list[str]:
     """썸네일 중복 차단 결과를 원고별 검수 항목으로 붙인다."""
     try:
@@ -410,6 +446,16 @@ def main(argv: list[str] | None = None) -> int:
         default=[],
         help="특정 slug 만 검수 (여러 번 지정 가능)",
     )
+    ap.add_argument(
+        "--no-dup",
+        action="store_true",
+        help="기발행 글 중복 대조 생략",
+    )
+    ap.add_argument(
+        "--block-dup",
+        action="store_true",
+        help="기발행 중복 의심이 하나라도 있으면 exit code 1 반환 (차단 모드)",
+    )
     args = ap.parse_args(argv)
 
     root = Path(args.root).resolve()
@@ -428,6 +474,9 @@ def main(argv: list[str] | None = None) -> int:
 
     reports = [validate_post(root, p) for p in posts]
     unregistered = attach_thumb_checks(reports, root)
+    dup_res = {"available": False, "count": 0, "total_suspects": 0, "matches": {}}
+    if not args.no_dup:
+        dup_res = attach_dup_checks(reports, root, posts)
 
     if args.json:
         out = {
@@ -438,6 +487,21 @@ def main(argv: list[str] | None = None) -> int:
                 "fail": sum(1 for r in reports if r.status == "fail"),
             },
             "thumb_unregistered": unregistered,
+            "dup": {
+                "available": bool(dup_res.get("available")),
+                "blog_count": dup_res.get("count", 0),
+                "synced_at": dup_res.get("synced_at", ""),
+                "total_suspects": dup_res.get("total_suspects", 0),
+                "suspects": [
+                    {
+                        "slug": r.slug,
+                        "title": r.title,
+                        "matches": dup_res.get("matches", {}).get(r.slug, []),
+                    }
+                    for r in reports
+                    if dup_res.get("matches", {}).get(r.slug)
+                ],
+            },
             "posts": [
                 {
                     "slug": r.slug,
@@ -454,9 +518,25 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(out, ensure_ascii=False, indent=2))
     else:
         print_report(reports)
+        if args.no_dup:
+            pass
+        elif not dup_res.get("available"):
+            print("🔁 기발행 중복 대조: 보류 — posts/published_blog_titles.json 없음")
+        else:
+            n = int(dup_res.get("total_suspects", 0))
+            print(
+                f"🔁 기발행 중복 대조: 블로그 최근 {dup_res.get('count', 0)}건 "
+                f"({dup_res.get('oldest', '')} ~ {dup_res.get('newest', '')}) 기준 · "
+                f"중복 의심 {n}편"
+            )
+            for slug in dup_res.get("suspects", []):
+                top = dup_res["matches"][slug][0]
+                print(f"   [DUP] {slug}  ↔  {top['title']} ({top.get('date') or top.get('addDate')})")
 
     has_fail = any(r.status == "fail" for r in reports)
     if args.strict and has_fail:
+        return 1
+    if args.block_dup and int(dup_res.get("total_suspects", 0)) > 0:
         return 1
     return 0
 
