@@ -1,5 +1,75 @@
 [
   {
+    "slug": "2026-12-21-bucheon-jungdong-redev",
+    "date": "2026-12-21",
+    "category": "부동산 뉴스",
+    "short_title": "부천 중동역 재개발 1조4,222억 · 3,606가구 · 현대·DL 확정",
+    "title": "부천 중동역 재개발 1조4,222억 터졌다! 현대·DL 이틀 만에 3,606가구, 경인선 지하화까지 겹치면 어디까지 갈까?",
+    "alt_titles": [
+      "부천 중동역 재개발 1조4,222억·3,606가구, 현대건설·DL이앤씨가 이틀 사이에 다 가져간 이유",
+      "부천 중동역 재개발 49층 '힐스테이트 아센트라'·'e편한세상 중동역', 2029년 착공·2034년 준공 예정",
+      "부천 중동역 재개발 3,606가구, 2021년 후보지에서 5년 반 — 공모지침 1,822호 vs 발표 1,700가구 왜 다를까"
+    ],
+    "body_url": "posts/2026-12-21-bucheon-jungdong-redev/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-21-bucheon-jungdong-redev/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-21-bucheon-jungdong-redev/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-21-bucheon-jungdong-redev/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-21-bucheon-jungdong-redev/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-21-bucheon-jungdong-redev/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-21-bucheon-jungdong-redev/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-21-bucheon-jungdong-redev/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-21-bucheon-jungdong-redev/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-21-bucheon-jungdong-redev/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-21-bucheon-jungdong-redev/slide-8.png",
+        "filename": "slide-8.png"
+      }
+    ],
+    "priority_score": 96,
+    "priority_reason": "부천 중동역 동·서측 1조4,222억·3,606가구 — 현대건설·DL이앤씨 이틀 사이 시공사 확정",
+    "thumb_template": "magazine_cover",
+    "thumb_template_label": "② 매거진 실사 커버형",
+    "thumb_bg": "magazine_cover:big:jungdong"
+  },
+  {
     "slug": "2026-12-21-sh-mirinae9-823",
     "date": "2026-12-21",
     "category": "부동산 뉴스",

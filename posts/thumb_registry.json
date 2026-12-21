@@ -2,6 +2,15 @@
   "version": 1,
   "generator": "scripts/thumbgen.py",
   "posts": {
+    "2026-12-21-bucheon-jungdong-redev": {
+      "template": "magazine_cover",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:jungdong",
+      "thumb_url": "posts/2026-12-21-bucheon-jungdong-redev/thumb.png",
+      "thumb_sha256": "a7c5898d50d8683810640488f7d9b4d00f37b9b7be58c30c3ee2503bcc1e242e",
+      "thumb_dhash": 10874192973820966391
+    },
     "2026-12-21-sh-mirinae9-823": {
       "template": "magazine",
       "palette": "ocean",
