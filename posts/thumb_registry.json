@@ -2,6 +2,15 @@
   "version": 1,
   "generator": "scripts/thumbgen.py",
   "posts": {
+    "2026-12-21-sh-mirinae9-823": {
+      "template": "magazine",
+      "palette": "ocean",
+      "variant": "big",
+      "bg_id": "magazine:big:ocean",
+      "thumb_url": "posts/2026-12-21-sh-mirinae9-823/thumb.png",
+      "thumb_sha256": "6278d1785463f1f22fbc77c9f01d9a63a6dc5cca0e818885af0fee45afbfe9c2",
+      "thumb_dhash": 7032257919577582919
+    },
     "2026-12-21-sadang21-redevelopment-cancel": {
       "template": "chart",
       "palette": "coral",

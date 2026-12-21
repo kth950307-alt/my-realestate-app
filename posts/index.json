@@ -1,5 +1,78 @@
 [
   {
+    "slug": "2026-12-21-sh-mirinae9-823",
+    "date": "2026-12-21",
+    "category": "부동산 뉴스",
+    "short_title": "서울 장기전세주택2 미리내집 9차 823세대 · 역대 최대",
+    "title": "서울 장기전세주택2 미리내집 9차 823세대 역대 최대, 마곡·방배·성수 신혼부부가 시세 56%로 들어가는 조건 3가지",
+    "alt_titles": [
+      "서울 장기전세주택2 미리내집 823세대, 보증금 30% 미루면 입주 때 시세 56%만 냅니다",
+      "서울 장기전세주택2 미리내집 9차, 신규 6개 단지 387세대…1월 4일 청약 전에 소득·자산부터 확인하세요",
+      "서울 장기전세주택2 미리내집 9차 823세대, 마곡 16단지 240세대 — 월평균 소득 1,056만 원·총자산 6억6,200만 원 기준"
+    ],
+    "body_url": "posts/2026-12-21-sh-mirinae9-823/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-21-sh-mirinae9-823/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-21-sh-mirinae9-823/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-21-sh-mirinae9-823/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-21-sh-mirinae9-823/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-21-sh-mirinae9-823/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-21-sh-mirinae9-823/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-21-sh-mirinae9-823/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-21-sh-mirinae9-823/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-21-sh-mirinae9-823/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-21-sh-mirinae9-823/slide-8.png",
+        "filename": "slide-8.png"
+      }
+    ],
+    "priority_score": 97,
+    "priority_reason": "미리내집 9차 823세대 역대 최대 — 신규 6개 단지·분할납부 시세 56%",
+    "deadline": "2027-01-06",
+    "deadline_label": "청약",
+    "deadline_note": "인터넷청약 2027.1.4 10:00 ~ 1.6 17:00 · SH 인터넷청약시스템",
+    "thumb_template": "magazine",
+    "thumb_template_label": "② 매거진 화이트/그린 카드형",
+    "thumb_bg": "magazine:big:ocean"
+  },
+  {
     "slug": "2026-12-21-sadang21-redevelopment-cancel",
     "date": "2026-12-21",
     "category": "부동산 뉴스",
