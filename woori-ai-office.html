@@ -283,9 +283,9 @@
     }
     .composer button { flex-shrink: 0; }
 
-    /* Mode Switcher — 상단 대분류 탭 4개 (사무실 상황판 / 부동산 뉴스 / 맛집·체험단·일상 / 공장·창고) */
+    /* Mode Switcher — 상단 대분류 탭 5개 (사무실 상황판 / 부동산 뉴스 / 맛집·체험단·일상 / 공장·창고 / 썸네일 제작기) */
     .mode-bar {
-      display: grid; grid-template-columns: 1fr 1fr 1.1fr 0.92fr; gap: 8px;
+      display: grid; grid-template-columns: 1fr 1fr 1.1fr 0.92fr 0.98fr; gap: 8px;
       margin-bottom: 14px;
     }
     .mode-btn {
@@ -305,11 +305,44 @@
     }
     .tab-badge.zero { background: #eef2f0; color: var(--muted); }
     .mode-btn.active .tab-badge { background: rgba(255,255,255,0.22); color: #fff; }
-    @media (max-width: 560px) {
+    @media (max-width: 760px) {
       .mode-bar { grid-template-columns: 1fr 1fr; }
-      .mode-btn { font-size: 12.5px; padding: 10px 8px; }
       .mode-btn[data-mode="office"] { grid-column: 1 / -1; }
-      .mode-btn[data-mode="factory"] { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .mode-btn { font-size: 12.5px; padding: 10px 8px; }
+    }
+
+    /* 🎨 썸네일 제작기 탭 — 작업실의 thumbnail.html을 그대로 품는다 */
+    body.mode-thumb .wrap { max-width: 1360px; }
+    .thumb-wrap { display: none; }
+    .thumb-wrap.open { display: block; }
+    .thumb-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--brand); border-radius: 14px;
+      padding: 11px 14px; margin-bottom: 10px; box-shadow: var(--shadow);
+    }
+    .thumb-head-info { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; min-width: 0; }
+    .thumb-open-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      flex-shrink: 0; border: 1px solid var(--brand); background: var(--brand); color: #fff;
+      border-radius: 10px; padding: 8px 13px; font-size: 12.5px; font-weight: 800;
+      text-decoration: none; white-space: nowrap; transition: background 0.15s;
+    }
+    .thumb-open-btn:hover { background: var(--brand-2); }
+    .thumb-frame {
+      display: block; width: 100%; border: 1px solid var(--border); border-radius: 16px;
+      background: #F5F7FB; box-shadow: var(--shadow);
+      height: calc(100vh - 215px); min-height: 620px;
+    }
+    @media (max-width: 760px) {
+      .thumb-open-btn { width: 100%; }
+      .thumb-frame { height: calc(100vh - 300px); min-height: 540px; border-radius: 14px; }
+    }
+    @media (max-width: 560px) {
+      .thumb-head { padding: 10px 12px; }
+      .thumb-frame { height: calc(100vh - 330px); height: calc(100dvh - 330px); min-height: 520px; }
     }
 
     /* 탭 머리말 (원고함 대분류 표시) */
@@ -813,6 +846,7 @@
       <button class="mode-btn" data-mode="news" onclick="switchMode('news')"><span class="mode-label">📰 부동산 뉴스</span><span class="tab-badge" id="tabBadge-news">-</span></button>
       <button class="mode-btn" data-mode="food" onclick="switchMode('food')"><span class="mode-label">🍽️ 맛집·체험단·일상</span><span class="tab-badge" id="tabBadge-food">-</span></button>
       <button class="mode-btn" data-mode="factory" onclick="switchMode('factory')"><span class="mode-label">🏭 공장·창고</span><span class="tab-badge" id="tabBadge-factory">-</span></button>
+      <button class="mode-btn" data-mode="thumb" onclick="switchMode('thumb')"><span class="mode-label">🎨 썸네일 제작기</span></button>
     </div>
 
     <div id="officeWrap">
@@ -916,6 +950,17 @@
         <div class="post-pills" id="pillsDone" style="display:none;"></div>
       </div>
       <div id="postDetail"></div>
+    </div>
+
+    <div id="thumbWrap" class="thumb-wrap">
+      <div class="thumb-head">
+        <div class="thumb-head-info">
+          <span class="posts-head-title">🎨 썸네일 제작기</span>
+          <span class="posts-head-sub">블로그 대표이미지 1000 × 1000 · 공장 매물형 / 소식·맛집 임팩트형 / 매거진형 · 작업실과 같은 제작기</span>
+        </div>
+        <a class="thumb-open-btn" href="./thumbnail.html" target="_blank" rel="noopener">↗ 새 탭으로 크게 열기</a>
+      </div>
+      <iframe id="thumbFrame" class="thumb-frame" title="우리부동산 블로그 썸네일 생성기" data-src="./thumbnail.html" allow="clipboard-write; clipboard-read"></iframe>
     </div>
   </div>
   <div id="toast" class="toast">복사되었습니다</div>
@@ -1878,12 +1923,12 @@
     }
 
     /* ============================================================
-       🗂️ 상단 대분류 탭 — office(사무실 상황판) · news(부동산 뉴스) · food(맛집·체험단·일상) · factory(공장·창고)
-       해시 라우팅: #office · #news · #food (새로고침·북마크해도 같은 탭이 열린다)
+       🗂️ 상단 대분류 탭 — office(사무실 상황판) · news(부동산 뉴스) · food(맛집·체험단·일상) · factory(공장·창고) · thumb(썸네일 제작기)
+       해시 라우팅: #office · #news · #food · #factory · #thumb (새로고침·북마크해도 같은 탭이 열린다)
        ============================================================ */
     function modeFromHash() {
       const h = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
-      if (h === 'news' || h === 'food' || h === 'factory') return h;
+      if (h === 'news' || h === 'food' || h === 'factory' || h === 'thumb') return h;
       return 'office';
     }
     function setModeHash(mode) {
@@ -1895,15 +1940,29 @@
       if (mode === 'news') return '📰 부동산 뉴스';
       if (mode === 'food') return '🍽️ 맛집·체험단·일상';
       if (mode === 'factory') return '🏭 공장·창고';
+      if (mode === 'thumb') return '🎨 썸네일 제작기';
       return '💬 사무실 상황판';
     }
     function switchMode(mode, fromHash) {
-      const m = (mode === 'news' || mode === 'food' || mode === 'factory') ? mode : 'office';
+      const m = (mode === 'news' || mode === 'food' || mode === 'factory' || mode === 'thumb') ? mode : 'office';
       const isOffice = m === 'office';
+      const isThumb = m === 'thumb';
       document.getElementById('officeWrap').style.display = isOffice ? 'block' : 'none';
-      document.getElementById('postsWrap').classList.toggle('open', !isOffice);
+      document.getElementById('postsWrap').classList.toggle('open', !isOffice && !isThumb);
+      const tw = document.getElementById('thumbWrap');
+      if (tw) tw.classList.toggle('open', isThumb);
+      document.body.classList.toggle('mode-thumb', isThumb);
       document.querySelectorAll('#mainTabs .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
       if (!fromHash) setModeHash(m);
+      if (isThumb) {
+        /* 썸네일 제작기(thumbnail.html)는 처음 이 탭을 열 때만 불러온다 — 다른 탭 속도·용량 아끼기 */
+        const fr = document.getElementById('thumbFrame');
+        if (fr && !fr.dataset.loaded) {
+          fr.src = fr.dataset.src || './thumbnail.html';
+          fr.dataset.loaded = '1';
+        }
+        return;
+      }
       if (isOffice) {
         if (!officeMsgs.length) loadOffice(); else renderOffice();
         return;
