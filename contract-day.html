@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="2026년 7월 1일 인천광역시 행정구역 개편(제물포구·영종구·서해구·검단구)에 맞춰 동 이름으로 새 구 명칭을 대조하고, 가계약금 차감 본계약금 잔액·공동명의 위임장·당일 재열람 항목을 담은 본계약 당일 체크리스트를 A4 한 장으로 인쇄·복사하는 우리부동산 작업실 도구">
+<title>행정구역 개편 대조 · 본계약 당일 체크리스트 · 우리부동산 사장님 작업실</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --forest:#14532d; --forest2:#166534; --forest3:#15803d;
+    --forest-soft:#ecfdf5; --forest-line:#a7f3d0; --forest-deep:#0b3b21;
+    --navy:#1e3a8a; --royal:#2563eb; --royal-dark:#1e40af; --blue-soft:#eff6ff; --blue-line:#bfdbfe;
+    --gold:#b45309; --gold-soft:#fffbeb; --gold-line:#fde68a; --gold2:#f59e0b;
+    --red:#b91c1c; --red-soft:#fef2f2; --red-line:#fecaca;
+    --ink:#17212b; --ink2:#475569; --muted:#64748b;
+    --line:#e2e8f0; --bg:#f2f6f4; --card:#ffffff;
+    --ok:#047857;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  [hidden]{display:none !important;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px; line-height:1.55; -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+
+  /* ───────── 상단 바 ───────── */
+  .topbar{
+    position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px;
+    padding:10px 16px; background:#fff; border-bottom:1px solid var(--line);
+    box-shadow:0 2px 14px rgba(20,83,45,.06);
+  }
+  .brand{display:flex; align-items:center; gap:9px; min-width:0;}
+  .logo{
+    flex:0 0 auto; width:36px; height:36px; border-radius:11px;
+    background:linear-gradient(145deg,#166534,#0b3b21); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:18px;
+    box-shadow:0 4px 12px rgba(20,83,45,.28);
+  }
+  .brand b{display:block; font-size:15px; font-weight:900; color:var(--forest); letter-spacing:-.4px; white-space:nowrap;}
+  .brand small{display:block; font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:-.1px;}
+  .topActions{display:flex; align-items:center; gap:7px; margin-left:auto; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    font-size:13px; font-weight:800; letter-spacing:-.2px; padding:9px 13px; border-radius:10px;
+    border:1px solid var(--line); background:#fff; color:var(--ink2); white-space:nowrap;
+    transition:background .12s, border-color .12s, color .12s;
+  }
+  .btn:hover{background:#f8fafc; border-color:#cbd5e1;}
+  .btn:active{transform:translateY(1px);}
+  .btn.primary{background:linear-gradient(140deg,#15803d,#0b3b21); color:#fff; border-color:#0b3b21; box-shadow:0 4px 12px rgba(20,83,45,.26);}
+  .btn.primary:hover{filter:brightness(1.05);}
+  .btn.navy{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .btn.navy:hover{background:#18306e;}
+  .btn.ghost{background:#f8fafc;}
+
+  .wrap{max-width:1320px; margin:0 auto; padding:16px 16px 48px;}
+  .hero{padding:2px 2px 14px;}
+  .hero .tag{
+    display:inline-block; background:var(--forest-soft); border:1.5px solid var(--forest-line); color:var(--forest2);
+    font-weight:900; font-size:11.5px; padding:4px 11px; border-radius:999px; margin-bottom:9px;
+  }
+  .hero h1{margin:0 0 7px; font-size:23px; line-height:1.3; letter-spacing:-.7px; color:var(--forest);}
+  .hero p{margin:0; font-size:13.5px; color:var(--ink2); line-height:1.65; max-width:880px;}
+  .hero p b{color:var(--forest); font-weight:800;}
+
+  /* 작업실(iframe) 안에서는 작업실 헤더가 도구 이름을 보여 주므로 중복 머리글을 숨긴다 */
+  html.embedded .topbar{display:none;}
+  html.embedded .hero{display:none;}
+  html.embedded .wrap{padding:10px 12px 20px;}
+  html.embedded .layout{grid-template-columns:minmax(0,420px) minmax(0,1fr);}
+  @media (max-width:1080px){ html.embedded .layout{grid-template-columns:1fr;} }
+
+  .layout{display:grid; grid-template-columns:minmax(0,470px) minmax(0,1fr); gap:16px; align-items:start;}
+  @media (max-width:1080px){ .layout{grid-template-columns:1fr;} }
+  .panelCol{min-width:0; display:flex; flex-direction:column; gap:12px;}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 16px; box-shadow:0 2px 10px rgba(20,83,45,.04);}
+  .card h2{margin:0 0 11px; font-size:15px; letter-spacing:-.3px; display:flex; align-items:center; gap:8px; color:var(--forest);}
+  .card h2 .n{flex:0 0 auto; width:22px; height:22px; border-radius:7px; background:var(--forest2); color:#fff;
+    font-size:12.5px; font-weight:900; display:inline-flex; align-items:center; justify-content:center;}
+  .card h2 small{font-weight:700; font-size:11.5px; color:var(--muted); letter-spacing:0;}
+
+  label.f{display:block; margin-bottom:10px;}
+  label.f>span{display:block; font-size:12px; font-weight:800; color:var(--ink2); margin-bottom:4px; letter-spacing:-.2px;}
+  input[type=text], input[type=date], textarea, select{
+    width:100%; padding:10px 12px; border:1.5px solid #dbe3ec; border-radius:10px;
+    font-family:inherit; font-size:15px; background:#fff; color:var(--ink); font-weight:600;
+  }
+  input[type=text]:focus, input[type=date]:focus, textarea:focus, select:focus{
+    outline:none; border-color:var(--forest3); box-shadow:0 0 0 3px rgba(21,128,61,.12);
+  }
+  textarea{min-height:64px; resize:vertical; line-height:1.5;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+  @media (max-width:520px){ .row2{grid-template-columns:1fr;} }
+  .hint{font-size:12px; color:var(--muted); line-height:1.55; margin:8px 0 0; font-weight:600;}
+  .hint b{color:var(--ink2);}
+
+  /* ───────── ① 행정구역 검색 ───────── */
+  .searchRow{display:flex; gap:7px;}
+  .searchRow input{flex:1; min-width:0; font-weight:800; letter-spacing:-.2px;}
+  .searchRow .clr{padding:0 12px; border:1px solid var(--line); background:#f8fafc; border-radius:10px; color:var(--muted); font-weight:800; font-size:14px;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+  .chips button{
+    font-size:12px; font-weight:800; letter-spacing:-.3px; padding:6px 10px; border-radius:999px;
+    border:1.5px solid var(--line); background:#fff; color:var(--ink2);
+  }
+  .chips button:hover{border-color:var(--forest-line); background:var(--forest-soft); color:var(--forest2);}
+  .chips button.on{background:var(--forest2); border-color:var(--forest2); color:#fff;}
+  .chips .clab{font-size:11px; font-weight:800; color:var(--muted); align-self:center; margin-right:2px;}
+
+  .results{margin-top:10px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;}
+  .results button{
+    display:flex; align-items:center; gap:8px; width:100%; text-align:left; background:#fff; border:0;
+    border-bottom:1px solid #eef2f6; padding:10px 12px; font-size:13.5px; font-weight:800; color:var(--ink);
+  }
+  .results button:last-child{border-bottom:0;}
+  .results button:hover, .results button.on{background:var(--forest-soft);}
+  .results .nm{flex:0 0 auto; letter-spacing:-.2px;}
+  .results .kind{flex:0 0 auto; font-size:10.5px; font-weight:800; padding:2px 6px; border-radius:6px; background:#eef2f6; color:#5b6b80;}
+  .results .kind.legal{background:#e0f2fe; color:#0c5b8a;}
+  .results .kind.admin{background:#f3e8ff; color:#6b21a8;}
+  .results .to{margin-left:auto; font-size:12px; color:var(--forest2); font-weight:900; white-space:nowrap;}
+  .results .to.old{color:var(--muted); font-weight:700;}
+  .noRes{margin-top:10px; padding:11px 12px; border-radius:11px; background:var(--gold-soft); border:1px solid var(--gold-line); font-size:12.5px; font-weight:700; color:#7c4a03; line-height:1.55;}
+
+  /* 결과 카드 */
+  .areaRes{margin-top:11px; border:1.5px solid var(--forest-line); border-radius:14px; overflow:hidden; background:#fff;}
+  .areaRes .ah{background:linear-gradient(135deg,#14532d,#0b3b21); color:#fff; padding:13px 14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .areaRes .ah .em{font-size:20px;}
+  .areaRes .ah .ad{font-size:17px; font-weight:900; letter-spacing:-.5px; line-height:1.3;}
+  .areaRes .ah .ad small{display:block; font-size:11.5px; font-weight:700; color:#c9f3dd; letter-spacing:0; margin-top:1px;}
+  .areaRes .ah .badge{margin-left:auto; font-size:11px; font-weight:900; padding:4px 9px; border-radius:999px; white-space:nowrap;}
+  .areaRes .ah .badge.chg{background:#FFE135; color:#3a2c00;}
+  .areaRes .ah .badge.same{background:rgba(255,255,255,.2); color:#fff; border:1px solid rgba(255,255,255,.45);}
+  .cmpTable{width:100%; border-collapse:collapse; font-size:13px;}
+  .cmpTable th{width:112px; text-align:left; padding:9px 12px; color:var(--ink2); font-weight:800; background:#f8faf9; border-bottom:1px solid #edf1f4; vertical-align:top; font-size:12px;}
+  .cmpTable td{padding:9px 12px; border-bottom:1px solid #edf1f4; font-weight:800; vertical-align:top; line-height:1.5;}
+  .cmpTable tr:last-child th, .cmpTable tr:last-child td{border-bottom:0;}
+  .cmpTable .oldGu{color:var(--muted); text-decoration:line-through; text-decoration-color:#cbd5e1;}
+  .cmpTable .arr{color:#94a3b8; margin:0 5px; text-decoration:none; font-weight:700;}
+  .cmpTable .newGu{color:var(--forest2);}
+  .cmpTable .ex{font-weight:700; font-size:12.5px; color:var(--ink2); line-height:1.55;}
+  .cmpTable .ex b{color:var(--forest2);}
+  .memoBox{padding:11px 13px; background:var(--forest-soft); border-top:1px solid var(--forest-line); font-size:12.5px; font-weight:700; color:#134e2a; line-height:1.65;}
+  .memoBox .mt{display:inline-block; font-size:10.5px; font-weight:900; background:var(--forest2); color:#fff; border-radius:5px; padding:1px 6px; margin-right:6px; vertical-align:1px;}
+  .memoBox ul{margin:6px 0 0; padding-left:17px;}
+  .memoBox li{margin:2px 0;}
+  .areaRes .foot{padding:10px 13px; border-top:1px solid var(--line); display:flex; gap:8px; flex-wrap:wrap;}
+  .areaRes .foot .btn{flex:1 1 auto;}
+
+  /* 한눈에 보기 */
+  details.overview{margin-top:12px; border:1px solid var(--line); border-radius:12px; background:#fbfcfc;}
+  details.overview>summary{cursor:pointer; list-style:none; padding:10px 12px; font-size:12.5px; font-weight:900; color:var(--forest2); display:flex; align-items:center; gap:6px;}
+  details.overview>summary::-webkit-details-marker{display:none;}
+  details.overview>summary::after{content:'▾'; margin-left:auto; color:var(--muted);}
+  details.overview[open]>summary::after{content:'▴';}
+  .ovTable{width:100%; border-collapse:collapse; font-size:12px;}
+  .ovTable th{background:#f1f5f4; padding:7px 8px; text-align:left; color:var(--ink2); font-weight:800; border-top:1px solid var(--line); border-bottom:1px solid var(--line); white-space:nowrap;}
+  .ovTable td{padding:7px 8px; border-bottom:1px solid #eef2f6; vertical-align:top; line-height:1.5; font-weight:600;}
+  .ovTable td b{color:var(--forest2); font-weight:900;}
+  .ovTable tr:last-child td{border-bottom:0;}
+  .srcNote{font-size:11px; color:var(--muted); line-height:1.55; margin:9px 2px 0; font-weight:600;}
+
+  /* ───────── ② 입력 ───────── */
+  .seg{display:flex; gap:5px; background:#eef3f0; padding:4px; border-radius:12px; margin-bottom:10px;}
+  .seg button{flex:1; background:transparent; color:#586a7c; font-size:13.5px; font-weight:800; padding:10px 6px; border-radius:9px; border:0;}
+  .seg button.on{background:#fff; color:var(--forest2); box-shadow:0 1px 4px rgba(16,40,24,.12);}
+  .seg button.on.sale{color:#b91c1c;}
+
+  .nowBox{border:1.5px dashed var(--forest-line); background:var(--forest-soft); border-radius:12px; padding:11px 12px; margin-bottom:12px;}
+  .nowBox .nl{font-size:11px; font-weight:900; color:var(--forest2); letter-spacing:-.1px; margin-bottom:3px;}
+  .nowBox .nv{font-size:15.5px; font-weight:900; color:var(--forest); letter-spacing:-.4px; line-height:1.35;}
+  .nowBox .nsub{font-size:11.5px; font-weight:700; color:#3f6a52; margin-top:3px; line-height:1.5;}
+  .nowBox.warn{border-color:var(--gold-line); background:var(--gold-soft);}
+  .nowBox.warn .nl{color:#92400e;} .nowBox.warn .nv{color:#78350f;} .nowBox.warn .nsub{color:#92400e;}
+
+  .moneyRow{position:relative;}
+  .moneyRow input{padding-right:38px; font-weight:800; letter-spacing:-.1px; text-align:right; font-variant-numeric:tabular-nums;}
+  .moneyRow .unit{position:absolute; right:11px; top:50%; transform:translateY(-50%); font-size:12px; font-weight:800; color:var(--muted); pointer-events:none;}
+  .wonNote{font-size:11.5px; font-weight:800; color:var(--forest2); margin:4px 2px 0; min-height:16px;}
+
+  .remainBox{margin:4px 0 13px; border-radius:14px; padding:13px 14px; background:linear-gradient(135deg,#0b3b21,#166534); color:#fff; box-shadow:0 6px 16px rgba(11,59,33,.22);}
+  .remainBox .rl{font-size:11.5px; font-weight:800; color:#b9ecd0; letter-spacing:.1px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .remainBox .rl .frm{font-weight:700; color:#a7dfc0; font-size:11px;}
+  .remainBox .rv{font-size:27px; font-weight:900; letter-spacing:-.8px; line-height:1.25; margin-top:2px; font-variant-numeric:tabular-nums; color:#FFE135;}
+  .remainBox .rs{font-size:12px; font-weight:700; color:#d4f5e2; margin-top:3px; line-height:1.5;}
+  .remainBox.neg{background:linear-gradient(135deg,#7f1d1d,#b91c1c); box-shadow:0 6px 16px rgba(127,29,29,.2);}
+  .remainBox.neg .rv{color:#fff;}
+  .remainBox.neg .rl{color:#fecaca;}
+  .remainBox.neg .rs{color:#fee2e2;}
+
+  .twoChecks{display:flex; flex-direction:column; gap:7px; margin:4px 0 12px;}
+  .bigChk{display:flex; align-items:flex-start; gap:9px; padding:10px 12px; border:1.5px solid var(--line); border-radius:12px; background:#fff; cursor:pointer; transition:border-color .12s, background .12s;}
+  .bigChk input{width:20px; height:20px; margin:1px 0 0; accent-color:var(--forest2); flex:0 0 auto;}
+  .bigChk .bt{font-size:13.5px; font-weight:900; color:var(--ink); letter-spacing:-.2px; line-height:1.35;}
+  .bigChk .bs{display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-top:2px; line-height:1.45;}
+  .bigChk.on{border-color:var(--forest3); background:var(--forest-soft);}
+  .bigChk.on .bt{color:var(--forest);}
+  .bigChk.hot{border-color:#f59e0b; background:#fffbeb;}
+  .bigChk.hot.on{border-color:#d97706; background:#fef3c7;}
+
+  .formActs{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+  .formActs .btn{flex:1 1 auto; padding:11px 12px; font-size:13.5px;}
+
+  /* ───────── ③ 결과 시트 ───────── */
+  .resultCol{min-width:0; position:sticky; top:12px;}
+  @media (max-width:1080px){ .resultCol{position:static;} }
+  .sheetTools{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:9px;}
+  .sheetTools .prog{font-size:12.5px; font-weight:900; color:var(--forest2); background:var(--forest-soft); border:1px solid var(--forest-line); border-radius:999px; padding:5px 12px;}
+  .sheetTools .prog b{font-size:14px;}
+  .sheetTools .sp{flex:1;}
+  .sheetTools .btn{padding:8px 11px; font-size:12.5px;}
+
+  .sheet{
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px 26px;
+    box-shadow:0 8px 26px rgba(16,40,24,.08);
+  }
+  .sheetHead{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    padding-bottom:12px; border-bottom:2px solid var(--forest); }
+  .sheetKicker{display:inline-block; font-size:11px; font-weight:900; letter-spacing:-.1px; color:var(--forest2); background:var(--forest-soft); border-radius:6px; padding:2px 8px; margin-bottom:5px;}
+  .sheetHead h2{margin:0; font-size:22px; font-weight:900; letter-spacing:-.7px; color:var(--forest-deep); line-height:1.25;}
+  .sheetMeta{text-align:right; font-size:12px; font-weight:700; color:var(--ink2); line-height:1.6;}
+  .sheetMeta b{font-size:15px; color:var(--ink); font-weight:900;}
+  .dealChip{display:inline-block; margin-top:3px; font-size:11.5px; font-weight:900; padding:3px 10px; border-radius:999px; background:#e0f2fe; color:#075985;}
+  .dealChip.sale{background:#fee2e2; color:#991b1b;}
+
+  .sheetAddr{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; padding:11px 0 4px;}
+  .sheetAddr .lbl{font-size:11px; font-weight:900; color:var(--muted); letter-spacing:-.1px; white-space:nowrap;}
+  .sheetAddr .val{font-size:17px; font-weight:900; color:var(--ink); letter-spacing:-.4px; line-height:1.35;}
+  .sheetAlert{margin-top:7px; padding:8px 11px; border-radius:10px; font-size:12px; font-weight:800; line-height:1.5;
+    background:var(--red-soft); border:1px solid var(--red-line); color:var(--red);}
+  .sheetAlert.gold{background:var(--gold-soft); border-color:var(--gold-line); color:#92400e;}
+
+  .sumTable{width:100%; border-collapse:collapse; margin-top:10px; font-size:13px;}
+  .sumTable th{width:118px; text-align:left; padding:7px 9px; font-size:11.5px; font-weight:800; color:var(--ink2);
+    background:#f7faf8; border:1px solid #e6ece9; vertical-align:top; white-space:nowrap;}
+  .sumTable td{padding:7px 10px; border:1px solid #e6ece9; font-weight:800; color:var(--ink); vertical-align:top; line-height:1.45;}
+  .sumTable td .sub{display:block; font-size:11px; font-weight:600; color:var(--muted); margin-top:1px;}
+  .sumTable td.amt{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .sumTable td .neg{color:var(--red);}
+  .sumTable .hl{background:#fffbeb;}
+  .sumTable .hl td{color:#78350f;}
+
+  .balanceBig{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin-top:10px; padding:12px 14px; border-radius:12px; background:linear-gradient(135deg,#0b3b21,#166534); color:#fff;}
+  .balanceBig .bl{font-size:12px; font-weight:800; color:#b9ecd0;}
+  .balanceBig .bv{font-size:24px; font-weight:900; letter-spacing:-.7px; color:#FFE135; font-variant-numeric:tabular-nums; line-height:1.2;}
+  .balanceBig .bs{font-size:11.5px; font-weight:700; color:#d4f5e2;}
+  .balanceBig.neg{background:linear-gradient(135deg,#7f1d1d,#b91c1c);}
+  .balanceBig.neg .bv{color:#fff;} .balanceBig.neg .bl{color:#fecaca;} .balanceBig.neg .bs{color:#fee2e2;}
+
+  .ckTitle{display:flex; align-items:center; gap:8px; margin:17px 0 7px; font-size:13.5px; font-weight:900; color:var(--forest); letter-spacing:-.3px;}
+  .ckTitle:after{content:''; flex:1; height:1px; background:var(--line);}
+  .ckTitle small{font-size:11px; font-weight:700; color:var(--muted); letter-spacing:0;}
+
+  .ckList{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px;}
+  .ckItem{display:flex; align-items:flex-start; gap:9px; padding:8px 10px; border:1px solid #e6ece9; border-radius:10px; background:#fff; cursor:pointer; position:relative;}
+  .ckItem input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none;}
+  .ckBox{flex:0 0 auto; width:22px; height:22px; border:2px solid #9db3a6; border-radius:6px; margin-top:1px; display:inline-flex; align-items:center; justify-content:center; background:#fff;}
+  .ckBox::after{content:'✓'; font-size:15px; font-weight:900; color:#fff; opacity:0; line-height:1;}
+  .ckItem input:checked + .ckBox{background:var(--forest2); border-color:var(--forest2);}
+  .ckItem input:checked + .ckBox::after{opacity:1;}
+  .ckItem input:focus-visible + .ckBox{outline:2px solid var(--royal); outline-offset:2px;}
+  .ckTx{min-width:0; font-size:12.8px; font-weight:800; color:var(--ink); line-height:1.45; letter-spacing:-.15px;}
+  .ckTx b{display:block; font-weight:900;}
+  .ckTx i{display:block; font-style:normal; font-size:11.5px; font-weight:600; color:var(--muted); margin-top:2px; line-height:1.45;}
+  .ckItem .num{flex:0 0 auto; font-size:10.5px; font-weight:900; color:#94a3b8; min-width:16px; text-align:right; margin-top:4px;}
+  .ckItem.hi{border:1.5px solid #f59e0b; background:#fffbeb;}
+  .ckItem.hi .ckTx b{color:#92400e;}
+  .ckItem.hi .ckTx i{color:#a16207;}
+  .ckItem.warn{border:1.5px solid var(--red-line); background:var(--red-soft);}
+  .ckItem.warn .ckTx b{color:var(--red);}
+  .ckItem.done{background:#f3faf5; border-color:var(--forest-line);}
+  .ckItem.done .ckTx b{color:#5d7a68; text-decoration:line-through; text-decoration-color:#a7c4b2;}
+  .ckTag{display:inline-block; font-size:9.5px; font-weight:900; padding:1px 5px; border-radius:4px; margin-left:4px; vertical-align:1px; background:#fee2e2; color:#b91c1c;}
+  .ckItem.hi .ckTag{background:#fde68a; color:#78350f;}
+
+  .sheetFoot{margin-top:14px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:11px; color:var(--muted); font-weight:600; line-height:1.6;}
+  .signRow{display:flex; gap:16px; margin-top:14px; font-size:12px; font-weight:800; color:var(--ink2); flex-wrap:wrap;}
+  .signRow span{display:inline-flex; align-items:baseline; gap:6px;}
+  .signRow i{display:inline-block; width:110px; border-bottom:1px solid #94a3b8; height:18px;}
+
+  .toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); background:#0b3b21; color:#fff;
+    font-size:13px; font-weight:800; padding:11px 16px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.25);
+    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:60; max-width:calc(100% - 28px); line-height:1.45;}
+  .toast small{display:block; font-weight:600; font-size:11.5px; color:#c9f3dd; margin-top:2px;}
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  .toast.warn{background:#7c2d12;}
+
+  /* ───────── A4 한 장 인쇄 ───────── */
+  @page{ size:A4 portrait; margin:11mm 12mm; }
+  @media print{
+    html,body{ background:#fff !important; }
+    body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:11pt; }
+    .topbar, .hero, .panelCol, .sheetTools, .toast, .no-print{ display:none !important; }
+    .wrap{ max-width:none !important; margin:0 !important; padding:0 !important; }
+    .layout{ display:block !important; }
+    .resultCol{ position:static !important; }
+    .sheet{ border:0 !important; border-radius:0 !important; box-shadow:none !important; padding:0 !important; }
+    .sheetHead h2{ font-size:20pt; }
+    .sheetAlert{ display:none !important; }
+    .sumTable th, .sumTable td{ padding:4px 7px; font-size:9.5pt; }
+    .balanceBig{ padding:8px 11px; }
+    .balanceBig .bv{ font-size:16pt; }
+    .ckTitle{ margin:10px 0 5px; font-size:11pt; }
+    .ckList{ gap:2.5px; }
+    .ckItem{ padding:4px 8px; border-radius:6px; break-inside:avoid; }
+    .ckTx{ font-size:9.6pt; }
+    .ckTx i{ font-size:8.4pt; }
+    .ckBox{ width:16px; height:16px; border-radius:4px; }
+    .ckBox::after{ font-size:11px; }
+    .sheetFoot{ margin-top:8px; font-size:8pt; }
+    .signRow{ margin-top:10px; font-size:9pt; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🧭</div>
+    <div>
+      <b>행정구역 대조 · 본계약 당일 체크리스트</b>
+      <small>2026.7.1 인천 개편 반영 · 가계약금 차감 잔액 자동 · A4 한 장 인쇄</small>
+    </div>
+  </div>
+  <div class="topActions">
+    <button type="button" class="btn ghost" id="btnCopyTop">📋 텍스트 복사</button>
+    <button type="button" class="btn primary" id="btnPrintTop">🖨️ 인쇄 / PDF 저장</button>
+    <a class="btn ghost" href="./studio.html" id="lnkStudio">작업실로</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">2026. 7. 1. 시행 · 인천 2군 9구 · 공부(公簿) 표기 기준</span>
+    <h1>행정구역 개편 표기 대조 &amp; 본계약 당일 체크리스트</h1>
+    <p>동 이름을 넣으면 <b>옛 구 명칭 → 현행 구 명칭(제물포구·영종구·서해구·검단구)</b>을 나란히 보여 줍니다. 계약 정보를 넣으면 <b>가계약금을 뺀 본계약금 잔액</b>이 자동으로 계산되고, <b>공동명의·위임인</b>에 따라 위임장·인감증명서 항목이 강조된 <b>A4 한 장 체크리스트</b>가 나옵니다. 입력한 내용은 이 브라우저에만 저장됩니다.</p>
+  </section>
+
+  <div class="layout">
+
+    <!-- ═══════════════ 왼쪽: 입력 ═══════════════ -->
+    <div class="panelCol">
+
+      <!-- ① 행정구역 대조 -->
+      <section class="card" id="areaCard">
+        <h2><span class="n">1</span>행정구역 개편 표기 대조 <small>동 이름으로 검색</small></h2>
+
+        <div class="searchRow">
+          <input type="text" id="areaQ" placeholder="동 이름 검색 (예: 송현동, 석남동, 금곡동)" autocomplete="off" spellcheck="false" aria-label="동 이름 검색">
+          <button type="button" class="clr" id="areaClear" aria-label="검색어 지우기">✕</button>
+        </div>
+
+        <div class="chips" id="areaChips" role="group" aria-label="주요 동 빠른 선택">
+          <span class="clab">주요 동</span>
+          <button type="button" data-q="석남동">석남동</button>
+          <button type="button" data-q="가좌동">가좌동</button>
+          <button type="button" data-q="원창동">원창동</button>
+          <button type="button" data-q="경서동">경서동</button>
+          <button type="button" data-q="청라동">청라동</button>
+          <button type="button" data-q="금곡동">금곡동</button>
+          <button type="button" data-q="송현동">송현동</button>
+          <button type="button" data-q="도화동">도화동</button>
+          <button type="button" data-q="원당동">원당동</button>
+          <button type="button" data-q="마전동">마전동</button>
+        </div>
+
+        <div class="results" id="areaResults" hidden></div>
+        <div class="noRes" id="areaNoRes" hidden></div>
+
+        <div class="areaRes" id="areaRes" hidden></div>
+
+        <details class="overview" id="areaOverview">
+          <summary>📋 2026.7.1 개편 4개 구 한눈에 보기 (옛 구 → 새 구)</summary>
+          <table class="ovTable">
+            <thead><tr><th>현행 구</th><th>옛 구</th><th>관할 (행정동 / 법정동)</th></tr></thead>
+            <tbody>
+              <tr><td><b>제물포구</b></td><td>중구 내륙 + 동구</td><td>18개 행정동 / 51개 법정동</td></tr>
+              <tr><td><b>영종구</b></td><td>중구 섬지역(영종·운서·용유)</td><td>6개 행정동 / 8개 법정동</td></tr>
+              <tr><td><b>서해구</b></td><td>서구(경인아라뱃길 남측) — 구 이름 변경</td><td>16개 행정동 / 11개 법정동</td></tr>
+              <tr><td><b>검단구</b></td><td>서구(경인아라뱃길 북측) — 분구</td><td>8개 행정동 / 10개 법정동</td></tr>
+              <tr><td colspan="3">변동 없음: 미추홀구 · 연수구 · 남동구 · 부평구 · 계양구 · 강화군 · 옹진군</td></tr>
+            </tbody>
+          </table>
+          <p class="srcNote" style="padding:0 12px 10px;">근거: 「인천광역시 제물포구·영종구 및 검단구 설치 등에 관한 법률」(2026.7.1. 시행) · 「인천광역시 서구 명칭 변경에 관한 법률」 · 인천광역시 행정구역 현황(2026.7.1. 기준) · 서해구 법정동 정비 자료(2026.7.1. 시행: 시천동 871필지→검암동, 오류동 122필지→경서동).</p>
+        </details>
+      </section>
+
+      <!-- ② 본계약 정보 -->
+      <section class="card" id="dealCard">
+        <h2><span class="n">2</span>본계약 정보 입력 <small>넣는 즉시 체크리스트에 반영</small></h2>
+
+        <div class="row2">
+          <label class="f"><span>계약일</span>
+            <input type="date" id="ckDate">
+          </label>
+          <div class="f" style="margin-bottom:10px;">
+            <span style="display:block; font-size:12px; font-weight:800; color:var(--ink2); margin-bottom:4px; letter-spacing:-.2px;">거래 유형</span>
+            <div class="seg" id="dealSeg" style="margin-bottom:0;">
+              <button type="button" data-v="rent" class="on">임대차</button>
+              <button type="button" data-v="sale" class="sale">매매</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="f"><span>소재지 (동 · 번지 — 동을 바꾸면 아래 현행 표기가 따라 바뀝니다)</span>
+          <input type="text" id="ckAddr" placeholder="예: 인천광역시 제물포구 송현동 128-3" autocomplete="off" spellcheck="false">
+        </label>
+
+        <div class="nowBox" id="ckNowBox">
+          <div class="nl">현행 행정구역 표기 (2026.7.1. 이후 · 공부 기준)</div>
+          <div class="nv" id="ckNowVal">— 위에서 동 이름을 검색해 고르거나 소재지에 동을 적어 주세요</div>
+          <div class="nsub" id="ckNowSub"></div>
+        </div>
+
+        <label class="f"><span id="ckAmountLabel">보증금 (임대차)</span>
+          <div class="moneyRow"><input type="text" id="ckAmount" inputmode="numeric" placeholder="예: 30,000,000" autocomplete="off"><span class="unit">원</span></div>
+        </label>
+        <div class="wonNote" id="ckAmountNote"></div>
+
+        <div class="row2">
+          <label class="f"><span>계약금 (총액)</span>
+            <div class="moneyRow"><input type="text" id="ckDown" inputmode="numeric" placeholder="예: 3,500,000" autocomplete="off"><span class="unit">원</span></div>
+          </label>
+          <label class="f"><span>이미 입금한 가계약금</span>
+            <div class="moneyRow"><input type="text" id="ckPrepaid" inputmode="numeric" placeholder="예: 500,000" autocomplete="off"><span class="unit">원</span></div>
+          </label>
+        </div>
+
+        <div class="remainBox" id="remainBox">
+          <div class="rl">💰 본계약금 잔액 <span class="frm">= 계약금 총액 − 이미 입금한 가계약금</span></div>
+          <div class="rv" id="remainVal">0원</div>
+          <div class="rs" id="remainSub">계약금과 가계약금을 넣으면 본계약 당일 내야 할 잔액이 자동으로 계산됩니다.</div>
+        </div>
+
+        <div class="row2">
+          <label class="f"><span>잔금</span>
+            <div class="moneyRow"><input type="text" id="ckBalance" inputmode="numeric" placeholder="예: 31,500,000" autocomplete="off"><span class="unit">원</span></div>
+          </label>
+          <label class="f"><span>잔금일</span>
+            <input type="date" id="ckBalDate">
+          </label>
+        </div>
+        <div class="wonNote" id="balHint" style="margin-top:-5px;"></div>
+
+        <div class="twoChecks">
+          <label class="bigChk" id="chkJointWrap">
+            <input type="checkbox" id="ckJoint">
+            <span><span class="bt">공동명의 (임대인·매도인이 2인 이상)</span>
+              <span class="bs">체크하면 위임장·인감증명서(또는 본인서명사실확인서) 수령 항목이 강조됩니다.</span></span>
+          </label>
+          <label class="bigChk" id="chkAgentWrap">
+            <input type="checkbox" id="ckAgent">
+            <span><span class="bt">위임인 · 대리인이 계약에 나옴</span>
+              <span class="bs">체크하면 대리인 신분증·위임 범위·본인 의사 확인 항목이 추가됩니다.</span></span>
+          </label>
+        </div>
+
+        <label class="f" style="margin-bottom:0;"><span>메모 (특약·약속·준비물 등)</span>
+          <textarea id="ckMemo" placeholder="예: 등기부 근저당 말소 확인 후 계약금 지급, 사업자등록증 사본 요청"></textarea>
+        </label>
+
+        <div class="formActs no-print">
+          <button type="button" class="btn primary" id="btnPrint">🖨️ 한 장 인쇄 (A4)</button>
+          <button type="button" class="btn navy" id="btnCopy">📋 체크리스트 텍스트 복사</button>
+        </div>
+        <div class="formActs no-print">
+          <button type="button" class="btn ghost" id="btnReset">↺ 입력 지우기</button>
+        </div>
+        <p class="hint">체크 상태와 입력값은 이 브라우저에 자동 저장됩니다. 인쇄 창에서 대상을 <b>‘PDF로 저장’</b>으로 고르면 파일로도 남습니다.</p>
+      </section>
+    </div>
+
+    <!-- ═══════════════ 오른쪽: 결과 ═══════════════ -->
+    <section class="resultCol" aria-label="본계약 당일 체크리스트 결과">
+      <div class="sheetTools no-print">
+        <span class="prog" id="ckProg">확인 <b>0</b> / 0</span>
+        <span class="sp"></span>
+        <button type="button" class="btn ghost" id="btnUncheck">모두 해제</button>
+        <button type="button" class="btn ghost" id="btnCheckAll">모두 확인</button>
+      </div>
+      <div class="sheet" id="sheet"></div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var EMBEDDED = (window.self !== window.top);
+  if (EMBEDDED) document.documentElement.classList.add("embedded");
+
+  var LS_KEY = "woori.contractday.v1";
+  var SINCE = "2026-07-01";
+
+  /* ══════════════════════════════════════════════════════════════
+     1. 인천 행정구역 개편 대조 데이터 (2026.7.1. 시행 · 검증분만 수록)
+     ══════════════════════════════════════════════════════════════ */
+  var AREA = [];
+
+  function addList(list, nowGu, oldGu, kind){
+    list.forEach(function(r){
+      AREA.push({
+        n: r[0], k: kind || "법정동", old: oldGu, now: nowGu,
+        adm: r[1] || "", note: r[2] || "", changed: (oldGu !== nowGu)
+      });
+    });
+  }
+
+  /* ── 서해구 (옛 서구 · 경인아라뱃길 남측) — 법정동 11 ── */
+  addList([
+    ["검암동", "검암경서동", "옛 시천동 871필지(2026.7.1.)가 검암동으로 편입됐습니다. 시천동 지번이면 등기부·토지대장의 현행 표기를 원본으로 확인하세요."],
+    ["경서동", "검암경서동", "옛 오류동 122필지가 경서동으로 편입(2026.7.1.)됐습니다. 성장관리권역은 그대로 유지됩니다."],
+    ["공촌동", "연희동", ""],
+    ["연희동", "연희동", ""],
+    ["심곡동", "연희동", "서해구청 소재지(심곡동 244)"],
+    ["청라동", "청라1·2·3동", ""],
+    ["가정동", "가정1·2·3동", ""],
+    ["신현동", "신현원창동", ""],
+    ["원창동", "신현원창동", ""],
+    ["석남동", "석남1·2·3동", ""],
+    ["가좌동", "가좌1·2·3·4동", ""]
+  ], "서해구", "서구");
+
+  /* ── 검단구 (옛 서구 · 경인아라뱃길 북측) — 법정동 10 ── */
+  addList([
+    ["금곡동", "검단동", "같은 이름의 제물포구 금곡동(옛 동구)과 다른 곳입니다 — 주소 앞의 구 이름을 꼭 확인하세요."],
+    ["마전동", "마전동", ""],
+    ["불로동", "불로대곡동", ""],
+    ["대곡동", "불로대곡동", ""],
+    ["원당동", "원당동·아라1·아라2동", "아라1·2동은 행정동 이름이고 법정동은 원당동입니다."],
+    ["당하동", "당하동·원당동", ""],
+    ["백석동", "당하동", "경인아라뱃길 북측 백석동은 검단구로 편입됐습니다(옛 서구)."],
+    ["시천동", "당하동", "옛 서구 시천동 중 아라뱃길 남측 871필지는 서해구 검암동으로 편입됐습니다. 해당 지번은 공부 원본으로 확인하세요."],
+    ["오류동", "오류왕길동", "옛 서구 오류동 중 122필지는 서해구 경서동으로 편입됐습니다. 계양구 오류동은 변동 없습니다."],
+    ["왕길동", "오류왕길동", ""]
+  ], "검단구", "서구");
+
+  /* ── 제물포구 (옛 중구 내륙 44 + 옛 동구 7) — 법정동 51 ── */
+  var JM_GA = ["중앙동1가","중앙동2가","중앙동3가","중앙동4가","해안동1가","해안동2가","해안동3가","해안동4가",
+    "관동1가","관동2가","관동3가","송학동1가","송학동2가","송학동3가","사동","신생동","답동","신포동",
+    "항동1가","항동2가","항동3가","항동4가","항동5가","항동6가","항동7가"];
+  addList(JM_GA.map(function(n){ return [n, /^항동/.test(n) ? "연안동·신포동" : "신포동", ""]; }), "제물포구", "중구");
+  addList(["북성동1가","북성동2가","북성동3가","선린동","송월동1가","송월동2가","송월동3가"].map(function(n){ return [n, "개항동", ""]; }), "제물포구", "중구");
+  addList(["신흥동1가","신흥동2가","신흥동3가","선화동"].map(function(n){ return [n, "신흥동", ""]; }), "제물포구", "중구");
+  addList([
+    ["유동", "율목동", ""],
+    ["율목동", "율목동", ""],
+    ["도원동", "도원동", ""]
+  ], "제물포구", "중구");
+  addList(["내동","경동","용동","인현동","전동"].map(function(n){ return [n, "동인천동", ""]; }), "제물포구", "중구");
+  addList([
+    ["만석동", "만석동", ""],
+    ["화수동", "화수1·화평동·화수2동", ""],
+    ["화평동", "화수1·화평동", ""],
+    ["송현동", "송현1·2동·송현3동·화수2동", ""],
+    ["송림동", "송림1·2·3·5·4·6동", ""],
+    ["창영동", "금창동", ""],
+    ["금곡동", "금창동", "같은 이름의 검단구 금곡동(옛 서구)과 다른 곳입니다 — 주소 앞의 구 이름을 꼭 확인하세요."]
+  ], "제물포구", "동구");
+
+  /* ── 영종구 (옛 중구 섬지역) — 법정동 8 ── */
+  addList([
+    ["중산동", "영종동·영종1동·영종2동", ""],
+    ["운남동", "영종동·영종1동", ""],
+    ["운북동", "영종동", ""],
+    ["운서동", "운서1동·운서2동·용유동", "운서동은 2026.1.1. 운서1·운서2동으로 분동됐습니다."],
+    ["을왕동", "용유동", ""],
+    ["남북동", "용유동", ""],
+    ["덕교동", "용유동", ""],
+    ["무의동", "용유동", ""]
+  ], "영종구", "중구");
+
+  /* ── 행정동 이름으로만 쓰이는 동 (법정동과 이름이 다름) ── */
+  function addAdmin(nowGu, oldGu, list){
+    list.forEach(function(r){
+      AREA.push({ n: r[0], k: "행정동", old: oldGu, now: nowGu, adm: "", note: r[1], changed: (oldGu !== nowGu) });
+    });
+  }
+  addAdmin("서해구", "서구", [
+    ["검암경서동", "행정동입니다 — 주소(등기부·계약서)에는 법정동인 검암동·경서동을 씁니다."],
+    ["청라1동", "행정동입니다 — 주소에는 법정동인 청라동을 씁니다."],
+    ["청라2동", "행정동입니다 — 주소에는 법정동인 청라동을 씁니다."],
+    ["청라3동", "행정동입니다 — 주소에는 법정동인 청라동을 씁니다."],
+    ["가정1동", "행정동입니다 — 주소에는 법정동인 가정동을 씁니다."],
+    ["가정2동", "행정동입니다 — 주소에는 법정동인 가정동을 씁니다."],
+    ["가정3동", "행정동입니다 — 주소에는 법정동인 가정동을 씁니다."],
+    ["신현원창동", "행정동입니다 — 주소에는 법정동인 신현동·원창동을 씁니다."],
+    ["석남1동", "행정동입니다 — 주소에는 법정동인 석남동을 씁니다."],
+    ["석남2동", "행정동입니다 — 주소에는 법정동인 석남동을 씁니다."],
+    ["석남3동", "행정동입니다 — 주소에는 법정동인 석남동을 씁니다."],
+    ["가좌1동", "행정동입니다 — 주소에는 법정동인 가좌동을 씁니다."],
+    ["가좌2동", "행정동입니다 — 주소에는 법정동인 가좌동을 씁니다."],
+    ["가좌3동", "행정동입니다 — 주소에는 법정동인 가좌동을 씁니다."],
+    ["가좌4동", "행정동입니다 — 주소에는 법정동인 가좌동을 씁니다."]
+  ]);
+  addAdmin("검단구", "서구", [
+    ["검단동", "행정동입니다 — 주소에는 법정동인 금곡동·마전동을 씁니다."],
+    ["불로대곡동", "행정동입니다 — 주소에는 법정동인 불로동·대곡동을 씁니다."],
+    ["오류왕길동", "행정동입니다 — 주소에는 법정동인 오류동·왕길동을 씁니다."],
+    ["아라1동", "행정동입니다 — 주소에는 법정동인 원당동을 씁니다."],
+    ["아라2동", "행정동입니다 — 주소에는 법정동인 원당동을 씁니다."]
+  ]);
+  addAdmin("제물포구", "중구", [
+    ["신흥동", "행정동입니다 — 주소에는 법정동인 신흥동1·2·3가·선화동을 씁니다."],
+    ["연안동", "행정동입니다 — 주소에는 법정동인 항동7가·북성동1가를 씁니다."],
+    ["동인천동", "행정동입니다 — 주소에는 법정동인 내동·경동·용동·인현동·전동을 씁니다."],
+    ["개항동", "행정동입니다 — 주소에는 법정동인 북성동1~3가·선린동·송월동1~3가를 씁니다."]
+  ]);
+  addAdmin("제물포구", "동구", [
+    ["화수1·화평동", "행정동입니다 — 주소에는 법정동인 화수동·화평동을 씁니다."],
+    ["화수2동", "행정동입니다 — 주소에는 법정동인 화수동·송현동을 씁니다."],
+    ["송현1·2동", "행정동입니다 — 주소에는 법정동인 송현동을 씁니다."],
+    ["송현3동", "행정동입니다 — 주소에는 법정동인 송현동을 씁니다."],
+    ["송림1동", "행정동입니다 — 주소에는 법정동인 송림동을 씁니다."],
+    ["송림2동", "행정동입니다 — 주소에는 법정동인 송림동을 씁니다."],
+    ["송림3·5동", "행정동입니다 — 주소에는 법정동인 송림동을 씁니다."],
+    ["송림4동", "행정동입니다 — 주소에는 법정동인 송림동을 씁니다."],
+    ["송림6동", "행정동입니다 — 주소에는 법정동인 송림동을 씁니다."],
+    ["금창동", "행정동입니다 — 주소에는 법정동인 창영동·금곡동을 씁니다."]
+  ]);
+  addAdmin("영종구", "중구", [
+    ["영종동", "행정동입니다 — 주소에는 법정동인 중산동·운남동·운북동을 씁니다."],
+    ["영종1동", "행정동입니다 — 주소에는 법정동인 중산동·운남동을 씁니다."],
+    ["영종2동", "행정동입니다 — 주소에는 법정동인 중산동을 씁니다."],
+    ["운서1동", "행정동입니다 — 주소에는 법정동인 운서동을 씁니다."],
+    ["운서2동", "행정동입니다 — 주소에는 법정동인 운서동을 씁니다."],
+    ["용유동", "행정동입니다 — 주소에는 법정동인 운서동·을왕동·남북동·덕교동·무의동을 씁니다."]
+  ]);
+
+  /* ── 개편 대상 아님 (변동 없음) — 법정동만 확인된 목록 ── */
+  var UNCHANGED = {
+    "미추홀구": ["숭의동","용현동","학익동","도화동","주안동","관교동","문학동"],
+    "연수구": ["옥련동","선학동","연수동","청학동","동춘동","송도동"],
+    "남동구": ["구월동","간석동","만수동","장수동","서창동","운연동","남촌동","수산동","도림동","논현동","고잔동"],
+    "부평구": ["부평동","산곡동","청천동","갈산동","삼산동","부개동","일신동","십정동","구산동"],
+    "계양구": ["효성동","계산동","용종동","작전동","서운동","박촌동","노오지동","선주지동","이화동","오류동","갈현동","둑실동","목상동","다남동","장기동","임학동","병방동","방축동","귤현동","동양동","상야동","하야동","평동"]
+  };
+  Object.keys(UNCHANGED).forEach(function(gu){
+    UNCHANGED[gu].forEach(function(n){
+      var note = "";
+      if (gu === "계양구" && n === "오류동") note = "같은 이름의 검단구 오류동(옛 서구)과 다른 곳입니다. 계양구는 이번 개편 변동 없음.";
+      AREA.push({ n: n, k: "법정동", old: gu, now: gu, adm: "", note: note, changed: false });
+    });
+  });
+
+  /* ── 색인: 이름별 목록 ── */
+  function norm(s){ return String(s == null ? "" : s).replace(/\s+/g, "").replace(/[·・.]/g, ""); }
+  AREA.forEach(function(a, i){ a.id = i; a.norm = norm(a.n); });
+
+  var MAIN_CHANGED = { "서해구":1, "검단구":1, "제물포구":1, "영종구":1 };
+
+  function searchArea(q){
+    var k = norm(q);
+    if (!k) return [];
+    var out = [];
+    for (var i = 0; i < AREA.length; i++){
+      var a = AREA[i];
+      var s = -1;
+      if (a.norm === k) s = 0;
+      else if (a.norm.indexOf(k) === 0) s = 1;
+      else if (a.norm.indexOf(k) >= 0) s = 2;
+      else if (k.indexOf(a.norm) >= 0 && a.norm.length >= 2) s = 3;
+      if (s >= 0){
+        out.push({ a: a, s: s });
+      }
+    }
+    out.sort(function(x, y){
+      if (x.s !== y.s) return x.s - y.s;
+      var cx = x.a.changed ? 0 : 1, cy = y.a.changed ? 0 : 1;
+      if (cx !== cy) return cx - cy;
+      var kx = (x.a.k === "법정동") ? 0 : 1, ky = (y.a.k === "법정동") ? 0 : 1;
+      if (kx !== ky) return kx - ky;
+      return x.a.n.length - y.a.n.length;
+    });
+    return out.map(function(o){ return o.a; });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     2. 상태 · 저장
+     ══════════════════════════════════════════════════════════════ */
+  var ST = {
+    deal: "rent",
+    addr: "",
+    amount: "",
+    down: "",
+    prepaid: "",
+    balance: "",
+    balDate: "",
+    date: "",
+    joint: false,
+    agent: false,
+    memo: "",
+    dongId: -1,
+    checks: {}
+  };
+
+  function todayISO(){
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function save(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(ST)); } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== "object") return false;
+      ST.deal = d.deal === "sale" ? "sale" : "rent";
+      ST.addr = typeof d.addr === "string" ? d.addr : "";
+      ST.amount = typeof d.amount === "string" ? d.amount : "";
+      ST.down = typeof d.down === "string" ? d.down : "";
+      ST.prepaid = typeof d.prepaid === "string" ? d.prepaid : "";
+      ST.balance = typeof d.balance === "string" ? d.balance : "";
+      ST.balDate = typeof d.balDate === "string" ? d.balDate : "";
+      ST.date = typeof d.date === "string" ? d.date : "";
+      ST.joint = !!d.joint;
+      ST.agent = !!d.agent;
+      ST.memo = typeof d.memo === "string" ? d.memo : "";
+      ST.dongId = (typeof d.dongId === "number" && AREA[d.dongId]) ? d.dongId : -1;
+      ST.checks = (d.checks && typeof d.checks === "object") ? d.checks : {};
+      return true;
+    } catch(e){ return false; }
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     3. 금액 도우미
+     ══════════════════════════════════════════════════════════════ */
+  function num(v){ var n = Number(String(v == null ? "" : v).replace(/[^0-9]/g, "")); return isFinite(n) ? n : 0; }
+  function comma(n){ return Number(n || 0).toLocaleString("ko-KR"); }
+  function wonKR(n){
+    n = Math.round(num(n));
+    if (!n) return "0원";
+    var eok = Math.floor(n / 100000000);
+    var man = Math.floor((n % 100000000) / 10000);
+    var won = n % 10000;
+    var parts = [];
+    if (eok) parts.push(comma(eok) + "억");
+    if (man) parts.push(comma(man) + "만");
+    if (!eok && !man && won) parts.push(comma(won));
+    return parts.join(" ") + "원";
+  }
+  function wonShort(n){
+    n = Math.round(num(n));
+    if (!n) return "0원";
+    return wonKR(n);
+  }
+  function fmtMoney(el){
+    var n = num(el.value);
+    el.value = n ? comma(n) : "";
+  }
+  function escHtml(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function dateKR(s){
+    var m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return s || "—";
+    return m[1] + ". " + Number(m[2]) + ". " + Number(m[3]) + ".";
+  }
+  function weekdayKR(s){
+    var m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return "";
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return ["일","월","화","수","목","금","토"][d.getDay()] + "요일";
+  }
+
+  var toastEl = $("toast");
+  function showToast(msg, sub, warn){
+    toastEl.innerHTML = "";
+    toastEl.appendChild(document.createTextNode(msg));
+    if (sub){ var s = document.createElement("small"); s.textContent = sub; toastEl.appendChild(s); }
+    toastEl.classList.toggle("warn", !!warn);
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     4. 행정구역 검색 UI
+     ══════════════════════════════════════════════════════════════ */
+  var curDong = null;
+  var lastResults = [];
+
+  function kindBadge(a){
+    if (a.k === "행정동") return '<span class="kind admin">행정동</span>';
+    return '<span class="kind legal">법정동</span>';
+  }
+  function resultRow(a){
+    var to;
+    if (a.changed) to = '<span class="to">' + escHtml(a.old) + ' → ' + escHtml(a.now) + '</span>';
+    else to = '<span class="to old">' + escHtml(a.now) + ' · 변동 없음</span>';
+    return '<button type="button" data-id="' + a.id + '"' + (curDong && curDong.id === a.id ? ' class="on"' : '') + '>' +
+      kindBadge(a) + '<span class="nm">' + escHtml(a.n) + '</span>' + to + '</button>';
+  }
+
+  function renderResults(q){
+    var box = $("areaResults"), no = $("areaNoRes");
+    var k = norm(q);
+    if (!k){
+      box.hidden = true; box.innerHTML = ""; no.hidden = true; lastResults = [];
+      return;
+    }
+    lastResults = searchArea(q).slice(0, 12);
+    if (!lastResults.length){
+      box.hidden = true; box.innerHTML = "";
+      no.hidden = false;
+      no.innerHTML = "‘" + escHtml(q) + "’에 해당하는 동을 찾지 못했습니다.<br>이번 개편(2026.7.1.) 대상은 <b>제물포구·영종구·서해구·검단구</b>(옛 중구·동구·서구)뿐입니다. 미추홀·연수·남동·부평·계양구와 강화·옹진군은 변동이 없습니다 — 동 이름을 정확히 확인해 주세요.";
+      return;
+    }
+    no.hidden = true;
+    box.hidden = false;
+    box.innerHTML = lastResults.map(resultRow).join("");
+  }
+
+  function memoOf(a){
+    var arr = [];
+    if (a.changed){
+      arr.push("2026.7.1. 시행 개편 반영 — 등기부등본·건축물대장·토지대장 등 공부(公簿)와 계약서 주소에는 <b>" + escHtml(a.now) + "</b>를 적습니다. 동 이름은 그대로입니다.");
+      arr.push("기존 매물 광고·계약서에 <b>" + escHtml(a.old) + "</b>로 남은 표기가 있으면 계약 전에 정정하세요.");
+    } else {
+      arr.push("이번 개편(2026.7.1.) 대상이 아닙니다 — <b>" + escHtml(a.now) + "</b> 그대로. 주소 표기 변동 없음.");
+    }
+    if (a.note) arr.push(escHtml(a.note));
+    if (a.k === "행정동") arr.push("행정동 이름은 주민센터·행정 업무 기준입니다. 등기부·계약서 주소는 <b>법정동</b>으로 적습니다.");
+    return arr;
+  }
+
+  function renderAreaResult(a){
+    var box = $("areaRes");
+    if (!a){ box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    var fullNow = "인천광역시 " + a.now + " " + a.n;
+    var exOld = "인천광역시 " + a.old + " " + a.n + " 123-4";
+    var exNew = "인천광역시 " + a.now + " " + a.n + " 123-4";
+    var admText = (a.k === "행정동") ? (escHtml(a.n) + " <span style=\"font-weight:600;color:#64748b\">(행정동)</span>") : (a.adm ? escHtml(a.adm) : "—");
+    var badge = a.changed
+      ? '<span class="badge chg">구 명칭 변경</span>'
+      : '<span class="badge same">변동 없음</span>';
+    var guCell = a.changed
+      ? '<span class="oldGu">' + escHtml(a.old) + '</span><span class="arr">→</span><span class="newGu">' + escHtml(a.now) + '</span>'
+      : '<span class="newGu">' + escHtml(a.now) + '</span>';
+    var memoLis = memoOf(a).map(function(m){ return "<li>" + m + "</li>"; }).join("");
+
+    box.innerHTML =
+      '<div class="ah">' +
+        '<span class="em" aria-hidden="true">' + (a.changed ? "🧭" : "🏠") + '</span>' +
+        '<div><div class="ad">' + escHtml(fullNow) + '<small>' + (a.k) + ' · ' + escHtml(a.now) + ' 관할</small></div></div>' +
+        badge +
+      '</div>' +
+      '<table class="cmpTable">' +
+        '<tr><th>개편 전 구 명칭</th><td>' + escHtml(a.old) + (a.changed ? ' <span style="font-weight:600;color:#64748b;font-size:12px">(2026.6.30.까지)</span>' : ' <span style="font-weight:600;color:#64748b;font-size:12px">(그대로)</span>') + '</td></tr>' +
+        '<tr><th>현행 명칭 (구)</th><td>' + guCell + (a.changed ? ' <span style="font-weight:600;color:#64748b;font-size:12px">(2026.7.1.~)</span>' : '') + '</td></tr>' +
+        '<tr><th>동 이름</th><td>' + escHtml(a.n) + ' <span style="font-weight:600;color:#64748b;font-size:12px">(' + escHtml(a.k) + ')</span></td></tr>' +
+        '<tr><th>' + (a.k === "행정동" ? "행정동" : "관할 행정동") + '</th><td>' + admText + '</td></tr>' +
+        '<tr><th>표기 예</th><td class="ex">' + (a.changed ? escHtml(exOld) + ' <span class="arr">→</span> <b>' + escHtml(exNew) + '</b>' : '<b>' + escHtml(exNew) + '</b> <span style="font-weight:600;color:#64748b">(변동 없음)</span>') + '</td></tr>' +
+      '</table>' +
+      '<div class="memoBox"><span class="mt">적용 기준 메모</span><ul>' + memoLis + '</ul></div>' +
+      '<div class="foot no-print">' +
+        '<button type="button" class="btn primary" id="btnUseArea">✓ 이 소재지로 체크리스트 채우기</button>' +
+      '</div>';
+
+    var use = $("btnUseArea");
+    if (use) use.addEventListener("click", function(){
+      fillAddrFromArea(a, true);
+      showToast("소재지를 채웠습니다 — " + fullNow, "아래 ② 본계약 정보에서 번지·금액을 이어서 적어 주세요.");
+      var card = $("dealCard");
+      if (card && card.scrollIntoView) { try { card.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){} }
+    });
+  }
+
+  function selectArea(a, opts){
+    opts = opts || {};
+    curDong = a || null;
+    if (a){
+      var idx = a.id;
+      ST.dongId = idx;
+      /* 결과 목록의 선택 표시 갱신 */
+      Array.prototype.forEach.call($("areaResults").querySelectorAll("button"), function(b){
+        b.classList.toggle("on", Number(b.dataset.id) === idx);
+      });
+    }
+    renderAreaResult(a);
+    if (a && opts.fill !== false) fillAddrFromArea(a, false);
+    save();
+    renderSheet();
+  }
+
+  function fillAddrFromArea(a, force){
+    if (!a) return;
+    var base = "인천광역시 " + a.now + " " + a.n;
+    var cur = $("ckAddr").value.trim();
+    var m = cur.match(/(\d[\d\-]*(?:\s*외\s*\d+)?)$/);
+    var tail = m ? " " + m[1] : "";
+    /* 비어 있거나, 자동으로 채운 주소(인천광역시 ○○구 ○○동 [번지])일 때만 바꾼다. 직접 적은 다른 주소는 건드리지 않는다 */
+    var autoLike = !cur || /^인천광역시\s+\S+구\s+\S+동(\s+\d[\d\-]*(?:\s*외\s*\d+)?)?$/.test(cur);
+    if (force || autoLike){
+      $("ckAddr").value = base + tail;
+      ST.addr = $("ckAddr").value;
+    }
+    syncAddrState();
+  }
+
+  /* 소재지 입력칸의 문자열에서 동을 찾는다 */
+  function findAreaInText(text){
+    var t = norm(text);
+    if (!t) return null;
+    var best = null, bestLen = 0;
+    for (var i = 0; i < AREA.length; i++){
+      var a = AREA[i];
+      if (a.norm.length < 2) continue;
+      if (t.indexOf(a.norm) >= 0){
+        /* 더 긴 이름 우선, 법정동 우선, 개편구 우선 */
+        var score = a.norm.length * 10 + (a.k === "법정동" ? 2 : 0) + (a.changed ? 1 : 0);
+        if (a.norm.length > bestLen || (a.norm.length === bestLen && best && score > best._score)){
+          best = a; best._score = score; bestLen = a.norm.length;
+        }
+      }
+    }
+    return best;
+  }
+
+  function syncAddrState(){
+    var addr = $("ckAddr").value.trim();
+    ST.addr = addr;
+    var a = curDong;
+    /* 입력칸 주소가 바뀌었으면 그 주소에 맞는 동을 다시 찾는다 */
+    var found = findAreaInText(addr);
+    if (found && (!curDong || curDong.id !== found.id)){
+      a = found;
+      curDong = a; ST.dongId = a.id;
+      renderAreaResult(a);
+      if (!$("areaQ").value.trim()) { /* 검색어는 건드리지 않음 */ }
+    } else if (!found && !curDong){
+      a = null;
+    } else if (!found && curDong && addr && norm(addr).indexOf(curDong.norm) < 0){
+      /* 주소에 다른 동이 없고 현재 동 이름도 없다면 경고만 */
+    }
+    renderNowBox(a, addr);
+  }
+
+  function renderNowBox(a, addr){
+    var box = $("ckNowBox"), nv = $("ckNowVal"), ns = $("ckNowSub");
+    var warn = false;
+    if (!a){
+      box.classList.add("warn");
+      nv.textContent = "— 소재지에 동 이름을 넣거나 위에서 검색해 주세요";
+      ns.textContent = "2026.7.1. 이후 인천은 2군 9구(제물포·영종·서해·검단구)입니다.";
+      return;
+    }
+    var full = "인천광역시 " + a.now + " " + a.n;
+    box.classList.remove("warn");
+    nv.textContent = full;
+
+    var subs = [];
+    if (a.changed){
+      subs.push("2026.7.1. 개편: " + a.old + " → " + a.now + " · 관할 행정동 " + (a.k === "행정동" ? a.n : (a.adm || "—")));
+    } else {
+      subs.push("이번 개편 변동 없음 (" + a.now + " 그대로)");
+    }
+    /* 옛 구 명칭이 주소에 남아 있으면 잡아 준다 */
+    var oldFound = "";
+    if (a.changed){
+      var re = new RegExp("(^|\\s)" + a.old + "(\\s|$)");
+      if (re.test(addr)) oldFound = a.old;
+    }
+    if (oldFound){
+      warn = true;
+      subs.push("⚠ 주소에 옛 구 명칭 ‘" + oldFound + "’가 남아 있습니다 — ‘" + a.now + "’로 정정하세요.");
+    }
+    if (a.k === "행정동"){
+      subs.push("행정동 기준 — 계약서·등기부 주소는 법정동으로 적습니다.");
+    }
+    if (addr && norm(addr).indexOf(a.norm) < 0){
+      subs.push("입력한 주소에서 ‘" + a.n + "’을 찾지 못했습니다 — 주소를 확인하세요.");
+    }
+    box.classList.toggle("warn", warn);
+    ns.textContent = subs.join(" · ");
+    ns.innerHTML = ns.textContent.replace(/(⚠[^·]+)/, "<b>$1</b>");
+    $("ckNowBox").dataset.warnOld = oldFound;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     5. 본계약금 계산 · 입력 동기화
+     ══════════════════════════════════════════════════════════════ */
+  function calc(){
+    var amount = num(ST.amount), down = num(ST.down), prepaid = num(ST.prepaid), balance = num(ST.balance);
+    var remain = down - prepaid;
+    return { amount: amount, down: down, prepaid: prepaid, balance: balance, remain: remain };
+  }
+
+  function updateMoneyUI(){
+    var c = calc();
+    $("ckAmountLabel").textContent = ST.deal === "sale" ? "매매가 (매매 금액)" : "보증금 (임대차)";
+    $("ckAmountNote").textContent = c.amount ? wonKR(c.amount) : "";
+    $("ckAmount").placeholder = ST.deal === "sale" ? "예: 1,200,000,000" : "예: 30,000,000";
+
+    var box = $("remainBox"), val = $("remainVal"), sub = $("remainSub");
+    if (!c.down && !c.prepaid){
+      box.classList.remove("neg");
+      val.textContent = "0원";
+      sub.textContent = "계약금과 가계약금을 넣으면 본계약 당일 내야 할 잔액이 자동으로 계산됩니다.";
+    } else if (c.remain < 0){
+      box.classList.add("neg");
+      val.textContent = wonKR(c.remain);
+      sub.textContent = "⚠ 이미 입금한 가계약금(" + wonKR(c.prepaid) + ")이 계약금 총액(" + wonKR(c.down) + ")보다 큽니다 — 금액을 다시 확인하세요.";
+    } else {
+      box.classList.remove("neg");
+      val.textContent = wonKR(c.remain);
+      if (!c.prepaid) sub.textContent = "계약금 " + wonKR(c.down) + " − 가계약금 0원(미입금) = 본계약금 잔액 전액";
+      else sub.textContent = "계약금 " + wonKR(c.down) + " − 가계약금 " + wonKR(c.prepaid) + " = 본계약금 잔액 " + wonKR(c.remain);
+    }
+
+    /* 잔금 도우미 */
+    var hint = $("balHint");
+    var autoBal = (c.amount > 0 && c.down > 0) ? (c.amount - c.down) : 0;
+    if (autoBal > 0 && !c.balance){
+      hint.innerHTML = "잔금 계산값: <b>" + wonKR(autoBal) + "</b> ( " + wonKR(c.amount) + " − 계약금 " + wonKR(c.down) + " ) — <button type='button' id='btnAutoBal' style='border:0;background:#ecfdf5;color:#166534;font-weight:900;border-radius:6px;padding:2px 7px;font-size:11.5px;cursor:pointer'>잔금에 넣기</button>";
+      var ab = $("btnAutoBal");
+      if (ab) ab.addEventListener("click", function(){
+        ST.balance = String(autoBal).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        $("ckBalance").value = ST.balance;
+        updateMoneyUI(); save(); renderSheet();
+      });
+    } else if (autoBal > 0 && c.balance && c.balance !== autoBal){
+      hint.innerHTML = "계산값 <b>" + wonKR(autoBal) + "</b>과 입력한 잔금이 다릅니다 — 입력값 <b>" + wonKR(c.balance) + "</b> 기준으로 적습니다.";
+    } else if (c.balance > 0){
+      hint.textContent = "잔금 " + wonKR(c.balance) + (c.remain > 0 ? " · 계약금은 계약금 총액 기준입니다" : "");
+    } else {
+      hint.textContent = "";
+    }
+  }
+
+  function syncBigChecks(){
+    $("chkJointWrap").classList.toggle("on", ST.joint);
+    $("chkJointWrap").classList.toggle("hot", ST.joint);
+    $("chkAgentWrap").classList.toggle("on", ST.agent);
+    $("chkAgentWrap").classList.toggle("hot", ST.agent);
+  }
+
+  function syncSeg(){
+    Array.prototype.forEach.call($("dealSeg").querySelectorAll("button"), function(b){
+      b.classList.toggle("on", b.dataset.v === ST.deal);
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     6. 체크리스트 항목 생성
+     ══════════════════════════════════════════════════════════════ */
+  function buildItems(){
+    var c = calc();
+    var items = [];
+    var a = curDong;
+    var nowGu = a ? a.now : "";
+    var oldGu = a ? a.old : "";
+    var addr = ST.addr || ($("ckAddr") && $("ckAddr").value) || "";
+    var oldLeft = "";
+    if (a && a.changed){
+      var re = new RegExp("(^|\\s)" + a.old + "(\\s|$)");
+      if (re.test(addr)) oldLeft = a.old;
+    }
+
+    /* 1) 서류 당일 재열람 3종 */
+    items.push({ id: "doc-reg", g: "서류", b: "등기부등본 당일 재열람", i: "계약 당일 발급분으로 소유자·근저당·압류·신탁 변동을 확인합니다." });
+    items.push({ id: "doc-build", g: "서류", b: "건축물대장 당일 재열람", i: "위반건축물 등재·용도·면적·층수를 확인합니다." });
+    items.push({ id: "doc-land", g: "서류", b: "토지이용계획확인원 당일 재열람", i: "용도지역·토지거래허가·규제 여부를 확인합니다." });
+
+    /* 2) 현행 행정구역 명칭 일치 */
+    if (a){
+      items.push({
+        id: "area", g: "주소",
+        b: "현행 행정구역 명칭 일치 확인 — 인천광역시 " + a.now + " " + a.n,
+        i: (a.changed
+             ? "2026.7.1. 개편 반영: 옛 " + a.old + " → 현행 " + a.now + ". 등기부·건축물대장·계약서 주소의 구 표기를 확인하세요."
+             : "이번 개편 변동 없음 — " + a.now + " 표기 그대로.") +
+           (oldLeft ? " ⚠ 입력한 주소에 옛 구 명칭 ‘" + oldLeft + "’가 남아 있습니다 — ‘" + a.now + "’로 정정!" : ""),
+        warn: !!oldLeft
+      });
+    } else {
+      items.push({ id: "area", g: "주소", b: "현행 행정구역 명칭 일치 확인", i: "소재지의 동을 검색해 새 구 명칭(제물포·영종·서해·검단구)을 확인하세요.", warn: true });
+    }
+
+    /* 3) 당사자 확인 */
+    items.push({ id: "id", g: "당사자", b: "임대인(매도인) 신분증 확인", i: "등기부 소유자 성명·주민번호와 신분증이 일치하는지 대조합니다." });
+    items.push({ id: "acct", g: "당사자", b: "통장·계좌 명의 일치 확인", i: "입금 계좌가 소유자 본인 명의인지 확인합니다(타인 명의 계좌 금지)." });
+
+    /* 4) 공동명의 → 위임장·인감증명서 강조 */
+    if (ST.joint){
+      items.push({ id: "joint-poa", g: "공동명의", b: "공동명의 — 위임장 · 인감증명서(또는 본인서명사실확인서) 원본 수령", i: "계약에 나오지 않는 공유자 전원의 위임장 + 인감증명서(3개월 이내) 또는 본인서명사실확인서 원본을 받으세요.", hi: true });
+      items.push({ id: "joint-scope", g: "공동명의", b: "공동명의 — 위임장 내용 대조", i: "위임인 인적사항 · 부동산 표시 · 위임 범위(계약 체결·금액 수령) · 유효기간이 이번 계약과 일치하는지 확인합니다.", hi: true });
+      items.push({ id: "joint-share", g: "공동명의", b: "공동명의 — 공유지분 전원 동의 확인", i: "등기부 갑구의 공유자 전원이 서명·날인했는지, 지분 비율과 위임인이 맞는지 확인합니다.", hi: true });
+    }
+
+    /* 5) 위임인·대리인 */
+    if (ST.agent){
+      items.push({ id: "agent-id", g: "대리", b: "대리인 신분증 원본 확인", i: "계약에 나오는 대리인의 신분증과 위임장의 수임인 인적사항이 일치하는지 확인합니다.", hi: true });
+      items.push({ id: "agent-poa", g: "대리", b: "위임장 · 인감증명서(본인서명사실확인서) 원본과 위임 범위 확인", i: "위임 범위·기간·부동산 표시를 대조하고 원본을 보관합니다.", hi: true });
+      items.push({ id: "agent-call", g: "대리", b: "임대인(매도인) 본인에게 계약 의사 확인", i: "전화·영상으로 본인 여부와 계약 체결 의사를 직접 확인합니다." });
+    }
+
+    /* 6) 권리·건축물·세금 확인 */
+    items.push({ id: "violation", g: "확인", b: "위반건축물 여부 확인", i: "건축물대장상 위반 표기 여부와 ‘해당없음’ 여부를 확인하고 계약서에 적습니다." });
+    items.push({ id: "vat", g: "확인", b: "부가세 별도 여부 확인", i: "임대차·매매 조건에 ‘부가세 별도’ 여부, 사업자등록증·세금계산서 발행을 확인합니다." });
+    items.push({ id: "lien", g: "확인", b: "근저당·압류 등 권리 변동 여부 확인", i: "말소 조건·기한을 확인하고 말소 전에는 계약금 지급을 보류합니다." });
+
+    /* 7) 계약금 잔액 */
+    if (c.remain < 0){
+      items.push({ id: "down-pay", g: "금액", b: "⚠ 가계약금이 계약금 총액보다 큽니다 — 금액 다시 확인", i: "계약금 " + wonKR(c.down) + " / 이미 입금한 가계약금 " + wonKR(c.prepaid), warn: true });
+    } else if (c.down > 0){
+      items.push({
+        id: "down-pay", g: "금액",
+        b: (c.prepaid > 0 ? "본계약금 잔액 " + wonKR(c.remain) + " 지급" : "계약금 " + wonKR(c.down) + " 지급"),
+        i: (c.prepaid > 0
+             ? "계약금 총액 " + wonKR(c.down) + " − 가계약금 " + wonKR(c.prepaid) + " = 본계약금 잔액 " + wonKR(c.remain) + ". 가계약금 입금 내역을 확인한 뒤 차액만 지급합니다."
+             : "가계약금 미입금 — 계약금 전액 " + wonKR(c.down) + "을 지급합니다."),
+        hi: true
+      });
+    } else {
+      items.push({ id: "down-pay", g: "금액", b: "계약금 총액 · 가계약금 · 본계약금 잔액 확인", i: "② 본계약 정보에 계약금과 가계약금을 넣으면 잔액이 자동 계산됩니다.", warn: true });
+    }
+
+    /* 8) 잔금 */
+    if (c.balance > 0 && ST.balDate){
+      items.push({ id: "balance", g: "금액", b: "잔금 " + wonKR(c.balance) + " · 잔금일 " + dateKR(ST.balDate) + " (" + weekdayKR(ST.balDate) + ")", i: "잔금일 당일 등기부등본을 다시 열람하고, 잔금 지급과 소유권이전 신청을 같은 자리에서 처리합니다." });
+    } else if (c.balance > 0 || ST.balDate){
+      items.push({ id: "balance", g: "금액", b: "잔금 일정 확인", i: "잔금 " + (c.balance ? wonKR(c.balance) : "미입력") + " / 잔금일 " + (ST.balDate ? dateKR(ST.balDate) : "미입력") + " — 날짜와 금액을 모두 적어 주세요.", warn: true });
+    } else {
+      items.push({ id: "balance", g: "금액", b: "잔금 · 잔금일 확인", i: "잔금 금액과 잔금일을 정해 계약서에 적습니다." });
+    }
+
+    /* 9) 계약서 기재 */
+    items.push({ id: "party", g: "계약서", b: "계약 상대방 인적사항 계약서 기재 확인", i: "성명·주민등록번호·주소·연락처를 신분증 그대로 적습니다." });
+    items.push({ id: "terms", g: "계약서", b: "특약 기재 확인", i: "등기부·건축물대장·부가세 별도·위반건축물 관련 특약을 빠짐없이 적습니다." });
+
+    if (ST.memo && ST.memo.trim()){
+      /* 메모는 위 요약 표에 그대로 들어가므로 체크 항목으로는 따로 두지 않는다 */
+    }
+    return items;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     7. 결과 시트 렌더링
+     ══════════════════════════════════════════════════════════════ */
+  var lastItems = [];
+
+  function renderSheet(){
+    var c = calc();
+    var a = curDong;
+    var items = buildItems();
+    lastItems = items;
+
+    var checked = 0;
+    items.forEach(function(it){ if (ST.checks[it.id]) checked++; });
+    var prog = $("ckProg");
+    if (prog) prog.innerHTML = "확인 <b>" + checked + "</b> / " + items.length;
+
+    var addr = ($("ckAddr") && $("ckAddr").value.trim()) || "— 소재지를 입력해 주세요 —";
+    var isSale = ST.deal === "sale";
+    var dealName = isSale ? "매매" : "임대차";
+    var amountLbl = isSale ? "매매가" : "보증금";
+
+    /* 경고 배너 */
+    var alerts = [];
+    if (!a) alerts.push("소재지의 동을 확인하지 못했습니다 — ①에서 동을 검색해 고르면 현행 행정구역 표기가 자동으로 들어갑니다.");
+    if (a){
+      var re = new RegExp("(^|\\s)" + a.old + "(\\s|$)");
+      if (a.changed && re.test(addr)) alerts.push("입력한 소재지에 옛 구 명칭 ‘" + a.old + "’가 남아 있습니다 — ‘" + a.now + "’로 정정하세요.");
+    }
+    if (c.remain < 0) alerts.push("이미 입금한 가계약금이 계약금 총액보다 큽니다 — 금액을 다시 확인하세요.");
+    var alertHtml = alerts.map(function(t){ return '<div class="sheetAlert">⚠ ' + escHtml(t) + '</div>'; }).join("");
+
+    /* 요약 표 행 */
+    var rows = [];
+    rows.push('<tr><th>계약일</th><td>' + (ST.date ? dateKR(ST.date) + " (" + weekdayKR(ST.date) + ")" : "—") + '</td></tr>');
+    rows.push('<tr><th>거래 유형</th><td>' + dealName + '</td></tr>');
+    rows.push('<tr><th>소재지 (현행 표기)</th><td>' + escHtml(addr) +
+      (a ? '<span class="sub">현행: 인천광역시 ' + escHtml(a.now) + ' ' + escHtml(a.n) + ' (2026.7.1. 개편' + (a.changed ? ': ' + escHtml(a.old) + ' → ' + escHtml(a.now) : ' 변동 없음') + ')</span>' : '') + '</td></tr>');
+    rows.push('<tr><th>' + amountLbl + '</th><td class="amt">' + (c.amount ? wonKR(c.amount) : "—") + '</td></tr>');
+    rows.push('<tr><th>계약금 총액</th><td class="amt">' + (c.down ? wonKR(c.down) : "—") + '</td></tr>');
+    rows.push('<tr><th>이미 입금한 가계약금</th><td class="amt">' + wonKR(c.prepaid) + (c.prepaid ? "" : ' <span style="font-weight:600;color:#64748b">(미입금)</span>') + '</td></tr>');
+    rows.push('<tr class="hl"><th>본계약금 잔액</th><td class="amt"><b>' + (c.down || c.prepaid ? wonKR(c.remain) : "—") + '</b>' +
+      ((c.down && c.prepaid && c.remain >= 0) ? '<span class="sub">계약금 ' + wonKR(c.down) + ' − 가계약금 ' + wonKR(c.prepaid) + '</span>' : '') + '</td></tr>');
+    rows.push('<tr><th>잔금 / 잔금일</th><td class="amt">' + (c.balance ? wonKR(c.balance) : "—") + ' / ' + (ST.balDate ? dateKR(ST.balDate) + " (" + weekdayKR(ST.balDate) + ")" : "—") + '</td></tr>');
+    rows.push('<tr><th>공동명의 · 위임</th><td>' + (ST.joint ? "공동명의 <b>예</b>" : "공동명의 아니오") + ' · ' + (ST.agent ? "위임인/대리인 <b>예</b>" : "위임인/대리인 아니오") + '</td></tr>');
+    if (ST.memo && ST.memo.trim()){
+      rows.push('<tr><th>메모</th><td style="font-weight:700">' + escHtml(ST.memo.trim()).replace(/\n/g, "<br>") + '</td></tr>');
+    }
+
+    /* 체크리스트 */
+    var ckHtml = items.map(function(it, i){
+      var on = !!ST.checks[it.id];
+      var cls = "ckItem" + (it.hi ? " hi" : "") + (it.warn ? " warn" : "") + (on ? " done" : "");
+      var tag = it.hi ? '<span class="ckTag">강조</span>' : (it.warn ? '<span class="ckTag">확인</span>' : '');
+      return '<li><label class="' + cls + '">' +
+        '<input type="checkbox" data-cid="' + escHtml(it.id) + '"' + (on ? " checked" : "") + '>' +
+        '<span class="ckBox" aria-hidden="true"></span>' +
+        '<span class="ckTx"><b>' + escHtml(it.b) + tag + '</b>' + (it.i ? '<i>' + escHtml(it.i) + '</i>' : '') + '</span>' +
+        '</label></li>';
+    }).join("");
+
+    var sheet = $("sheet");
+    sheet.innerHTML =
+      '<div class="sheetHead">' +
+        '<div><span class="sheetKicker">우리부동산 공인중개사사무소 · 본계약 당일</span><h2>본계약 당일 체크리스트</h2></div>' +
+        '<div class="sheetMeta">계약일 <b>' + (ST.date ? dateKR(ST.date) : "—") + '</b><br><span class="dealChip' + (isSale ? " sale" : "") + '">' + dealName + '</span></div>' +
+      '</div>' +
+      '<div class="sheetAddr"><span class="lbl">소재지</span><span class="val">' + escHtml(addr) + '</span></div>' +
+      alertHtml +
+      '<table class="sumTable"><tbody>' + rows.join("") + '</tbody></table>' +
+      '<div class="balanceBig' + (c.remain < 0 ? " neg" : "") + '">' +
+        '<div><div class="bl">본계약 당일 지급 — 본계약금 잔액</div><div class="bv">' + (c.down || c.prepaid ? wonKR(c.remain) : "0원") + '</div></div>' +
+        '<div class="bs">' + (c.down ? "계약금 " + wonKR(c.down) + " − 가계약금 " + wonKR(c.prepaid) : "계약금·가계약금을 입력하세요") + '</div>' +
+      '</div>' +
+      '<div class="ckTitle">당일 체크리스트 <small>' + items.length + '개 항목 · ' + checked + '개 확인</small></div>' +
+      '<ol class="ckList">' + ckHtml + '</ol>' +
+      '<div class="signRow"><span>작성자 <i></i></span><span>확인 <i></i></span></div>' +
+      '<div class="sheetFoot">※ 이 체크리스트는 계약 당일의 확인 항목입니다. 등기부등본·건축물대장·토지이용계획확인원은 반드시 계약 당일 다시 발급·열람한 원본으로 확인하고, 행정구역 명칭은 2026.7.1. 시행 인천광역시 행정체제 개편(제물포구·영종구·서해구·검단구) 기준입니다. 공부(公簿) 원본과 다르면 원본을 우선합니다.</div>';
+
+    /* 체크박스 이벤트는 위임(delegation)으로 처리하므로 여기서는 따로 붙이지 않는다 */
+  }
+
+  /* 체크박스 클릭 → 상태 저장 · 시트 갱신 */
+  $("sheet").addEventListener("change", function(e){
+    var cb = e.target;
+    if (!cb || cb.type !== "checkbox" || !cb.dataset.cid) return;
+    if (cb.checked) ST.checks[cb.dataset.cid] = true;
+    else delete ST.checks[cb.dataset.cid];
+    save();
+    renderSheet();
+  });
+
+  /* ══════════════════════════════════════════════════════════════
+     8. 인쇄 · 복사
+     ══════════════════════════════════════════════════════════════ */
+  function doPrint(){
+    renderSheet();
+    setTimeout(function(){
+      try { window.print(); } catch(e){}
+    }, 30);
+  }
+
+  function buildText(){
+    var c = calc();
+    var a = curDong;
+    var lines = [];
+    lines.push("■ 본계약 당일 체크리스트 (우리부동산)");
+    lines.push("계약일: " + (ST.date ? dateKR(ST.date) + " (" + weekdayKR(ST.date) + ")" : "—"));
+    lines.push("거래 유형: " + (ST.deal === "sale" ? "매매" : "임대차"));
+    lines.push("소재지: " + (ST.addr || "—"));
+    if (a) lines.push("현행 행정구역 표기: 인천광역시 " + a.now + " " + a.n + (a.changed ? " (2026.7.1. 개편: " + a.old + " → " + a.now + ")" : " (변동 없음)"));
+    lines.push((ST.deal === "sale" ? "매매가" : "보증금") + ": " + (c.amount ? wonKR(c.amount) : "—"));
+    lines.push("계약금 총액: " + (c.down ? wonKR(c.down) : "—"));
+    lines.push("이미 입금한 가계약금: " + wonKR(c.prepaid) + (c.prepaid ? "" : " (미입금)"));
+    lines.push("본계약금 잔액: " + ((c.down || c.prepaid) ? wonKR(c.remain) : "—") + (c.down ? "  (= 계약금 " + wonKR(c.down) + " − 가계약금 " + wonKR(c.prepaid) + ")" : ""));
+    lines.push("잔금: " + (c.balance ? wonKR(c.balance) : "—") + " / 잔금일: " + (ST.balDate ? dateKR(ST.balDate) + " (" + weekdayKR(ST.balDate) + ")" : "—"));
+    lines.push("공동명의: " + (ST.joint ? "예" : "아니오") + " / 위임인·대리인: " + (ST.agent ? "예" : "아니오"));
+    if (ST.memo && ST.memo.trim()) lines.push("메모: " + ST.memo.trim().replace(/\n/g, " / "));
+    lines.push("");
+    lines.push("── 당일 체크리스트 ──");
+    lastItems.forEach(function(it){
+      lines.push((ST.checks[it.id] ? "[✓] " : "[ ] ") + it.b + (it.hi ? " ★" : ""));
+      if (it.i) lines.push("      · " + it.i);
+    });
+    lines.push("");
+    lines.push("※ 2026.7.1. 시행 인천 행정체제 개편(제물포구·영종구·서해구·검단구) 기준 · 계약 당일 발급분 원본으로 확인");
+    return lines.join("\n");
+  }
+
+  function copyText(){
+    var text = buildText();
+    var ok = function(){
+      showToast("✅ 체크리스트 텍스트를 복사했습니다", "카톡·문자에 그대로 붙여넣어 체크하며 계약하세요.");
+    };
+    var fail = function(){
+      showToast("자동 복사가 막혔습니다", "아래 시트의 내용을 길게 눌러 직접 복사해 주세요.", true);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(function(){ legacyCopy(text) ? ok() : fail(); });
+    } else {
+      legacyCopy(text) ? ok() : fail();
+    }
+  }
+  function legacyCopy(t){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     9. 연결 · 초기화
+     ══════════════════════════════════════════════════════════════ */
+  function syncFormFromState(){
+    $("ckDate").value = ST.date || "";
+    $("ckAddr").value = ST.addr || "";
+    $("ckAmount").value = ST.amount || "";
+    $("ckDown").value = ST.down || "";
+    $("ckPrepaid").value = ST.prepaid || "";
+    $("ckBalance").value = ST.balance || "";
+    $("ckBalDate").value = ST.balDate || "";
+    $("ckJoint").checked = !!ST.joint;
+    $("ckAgent").checked = !!ST.agent;
+    $("ckMemo").value = ST.memo || "";
+    syncSeg();
+    syncBigChecks();
+  }
+
+  function initEvents(){
+    /* 검색 */
+    var timer = 0;
+    $("areaQ").addEventListener("input", function(){
+      clearTimeout(timer);
+      var q = $("areaQ").value;
+      timer = setTimeout(function(){ renderResults(q); }, 80);
+      Array.prototype.forEach.call($("areaChips").querySelectorAll("button"), function(b){
+        b.classList.toggle("on", norm(b.dataset.q) === norm(q));
+      });
+    });
+    $("areaQ").addEventListener("keydown", function(e){
+      if (e.key === "Enter"){
+        e.preventDefault();
+        renderResults($("areaQ").value);
+        if (lastResults.length === 1) selectArea(lastResults[0]);
+        else if (lastResults.length > 1) selectArea(lastResults[0]);
+      }
+    });
+    $("areaClear").addEventListener("click", function(){
+      $("areaQ").value = "";
+      renderResults("");
+      $("areaQ").focus();
+    });
+    $("areaResults").addEventListener("click", function(e){
+      var b = e.target.closest("button[data-id]");
+      if (!b) return;
+      var a = AREA[Number(b.dataset.id)];
+      if (a) selectArea(a);
+    });
+    $("areaChips").addEventListener("click", function(e){
+      var b = e.target.closest("button[data-q]");
+      if (!b) return;
+      var q = b.dataset.q;
+      $("areaQ").value = q;
+      renderResults(q);
+      var exact = lastResults.filter(function(x){ return x.n === q; });
+      if (exact.length === 1){
+        selectArea(exact[0]);
+      } else {
+        /* 같은 이름의 동이 둘 이상이면(예: 금곡동 — 검단구·제물포구) 목록에서 고르게 둔다 */
+        curDong = null;
+        renderAreaResult(null);
+        renderSheet();
+      }
+      Array.prototype.forEach.call($("areaChips").querySelectorAll("button"), function(x){ x.classList.toggle("on", x === b); });
+    });
+
+    /* 소재지 직접 입력 */
+    $("ckAddr").addEventListener("input", function(){
+      ST.addr = $("ckAddr").value;
+      syncAddrState();
+      save();
+      renderSheet();
+    });
+
+    /* 거래 유형 */
+    Array.prototype.forEach.call($("dealSeg").querySelectorAll("button"), function(b){
+      b.addEventListener("click", function(){
+        ST.deal = b.dataset.v === "sale" ? "sale" : "rent";
+        syncSeg(); updateMoneyUI(); save(); renderSheet();
+      });
+    });
+
+    /* 금액 칸 — 숫자만 남기고 3자리 콤마 */
+    [["ckAmount","amount"],["ckDown","down"],["ckPrepaid","prepaid"],["ckBalance","balance"]].forEach(function(p){
+      var el = $(p[0]);
+      el.addEventListener("input", function(){
+        fmtMoney(el);
+        ST[p[1]] = el.value;
+        updateMoneyUI(); save(); renderSheet();
+      });
+    });
+
+    /* 날짜 */
+    $("ckDate").addEventListener("input", function(){ ST.date = $("ckDate").value; save(); renderSheet(); });
+    $("ckBalDate").addEventListener("input", function(){ ST.balDate = $("ckBalDate").value; save(); renderSheet(); });
+
+    /* 공동명의 · 위임 */
+    $("ckJoint").addEventListener("change", function(){
+      ST.joint = !!$("ckJoint").checked; syncBigChecks(); save(); renderSheet();
+    });
+    $("ckAgent").addEventListener("change", function(){
+      ST.agent = !!$("ckAgent").checked; syncBigChecks(); save(); renderSheet();
+    });
+    $("ckMemo").addEventListener("input", function(){ ST.memo = $("ckMemo").value; save(); renderSheet(); });
+
+    /* 인쇄 · 복사 · 초기화 */
+    $("btnPrint").addEventListener("click", doPrint);
+    $("btnPrintTop").addEventListener("click", doPrint);
+    $("btnCopy").addEventListener("click", copyText);
+    $("btnCopyTop").addEventListener("click", copyText);
+    $("btnReset").addEventListener("click", function(){
+      if (!confirm("입력한 내용과 체크 상태를 모두 지울까요?")) return;
+      ST.deal = "rent"; ST.addr = ""; ST.amount = ""; ST.down = ""; ST.prepaid = ""; ST.balance = ""; ST.balDate = "";
+      ST.date = todayISO(); ST.joint = false; ST.agent = false; ST.memo = ""; ST.dongId = -1; ST.checks = {};
+      curDong = null;
+      $("areaQ").value = ""; renderResults(""); renderAreaResult(null);
+      syncFormFromState(); updateMoneyUI(); syncAddrState(); save(); renderSheet();
+      showToast("입력을 지웠습니다");
+    });
+
+    /* 모두 확인 / 해제 */
+    $("btnCheckAll").addEventListener("click", function(){
+      lastItems.forEach(function(it){ ST.checks[it.id] = true; });
+      save(); renderSheet();
+    });
+    $("btnUncheck").addEventListener("click", function(){
+      ST.checks = {}; save(); renderSheet();
+    });
+
+    /* 다른 도구에서 소재지를 들고 넘어올 때 */
+    window.addEventListener("message", function(e){
+      if (location.origin !== "null" && e.origin && e.origin !== location.origin) return;
+      var d = e.data;
+      if (!d || d.type !== "studio:prefill" || d.key !== "contractday" || !d.payload) return;
+      applyPrefill(d.payload);
+    });
+  }
+
+  function applyPrefill(p){
+    var q = String((p && (p.dong || p.addr)) || "").trim();
+    if (!q) return;
+    var found = findAreaInText(q) || (searchArea(q)[0] || null);
+    if (found){
+      curDong = found; ST.dongId = found.id;
+      $("areaQ").value = found.n;
+      renderResults(found.n);
+      if (p.addr) { $("ckAddr").value = p.addr; ST.addr = p.addr; syncAddrState(); }
+      else fillAddrFromArea(found, true);
+      renderAreaResult(found);
+      save(); renderSheet();
+      showToast("소재지를 채웠습니다 — 인천광역시 " + found.now + " " + found.n, "현행 표기와 본계약 당일 체크리스트를 확인하세요.");
+    } else {
+      $("areaQ").value = q; renderResults(q);
+    }
+  }
+
+  function init(){
+    var had = load();
+    if (!ST.date) ST.date = todayISO();
+    syncFormFromState();
+    updateMoneyUI();
+    syncBigChecks();
+
+    if (ST.dongId >= 0 && AREA[ST.dongId]){
+      curDong = AREA[ST.dongId];
+      $("areaQ").value = curDong.n;
+      renderResults(curDong.n);
+      renderAreaResult(curDong);
+    }
+    syncAddrState();
+    renderSheet();
+    initEvents();
+
+    /* 주소 파라미터: ?dong=송현동 또는 ?addr=... */
+    var qs = {};
+    String(location.search || "").replace(/^\?/, "").split("&").forEach(function(kv){
+      if (!kv) return;
+      var i = kv.indexOf("=");
+      var k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i));
+      var v = decodeURIComponent(i < 0 ? "" : kv.slice(i + 1).replace(/\+/g, " "));
+      qs[k] = v;
+    });
+    if (qs.dong || qs.addr){
+      applyPrefill({ dong: qs.dong, addr: qs.addr });
+    }
+  }
+
+  init();
+
+  /* 자가 점검용 */
+  window.contractDay = {
+    area: AREA,
+    search: searchArea,
+    pick: function(id){ selectArea(AREA[id]); return curDong; },
+    pickByName: function(n){ var a = searchArea(n)[0]; if (a) selectArea(a); return a || null; },
+    state: function(){ return JSON.parse(JSON.stringify(ST)); },
+    calc: calc,
+    items: buildItems,
+    text: buildText
+  };
+})();
+</script>
+</body>
+</html>

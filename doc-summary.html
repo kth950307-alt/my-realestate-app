@@ -194,6 +194,33 @@
   @media (max-width:520px){
     .jbbtns .jbbtn{flex:1 1 46%;}
   }
+  /* ── ⓪ 2026.7.1 인천 행정구역 개편 대조 · 본계약 당일 체크리스트 바로가기 ── */
+  .dayCard{border:1.5px solid #a7f3d0; background:linear-gradient(180deg,#f4fbf7 0%,#ffffff 70%);}
+  .dayHead{display:flex; align-items:flex-start; gap:10px; margin-bottom:11px;}
+  .dayEm{flex:0 0 auto; width:36px; height:36px; border-radius:11px; background:linear-gradient(145deg,#166534,#0b3b21);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; box-shadow:0 4px 12px rgba(20,83,45,.25);}
+  .dayTx{min-width:0;}
+  .dayTx b{display:block; font-size:15px; font-weight:900; letter-spacing:-.35px; color:#14532d; line-height:1.35;}
+  .dayTx small{display:block; font-size:12.2px; font-weight:600; color:#475569; line-height:1.55; margin-top:3px;}
+  .dayRow{display:flex; gap:7px; align-items:stretch;}
+  .dayRow input{flex:1 1 auto; min-width:0; font-family:inherit; font-size:15px; font-weight:800; letter-spacing:-.2px;
+    padding:12px 13px; border:1.5px solid #a7f3d0; border-radius:11px; background:#fff; color:var(--ink);}
+  .dayRow input:focus{outline:none; border-color:#15803d; box-shadow:0 0 0 3px rgba(21,128,61,.12);}
+  .dayGo{flex:0 0 auto; font-family:inherit; font-size:12.5px; font-weight:900; letter-spacing:-.3px; padding:11px 13px;
+    border:0; border-radius:11px; background:linear-gradient(140deg,#15803d,#0b3b21); color:#fff; cursor:pointer; white-space:nowrap;
+    box-shadow:0 4px 12px rgba(20,83,45,.22);}
+  .dayGo:active{transform:translateY(1px);}
+  .dayChips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+  .dayChips button{font-family:inherit; font-size:12px; font-weight:800; letter-spacing:-.2px; padding:6px 11px; border-radius:999px;
+    border:1.5px solid #d7e7dd; background:#fff; color:#2f5a43; cursor:pointer;}
+  .dayChips button:hover{border-color:#86efac; background:#ecfdf5; color:#14532d;}
+  .dayHint{margin:9px 2px 0; font-size:11.8px; font-weight:600; color:var(--muted); line-height:1.55;}
+  .dayHint b{color:#166534;}
+  .act.day{border-color:#a7f3d0; color:#14532d; background:#ecfdf5;}
+  @media (max-width:520px){
+    .dayRow{flex-direction:column;}
+    .dayGo{width:100%; padding:13px;}
+  }
 </style>
 </head>
 <body>
@@ -225,6 +252,42 @@
       <button type="button" class="jbbtn" id="jbNaver">🗺 네이버 지도</button>
     </div>
     <p class="jbtip">지번은 자동으로 복사됩니다. 정부24·인터넷등기소가 열리면 <b>검색창에 붙여넣기</b>만 하면 됩니다. 받은 PDF를 아래에 올리면 <b>소재지와 이 지번이 맞는지</b>도 표시합니다.</p>
+  </section>
+
+  <!-- ⓪ 2026.7.1 인천 행정구역 개편 대조 · 본계약 당일 체크리스트 -->
+  <section class="card dayCard" id="dayCard">
+    <div class="dayHead">
+      <span class="dayEm" aria-hidden="true">🧭</span>
+      <div class="dayTx">
+        <b>2026.7.1. 인천 행정구역 개편 — 주소 표기 대조 · 본계약 당일 체크리스트</b>
+        <small>동 이름을 넣으면 <b>새 구 명칭</b>(송현동→제물포구 · 석남동→서해구 · 원당동→검단구 · 운서동→영종구)을 확인하고, <b>본계약 당일 체크리스트</b>(가계약금 차감 잔액 자동 · 공동명의 위임장 강조 · A4 한 장 인쇄)로 바로 넘어갑니다.</small>
+      </div>
+    </div>
+    <div class="dayRow">
+      <input type="text" id="dayDong" list="dayDongList" placeholder="동 이름 검색 (예: 송현동, 석남동, 금곡동)" autocomplete="off" spellcheck="false" aria-label="행정구역 개편을 대조할 동 이름">
+      <datalist id="dayDongList">
+        <option value="석남동"></option><option value="가좌동"></option><option value="원창동"></option>
+        <option value="경서동"></option><option value="청라동"></option><option value="금곡동"></option>
+        <option value="송현동"></option><option value="도화동"></option><option value="원당동"></option>
+        <option value="마전동"></option><option value="송림동"></option><option value="만석동"></option>
+        <option value="검암동"></option><option value="가정동"></option><option value="연희동"></option>
+        <option value="당하동"></option><option value="중산동"></option><option value="운서동"></option>
+      </datalist>
+      <button type="button" class="dayGo" id="dayGo">대조 · 체크리스트 열기 →</button>
+    </div>
+    <div class="dayChips" id="dayChips" role="group" aria-label="주요 동 빠른 열기">
+      <button type="button" data-d="석남동">석남동</button>
+      <button type="button" data-d="가좌동">가좌동</button>
+      <button type="button" data-d="원창동">원창동</button>
+      <button type="button" data-d="경서동">경서동</button>
+      <button type="button" data-d="청라동">청라동</button>
+      <button type="button" data-d="금곡동">금곡동</button>
+      <button type="button" data-d="송현동">송현동</button>
+      <button type="button" data-d="도화동">도화동</button>
+      <button type="button" data-d="원당동">원당동</button>
+      <button type="button" data-d="마전동">마전동</button>
+    </div>
+    <p class="dayHint">동을 비워 두고 열어도 됩니다 — 새 도구 안에서 <b>동 검색 · 가계약금 차감 계산 · 인쇄 · 복사</b>를 한 화면에서 합니다.</p>
   </section>
 
   <!-- ① 서류 넣기 -->
@@ -289,6 +352,7 @@
       <button type="button" class="act copy" id="btnKakao">① 손님 카톡 브리핑 5줄 복사</button>
       <button type="button" class="act prop" id="btnToProperty">② 매물 10초 등록으로 →</button>
       <button type="button" class="act contract" id="btnToContract">③ 계약 확인서로 →</button>
+      <button type="button" class="act day" id="btnToDay">④ 본계약 당일 체크리스트 →</button>
     </div>
     <div class="actNote">
       ②는 소재지·면적(평)·층·용도·사용승인일을 매물 등록 칸에 채워 둡니다. ③은 계약 확인서의 소재지·토지건물·임대부분과 <b>근저당·위반건축물 참고 특약</b>을 채워 둡니다.
@@ -1265,6 +1329,41 @@
     var target = (location.origin && location.origin !== "null") ? location.origin : "*";
     window.parent.postMessage({ type: "studio:goto", key: key, payload: payload }, target);
   }
+  /* 2026.7.1 인천 행정구역 개편 대조 · 본계약 당일 체크리스트(contract-day.html) 열기 */
+  function openContractDay(dong){
+    var q = String(dong == null ? "" : dong).trim();
+    if (inStudio()){
+      gotoStudio("contractday", q ? { dong: q } : null);
+      showToast("🧭 본계약 당일 체크리스트를 열었습니다", q ? ("소재지: " + q + " — 새 구 명칭과 잔액 계산을 확인하세요.") : "동 이름을 넣으면 새 구 명칭을 바로 대조합니다.");
+      return;
+    }
+    var url = "./contract-day.html" + (q ? ("?dong=" + encodeURIComponent(q)) : "");
+    window.open(url, "_blank", "noopener");
+    showToast("새 창에서 본계약 당일 체크리스트를 엽니다", q ? ("소재지: " + q) : "");
+  }
+  (function initDay(){
+    var inp = $("dayDong"), go = $("dayGo"), chips = $("dayChips");
+    if (go) go.addEventListener("click", function(){ openContractDay(inp ? inp.value : ""); });
+    if (inp) inp.addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); openContractDay(inp.value); }
+    });
+    if (chips) chips.addEventListener("click", function(e){
+      var b = e.target.closest("button[data-d]");
+      if (!b) return;
+      if (inp) inp.value = b.dataset.d;
+      openContractDay(b.dataset.d);
+    });
+    var toDay = $("btnToDay");
+    if (toDay) toDay.addEventListener("click", function(){
+      var dong = "";
+      try {
+        if (S.build && S.build.addr) dong = S.build.addr;
+        else if (S.reg && S.reg.addr) dong = S.reg.addr;
+      } catch(err){}
+      if (!dong && inp && inp.value) dong = inp.value;
+      openContractDay(dong);
+    });
+  })();
 
   $("btnKakao").addEventListener("click", function(){
     if(!S.build && !S.reg){ showToast("먼저 서류를 요약해 주세요", "", true); return; }
