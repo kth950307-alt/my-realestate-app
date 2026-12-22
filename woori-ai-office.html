@@ -828,6 +828,72 @@
       .body-actions .btn-primary { flex: 1 1 auto; padding: 10px 12px; }
       .body-actions .btn-sub { flex: 0 0 auto; }
     }
+    /* 🤖 네비(버드) 임시저장용 : 개별 이미지 직링크 · 삽입 위치 · 지시문 복사 (2026-12-22) */
+    .navi-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; box-shadow: var(--shadow);
+      margin-bottom: 14px; overflow: hidden;
+    }
+    .navi-box > summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 15px 18px; background: linear-gradient(135deg, #e9f7f1 0%, #f5fbf8 100%);
+    }
+    .navi-box > summary::-webkit-details-marker { display: none; }
+    .navi-sum-title { font-size: 14px; font-weight: 800; color: var(--brand); }
+    .navi-caret {
+      font-size: 11.5px; font-weight: 800; color: var(--brand);
+      background: var(--mint-bg); border-radius: 999px; padding: 3px 10px; flex: none;
+    }
+    .navi-box[open] .navi-caret::after { content: '접기 ▴'; }
+    .navi-box:not([open]) .navi-caret::after { content: '펼치기 ▾'; }
+    .navi-inner { padding: 2px 18px 16px; }
+    .navi-lead {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px 10px; flex-wrap: wrap; margin: 10px 0 10px;
+    }
+    .navi-lead-txt { font-size: 12px; color: var(--muted); line-height: 1.55; flex: 1; min-width: 200px; }
+    .navi-lead-txt b { color: var(--brand); }
+    .btn-navi {
+      border: none; background: var(--brand); color: #fff;
+      border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      box-shadow: 0 3px 10px rgba(19,70,57,0.18);
+    }
+    .btn-navi:active { transform: scale(0.97); }
+    .navi-list { display: grid; gap: 6px; }
+    .navi-item {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-soft); padding: 8px 10px;
+    }
+    .navi-item-row { display: flex; align-items: center; gap: 6px 7px; flex-wrap: wrap; }
+    .navi-no {
+      flex: none; min-width: 22px; height: 22px; border-radius: 7px; padding: 0 6px;
+      background: var(--brand); color: #fff; font-size: 11.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .navi-file { font-size: 12.5px; font-weight: 800; color: var(--text); word-break: break-all; }
+    .navi-pos {
+      font-size: 11.5px; font-weight: 800; color: var(--brand);
+      background: var(--mint-bg); border-radius: 8px; padding: 3px 8px; line-height: 1.4;
+      word-break: break-word;
+    }
+    .navi-item-row .copy-btn { margin-left: auto; }
+    .navi-url {
+      font-size: 11px; color: var(--muted); margin: 3px 0 0 29px; word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.5; user-select: all;
+    }
+    .navi-detail { font-size: 11px; color: var(--muted); margin: 1px 0 0 29px; line-height: 1.45; }
+    .navi-foot { font-size: 11.5px; color: var(--muted); margin-top: 9px; line-height: 1.55; }
+    .navi-foot b { color: var(--brand); }
+    @media (max-width: 430px) {
+      .navi-box > summary { padding: 13px 14px; }
+      .navi-inner { padding: 2px 14px 14px; }
+      .navi-lead .btn-navi { width: 100%; padding: 11px 12px; }
+      .navi-url, .navi-detail { margin-left: 0; }
+    }
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
       background: #161e1b; color: #fff; padding: 9px 18px; border-radius: 999px;
@@ -3698,6 +3764,246 @@
       foodClSave(slug, st);
     }
 
+    /* ============================================================
+       🤖 네비(버드) 임시저장용 — 개별 이미지 직링크 · 삽입 위치 · 지시문 복사 (2026-12-22)
+       네비(네이버 버드)는 ZIP 대신 GitHub Pages의 개별 PNG URL을 직접 받아
+       네이버 스마트에디터 ONE에 고화질로 넣는다. 위치는 본문 구조에서 동적으로 계산한다.
+       · 부동산 뉴스·청약 : thumb → 대표사진(인삿말 아래) / slide-0 → ✔ 핵심 요약 위 / slide-N → N번 소제목 위
+       · 일상·맛집·체험단 : 본문의 [사진 N - 설명] 파일명 자리
+       · 공장·창고        : spec-table → 인삿말 아래(1번 소제목 위) / 현장 사진 → 소제목 아래
+       ============================================================ */
+    const OFFICE_LIVE_BASE = 'https://kth950307-alt.github.io/my-realestate-app/';
+
+    function naviAbsUrl(u){
+      const raw = String(u == null ? '' : u).trim();
+      if (!raw) return '';
+      if (/^https?:\/\//i.test(raw)) return raw;
+      try {
+        if (/^https?:$/.test(location.protocol) && /kth950307-alt\.github\.io$/i.test(location.hostname)) {
+          return new URL(raw, location.href).href;
+        }
+      } catch (e) {}
+      return OFFICE_LIVE_BASE + raw.replace(/^(?:\.\/|\/)+/, '');
+    }
+
+    function naviFileOf(img, i){
+      const src = String((img && (img.filename || img.url)) || '').split(/[?#]/)[0];
+      const fn = src.split('/').filter(Boolean).pop();
+      return fn || ('image-' + (i + 1) + '.png');
+    }
+
+    /* 뉴스·청약: 본문의 '1. 소제목' 번호 줄 → 번호별 제목 */
+    function naviNewsHeadings(body){
+      const map = {};
+      String(body || '').replace(/\r\n?/g, '\n').split('\n').forEach(line => {
+        const m = line.trim().match(/^(\d{1,2})\.\s+(.+)$/);
+        if (!m) return;
+        const n = parseInt(m[1], 10);
+        if (!(n in map) && m[2].trim().length >= 2) map[n] = m[2].trim();
+      });
+      return map;
+    }
+
+    /* 일상·맛집: 본문의 '[사진 N - 설명] 파일명' 줄 → 파일명별 자리 번호·설명·바로 위 소제목 */
+    function naviFoodHeadingBefore(lines, idx){
+      /* '[사진' 줄 바로 위(빈 줄 건너뛰기)가 이모지로 시작하는 후킹 소제목일 때만 소제목으로 본다 */
+      let j = idx - 1;
+      while (j >= 0 && !lines[j]) j--;
+      if (j < 0) return '';
+      const h = lines[j];
+      if (/^\[(?:사진|이미지|영상)/.test(h)) return '';
+      if (!/^[^A-Za-z0-9가-힣\s]/.test(h)) return '';
+      if (h.length > 42 || /[.?!]$/.test(h)) return '';
+      if (/^[#\[·✔•\-※*]/.test(h) || /^https?:/i.test(h)) return '';
+      return h;
+    }
+    function naviFoodPlaceholders(body){
+      const lines = String(body || '').replace(/\r\n?/g, '\n').split('\n').map(x => x.trim());
+      const map = {};
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (!line) continue;
+        const m = line.match(/^\[(?:사진|이미지)\s*(\d+)\s*[-–—:.]?\s*([^\]]*)\]\s*(\S+)?/);
+        if (m) {
+          const fn = String(m[3] || '').split(/[?#]/)[0].split('/').pop();
+          if (fn && !map[fn]) map[fn] = { no: parseInt(m[1], 10), desc: (m[2] || '').trim(), heading: naviFoodHeadingBefore(lines, i) };
+        }
+      }
+      return map;
+    }
+
+    /* 이미지별 { 번호, 파일명, 직링크, 위치(짧은 배지), 위치 설명, 지시문용 위치 문구 } */
+    function buildNaviData(p, body, type){
+      const imgs = Array.isArray(p && p.images) ? p.images : [];
+      const t = type || gateType(p, body || '');
+      const entries = [];
+      if (!imgs.length) return { type: t, entries: entries };
+
+      if (t === 'news') {
+        const heads = naviNewsHeadings(body);
+        imgs.forEach((im, i) => {
+          const fn = naviFileOf(im, i);
+          const lab = String(im.label || '');
+          const base = fn.toLowerCase();
+          let short = '', detail = '';
+          if (/thumb|대표/i.test(base) || /대표/.test(lab)) {
+            short = '대표사진 · 인삿말 아래';
+            detail = '인삿말 바로 아래 (대표사진)';
+          } else if (/slide[-_ ]?0(?!\d)/i.test(base) || /요약/.test(lab)) {
+            short = '핵심 요약 위';
+            detail = '✔ 핵심 요약 5줄 바로 위';
+          } else {
+            let n = null;
+            const mf = base.match(/slide[-_ ]?(\d{1,2})/);
+            if (mf) n = parseInt(mf[1], 10);
+            if (n == null) {
+              const ml = lab.match(/(?:슬라이드|사진)\s*(\d{1,2})/);
+              if (ml) n = parseInt(ml[1], 10);
+            }
+            if (n != null) {
+              const hd = heads[n] ? clipText(heads[n], 34) : '';
+              short = n + '번 소제목 위';
+              detail = hd ? (n + "번 소제목 '" + hd + "' 바로 위") : (n + '번 소제목 바로 위');
+            } else {
+              short = '본문 사진 ' + (i + 1);
+              detail = '본문 흐름에 맞춰 순서대로';
+            }
+          }
+          entries.push({ no: i + 1, file: fn, url: naviAbsUrl(im.url), label: lab, short: short, detail: detail, rule: detail });
+        });
+        return { type: t, entries: entries };
+      }
+
+      if (t === 'food') {
+        const ph = naviFoodPlaceholders(body);
+        imgs.forEach((im, i) => {
+          const fn = naviFileOf(im, i);
+          const x = ph[fn];
+          let short = '', detail = '';
+          if (x) {
+            const hd = x.heading ? clipText(x.heading, 28) : '';
+            short = '사진 ' + x.no + ' 자리';
+            detail = (hd ? "소제목 '" + hd + "' 아래 " : '') + '[사진 ' + x.no + (x.desc ? ' - ' + clipText(x.desc, 24) : '') + '] 자리';
+          } else {
+            short = '사진 순서 ' + (i + 1);
+            detail = '본문 흐름에 맞춰 사진 순서대로';
+          }
+          entries.push({ no: i + 1, file: fn, url: naviAbsUrl(im.url), label: String(im.label || ''), short: short, detail: detail, rule: detail });
+        });
+        return { type: t, entries: entries };
+      }
+
+      if (t === 'factory') {
+        imgs.forEach((im, i) => {
+          const fn = naviFileOf(im, i);
+          const lab = String(im.label || '');
+          const base = fn.toLowerCase();
+          let short = '', detail = '', rule = '';
+          if (/spec|스펙/.test(base) || /스펙\s*표/.test(lab)) {
+            short = '스펙 표 · 인삿말 아래';
+            detail = '인삿말 바로 아래, 1번 소제목 위 (스펙 표)';
+            rule = '스펙 표 · 인삿말 바로 아래(1번 소제목 위)';
+          } else {
+            const ml = lab.match(/사진\s*(\d{1,2})/);
+            const no = ml ? parseInt(ml[1], 10) : (i + 1);
+            const labShort = clipText(lab.replace(/^사진\s*\d+\s*[-–—:.]?\s*/, ''), 34);
+            short = '현장 사진 ' + no + ' · 소제목 아래';
+            detail = labShort ? ('사진 설명 ' + labShort + ' — 내용에 맞는 번호 소제목 아래') : '내용에 맞는 번호 소제목 아래';
+            rule = '현장 사진 ' + no + (labShort ? " ('" + labShort + "')" : '') + ' → 내용에 맞는 번호 소제목 아래';
+          }
+          entries.push({ no: i + 1, file: fn, url: naviAbsUrl(im.url), label: lab, short: short, detail: detail, rule: rule });
+        });
+        return { type: t, entries: entries };
+      }
+
+      imgs.forEach((im, i) => {
+        const fn = naviFileOf(im, i);
+        entries.push({
+          no: i + 1, file: fn, url: naviAbsUrl(im.url), label: String(im.label || ''),
+          short: '본문 사진 ' + (i + 1), detail: '본문 흐름에 맞춰 순서대로',
+          rule: '본문 ' + (i + 1) + '번째 사진 자리'
+        });
+      });
+      return { type: t, entries: entries };
+    }
+
+    function naviRuleShort(t){
+      if (t === 'news') return '대표사진은 인삿말 아래 · 슬라이드는 각 소제목 위';
+      if (t === 'food') return '본문 [사진 N] 자리 순서대로';
+      if (t === 'factory') return '스펙 표는 인삿말 아래 · 현장 사진은 소제목 아래';
+      return '';
+    }
+
+    /* 🗒️ 네비에게 그대로 붙여넣을 지시문 — 글 제목·카테고리 + 개별 URL + 위치 + 발행 금지·임시저장까지만 */
+    function buildNaviInstruction(p, body, type){
+      const data = buildNaviData(p, body, type);
+      const title = String((p && (p.title || p.short_title)) || '').replace(/\s+/g, ' ').trim();
+      const cat = String((p && p.category) || '').trim() || GATE_TYPE_LABEL[data.type] || '';
+      const n = data.entries.length;
+      const L = [];
+      L.push('[' + cat + '] ' + title);
+      L.push('');
+      L.push('AI 사무실 원고함의 이 원고를 네이버 블로그 스마트에디터 ONE에 임시저장해 줘. 발행은 금지, 임시저장까지만!');
+      L.push('아래 개별 이미지 ' + n + '장을 순서대로 받아서, 본문 위아래 지정 위치에 개별 이미지 URL을 순서대로 삽입해 줘. 1번은 대표사진. 사진을 글 맨 위에 몰아넣지 마.');
+      L.push('');
+      L.push('● 개별 이미지 URL + 삽입 위치');
+      data.entries.forEach(e => {
+        L.push(e.no + '. ' + e.url);
+        L.push('   → ' + e.rule);
+      });
+      L.push('');
+      if (data.type === 'news') L.push('※ 1번 thumb은 대표사진, slide-0은 ✔ 핵심 요약 5줄 바로 위, slide-1~8은 1~8번 소제목 바로 위에 각각 한 장씩.');
+      if (data.type === 'food') L.push('※ 본문의 [사진 N - 설명] 자리 표시 줄을 해당 사진으로 바꿔 넣고, 자리 표시 글자는 남기지 마.');
+      if (data.type === 'factory') L.push('※ 스펙 표(1번)는 인삿말 바로 아래 1번 소제목 위, 현장 사진은 각 사진 설명과 맞는 번호 소제목 아래에 순서대로.');
+      const bodyUrl = p && p.body_url ? naviAbsUrl(p.body_url) : '';
+      if (bodyUrl) L.push('원고 본문: ' + bodyUrl);
+      L.push('발행 금지 · 임시저장까지만.');
+      return L.join('\n');
+    }
+
+    function copyNaviInstruction(){
+      const p = window.__currentPost || postsCache[activePostIdx] || {};
+      const body = window.__currentBody || '';
+      const type = (p._gate && p._gate.type) || gateType(p, body);
+      const txt = buildNaviInstruction(p, body, type);
+      window.__lastNaviInstruction = txt;
+      copyText(txt, '네비 지시문');
+    }
+
+    function naviBoxHtml(p, body, type){
+      const data = buildNaviData(p, body, type);
+      if (!data.entries.length) return '';
+      const catLabel = String((p && p.category) || '').trim() || GATE_TYPE_LABEL[data.type] || '';
+      const rule = naviRuleShort(data.type);
+      return `
+      <details class="navi-box" id="naviBox" open>
+        <summary>
+          <span class="navi-sum-title">🤖 네비(버드) 임시저장용 — 개별 이미지 ${data.entries.length}장 · 삽입 위치</span>
+          <span class="navi-caret"></span>
+        </summary>
+        <div class="navi-inner">
+          <div class="navi-lead">
+            <span class="navi-lead-txt"><b>${gateEsc(catLabel)}</b> · 아래 개별 PNG 직링크를 네비가 직접 받아 스마트에디터 ONE에 넣습니다. <b>발행 금지 · 임시저장까지만</b>${rule ? ' · ' + gateEsc(rule) : ''}</span>
+            <button type="button" class="btn-navi" id="naviCopyBtn" onclick="copyNaviInstruction()">📋 네비 지시문 복사</button>
+          </div>
+          <div class="navi-list">
+            ${data.entries.map(e => `
+              <div class="navi-item">
+                <div class="navi-item-row">
+                  <span class="navi-no">${e.no}</span>
+                  <span class="navi-file">${gateEsc(e.file)}</span>
+                  <span class="navi-pos">${gateEsc(e.short)}</span>
+                  <button type="button" class="copy-btn" data-navi-url="${gateEsc(e.url)}" onclick="copyText(this.getAttribute('data-navi-url')||'', '이미지 주소')">URL 복사</button>
+                </div>
+                <div class="navi-url">${gateEsc(e.url)}</div>
+                ${e.detail ? `<div class="navi-detail">${gateEsc(e.detail)}</div>` : ''}
+              </div>`).join('')}
+          </div>
+          <div class="navi-foot">📋 <b>네비 지시문 복사</b>를 누르면 글 제목 · 카테고리 · ${data.entries.length}개 직링크 · 삽입 위치 · “발행 금지 · 임시저장까지만”이 한 번에 복사됩니다. 네비에게 그대로 붙여넣으면 끝.</div>
+        </div>
+      </details>`;
+    }
+
     async function renderPostDetail(idx) {
       activePostIdx = idx;
       renderPostPills();
@@ -3802,6 +4108,8 @@
 
         ${gate.type === 'news' ? renderHookBox(p, bodyText) : ''}
         ${gate.type === 'food' ? renderFoodChecklist(p, bodyText) : ''}
+
+        ${naviBoxHtml(p, bodyText, gate.type)}
 
         <div class="post-box">
           <div class="post-sec-title">
