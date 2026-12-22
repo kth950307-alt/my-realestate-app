@@ -2,6 +2,33 @@
   "version": 1,
   "generator": "scripts/thumbgen.py",
   "posts": {
+    "2026-12-22-dongtan-geumgang6-unranked": {
+      "template": "magazine_cover_dongtan",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:dongtan",
+      "thumb_url": "posts/2026-12-22-dongtan-geumgang6-unranked/thumb.png",
+      "thumb_sha256": "113bccc0a698e0bc158aa0fa4f027efa17e9ec1d2a275e37484f8cae2a055596",
+      "thumb_dhash": 11298065234587593571
+    },
+    "2026-12-22-jemulpo-north-groundbreaking": {
+      "template": "magazine_cover_jemulpo",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:jemulpo",
+      "thumb_url": "posts/2026-12-22-jemulpo-north-groundbreaking/thumb.png",
+      "thumb_sha256": "65a53b25b7848c805c52bfef62fe634d1e2af47a4a9c1d5c8eb4c582e4dd2961",
+      "thumb_dhash": 12890136649568328453
+    },
+    "2026-12-22-sh-52nd-longterm-jeonse": {
+      "template": "magazine_cover_sh52",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:sh52",
+      "thumb_url": "posts/2026-12-22-sh-52nd-longterm-jeonse/thumb.png",
+      "thumb_sha256": "1a7b47c7f0cbc9da89bc66e3f395943f4d60a00b938d385f70c73ef27da177f2",
+      "thumb_dhash": 11452824218465769115
+    },
     "2026-12-22-yeongjong-bio-complex": {
       "template": "magazine_cover_bio",
       "palette": "navy",
