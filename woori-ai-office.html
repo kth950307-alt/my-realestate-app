@@ -893,10 +893,27 @@
       font-size: 11.5px; color: var(--brand); background: var(--mint-bg);
       border-radius: 9px; padding: 7px 10px; margin: 0 0 8px; line-height: 1.5;
     }
+    /* OFFICE-NAVI-SPLIT-20261222: 사진 11장 이상 원고만 복사 + 10장 단위 분할 복사 버튼 */
+    .navi-split {
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft);
+      padding: 10px 12px; margin: 0 0 10px;
+    }
+    .navi-split-head { font-size: 11.5px; font-weight: 700; color: var(--muted); margin: 0 0 7px; line-height: 1.55; }
+    .navi-split-head b { color: var(--brand); }
+    .navi-split-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn-navi-split {
+      border: 1px solid var(--brand); background: var(--surface); color: var(--brand);
+      border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-navi-split.plain { background: var(--mint-bg); }
+    .btn-navi-split:active { transform: scale(0.97); }
     @media (max-width: 430px) {
       .navi-box > summary { padding: 13px 14px; }
       .navi-inner { padding: 2px 14px 14px; }
       .navi-lead .btn-navi { width: 100%; padding: 11px 12px; }
+      .navi-split-btns .btn-navi-split { flex: 1 1 calc(50% - 6px); }
       .navi-url, .navi-detail { margin-left: 0; }
     }
     /* 🎬 네이버 클립 : 릴스·클립 공개 직링크 카드 (2026-12-22) */
@@ -4061,12 +4078,92 @@
       copyText(txt, '네비 지시문');
     }
 
+    /* OFFICE-NAVI-SPLIT-20261222: 사진 10장 단위 분할 · 원고만 복사 */
+    function naviSplitRanges(n){
+      const out = [];
+      for (let s = 1; s <= n; s += 10) out.push({ start: s, end: Math.min(n, s + 9) });
+      return out;
+    }
+
+    /* 원고만 지시문용 본문: 사진 자리 표시 [사진 N]은 남기고 줄 끝의 사진 파일명·URL만 뺀다 */
+    function naviPlainBody(body){
+      return String(body || '').replace(/\r\n?/g, '\n').split('\n').map(line =>
+        line.replace(/^(\s*\[(?:사진|이미지)\s*\d+[^\]]*\])\s*(?:https?:\/\/\S+|\S+\.(?:jpe?g|png|webp|gif|bmp)(?:\?\S*)?)\s*$/i, '$1')
+      ).join('\n');
+    }
+
+    function buildNaviPlainInstruction(p, body, type){
+      const data = buildNaviData(p, body, type);
+      const title = String((p && (p.title || p.short_title)) || '').replace(/\s+/g, ' ').trim();
+      const cat = String((p && p.category) || '').trim() || GATE_TYPE_LABEL[data.type] || '';
+      const plain = naviPlainBody(body);
+      const L = [];
+      L.push('[' + cat + '] ' + title);
+      L.push('');
+      L.push('AI 사무실 원고함의 이 원고를 네이버 블로그 스마트에디터 ONE에 사진 없이 원고만 깔끔하게 임시저장해 줘. 발행은 금지, 임시저장까지만!');
+      L.push('사진 자리 표시 [사진N]은 지우지 말고 그대로 유지해 줘. 이번에는 사진을 넣지 마.');
+      L.push('');
+      L.push('● 원고 본문');
+      L.push(plain);
+      L.push('');
+      L.push('발행 금지 · 임시저장까지만.');
+      return L.join('\n');
+    }
+
+    function buildNaviSplitInstruction(p, body, type, start, end){
+      const data = buildNaviData(p, body, type);
+      const title = String((p && (p.title || p.short_title)) || '').replace(/\s+/g, ' ').trim();
+      const cat = String((p && p.category) || '').trim() || GATE_TYPE_LABEL[data.type] || '';
+      const part = data.entries.slice(start - 1, end);
+      const L = [];
+      L.push('[' + cat + '] ' + title);
+      L.push('');
+      L.push('방금 임시저장한 글의 원고는 그대로 두고, 이번에는 ' + start + '번~' + end + '번 사진만 아래 공개 URL에서 내려받아 해당 사진 자리 표시를 지우고 그 위치에 넣어 줘. 발행은 금지, 임시저장까지만!');
+      if (start === 1) L.push('1번을 대표사진으로 지정해 줘.');
+      if (data.type === 'food') L.push('(비슷한 컷은 그룹사진이나 슬라이드로 묶어도 됨)');
+      L.push('');
+      L.push('● ' + start + '번~' + end + '번 사진 공개 URL + 삽입 위치');
+      part.forEach(e => {
+        L.push(e.no + '. ' + e.url);
+        L.push('   → ' + e.rule);
+      });
+      L.push('');
+      L.push('발행 금지 · 임시저장까지만.');
+      return L.join('\n');
+    }
+
+    function copyNaviPlain(){
+      const p = window.__currentPost || postsCache[activePostIdx] || {};
+      const body = window.__currentBody || '';
+      const type = (p._gate && p._gate.type) || gateType(p, body);
+      const txt = buildNaviPlainInstruction(p, body, type);
+      window.__lastNaviInstruction = txt;
+      copyText(txt, '네비 원고만 지시문');
+    }
+
+    function copyNaviSplit(start, end){
+      const p = window.__currentPost || postsCache[activePostIdx] || {};
+      const body = window.__currentBody || '';
+      const type = (p._gate && p._gate.type) || gateType(p, body);
+      const txt = buildNaviSplitInstruction(p, body, type, start, end);
+      window.__lastNaviInstruction = txt;
+      copyText(txt, '네비 ' + start + '~' + end + '번 사진 지시문');
+    }
+
     function naviBoxHtml(p, body, type){
       const data = buildNaviData(p, body, type);
       if (!data.entries.length) return '';
       const catLabel = String((p && p.category) || '').trim() || GATE_TYPE_LABEL[data.type] || '';
       const rule = naviRuleShort(data.type);
       const naviN = data.entries.length;
+      const naviSplitHtml = naviN >= 11 ? `
+          <div class="navi-split" id="naviSplit">
+            <div class="navi-split-head">📸 사진 ${naviN}장: 네비는 한 번에 10~12장까지만 받아서, 아래 버튼으로 <b>원고만 먼저</b> 넣고 <b>사진을 10장씩</b> 차례로 붙여넣으세요.</div>
+            <div class="navi-split-btns">
+              <button type="button" class="btn-navi-split plain" id="naviPlainBtn" onclick="copyNaviPlain()">📝 원고만 복사</button>
+              ${naviSplitRanges(naviN).map(r => `<button type="button" class="btn-navi-split" data-navi-start="${r.start}" data-navi-end="${r.end}" onclick="copyNaviSplit(${r.start}, ${r.end})">📸 ${r.start}~${r.end}번</button>`).join('')}
+            </div>
+          </div>` : '';
       const naviTip = (naviN >= 13 || data.type === 'food')
         ? `<div class="navi-tip">${naviN >= 13 ? '📦 이미지 ' + naviN + '장 → 지시문에 “한 번에 10~12장씩 나눠 넣기(' + naviBatchText(naviN) + ')” 안내 포함.' : ''}${data.type === 'food' ? (naviN >= 13 ? ' ' : '') + '🖼️ 비슷한 사진, 홀(내부) 사진, 메인 사진은 그룹사진(콜라주)이나 슬라이드로 묶어도 된다는 안내 포함.' : ''}</div>`
         : '';
@@ -4081,6 +4178,7 @@
             <span class="navi-lead-txt"><b>${gateEsc(catLabel)}</b> · 아래 개별 PNG 직링크를 네비가 직접 받아 스마트에디터 ONE에 넣습니다. <b>발행 금지 · 임시저장까지만</b>${rule ? ' · ' + gateEsc(rule) : ''}</span>
             <button type="button" class="btn-navi" id="naviCopyBtn" onclick="copyNaviInstruction()">📋 네비 지시문 복사</button>
           </div>
+          ${naviSplitHtml}
           ${naviTip}
           <div class="navi-list">
             ${data.entries.map(e => `
