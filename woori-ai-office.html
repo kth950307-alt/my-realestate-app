@@ -299,9 +299,9 @@
       .composer #postText { flex: 1 1 calc(100% - 70px); }
     }
 
-    /* Mode Switcher — 상단 대분류 탭 5개 (사무실 상황판 / 부동산 뉴스 / 맛집·체험단·일상 / 공장·창고 / 썸네일 제작기) */
+    /* Mode Switcher — 상단 대분류 탭 6개 (사무실 상황판 / 부동산 뉴스 / 맛집·체험단·일상 / 공장·창고 / 썸네일 제작기 / 네이버 클립) */
     .mode-bar {
-      display: grid; grid-template-columns: 1fr 1fr 1.1fr 0.92fr 0.98fr; gap: 8px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
       margin-bottom: 14px;
     }
     .mode-btn {
@@ -324,6 +324,7 @@
     @media (max-width: 860px) {
       .mode-bar { grid-template-columns: 1fr 1fr; }
       .mode-btn[data-mode="office"] { grid-column: 1 / -1; }
+      .mode-btn[data-mode="clips"] { grid-column: 1 / -1; }
     }
     @media (max-width: 560px) {
       .mode-btn { font-size: 12.5px; padding: 10px 8px; }
@@ -898,6 +899,58 @@
       .navi-lead .btn-navi { width: 100%; padding: 11px 12px; }
       .navi-url, .navi-detail { margin-left: 0; }
     }
+    /* 🎬 네이버 클립 : 릴스·클립 공개 직링크 카드 (2026-12-22) */
+    .clips-wrap { display: none; }
+    .clips-wrap.open { display: block; }
+    .clip-list { display: grid; gap: 12px; margin-bottom: 10px; }
+    .clip-card {
+      display: flex; gap: 14px; align-items: stretch;
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--mint); border-radius: 16px;
+      padding: 13px; box-shadow: var(--shadow);
+    }
+    .clip-cover {
+      flex: none; width: 104px; height: 185px; border-radius: 12px; overflow: hidden;
+      background: #0d1b16; display: block; border: 1px solid var(--border);
+    }
+    .clip-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .clip-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .clip-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .clip-badge {
+      font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 8px;
+      white-space: nowrap; background: var(--mint-bg); color: var(--brand);
+    }
+    .clip-badge.draft { background: var(--amber-bg); color: var(--amber); }
+    .clip-badge.done { background: #e8eef6; color: #274b7a; }
+    .clip-date { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .clip-title { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; word-break: keep-all; }
+    .clip-desc {
+      font-size: 12px; color: var(--muted); line-height: 1.55;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .clip-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .clip-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--brand);
+      border-radius: 9px; padding: 6px 10px; font-size: 11.5px; font-weight: 700;
+      text-decoration: none; white-space: nowrap;
+    }
+    .clip-link:hover { background: var(--mint-bg); border-color: var(--brand); }
+    .clip-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 2px; }
+    .btn-clip-navi {
+      border: none; background: var(--brand); color: #fff;
+      border-radius: 10px; padding: 9px 14px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      box-shadow: 0 3px 10px rgba(19,70,57,0.18);
+    }
+    .btn-clip-navi:active { transform: scale(0.97); }
+    @media (max-width: 520px) {
+      .clip-card { gap: 10px; padding: 11px; }
+      .clip-cover { width: 84px; height: 149px; border-radius: 10px; }
+      .clip-title { font-size: 13.5px; }
+      .clip-actions .btn-clip-navi { flex: 1 1 auto; }
+    }
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
       background: #161e1b; color: #fff; padding: 9px 18px; border-radius: 999px;
@@ -938,6 +991,7 @@
       <button class="mode-btn" data-mode="food" onclick="switchMode('food')"><span class="mode-label">🍽️ 맛집·체험단·일상</span><span class="tab-badge" id="tabBadge-food">-</span></button>
       <button class="mode-btn" data-mode="factory" onclick="switchMode('factory')"><span class="mode-label">🏭 공장·창고</span><span class="tab-badge" id="tabBadge-factory">-</span></button>
       <button class="mode-btn" data-mode="thumb" onclick="switchMode('thumb')"><span class="mode-label">🎨 썸네일 제작기</span></button>
+      <button class="mode-btn" data-mode="clips" onclick="switchMode('clips')"><span class="mode-label">🎬 네이버 클립</span><span class="tab-badge zero" id="tabBadge-clips">-</span></button>
     </div>
 
     <div id="officeWrap">
@@ -1065,6 +1119,15 @@
         <a class="thumb-open-btn" href="./thumbnail.html?v=20261222a" target="_blank" rel="noopener">↗ 새 탭으로 크게 열기</a>
       </div>
       <iframe id="thumbFrame" class="thumb-frame" title="우리부동산 블로그 썸네일 생성기" data-src="./thumbnail.html?v=20261222a" allow="clipboard-write; clipboard-read"></iframe>
+    </div>
+
+    <div id="clipsWrap" class="clips-wrap">
+      <div class="posts-head">
+        <span class="posts-head-title">🎬 네이버 클립 · 릴스 공개 직링크</span>
+        <span class="posts-head-sub" id="clipsHeadSub">불러오는 중...</span>
+      </div>
+      <div class="clip-list" id="clipList"></div>
+      <div class="copy-hint">📋 <b>네비 클립 지시문 복사</b>를 누르면 영상·커버 공개 직링크, 연결 블로그 글, 제목·설명·해시태그, “발행 금지 · 임시저장까지만”이 한 번에 복사됩니다. 네비에게 그대로 붙여넣으면 끝.</div>
     </div>
   </div>
   <div id="toast" class="toast">복사되었습니다</div>
@@ -2095,7 +2158,7 @@
        ============================================================ */
     function modeFromHash() {
       const h = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
-      if (h === 'news' || h === 'food' || h === 'factory' || h === 'thumb') return h;
+      if (h === 'news' || h === 'food' || h === 'factory' || h === 'thumb' || h === 'clips') return h;
       return 'office';
     }
     function setModeHash(mode) {
@@ -2108,19 +2171,28 @@
       if (mode === 'food') return '🍽️ 맛집·체험단·일상';
       if (mode === 'factory') return '🏭 공장·창고';
       if (mode === 'thumb') return '🎨 썸네일 제작기';
+      if (mode === 'clips') return '🎬 네이버 클립';
       return '💬 사무실 상황판';
     }
     function switchMode(mode, fromHash) {
-      const m = (mode === 'news' || mode === 'food' || mode === 'factory' || mode === 'thumb') ? mode : 'office';
+      const m = (mode === 'news' || mode === 'food' || mode === 'factory' || mode === 'thumb' || mode === 'clips') ? mode : 'office';
       const isOffice = m === 'office';
       const isThumb = m === 'thumb';
+      const isClips = m === 'clips';
       document.getElementById('officeWrap').style.display = isOffice ? 'block' : 'none';
-      document.getElementById('postsWrap').classList.toggle('open', !isOffice && !isThumb);
+      document.getElementById('postsWrap').classList.toggle('open', !isOffice && !isThumb && !isClips);
       const tw = document.getElementById('thumbWrap');
       if (tw) tw.classList.toggle('open', isThumb);
+      const cw = document.getElementById('clipsWrap');
+      if (cw) cw.classList.toggle('open', isClips);
       document.body.classList.toggle('mode-thumb', isThumb);
       document.querySelectorAll('#mainTabs .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
       if (!fromHash) setModeHash(m);
+      if (isClips) {
+        /* 🎬 네이버 클립 : clips/index.json 카드 목록 (열 때마다 조용히 새로 받아 최신으로) */
+        loadClips();
+        return;
+      }
       if (isThumb) {
         /* 썸네일 제작기(thumbnail.html)는 처음 이 탭을 열 때만 불러온다 — 다른 탭 속도·용량 아끼기 */
         const fr = document.getElementById('thumbFrame');
@@ -4028,6 +4100,150 @@
       </details>`;
     }
 
+    /* ============================================================
+       🎬 네이버 클립 · 릴스 공개 직링크 : clips/index.json 카드 + 네비 클립 지시문 복사 (2026-12-22)
+       GitHub Pages의 clips/<slug>/final.mp4 · cover.jpg를 네비(버드)가 직접 받아 네이버 클립에 임시저장한다.
+       · 카드: 커버 썸네일 · 제목 · 상태 배지 · 영상 직링크 열기 · 연결 블로그 글 링크
+       · [📋 네비 클립 지시문 복사] : 발행 금지 + 영상·커버 공개 직링크 + 블로그 글 URL + 제목·설명·해시태그
+       ============================================================ */
+    let clipsCache = [];
+    let clipsFetching = false;
+    const CLIP_STATUS_LABEL = { ready: '공개 준비 완료', draft: '준비 중', done: '발행 완료' };
+
+    function clipAbsUrl(u){
+      const raw = String(u == null ? '' : u).trim();
+      if (!raw) return '';
+      if (/^https?:\/\//i.test(raw)) return raw;
+      try {
+        if (/^https?:$/.test(location.protocol) && /kth950307-alt\.github\.io$/i.test(location.hostname)) {
+          return new URL(raw, location.href).href;
+        }
+      } catch (e) {}
+      return OFFICE_LIVE_BASE + raw.replace(/^(?:\.\/|\/)+/, '');
+    }
+    function clipStatusKey(s){
+      const k = String(s || 'ready').toLowerCase();
+      return CLIP_STATUS_LABEL[k] ? k : 'ready';
+    }
+    function clipDuration(sec){
+      const n = Number(sec);
+      if (!isFinite(n) || n <= 0) return '';
+      const m = Math.floor(n / 60), s = Math.round(n % 60);
+      if (s === 60) return (m + 1) + '분';
+      return (m ? m + '분 ' : '') + s + '초';
+    }
+    function clipHashtagLine(c){
+      const raw = (c && c.hashtags);
+      const tags = Array.isArray(raw) ? raw : String(raw || '').split(/\s+/);
+      return tags.map(t => String(t || '').trim()).filter(Boolean)
+        .map(t => t.charAt(0) === '#' ? t : '#' + t).join(' ');
+    }
+    /* 🗒️ 네비에게 그대로 붙여넣을 지시문 : 발행 금지 · 영상/커버 공개 직링크 · 블로그 글 URL · 제목·설명·해시태그 */
+    function buildClipInstruction(c){
+      const title = String((c && c.title) || '').replace(/\s+/g, ' ').trim();
+      const videoUrl = clipAbsUrl(c && c.video_url);
+      const coverUrl = clipAbsUrl(c && c.cover_url);
+      const blogUrl = String((c && c.blog_url) || '').trim();
+      const desc = String((c && c.description) || '').trim();
+      const tags = clipHashtagLine(c);
+      const L = [];
+      L.push('[네이버 클립] ' + title);
+      L.push('');
+      L.push('AI 사무실의 이 영상으로 네이버 클립에 임시저장해 줘. 발행은 금지, 임시저장까지만!');
+      L.push('');
+      L.push('● 영상 파일 (공개 직링크)');
+      L.push(videoUrl);
+      L.push('');
+      L.push('● 커버 이미지 (공개 직링크)');
+      L.push(coverUrl);
+      L.push('');
+      if (blogUrl) { L.push('● 연결 블로그 글'); L.push(blogUrl); L.push(''); }
+      L.push('● 제목');
+      L.push(title);
+      L.push('');
+      if (desc) { L.push('● 설명'); L.push(desc); L.push(''); }
+      if (tags) { L.push('● 해시태그'); L.push(tags); L.push(''); }
+      L.push('발행 금지 · 임시저장까지만.');
+      return L.join('\n');
+    }
+    function copyClipInstruction(idx){
+      const c = clipsCache[idx] || {};
+      const txt = buildClipInstruction(c);
+      window.__lastClipInstruction = txt;
+      copyText(txt, '네비 클립 지시문');
+    }
+    function renderClips(){
+      const list = document.getElementById('clipList');
+      const sub = document.getElementById('clipsHeadSub');
+      const badge = document.getElementById('tabBadge-clips');
+      if (badge) {
+        badge.textContent = clipsCache.length ? String(clipsCache.length) : (clipsFetching ? '-' : '0');
+        badge.classList.toggle('zero', !clipsCache.length);
+      }
+      if (!list) return;
+      if (!clipsCache.length) {
+        list.innerHTML = '<div class="post-box">아직 등록된 클립이 없습니다. clips/index.json에 편을 추가하면 여기에 카드가 나옵니다.</div>';
+        if (sub) sub.textContent = clipsFetching ? '불러오는 중...' : '0편';
+        return;
+      }
+      const readyN = clipsCache.filter(c => clipStatusKey(c.status) === 'ready').length;
+      if (sub) sub.textContent = clipsCache.length + '편 · 공개 준비 완료 ' + readyN + '편';
+      list.innerHTML = clipsCache.map((c, i) => {
+        const st = clipStatusKey(c.status);
+        const title = gateEsc(String(c.title || c.slug || ''));
+        const cover = gateEsc(clipAbsUrl(c.cover_url));
+        const video = clipAbsUrl(c.video_url);
+        const blog = String(c.blog_url || '').trim();
+        const meta = [String(c.created_at || '').trim(), clipDuration(c.duration_sec)].filter(Boolean).join(' · ');
+        const desc = gateEsc(String(c.description || '').replace(/\s*\n+\s*/g, ' '));
+        return `
+        <div class="clip-card" data-clip-idx="${i}">
+          <a class="clip-cover" href="${gateEsc(video)}" target="_blank" rel="noopener" title="영상 직링크 열기">
+            <img src="${cover}" alt="${title} 커버 이미지" loading="lazy" />
+          </a>
+          <div class="clip-body">
+            <div class="clip-top">
+              <span class="clip-badge ${st}">${gateEsc(CLIP_STATUS_LABEL[st])}</span>
+              ${meta ? `<span class="clip-date">${gateEsc(meta)}</span>` : ''}
+            </div>
+            <div class="clip-title">${title}</div>
+            ${desc ? `<div class="clip-desc">${desc}</div>` : ''}
+            <div class="clip-links">
+              <a class="clip-link" href="${gateEsc(video)}" target="_blank" rel="noopener">▶ 영상 직링크 열기</a>
+              <a class="clip-link" href="${cover}" target="_blank" rel="noopener">🖼️ 커버 이미지</a>
+              ${blog ? `<a class="clip-link" href="${gateEsc(blog)}" target="_blank" rel="noopener">📝 연결 블로그 글</a>` : ''}
+            </div>
+            <div class="clip-actions">
+              <button type="button" class="btn-clip-navi" onclick="copyClipInstruction(${i})">📋 네비 클립 지시문 복사</button>
+              <button type="button" class="copy-btn" data-copy-url="${gateEsc(video)}" onclick="copyText(this.getAttribute('data-copy-url')||'', '영상 직링크')">영상 URL 복사</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    async function loadClips(){
+      if (clipsFetching) return;
+      clipsFetching = true;
+      const sub = document.getElementById('clipsHeadSub');
+      if (sub && !clipsCache.length) sub.textContent = '불러오는 중...';
+      try {
+        const res = await fetch('clips/index.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        clipsCache = Array.isArray(data) ? data : [];
+      } catch (e) {
+        clipsFetching = false;
+        if (!clipsCache.length) {
+          const list = document.getElementById('clipList');
+          if (list) list.innerHTML = '<div class="post-box">클립 목록(clips/index.json)을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div>';
+          if (sub) sub.textContent = '불러오기 실패';
+        }
+        return;
+      }
+      clipsFetching = false;
+      renderClips();
+    }
+
     async function renderPostDetail(idx) {
       activePostIdx = idx;
       renderPostPills();
@@ -4591,6 +4807,7 @@
     switchMode(modeFromHash());
     renderPostSortBar();
     refreshTabBadges();
+    loadClips();
     window.addEventListener('hashchange', () => switchMode(modeFromHash(), true));
 
     /* 🔄 에이전트 상태판 실시간 자동 갱신 — 30초마다, 화면이 보일 때만 조용히 다시 불러온다 */
