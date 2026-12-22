@@ -328,6 +328,15 @@
       "thumb_url": "posts/2026-12-18-metropolitan-housing-supply-2026/thumb.png",
       "thumb_sha256": "dde2663f9a833866963c00969f0d082405a181cee96caf15ee5dd377b2cab94b",
       "thumb_dhash": 8467096238840452423
+    },
+    "2026-12-22-capital-area-movein-2027": {
+      "template": "magazine_cover_seoul2027",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:seoul2027",
+      "thumb_url": "posts/2026-12-22-capital-area-movein-2027/thumb.png",
+      "thumb_sha256": "a60ee5c518741c858e9d032b79575c446ce89bc9679f984a3d2a77375433b6fe",
+      "thumb_dhash": 10874692017969974496
     }
   }
 }

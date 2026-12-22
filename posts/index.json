@@ -1,5 +1,75 @@
 [
   {
+    "slug": "2026-12-22-capital-area-movein-2027",
+    "date": "2026-12-22",
+    "category": "부동산 뉴스",
+    "short_title": "2027년 서울·수도권 입주 물량 · 서울 12,497(-31.5%) · 경기 71,459 · 인천 13,485",
+    "title": "2027년 서울 수도권 아파트 입주 물량, 서울 12,497가구로 31% 뚝…경기 71,459·인천 13,485",
+    "alt_titles": [
+      "2027년 서울 입주 물량, 직방 12,497 vs 부동산R114 22,454…같은 해인데 1만 가구 차이",
+      "2027년 서울 입주 절반이 4분기, 디에이치 반포124 5,007세대·산성역 헤리스톤 3,487세대·평촌자이 퍼스니티 2,737세대",
+      "2027년 서울 수도권 아파트 입주 물량 1월은 서울 465가구뿐…평택 1~2월에만 7,370가구"
+    ],
+    "body_url": "posts/2026-12-22-capital-area-movein-2027/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-22-capital-area-movein-2027/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-22-capital-area-movein-2027/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-22-capital-area-movein-2027/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-22-capital-area-movein-2027/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-22-capital-area-movein-2027/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-22-capital-area-movein-2027/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-22-capital-area-movein-2027/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-22-capital-area-movein-2027/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-22-capital-area-movein-2027/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-22-capital-area-movein-2027/slide-8.png",
+        "filename": "slide-8.png"
+      }
+    ],
+    "priority_score": 95,
+    "priority_reason": "2027년 서울·수도권 입주 물량, 직방 서울 12,497가구(-31.5%)·경기 71,459·인천 13,485, 기준별 숫자 비교와 500세대 이상 주요 단지",
+    "thumb_template": "magazine_cover_seoul2027",
+    "thumb_template_label": "② 매거진 실사 커버형",
+    "thumb_bg": "magazine_cover:big:seoul2027"
+  },
+  {
     "slug": "2026-12-22-dongtan-geumgang6-unranked",
     "date": "2026-12-22",
     "category": "부동산 뉴스",
