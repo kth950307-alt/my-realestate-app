@@ -2851,6 +2851,11 @@
         const bl = body.match(/^\s*\[(?:사진|이미지|영상)\s*\d+[^\]]*\].*$/gm) || [];
         if(bl.length) add('fail', `[사진 N] 자리 표시 줄 ${bl.length}건`);
       }
+      /* 긴 줄표·대시 금지 (2026-12-22 · NO-DASH-RULE-20261222) — validate_posts.py 와 동일 규칙 */
+      const dashMeta = [p && p.title, p && p.short_title, ...((p && Array.isArray(p.alt_titles)) ? p.alt_titles : [])].filter(Boolean).join('\n');
+      const dashBodyN = (body.match(/[\u2014\u2013\u2015]/g) || []).length + (body.match(/(?:^|[^\w가-힣])ㅡ+(?=$|[^\w가-힣])/gm) || []).length;
+      const dashMetaN = (String(dashMeta).match(/[\u2014\u2013\u2015]/g) || []).length + (String(dashMeta).match(/(?:^|[^\w가-힣])ㅡ+(?=$|[^\w가-힣])/gm) || []).length;
+      if(dashBodyN + dashMetaN) add('fail', `긴 줄표·대시 ${dashBodyN + dashMetaN}건 → 쉼표·콜론·마침표·괄호로 교체`);
       const tags = gateHashtags(body);
       if(tags.length < 5) add('fail', `해시태그 ${tags.length}개 (최소 5개 필요)`);
       const hasReview = /총평|마무리|마치며|정리하며/.test(body);

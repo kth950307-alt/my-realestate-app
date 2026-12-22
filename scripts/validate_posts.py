@@ -20,6 +20,10 @@
     - 본문 내 이미지 자리 표시 금지: (이미지 1), (사진 1), (요약 사진), [사진 1] 등
       ※ 맛집 원고의 `[사진 1 - 설명] 파일명` 줄은 사진 배치 양식이므로 허용
     - `body.txt` 평문에 `**` 별표 기호 노출 금지 (FAIL — 소제목은 별표 없이 쓰면 원고함이 굵게 처리)
+    - 긴 줄표·대시 금지 (2026-12-22 추가 · NO-DASH-RULE-20261222): `—`(U+2014),
+      `–`(U+2013), `―`(U+2015), 문장 구분용 단독 `ㅡ`(U+3161) 가 본문·제목·대안 제목·
+      priority_reason 에 있으면 FAIL
+      ※ 숫자 범위 하이픈(2026-12-22, 1~8), 물결(~), URL·파일명·코드 식별자의 하이픈은 허용
     - 해시태그(#...) 5개 이상
     - 총평/마무리 문단 존재
     - index.json 에 등록된 이미지 파일이 실제 경로에 존재
@@ -120,6 +124,13 @@ EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2190-\u
 # 국기 이모지(🇹🇭 등)는 네이버 에디터에서 `TH` 글자로 깨져 보여 금지
 FLAG_EMOJI_RE = re.compile("[\U0001F1E6-\U0001F1FF]{2}")
 
+# ---- 긴 줄표·대시 금지 (2026-12-22 추가 · NO-DASH-RULE-20261222) ----
+# 대표님 지시: "ㅡ 이런거 쓰지말라고 다 해줘. AI 티 나니까"
+# — (U+2014) · – (U+2013) · ― (U+2015) 와 문장 구분용 단독 ㅡ (U+3161) 를 금지.
+# 숫자 범위 하이픈(-), 물결(~), URL·파일명·코드 식별자의 하이픈은 해당 없음.
+LONG_DASH_RE = re.compile(r"[\u2014\u2013\u2015]")
+STANDALONE_EU_RE = re.compile(r"(?<![가-힣A-Za-z0-9])ㅡ+(?![가-힣A-Za-z0-9])")
+
 HASHTAG_RE = re.compile(r"(?:^|\s)#([^\s#]+)")
 TOTAL_REVIEW_RE = re.compile(r"총평|마무리|마치며|정리하며")
 FACTORY_CLOSING_RE = re.compile(r"총평|문의|상담|매물\s*문의")
@@ -159,6 +170,13 @@ def count_chars(raw: str) -> int:
     lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
     text = "\n".join(lines).replace("**", "")
     return len(text.replace("\n", ""))
+
+
+def find_long_dashes(text: str) -> list[str]:
+    """긴 줄표·대시(—, –, ―)와 문장 구분용 단독 ㅡ 를 찾아 목록으로 돌려준다."""
+    return [m.group(0) for m in LONG_DASH_RE.finditer(text)] + [
+        m.group(0) for m in STANDALONE_EU_RE.finditer(text)
+    ]
 
 
 def extract_hashtags(body: str) -> list[str]:
@@ -303,6 +321,33 @@ def validate_post(root: Path, post: dict) -> Report:
         rep.add("fail", "`**` 별표 기호가 body.txt 평문에 노출됨 → 별표 없이 소제목만 쓰면 원고함이 굵게 처리")
     else:
         rep.add("pass", "`**` 별표 기호 없음")
+
+    # ---- 공통: 긴 줄표·대시 금지 (2026-12-22 · NO-DASH-RULE-20261222) -------
+    meta_texts = [post.get("title"), post.get("short_title"), post.get("priority_reason")]
+    if isinstance(post.get("alt_titles"), list):
+        meta_texts.extend(post["alt_titles"])
+    meta_text = "\n".join(str(t) for t in meta_texts if t)
+    body_dashes = find_long_dashes(body)
+    meta_dashes = find_long_dashes(meta_text)
+    if body_dashes or meta_dashes:
+        sample: list[str] = []
+        for line in body.splitlines():
+            if find_long_dashes(line):
+                sample.append(line.strip()[:40])
+            if len(sample) >= 3:
+                break
+        if not sample and meta_dashes:
+            first = next((str(t) for t in meta_texts if t and find_long_dashes(str(t))), "")
+            sample.append(first[:40])
+        total_dash = len(body_dashes) + len(meta_dashes)
+        sample_txt = ", ".join(sample) + (" …" if total_dash > len(sample) else "")
+        rep.add(
+            "fail",
+            f"긴 줄표·대시 {len(body_dashes)}건(본문)·{len(meta_dashes)}건(제목) → "
+            f"쉼표·콜론·마침표·괄호로 교체: {sample_txt}",
+        )
+    else:
+        rep.add("pass", "긴 줄표·대시(—, –, ―, ㅡ) 없음")
 
     # ---- 카테고리 분리 가드 (2026-12-21) ----------------------------------
     frac_lines = FRACTION_HEADING_RE.findall(body)
