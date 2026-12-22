@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>우리부동산 AI 사무실</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏢%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f3f6f4;
@@ -154,6 +155,7 @@
     .av-muse { background: #f3e8ff; color: #7e22ce; }
     .av-gem  { background: #fef3c7; color: #b45309; }
     .av-claude { background: #fbe9dd; color: #c2410c; }
+    .av-naver { background: #e6f9ee; color: #03a94f; }
     .agent-name { font-size: 15px; font-weight: 700; }
     .agent-role { font-size: 11.5px; color: var(--muted); }
     .state-pill {
@@ -282,6 +284,14 @@
       border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px;
     }
     .composer button { flex-shrink: 0; }
+    .composer .sender-pick { display: flex; align-items: center; gap: 6px; flex-shrink: 0; min-width: 0; }
+    .composer .sender-pick-label { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    @media (max-width: 640px) {
+      .composer { flex-wrap: wrap; }
+      .composer #postChannel, .composer .sender-pick { flex: 1 1 100%; }
+      .composer .sender-pick select { flex: 1 1 auto; min-width: 0; }
+      .composer #postText { flex: 1 1 calc(100% - 70px); }
+    }
 
     /* Mode Switcher — 상단 대분류 탭 5개 (사무실 상황판 / 부동산 뉴스 / 맛집·체험단·일상 / 공장·창고 / 썸네일 제작기) */
     .mode-bar {
@@ -828,7 +838,7 @@
         <div class="logo-badge">🏢</div>
         <div>
           <h1>우리부동산 AI 사무실</h1>
-          <p>본폰 피클 · 업무폰 트레비 · 뮤즈 · 제미나이 · 클로드 5인 실시간 상황실</p>
+          <p>본폰 피클 · 업무폰 트레비 · 뮤즈 · 제미나이 · 클로드 · 네이버 버드(네비) 6인 실시간 상황실</p>
         </div>
       </div>
       <div class="hero-actions">
@@ -908,6 +918,7 @@
         <button type="button" class="qt-btn" onclick="insertQuickTag('@몽실이 ')">@몽실이</button>
         <button type="button" class="qt-btn" onclick="insertQuickTag('@제미나이 ')">@제미나이</button>
         <button type="button" class="qt-btn" onclick="insertQuickTag('@클로드 ')">@클로드</button>
+        <button type="button" class="qt-btn" onclick="insertQuickTag('@네비 ')">@네비</button>
         <button type="button" class="qt-btn urgent" onclick="insertQuickTag('[긴급] ')">[긴급]</button>
       </div>
       <div class="quick-orders" id="quickOrders">
@@ -918,12 +929,24 @@
         <button type="button" class="qo-btn" title="오늘 매물 스펙·사진·광고법 누락 검수 요청" onclick="insertQuickOrder('@부비 오늘 올라간 매물 시트 스펙·사진·광고법 누락 검수해 줘.')">🔍 매물 스펙 검수</button>
       </div>
       <div class="composer">
-        <select id="postChannel">
+        <select id="postChannel" aria-label="채널">
           <option value="대표님 지시">대표님 지시</option>
           <option value="매물·5채널">매물·5채널</option>
           <option value="블로그·자료">블로그·자료</option>
           <option value="계약·일정">계약·일정</option>
         </select>
+        <label class="sender-pick" for="postSender">
+          <span class="sender-pick-label">보내는 사람</span>
+          <select id="postSender" aria-label="보내는 사람" onchange="updateSenderHint()">
+            <option value="김태형 소장">김태형 소장</option>
+            <option value="본폰 피클">본폰 피클</option>
+            <option value="업무폰 부비">업무폰 부비</option>
+            <option value="몽실이">몽실이</option>
+            <option value="제미나이 (Gemini)">제미나이 (Gemini)</option>
+            <option value="클로드 (Claude)">클로드 (Claude)</option>
+            <option value="네이버 버드(네비)">네이버 버드(네비)</option>
+          </select>
+        </label>
         <input id="postText" type="text" placeholder="김태형 소장님 지시사항 입력..." onkeydown="if(event.key==='Enter')sendOrder()" />
         <button class="btn-primary" onclick="sendOrder()">전송</button>
       </div>
@@ -1635,6 +1658,7 @@
       if (s.includes('뮤즈') || s.includes('몽실')) return { cls: 'av-muse', icon: '🧠' };
       if (s.includes('제미나이') || /gemini/i.test(s)) return { cls: 'av-gem', icon: '✨' };
       if (s.includes('클로드') || /claude/i.test(s)) return { cls: 'av-claude', icon: '🧠' };
+      if (s.includes('네이버 버드') || s.includes('버드') || s.includes('네비')) return { cls: 'av-naver', icon: 'N' };
       return { cls: 'av-work', icon: '👔' };
     }
 
@@ -1696,15 +1720,17 @@
       if (/몽실|뮤즈|muse/i.test(s)) return 'mong';
       if (/제미나이|gemini/i.test(s)) return 'gemini';
       if (/클로드|claude/i.test(s)) return 'claude';
+      if (/네이버\s*버드|버드|네비/i.test(s)) return 'naver';
       if (/김태형|소장/.test(s)) return 'boss';
       return '';
     }
 
-    /* 5인 체제 기본 카드 — office_status 에 아직 등록 전인 AI(제미나이·클로드)도 상황판에 항상 표시.
+    /* 6인 체제 기본 카드 — office_status 에 아직 등록 전인 AI(제미나이·클로드·네이버 버드)도 상황판에 항상 표시.
        API 에 같은 에이전트가 올라오면 그 값(상태·작업·최근활동)을 우선 사용한다. */
     const DEFAULT_AGENT_CARDS = [
       { agent: '제미나이 (Gemini)', role: '드라이브 사진·PDF 분석 · 리서치', state: '대기', current_task: '04_우리부동산_AI공유 드라이브 동기화 대기', updated_at: '' },
-      { agent: '클로드 (Claude)', role: '긴 원고 윤문 · 작업실 코드 검토', state: '대기', current_task: '원고함·PC API 연동 대기', updated_at: '' }
+      { agent: '클로드 (Claude)', role: '긴 원고 윤문 · 작업실 코드 검토', state: '대기', current_task: '원고함·PC API 연동 대기', updated_at: '' },
+      { agent: '네이버 버드(네비)', role: '네이버 블로그 통계·유입 키워드 · 네이버페이·예약 확인', state: '대기', current_task: '네이버 블로그 통계·키워드 공유 대기', updated_at: '' }
     ];
     function mergeDefaultAgents(list) {
       const agents = Array.isArray(list) ? list.slice() : [];
@@ -1881,20 +1907,32 @@
       }
     }
 
+    /* 보내는 사람 선택에 따라 입력창 안내 문구를 바꾼다 (기본값은 김태형 소장 → 기존 문구 그대로) */
+    function updateSenderHint() {
+      const sel = document.getElementById('postSender');
+      const inp = document.getElementById('postText');
+      if (!sel || !inp) return;
+      inp.placeholder = (sel.value === '김태형 소장')
+        ? '김태형 소장님 지시사항 입력...'
+        : sel.value + ' 이름으로 게시판에 남길 내용 입력...';
+    }
+
     async function sendOrder() {
       const url = document.getElementById('apiUrl').value.trim() || DEFAULT_API;
       const token = document.getElementById('apiToken').value.trim();
       const text = document.getElementById('postText').value.trim();
       const ch = document.getElementById('postChannel').value;
+      const senderEl = document.getElementById('postSender');
+      const sender = (senderEl && senderEl.value) || '김태형 소장';
       if (!text) return;
 
       await fetch(url, {
         method: 'POST',
         body: JSON.stringify({
           token: token,
-          sender: '김태형 소장',
+          sender: sender,
           channel: ch,
-          status: '지시',
+          status: (sender === '김태형 소장') ? '지시' : '공유',
           message: text
         })
       });
