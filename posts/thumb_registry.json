@@ -2,6 +2,15 @@
   "version": 1,
   "generator": "scripts/thumbgen.py",
   "posts": {
+    "2026-12-22-yeongjong-bio-complex": {
+      "template": "magazine_cover_bio",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:yeongjong_bio",
+      "thumb_url": "posts/2026-12-22-yeongjong-bio-complex/thumb.png",
+      "thumb_sha256": "509ec581edda21293b094aab6b6f5a276bb609ea76193f5e1b4906f79ee5ecf1",
+      "thumb_dhash": 10872501158908019715
+    },
     "2026-12-21-bucheon-jungdong-redev": {
       "template": "magazine_cover",
       "palette": "navy",

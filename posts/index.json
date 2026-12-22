@@ -1,5 +1,75 @@
 [
   {
+    "slug": "2026-12-22-yeongjong-bio-complex",
+    "date": "2026-12-22",
+    "category": "부동산 뉴스",
+    "short_title": "영종 바이오특화단지 148만㎡ 원안 가결 · 187개사 · 2028년 착공",
+    "title": "영종 바이오특화단지 148만㎡ 원안 가결! 20년 만에 45만 평 열렸다, 187개사 몰린 이유와 2028년 착공",
+    "alt_titles": [
+      "영종 바이오특화단지 95만㎡ 산업용지, 187개사가 98만㎡를 원한다…2028년 상반기 착공",
+      "영종 바이오특화단지 20년 만에 원안 가결, 입주 희망 187개사 중 소부장·물류가 74개사로 가장 많다",
+      "영종 바이오특화단지 2030년 12월 준공 목표 — 영종항공 산단에 식료품(C10)·부동산업(L68)까지 열린다"
+    ],
+    "body_url": "posts/2026-12-22-yeongjong-bio-complex/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-22-yeongjong-bio-complex/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-22-yeongjong-bio-complex/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-22-yeongjong-bio-complex/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-22-yeongjong-bio-complex/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-22-yeongjong-bio-complex/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-22-yeongjong-bio-complex/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-22-yeongjong-bio-complex/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-22-yeongjong-bio-complex/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-22-yeongjong-bio-complex/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-22-yeongjong-bio-complex/slide-8.png",
+        "filename": "slide-8.png"
+      }
+    ],
+    "priority_score": 95,
+    "priority_reason": "영종 바이오특화단지 148만㎡ 원안 가결 — 20년 유보지, 187개사 98만㎡ 희망, 2028년 착공",
+    "thumb_template": "magazine_cover",
+    "thumb_template_label": "② 매거진 실사 커버형",
+    "thumb_bg": "magazine_cover:big:yeongjong_bio"
+  },
+  {
     "slug": "2026-12-21-bucheon-jungdong-redev",
     "date": "2026-12-21",
     "category": "부동산 뉴스",
