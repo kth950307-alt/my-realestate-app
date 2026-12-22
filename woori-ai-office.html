@@ -273,17 +273,23 @@
     .composer {
       display: flex; gap: 8px; padding: 12px 14px;
       border-top: 1px solid var(--border); background: var(--surface);
-      align-items: center;
+      align-items: flex-end;
     }
     .composer select {
       padding: 10px; border: 1px solid var(--border); border-radius: 10px;
       font-size: 12.5px; background: var(--surface-soft); flex-shrink: 0;
     }
-    .composer input {
+    .composer input, .composer textarea {
       flex: 1; min-width: 0; padding: 10px 12px;
       border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px;
     }
+    .composer textarea {
+      font-family: inherit; line-height: 1.45; resize: none;
+      min-height: 42px; max-height: 168px; overflow-y: auto;
+      display: block;
+    }
     .composer button { flex-shrink: 0; }
+    .composer button:disabled { opacity: .55; cursor: progress; }
     .composer .sender-pick { display: flex; align-items: center; gap: 6px; flex-shrink: 0; min-width: 0; }
     .composer .sender-pick-label { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
     @media (max-width: 640px) {
@@ -947,8 +953,8 @@
             <option value="네이버 버드(네비)">네이버 버드(네비)</option>
           </select>
         </label>
-        <input id="postText" type="text" placeholder="김태형 소장님 지시사항 입력..." onkeydown="if(event.key==='Enter')sendOrder()" />
-        <button class="btn-primary" onclick="sendOrder()">전송</button>
+        <textarea id="postText" rows="1" placeholder="김태형 소장님 지시사항 입력..." oninput="autoGrowPostText()" onkeydown="onPostTextKeydown(event)"></textarea>
+        <button class="btn-primary" id="postSendBtn" onclick="sendOrder()">전송</button>
       </div>
     </div>
     </div><!-- /officeWrap -->
@@ -1686,6 +1692,7 @@
       inp.value = cur + add;
       inp.focus();
       try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+      autoGrowPostText();
     }
 
     /* 🎯 대표님 지시 1초 퀵버튼 — 자주 쓰는 지시 문구를 입력창에 바로 채우고 커서를 옮긴다 */
@@ -1697,6 +1704,7 @@
       let caret = inp.value.length;
       if (/\(제목:\s*\)$/.test(inp.value)) caret = inp.value.length - 1;   /* (제목: ) 는 괄호 안에 커서 */
       try { inp.setSelectionRange(caret, caret); } catch (e) {}
+      autoGrowPostText();
       showToast('지시 문구를 입력창에 채웠습니다 — [전송]을 눌러 주세요');
     }
 
@@ -1917,26 +1925,66 @@
         : sel.value + ' 이름으로 게시판에 남길 내용 입력...';
     }
 
+    /* 입력창 높이 자동 확장 — 내용이 늘면 최대 168px까지 커지고 그 뒤로는 스크롤 */
+    function autoGrowPostText() {
+      const ta = document.getElementById('postText');
+      if (!ta || ta.tagName !== 'TEXTAREA') return;
+      ta.style.height = 'auto';
+      const h = Math.min(ta.scrollHeight, 168);
+      ta.style.height = Math.max(h, 42) + 'px';
+      ta.style.overflowY = ta.scrollHeight > 168 ? 'auto' : 'hidden';
+    }
+
+    /* Enter 단독 = 줄바꿈(전송 안 함) · Ctrl/Cmd+Enter = 전송 */
+    function onPostTextKeydown(e) {
+      if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;   /* 한글 조합 중 Enter는 그대로 */
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        sendOrder();
+      }
+    }
+
+    let orderSending = false;   /* 전송 요청 중 재클릭·중복 전송 차단 */
+
     async function sendOrder() {
+      if (orderSending) return;
       const url = document.getElementById('apiUrl').value.trim() || DEFAULT_API;
       const token = document.getElementById('apiToken').value.trim();
-      const text = document.getElementById('postText').value.trim();
+      const ta = document.getElementById('postText');
+      const text = ta.value.trim();
       const ch = document.getElementById('postChannel').value;
       const senderEl = document.getElementById('postSender');
       const sender = (senderEl && senderEl.value) || '김태형 소장';
       if (!text) return;
 
-      await fetch(url, {
-        method: 'POST',
-        body: JSON.stringify({
-          token: token,
-          sender: sender,
-          channel: ch,
-          status: (sender === '김태형 소장') ? '지시' : '공유',
-          message: text
-        })
-      });
-      document.getElementById('postText').value = '';
+      const btn = document.getElementById('postSendBtn');
+      orderSending = true;
+      if (btn) { btn.disabled = true; btn.textContent = '전송 중...'; }
+      let ok = false;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          body: JSON.stringify({
+            token: token,
+            sender: sender,
+            channel: ch,
+            status: (sender === '김태형 소장') ? '지시' : '공유',
+            message: text
+          })
+        });
+        ok = !!res.ok;
+      } catch (err) {
+        ok = false;
+      } finally {
+        orderSending = false;
+        if (btn) { btn.disabled = false; btn.textContent = '전송'; }
+      }
+      if (!ok) {
+        showToast('전송 실패 — 잠시 후 다시 눌러 주세요');
+        return;
+      }
+      ta.value = '';
+      autoGrowPostText();
       loadOffice();
     }
 
