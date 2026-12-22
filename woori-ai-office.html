@@ -888,6 +888,10 @@
     .navi-detail { font-size: 11px; color: var(--muted); margin: 1px 0 0 29px; line-height: 1.45; }
     .navi-foot { font-size: 11.5px; color: var(--muted); margin-top: 9px; line-height: 1.55; }
     .navi-foot b { color: var(--brand); }
+    .navi-tip {
+      font-size: 11.5px; color: var(--brand); background: var(--mint-bg);
+      border-radius: 9px; padding: 7px 10px; margin: 0 0 8px; line-height: 1.5;
+    }
     @media (max-width: 430px) {
       .navi-box > summary { padding: 13px 14px; }
       .navi-inner { padding: 2px 14px 14px; }
@@ -2805,7 +2809,7 @@
 
     /* ---------- 🛡️ 원고 검수 게이트 (scripts/validate_posts.py 와 동일 규칙) ---------- */
     const GATE_NEWS_MIN = 2800, GATE_NEWS_MAX = 4200, GATE_NEWS_IMGS = 10;
-    const GATE_FOOD_MIN = 10, GATE_FOOD_MAX = 20;
+    const GATE_FOOD_MIN = 10, GATE_FOOD_MAX = 30; /* 체험단 기본 30장 (2026-12-22) */
     const GATE_TYPE_LABEL = { news: '뉴스·청약', food: '맛집·일상', factory: '공장·매물' };
     function gateEsc(s){
       return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -3960,6 +3964,9 @@
       if (data.type === 'news') L.push('※ 1번 thumb은 대표사진, slide-0은 ✔ 핵심 요약 5줄 바로 위, slide-1~8은 1~8번 소제목 바로 위에 각각 한 장씩.');
       if (data.type === 'food') L.push('※ 본문의 [사진 N - 설명] 자리 표시 줄을 해당 사진으로 바꿔 넣고, 자리 표시 글자는 남기지 마.');
       if (data.type === 'factory') L.push('※ 스펙 표(1번)는 인삿말 바로 아래 1번 소제목 위, 현장 사진은 각 사진 설명과 맞는 번호 소제목 아래에 순서대로.');
+      /* FOOD-PHOTOS-MAX-20261222: 13장 이상 = 나눠 넣기 / 일상·맛집·체험단 = 그룹사진(콜라주)·슬라이드 허용 안내 */
+      if (n >= 13) L.push('※ 이미지가 13장 이상이면 한 번에 10~12장씩 나눠 넣어 줘(1차: 본문+1~12번, 2차: 나머지 이어 넣기).');
+      if (data.type === 'food') L.push('※ 비슷한 사진, 홀(내부) 사진, 메인 사진들은 그룹사진(콜라주)이나 슬라이드로 묶어 넣어도 됩니다.');
       const bodyUrl = p && p.body_url ? naviAbsUrl(p.body_url) : '';
       if (bodyUrl) L.push('원고 본문: ' + bodyUrl);
       L.push('발행 금지 · 임시저장까지만.');
@@ -3980,6 +3987,10 @@
       if (!data.entries.length) return '';
       const catLabel = String((p && p.category) || '').trim() || GATE_TYPE_LABEL[data.type] || '';
       const rule = naviRuleShort(data.type);
+      const naviN = data.entries.length;
+      const naviTip = (naviN >= 13 || data.type === 'food')
+        ? `<div class="navi-tip">${naviN >= 13 ? '📦 이미지 ' + naviN + '장 → 지시문에 “한 번에 10~12장씩 나눠 넣기(1차: 본문+1~12번, 2차: 나머지 이어 넣기)” 안내 포함.' : ''}${data.type === 'food' ? (naviN >= 13 ? ' ' : '') + '🖼️ 비슷한 사진, 홀(내부) 사진, 메인 사진은 그룹사진(콜라주)이나 슬라이드로 묶어도 된다는 안내 포함.' : ''}</div>`
+        : '';
       return `
       <details class="navi-box" id="naviBox" open>
         <summary>
@@ -3991,6 +4002,7 @@
             <span class="navi-lead-txt"><b>${gateEsc(catLabel)}</b> · 아래 개별 PNG 직링크를 네비가 직접 받아 스마트에디터 ONE에 넣습니다. <b>발행 금지 · 임시저장까지만</b>${rule ? ' · ' + gateEsc(rule) : ''}</span>
             <button type="button" class="btn-navi" id="naviCopyBtn" onclick="copyNaviInstruction()">📋 네비 지시문 복사</button>
           </div>
+          ${naviTip}
           <div class="navi-list">
             ${data.entries.map(e => `
               <div class="navi-item">
