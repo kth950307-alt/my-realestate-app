@@ -213,6 +213,15 @@
   .swSeg button.on{background:var(--navy2); border-color:var(--navy2); color:#fff}
   .impRow{display:grid; grid-template-columns:96px 1fr; gap:6px; margin-bottom:6px}
   .impRow input{font-size:14px; padding:8px 10px}
+  /* 임팩트형: 하단 3칸 요약박스 ON/OFF · 스타일 3종 */
+  .boxToggleRow{display:flex; align-items:center; gap:9px; margin:0 0 10px; padding:10px 12px;
+    border-radius:12px; background:#F4F7FC; border:1px solid #E3EAF4; cursor:pointer;}
+  .boxToggleRow input[type=checkbox]{width:18px; height:18px; margin:0; accent-color:var(--navy2); cursor:pointer; flex:none}
+  .boxToggleRow .bt{font-size:12.5px; font-weight:900; color:#1C2B41; line-height:1.35}
+  .boxToggleRow .bt .bs{display:block; font-size:10.5px; font-weight:600; color:#8b9aae; margin-top:1px; line-height:1.45}
+  .boxStyleRow{margin-bottom:10px}
+  .boxStyleRow .colorName{display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px}
+  #impBoxBody[hidden]{display:none !important}
   .bgSeg{display:flex; gap:6px; margin:0 0 10px}
   .bgSeg button{
     flex:1; height:46px; border-radius:10px; border:2px solid transparent; cursor:pointer;
@@ -590,19 +599,36 @@
 
       <div class="card" id="impBoxCard" hidden>
         <div class="cardTitle">③ 하단 3칸 요약 박스</div>
-        <div class="impRow">
-          <input type="text" id="impBox1L" maxlength="10" placeholder="위치" aria-label="1칸 항목">
-          <input type="text" id="impBox1V" maxlength="16" placeholder="청라 카페거리" aria-label="1칸 값">
+        <label class="boxToggleRow" for="impBoxOn">
+          <input type="checkbox" id="impBoxOn" checked>
+          <span class="bt">하단 3칸 요약박스 표시
+            <span class="bs">끄면 썸네일·PNG·JPG에서 완전히 사라지고, 제목이 그 자리까지 내려와 자연스럽게 정리됩니다</span>
+          </span>
+        </label>
+        <div id="impBoxBody">
+          <div class="boxStyleRow">
+            <span class="colorName">요약박스 스타일</span>
+            <div class="swSeg" id="impBoxStyleSeg" style="margin:0">
+              <button type="button" data-v="glass" class="on">글래스</button>
+              <button type="button" data-v="pill">클린 필</button>
+              <button type="button" data-v="editorial">에디토리얼</button>
+            </div>
+          </div>
+          <input type="hidden" id="impBoxStyle" value="glass">
+          <div class="impRow">
+            <input type="text" id="impBox1L" maxlength="10" placeholder="위치" aria-label="1칸 항목">
+            <input type="text" id="impBox1V" maxlength="16" placeholder="청라 카페거리" aria-label="1칸 값">
+          </div>
+          <div class="impRow">
+            <input type="text" id="impBox2L" maxlength="10" placeholder="대표 메뉴" aria-label="2칸 항목">
+            <input type="text" id="impBox2V" maxlength="16" placeholder="갈치조림 12,000원" aria-label="2칸 값">
+          </div>
+          <div class="impRow">
+            <input type="text" id="impBox3L" maxlength="10" placeholder="주차" aria-label="3칸 항목">
+            <input type="text" id="impBox3V" maxlength="16" placeholder="건물 뒤 3대" aria-label="3칸 값">
+          </div>
+          <p class="hint">스타일은 누르면 미리보기에 바로 나옵니다. 강조할 칸은 아래 <b>2 · 크기·스타일 → 색상</b>에서 고릅니다. 청약이면 <b>청약일 · 경쟁률 · 발표일</b>처럼 세 칸을 쪼개 쓰세요.</p>
         </div>
-        <div class="impRow">
-          <input type="text" id="impBox2L" maxlength="10" placeholder="대표 메뉴" aria-label="2칸 항목">
-          <input type="text" id="impBox2V" maxlength="16" placeholder="갈치조림 12,000원" aria-label="2칸 값">
-        </div>
-        <div class="impRow">
-          <input type="text" id="impBox3L" maxlength="10" placeholder="주차" aria-label="3칸 항목">
-          <input type="text" id="impBox3V" maxlength="16" placeholder="건물 뒤 3대" aria-label="3칸 값">
-        </div>
-        <p class="hint">강조할 칸은 아래 <b>2 · 크기·스타일 → 색상</b>에서 고릅니다. 청약이면 <b>청약일 · 경쟁률 · 발표일</b>처럼 세 칸을 쪼개 쓰세요.</p>
       </div>
 
       <div class="card" id="impBgCard" hidden>
@@ -999,7 +1025,7 @@
         </div>
         <input type="hidden" id="impAccent" value="yellow">
 
-        <div class="colorRow">
+        <div class="colorRow" id="boxHiRow">
           <span class="colorName">하단 3칸에서 강조할 칸</span>
           <div class="swSeg" id="boxHiSeg" style="margin:0">
             <button type="button" data-v="none">강조 없음</button>
@@ -1118,6 +1144,7 @@ const DEFAULTS = {
   impBox2L: '대표 메뉴', impBox2V: '갈치조림 12,000원',
   impBox3L: '주차', impBox3V: '건물 뒤 3대',
   impBoxHi: '2',
+  impBoxStyle: 'glass',
   impBg: 'navy',
   impOverlay: '55',
 
@@ -1159,7 +1186,7 @@ const TEXT_IDS = ['badge','t1','t2','sub','areaLabel','areaValue','priceLabel','
   'titleSize','bodySize','sumPriceSize','specSize',
   'impPill1','impPill1Color','impPill2','impPill2Color',
   'impT1','impT2','impSub','impSmall','impAccent','impScale',
-  'impBox1L','impBox1V','impBox2L','impBox2V','impBox3L','impBox3V','impBoxHi',
+  'impBox1L','impBox1V','impBox2L','impBox2V','impBox3L','impBox3V','impBoxHi','impBoxStyle',
   'impBg','impOverlay',
   'magWord','magWordOpacity','magWordY','magL1','magL1Color','magL2','magL2Color',
   'magScale','magDark','magTopDark','magWmText','magZoom','magPosX','magPosY',
@@ -2844,8 +2871,9 @@ function impPill(text, x, y, h, colorKey){
   return w;
 }
 
-/* 배경: 색 프리셋 → (사진이 있으면) 사진 + 어둡게 → 은은한 격자 */
-function drawImpactBg(){
+/* 배경: 색 프리셋 → (사진이 있으면) 사진 + 어둡게 → 은은한 격자
+   boxOn=false(요약박스 숨김)면 제목이 아래까지 내려오므로 하단 어둡게를 더 길게 깔아 준다 */
+function drawImpactBg(boxOn){
   const key = val('impBg') || 'navy';
   const pair = IMP_BG[key] || IMP_BG.navy;
   const g = ctx.createLinearGradient(0, 0, W * 0.35, H);
@@ -2863,9 +2891,15 @@ function drawImpactBg(){
     const gg = ctx.createLinearGradient(0, 0, 0, H);
     gg.addColorStop(0, 'rgba(0,0,0,.55)');
     gg.addColorStop(.35, 'rgba(0,0,0,.15)');
-    gg.addColorStop(.62, 'rgba(0,0,0,.18)');
-    gg.addColorStop(.8, 'rgba(0,0,0,.3)');
-    gg.addColorStop(1, 'rgba(0,0,0,.62)');
+    if (boxOn === false){
+      gg.addColorStop(.58, 'rgba(0,0,0,.22)');
+      gg.addColorStop(.80, 'rgba(0,0,0,.42)');
+      gg.addColorStop(1, 'rgba(0,0,0,.70)');
+    } else {
+      gg.addColorStop(.62, 'rgba(0,0,0,.18)');
+      gg.addColorStop(.8, 'rgba(0,0,0,.3)');
+      gg.addColorStop(1, 'rgba(0,0,0,.62)');
+    }
     ctx.fillStyle = gg;
     ctx.fillRect(0, 0, W, H);
   }
@@ -2878,62 +2912,197 @@ function drawImpactBg(){
   ctx.restore();
 }
 
-/* 하단 3칸 요약 박스 */
-function drawImpBox(boxY, boxH, accent){
-  const PAD = 56, boxX = PAD, boxW = W - PAD * 2;
-  const labels = [val('impBox1L'), val('impBox2L'), val('impBox3L')];
-  const values = [val('impBox1V'), val('impBox2V'), val('impBox3V')];
-  const hi = String(val('impBoxHi') || 'none');
+/* ---- 하단 3칸 요약 박스 (2026-12-23 리뉴얼: 글래스·클린 필·에디토리얼) ---- */
+const IMP_BOX_HI_DARK = { yellow:'#B45309', red:'#DC2626', blue:'#1D4ED8', mint:'#047857' };
 
+function impBoxOn(){ const el = $('impBoxOn'); return el ? !!el.checked : true; }
+function impBoxStyleKey(){
+  const v = String(val('impBoxStyle') || 'glass');
+  return (v === 'pill' || v === 'editorial') ? v : 'glass';
+}
+function impBoxCells(){
+  const clean = function(t){ return String(t || '').trim(); };
+  return {
+    labels: [clean(val('impBox1L')), clean(val('impBox2L')), clean(val('impBox3L'))],
+    values: [clean(val('impBox1V')), clean(val('impBox2V')), clean(val('impBox3V'))],
+    hi: String(val('impBoxHi') || 'none')
+  };
+}
+
+/* 1안 · 글래스(기본): 뒤 화면을 블러로 비추는 반투명 다크 카드 + 1px 헤어라인,
+   왼쪽 정렬 작은 라벨(muted) · 굵은 핵심값 · 얇은 세로 구분선 */
+function drawImpBoxGlass(boxX, boxY, boxW, boxH, accent){
+  const R = 16, cells = impBoxCells();
   ctx.save();
-  ctx.shadowColor = 'transparent';
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = 'rgba(13,20,33,.9)';
-  rr(boxX, boxY, boxW, boxH, 26);
-  ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = accent;
+  rr(boxX, boxY, boxW, boxH, R);
+  ctx.clip();
+  /* 유리 뒷면: 지금까지 그린 배경을 살짝 넓게 잘라 16px 블러로 다시 비춘다 */
+  ctx.imageSmoothingQuality = 'high';
+  try {
+    ctx.filter = 'blur(16px)';
+    ctx.drawImage(cv, boxX - 24, boxY - 24, boxW + 48, boxH + 48, boxX - 24, boxY - 24, boxW + 48, boxH + 48);
+    ctx.filter = 'none';
+  } catch(e){ ctx.filter = 'none'; }
+  ctx.fillStyle = 'rgba(11,16,26,.44)';
+  ctx.fillRect(boxX, boxY, boxW, boxH);
+  const sh = ctx.createLinearGradient(0, boxY, 0, boxY + boxH);
+  sh.addColorStop(0, 'rgba(255,255,255,.16)');
+  sh.addColorStop(.45, 'rgba(255,255,255,.04)');
+  sh.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = sh;
+  ctx.fillRect(boxX, boxY, boxW, boxH);
+  ctx.restore();
+  ctx.save();
+  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+  rr(boxX + 0.6, boxY + 0.6, boxW - 1.2, boxH - 1.2, R);
   ctx.stroke();
+  ctx.restore();
 
   const colW = boxW / 3;
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
   for (let i = 0; i < 3; i++){
-    const cx = boxX + colW * (i + 0.5);
-    const lab = String(labels[i] || '').trim();
-    const v = String(values[i] || '').trim();
-    if (lab){
-      const lf = fitSize(lab, '700', colW - 34, 27, 14, -0.2);
-      setFont('700', lf, -0.2);
-      ctx.fillStyle = '#AEBACD';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillText(lab, cx, boxY + 42);
+    const x = boxX + colW * i + 30, maxW = colW - 60;
+    const lab = cells.labels[i], v = cells.values[i];
+    const lf = lab ? fitSize(lab, '700', maxW, 24, 13, 0.3) : 0;
+    const vf = v ? fitSize(v, '800', maxW, 42, 18, -0.5) : 0;
+    const blockH = (lf ? lf * 1.2 + (vf ? 12 : 0) : 0) + (vf ? vf * 1.12 : 0);
+    let y = boxY + (boxH - blockH) / 2;
+    if (lf){
+      setFont('700', lf, 0.3);
+      ctx.fillStyle = 'rgba(255,255,255,.60)';
+      ctx.fillText(lab, x, y);
+      y += lf * 1.2 + 12;
     }
-    if (v){
-      const vf = fitSize(v, '900', colW - 34, 41, 18, -0.6);
-      setFont('900', vf, -0.6);
-      ctx.fillStyle = (hi === String(i + 1)) ? accent : '#FFFFFF';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillText(v, cx, boxY + 92);
+    if (vf){
+      setFont('800', vf, -0.5);
+      ctx.fillStyle = (cells.hi === String(i + 1)) ? accent : '#FFFFFF';
+      ctx.fillText(v, x, y);
     }
     if (i > 0){
       ctx.beginPath();
       ctx.strokeStyle = 'rgba(255,255,255,.16)';
-      ctx.lineWidth = 2;
-      ctx.moveTo(boxX + colW * i, boxY + 34);
-      ctx.lineTo(boxX + colW * i, boxY + boxH - 34);
+      ctx.lineWidth = 1;
+      ctx.moveTo(boxX + colW * i + 0.5, boxY + 42);
+      ctx.lineTo(boxX + colW * i + 0.5, boxY + boxH - 42);
       ctx.stroke();
     }
   }
   ctx.restore();
 }
 
+/* 2안 · 클린 필(Pill): 흰 둥근 칩 3개가 나란히 떠 있는 미니멀 레이아웃 */
+function drawImpBoxPill(boxX, boxY, boxW, boxH, accentKey){
+  const GAP = 16, cells = impBoxCells();
+  const chipW = (boxW - GAP * 2) / 3;
+  const chipH = Math.min(boxH, 156);
+  const chipY = boxY + (boxH - chipH) / 2;
+  const hiCol = IMP_BOX_HI_DARK[accentKey] || IMP_BOX_HI_DARK.yellow;
+  for (let i = 0; i < 3; i++){
+    const x = boxX + (chipW + GAP) * i;
+    const lab = cells.labels[i], v = cells.values[i];
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.26)';
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 9;
+    ctx.fillStyle = 'rgba(255,255,255,.96)';
+    rr(x, chipY, chipW, chipH, 28);
+    ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255,255,255,.65)';
+    rr(x + 0.5, chipY + 0.5, chipW - 1, chipH - 1, 28);
+    ctx.stroke();
+    const padX = 24, maxW = chipW - padX * 2;
+    const lf = lab ? fitSize(lab, '700', maxW, 23, 13, 0.2) : 0;
+    const vf = v ? fitSize(v, '800', maxW, 38, 17, -0.5) : 0;
+    const blockH = (lf ? lf * 1.2 + (vf ? 10 : 0) : 0) + (vf ? vf * 1.12 : 0);
+    let ty = chipY + (chipH - blockH) / 2;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    if (lf){
+      setFont('700', lf, 0.2);
+      ctx.fillStyle = '#64748B';
+      ctx.fillText(lab, x + padX, ty);
+      ty += lf * 1.2 + 10;
+    }
+    if (vf){
+      setFont('800', vf, -0.5);
+      ctx.fillStyle = (cells.hi === String(i + 1)) ? hiCol : '#0F172A';
+      ctx.fillText(v, x + padX, ty);
+    }
+    ctx.restore();
+  }
+}
+
+/* 3안 · 에디토리얼 라인: 배경 없이 상단 얇은 수평선 1줄 + 잡지 하단 스펙 바 느낌의 세로 정렬 텍스트 */
+function drawImpBoxEditorial(boxX, boxY, boxW, boxH, accent){
+  const cells = impBoxCells();
+  const colW = boxW / 3;
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,.55)';
+  ctx.fillRect(boxX, boxY, boxW, 2);
+  ctx.fillStyle = accent;
+  ctx.fillRect(boxX, boxY, 72, 2);
+  ctx.restore();
+
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  for (let i = 0; i < 3; i++){
+    const x = boxX + colW * i + (i === 0 ? 2 : 28), maxW = colW - 46;
+    const lab = cells.labels[i], v = cells.values[i];
+    const lf = lab ? fitSize(lab, '700', maxW, 23, 13, 1.4) : 0;
+    const vf = v ? fitSize(v, '800', maxW, 44, 18, -0.5) : 0;
+    const blockH = (lf ? lf * 1.2 + (vf ? 12 : 0) : 0) + (vf ? vf * 1.12 : 0);
+    let y = boxY + 4 + (boxH - 4 - blockH) / 2;
+    if (lf){
+      setFont('700', lf, 1.4);
+      ctx.fillStyle = 'rgba(255,255,255,.62)';
+      ctx.fillText(lab, x, y);
+      y += lf * 1.2 + 12;
+    }
+    if (vf){
+      ctx.shadowColor = 'rgba(0,0,0,.55)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 2;
+      setFont('800', vf, -0.5);
+      ctx.fillStyle = (cells.hi === String(i + 1)) ? accent : '#FFFFFF';
+      ctx.fillText(v, x, y);
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    }
+    if (i > 0){
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(255,255,255,.18)';
+      ctx.lineWidth = 1;
+      ctx.moveTo(boxX + colW * i + 0.5, boxY + 34);
+      ctx.lineTo(boxX + colW * i + 0.5, boxY + boxH - 34);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+/* 하단 3칸 요약 박스 — 스타일 선택 */
+function drawImpBox(boxY, boxH, accentKey, accent){
+  const PAD = 56, boxX = PAD, boxW = W - PAD * 2;
+  const st = impBoxStyleKey();
+  if (st === 'pill') drawImpBoxPill(boxX, boxY, boxW, boxH, accentKey);
+  else if (st === 'editorial') drawImpBoxEditorial(boxX, boxY, boxW, boxH, accent);
+  else drawImpBoxGlass(boxX, boxY, boxW, boxH, accent);
+}
+
 function drawImpact(){
   const PAD = 56;
-  const accent = IMP_ACCENT[val('impAccent')] || IMP_ACCENT.yellow;
+  const accentKey = val('impAccent');
+  const accent = IMP_ACCENT[accentKey] || IMP_ACCENT.yellow;
   const sc = Math.min(140, Math.max(70, parseInt(val('impScale'), 10) || 100)) / 100;
+  const boxOn = impBoxOn();
 
-  drawImpactBg();
+  drawImpactBg(boxOn);
 
   /* ① 위쪽 필 배지 */
   const pillH = 62, pillY = PAD + 2;
@@ -2951,7 +3120,9 @@ function drawImpact(){
   const sub = String(val('impSub') || '').trim();
   const small = String(val('impSmall') || '').trim();
   const top = pillY + pillH + 78;
-  const avail = boxY - 30 - top;
+  /* 요약박스가 꺼지면 그 자리까지 글이 내려와 하단 그라데이션 위에 자연스럽게 하단 정렬 */
+  const bottomLimit = boxOn ? (boxY - 30) : (H - PAD);
+  const avail = bottomLimit - top;
 
   let k = 1, fs1 = 0, fs2 = 0, fss = 0, fsq = 0, total = 0;
   for (let pass = 0; pass < 14; pass++){
@@ -2965,8 +3136,10 @@ function drawImpact(){
     k -= 0.05;
   }
 
-  /* 글씨 덩어리를 위아래 빈칸 사이에 살짝 가운데로 */
-  let y = top + Math.max(0, (avail - total) * 0.45);
+  /* 글씨 덩어리를 위아래 빈칸 사이에 가운데로.
+     요약박스가 꺼지면 하단 여백(PAD)에 맞춰 아래로 붙여 사진을 위에서 크게 보여 준다 */
+  let y = boxOn ? (top + Math.max(0, (avail - total) * 0.45))
+                : Math.max(top, bottomLimit - total);
   ctx.save();
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
@@ -3001,8 +3174,8 @@ function drawImpact(){
   }
   ctx.restore();
 
-  /* ③ 하단 3칸 박스 */
-  drawImpBox(boxY, boxH, accent);
+  /* ③ 하단 3칸 박스 (끄면 통째로 그리지 않는다) */
+  if (boxOn) drawImpBox(boxY, boxH, accentKey, accent);
 }
 
 /* ===================================================== 매거진형 (청약·소식·맛집)
@@ -3664,6 +3837,7 @@ function saveState(){
     const data = { v: LS_VER, style: S.style, trade: S.trade, subMode: $('subMode').value, subManual: !!S.subManual,
       tplRatio: TPL_M.ratio, tplFit: TPL_M.fit, tplView: TPL_M.view };
     if ($('magWmOn')) data.magWmOn = !!$('magWmOn').checked;
+    if ($('impBoxOn')) data.impBoxOn = !!$('impBoxOn').checked;
     if (S.magPreset) data.magPreset = S.magPreset;
     TEXT_IDS.forEach(function(id){ data[id] = val(id); });
     localStorage.setItem(LS_KEY, JSON.stringify(data));
@@ -3698,6 +3872,7 @@ function loadState(){
     if (data.subMode) $('subMode').value = data.subMode;
     if (data.magPreset && presetInfo(data.magPreset)) S.magPreset = data.magPreset;
     if ($('magWmOn') && typeof data.magWmOn === 'boolean') $('magWmOn').checked = data.magWmOn;
+    if ($('impBoxOn') && typeof data.impBoxOn === 'boolean') $('impBoxOn').checked = data.impBoxOn;
     /* 홈 피드 3종 템플릿 설정 복원 */
     if (data.tplRatio === '45' || data.tplRatio === '11') TPL_M.ratio = data.tplRatio;
     if (data.tplFit && typeof data.tplFit === 'object'){
@@ -3756,6 +3931,8 @@ function fillDefaults(){
   $('focusY').value = DEFAULTS.focusY;
   /* 홈 피드 템플릿 사진 위치·줌도 기본으로 */
   ['T1', 'T2', 'T3'].forEach(function(k){ TPL_M.view[k] = { zoom: 100, x: 50, y: 50 }; });
+  /* 하단 3칸 요약박스는 기본 표시(글래스) */
+  if ($('impBoxOn')) $('impBoxOn').checked = true;
 }
 
 /* ------------------------------------------------------------------ images */
@@ -4301,7 +4478,8 @@ function setStyle(v){
 /* 임팩트형 색 선택 버튼(빨강·노랑·파랑·민트) 표시 맞추기 */
 function syncImpactSegs(){
   const groups = [['impPill1Color', '#pill1Seg'], ['impPill2Color', '#pill2Seg'],
-                  ['impAccent', '#accentSeg'], ['impBoxHi', '#boxHiSeg'], ['impBg', '#bgSeg']];
+                  ['impAccent', '#accentSeg'], ['impBoxHi', '#boxHiSeg'], ['impBg', '#bgSeg'],
+                  ['impBoxStyle', '#impBoxStyleSeg']];
   groups.forEach(function(g){
     const box = document.querySelector(g[1]);
     if (!box) return;
@@ -4377,6 +4555,10 @@ function updatePanels(){
     const el = $(id);
     if (el) el.hidden = !isI;
   });
+  /* 요약박스 OFF: 입력칸·스타일 선택을 접고 강조할 칸 고르기도 숨긴다 */
+  const boxOn = impBoxOn();
+  hide('impBoxBody', !boxOn);
+  hide('boxHiRow', !boxOn);
   /* 매거진형: 자기 칸만 */
   ['magBgCard', 'magWordCard', 'magCopyCard', 'magWmCard'].forEach(function(id){
     const el = $(id);
@@ -4680,10 +4862,12 @@ function init(){
     if (el) el.addEventListener('input', function(){ render(); saveState(); });
   });
   if ($('magWmOn')) $('magWmOn').addEventListener('change', function(){ render(); saveState(); });
+  /* 임팩트형 요약박스 ON/OFF */
+  if ($('impBoxOn')) $('impBoxOn').addEventListener('change', function(){ updatePanels(); render(); saveState(); });
 
   /* 임팩트형 색 선택 버튼 → 숨은 입력칸에 값을 넣고 다시 그린다 */
   [['pill1Seg', 'impPill1Color'], ['pill2Seg', 'impPill2Color'], ['accentSeg', 'impAccent'],
-   ['boxHiSeg', 'impBoxHi'], ['bgSeg', 'impBg']].forEach(function(p){
+   ['boxHiSeg', 'impBoxHi'], ['bgSeg', 'impBg'], ['impBoxStyleSeg', 'impBoxStyle']].forEach(function(p){
     const box = $(p[0]);
     if (!box) return;
     Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
@@ -4899,6 +5083,13 @@ window.__thumb = { render: renderNow, state: S, setStyle: setStyle, setTrade: se
     drawAll();
   },
   magHasImg: function(){ return !!S.magImg; },
+  impBox: function(o){
+    o = o || {};
+    if (typeof o.on === 'boolean' && $('impBoxOn')) $('impBoxOn').checked = o.on;
+    if (o.style) setVal('impBoxStyle', o.style);
+    updatePanels(); syncImpactSegs(); drawAll();
+    return { on: impBoxOn(), style: impBoxStyleKey() };
+  },
   presets: function(){ return MAG_PRESETS.map(function(p){ return p.f; }); },
   setPreset: function(f){ applyMagPreset(f, true); return S.magPreset; },
   setSize: function(t, b){ if (t != null) setVal('titleSize', t); if (b != null) setVal('bodySize', b); drawAll(); },
