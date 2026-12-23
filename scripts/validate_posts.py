@@ -59,6 +59,10 @@
     - `부가세 별도` 언급 (없으면 WARN)
     - 위반건축물 `해당없음` 언급 (없으면 WARN, `확인중` 은 FAIL)
     - 화장실/욕실 언급 (없으면 WARN)
+    - 상세 지번·도로명 주소·금지 업체명 노출 금지 (FAIL · 2026-12-23 ADDR-GUARD-20261223)
+      대상: 본문·제목·대안 제목·slug. `인천 서해구 경서동`·`인천서부일반산업단지`까지만 남기고
+      상세 주소는 `상세 주소는 문의 시 안내`로 쓴다. `차로 8분`·`도보로 45분`·`1층 86평`·
+      `2,494만`·`2026-12-23`·`4,788m` 같은 숫자는 오탐하지 않는다.
 
 종료 코드:
   0  정상 (기본) / --strict 에서 FAIL 없음
@@ -140,6 +144,36 @@ VIOLATION_OK_RE = re.compile(r"해당\s*없음")
 VIOLATION_CHECKING_RE = re.compile(r"확인\s*중")
 RESTROOM_RE = re.compile(r"화장실|욕실")
 
+# ---- 공장·매물 상세 주소·업체명 노출 가드 (2026-12-23 추가 · ADDR-GUARD-20261223) ----
+# 경서동 공장 3건 원고에 지번·도로명·업체명이 그대로 노출된 사고의 재발 방지.
+# 공장·창고 매물 원고(본문·제목·대안 제목·slug)에 아래가 있으면 FAIL.
+#   1) 지번: `○○동 123-45` 같은 동·리 뒤 \d+-\d+, 또는 주소/소재지/지번 문맥의 \d+-\d+
+#   2) 도로명 주소: `○○로○○번길 6`, `○○로 43` 같은 도로명+번지
+#      (`차로 8분`, `도보로 45분` 같은 거리·시간 표현과 방향 언급은 제외)
+#   3) 금지 업체명·건물명 블랙리스트 (공개 소스에 단어를 그대로 적지 않고 코드포인트로 둔다)
+#   4) slug 에 남은 지번 조각·업체명 로마자
+# `1층 86평`, `2,494만`, `2026-12-23`, `북인천IC 8분`, `4,788m`, `010-2660-8276` 같은 숫자는 걸리지 않는다.
+FACTORY_ADDR_CONTEXT_RE = re.compile(r"주소|소재지|지번|위치")
+FACTORY_JIBUN_DONG_RE = re.compile(r"[가-힣]{1,6}(?:동|리)[ \t]*\d{1,4}-\d{1,4}(?![\d,])")
+FACTORY_NUM_DASH_RE = re.compile(r"(?<![\d\-])\d{1,4}-\d{1,5}(?![\d\-])")
+FACTORY_ROAD_ADDR_RE = re.compile(
+    r"(?<![가-힣])([가-힣]{1,6}(?:로|길))[ \t]?(\d{1,5}(?:-\d{1,5})?)(?:번길)?(?:[ \t]?(\d{1,5}(?:-\d{1,5})?))?"
+)
+FACTORY_ROAD_NONADDR_RE = re.compile(
+    r"^\s?(?:분|초|시간|km|m|평|원|만|억|층|호|대|개|톤|%|배|회|차|시|년|월|일)"
+)
+FACTORY_ROAD_NONROAD_WORDS = {"차로", "도보로", "으로", "대로", "진입로", "편도로", "왕복", "가로", "세로"}
+# 도로명 뒤 숫자가 소수점·천단위 구분이면 주소가 아니다 (`가로 4.788m`, `세로 3.798m`)
+FACTORY_NUMBER_DECIMAL_RE = re.compile(r"^[.,]\d")
+# 번지가 없어도 항상 민감한 도로명 (이 매물이 있는 길)
+# 문자열을 소스에 그대로 남기지 않고 유니코드 코드포인트로 둔다 (공개 저장소에 단어가 검색되지 않게).
+FACTORY_ROAD_NAMES_ALWAYS = ["\uc6d0\uc804\ub85c"]
+FACTORY_ADDR_BLACKLIST = ["\ub3c4\ub9bc\uc8fc\ucca0", "\ub3c4\ub9bc"]
+FACTORY_SLUG_BLACKLIST = ["\x64\x6f\x72\x69\x6d", "\x77\x6f\x6e\x6a\x65\x6f\x6e\x72\x6f", "\x77\x6f\x6e\x6a\x65\x6f\x6e"]
+FACTORY_ADDR_FIX_HINT = (
+    "→ '인천 서해구 경서동'·'인천서부일반산업단지'까지만 두고 상세 주소는 '상세 주소는 문의 시 안내'로 교체"
+)
+
 NEWS_CHAR_MIN = 2800
 NEWS_CHAR_MAX = 4200
 NEWS_IMAGE_COUNT = 10
@@ -178,6 +212,71 @@ def find_long_dashes(text: str) -> list[str]:
     return [m.group(0) for m in LONG_DASH_RE.finditer(text)] + [
         m.group(0) for m in STANDALONE_EU_RE.finditer(text)
     ]
+
+
+def mask_dates_phones_urls(text: str) -> str:
+    """주소 가드 오탐 방지: URL·전화번호·날짜(2026-12-23)를 빈칸으로 가린다."""
+    text = re.sub(r"https?://\S+", " ", text)
+    text = re.sub(r"(?<!\d)(?:0\d{1,2}|1\d{3})-\d{3,4}-\d{4}(?!\d)", " ", text)
+    text = re.sub(r"(?<!\d)\d{4}-\d{1,2}-\d{1,2}(?!\d)", " ", text)
+    return text
+
+
+def find_factory_address_hits(text: str) -> list[str]:
+    """공장·창고 원고에서 지번·도로명 주소·금지 업체명 노출을 찾아 목록으로 돌려준다."""
+    hits: list[str] = []
+
+    def add(h: str) -> None:
+        h = h.strip()
+        if h and h not in hits:
+            hits.append(h)
+
+    for term in FACTORY_ADDR_BLACKLIST:
+        if term in text:
+            add(f"업체명 '{term}'")
+
+    cleaned = mask_dates_phones_urls(text)
+
+    # 1) 동·리 이름 뒤 지번 (예: ○○동 123-45)
+    for m in FACTORY_JIBUN_DONG_RE.finditer(cleaned):
+        add(m.group(0))
+
+    # 1b) 주소·소재지·지번 문맥의 \d+-\d+
+    for line in cleaned.splitlines():
+        if not FACTORY_ADDR_CONTEXT_RE.search(line):
+            continue
+        for m in FACTORY_NUM_DASH_RE.finditer(line):
+            frag = m.group(0)
+            if frag not in hits:
+                add(frag)
+
+    # 2) 도로명 + 번지 (예: ○○로 45-8)
+    for m in FACTORY_ROAD_ADDR_RE.finditer(cleaned):
+        road = m.group(1)
+        if road in FACTORY_ROAD_NONROAD_WORDS:
+            continue
+        tail = cleaned[m.end():]
+        if FACTORY_ROAD_NONADDR_RE.match(tail) or FACTORY_NUMBER_DECIMAL_RE.match(tail):
+            continue
+        add(m.group(0))
+    for road in FACTORY_ROAD_NAMES_ALWAYS:
+        if road in cleaned:
+            add(f"도로명 '{road}'")
+
+    return hits
+
+
+def find_factory_slug_hits(slug: str) -> list[str]:
+    """공장 원고 slug 의 지번 조각(예: …-123-45-평수)·업체명 로마자 를 찾는다."""
+    hits: list[str] = []
+    rest = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", slug)
+    for m in re.finditer(r"\d{1,4}-\d{1,5}", rest):
+        hits.append(f"slug '{m.group(0)}'")
+    low = slug.lower()
+    for term in FACTORY_SLUG_BLACKLIST:
+        if term in low:
+            hits.append(f"slug '{term}'")
+    return hits
 
 
 def extract_hashtags(body: str) -> list[str]:
@@ -490,6 +589,19 @@ def validate_post(root: Path, post: dict) -> Report:
             rep.add("pass", "화장실/욕실 언급 있음")
         else:
             rep.add("warn", "화장실(욕실) 수 언급 없음 (공장·상가 필수 항목)")
+        # ---- 상세 주소·업체명 노출 가드 (2026-12-23 · ADDR-GUARD-20261223) ----
+        addr_hits = find_factory_address_hits(body)
+        for h in find_factory_address_hits(meta_text):
+            if h not in addr_hits:
+                addr_hits.append(h)
+        for h in find_factory_slug_hits(slug):
+            if h not in addr_hits:
+                addr_hits.append(h)
+        if addr_hits:
+            sample = ", ".join(addr_hits[:6]) + (" …" if len(addr_hits) > 6 else "")
+            rep.add("fail", f"상세 주소·업체명 노출 {len(addr_hits)}건: {sample} {FACTORY_ADDR_FIX_HINT}")
+        else:
+            rep.add("pass", "상세 지번·도로명·업체명 노출 없음")
 
     return rep
 
