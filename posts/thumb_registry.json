@@ -359,22 +359,26 @@
       "thumb_dhash": 69090241657306489
     },
     "2026-12-23-gyeongseo-138": {
-      "template": "factory4_138",
-      "palette": "forest",
+      "template": "factory_k_138",
+      "palette": "photo",
       "variant": "138",
-      "bg_id": "factory4:138",
+      "bg_id": "photo:posts/2026-12-23-gyeongseo-138/20261223_132838.jpg",
+      "bg_sha256": "90f3f5441fd0864b7741cdc10f7cd6c1fb6ff128effe63c99de444aed5d658fa",
+      "bg_dhash": 11212798662679947756,
       "thumb_url": "posts/2026-12-23-gyeongseo-138/thumb.png",
-      "thumb_sha256": "05f948e87a7fe3fc4d1b2adfdc7c2db8ce68f6bcc810271d85ef90c9f5e20934",
-      "thumb_dhash": 24018924476211873
+      "thumb_sha256": "eefad684b1fb97ef3c0f4ee8465122b192d40dae0f360a45cda83db16d185d0b",
+      "thumb_dhash": 10526188349062248174
     },
     "2026-12-23-gyeongseo-54": {
-      "template": "factory4_54",
-      "palette": "forest",
+      "template": "factory_k_54",
+      "palette": "photo",
       "variant": "54",
-      "bg_id": "factory4:54",
+      "bg_id": "photo:posts/2026-12-23-gyeongseo-54/20261223_132718.jpg",
+      "bg_sha256": "615843446b5322eab29a091ba98d13f9948b70d89c8acaa22db529ba6f105b82",
+      "bg_dhash": 1373184685606581795,
       "thumb_url": "posts/2026-12-23-gyeongseo-54/thumb.png",
-      "thumb_sha256": "c7c051837c43d5579e6ed9e084950eb9d14b35119733e1a6386d27d6c89697a5",
-      "thumb_dhash": 43197827168720377
+      "thumb_sha256": "d2b0332108d1d5f0d3ceb77890303e774b01466f0a880b5ff0a167670b817469",
+      "thumb_dhash": 10526188078068347766
     }
   }
 }
