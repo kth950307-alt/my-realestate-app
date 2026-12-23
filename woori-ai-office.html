@@ -2950,7 +2950,9 @@
       const dashMetaN = (String(dashMeta).match(/[\u2014\u2013\u2015]/g) || []).length + (String(dashMeta).match(/(?:^|[^\w가-힣])ㅡ+(?=$|[^\w가-힣])/gm) || []).length;
       if(dashBodyN + dashMetaN) add('fail', `긴 줄표·대시 ${dashBodyN + dashMetaN}건 → 쉼표·콜론·마침표·괄호로 교체`);
       const tags = gateHashtags(body);
-      if(tags.length < 5) add('fail', `해시태그 ${tags.length}개 (최소 5개 필요)`);
+      /* 해시태그 최대 5개 통일 (2026-12-23 · HASHTAG-MAX5) — validate_posts.py 와 동일 규칙 */
+      if(tags.length === 0) add('fail', '해시태그 없음 (최대 5개 · 최소 1개 필요)');
+      else if(tags.length > 5) add('warn', `해시태그 ${tags.length}개 (최대 5개 초과 · 2026-12-23 신규 기준 → 앞 5개만)`);
       const hasReview = /총평|마무리|마치며|정리하며/.test(body);
       if(type === 'factory'){
         if(!hasReview && !/총평|문의|상담|매물\s*문의/.test(body)) add('warn', '총평·매물 문의 마무리 문단 없음');
@@ -2974,6 +2976,23 @@
         } else if(/확인\s*중/.test(body) && body.includes('위반')) add('fail', '위반건축물 `확인중` 표기');
         else add('warn', '위반건축물 `해당없음` 언급 없음');
         if(!/화장실|욕실/.test(body)) add('warn', '화장실(욕실) 수 언급 없음');
+        /* 2026-12-23 신규 기준 — 10. 문의 순서(요약 → 인천공장전문 → 해시태그) · 작업실 안내 줄/studio.html 주소 금지 */
+        if(String((p && p.date) || '') >= '2026-12-23'){
+          const promoN = (body.match(/^.*(?:사장님\s*작업실에서|매물\s*조회[와·]?\s*블로그\s*도구|studio\.html).*$/gim) || []).length;
+          if(promoN) add('warn', `작업실 안내 줄·studio.html 주소 ${promoN}줄 → 삭제 (2026-12-23 신규 기준)`);
+          const mInq = body.match(/^\s*(?:\*\*)?\s*10\s*[.)]\s*문의\s*(?:\*\*)?\s*$/m);
+          if(mInq){
+            let rest = body.slice(mInq.index + mInq[0].length);
+            const tm = rest.match(/^#[^\s#]+(?:\s+#[^\s#]+)*$/m);
+            if(tm) rest = rest.slice(0, tm.index);
+            const ci = rest.indexOf('인천공장전문');
+            if(ci >= 0){
+              if(!rest.slice(0, ci).replace(/\s+/g, '')) add('warn', '`10. 문의` 바로 밑에 인천공장전문이 먼저 옴 → 매물 핵심 요약(…갖춘 매물…)을 먼저');
+              const cl = rest.slice(ci).split('\n')[0];
+              if(cl.indexOf('032-576-2600') < 0 || cl.indexOf('/') < 0) add('warn', '인천공장전문 연락처는 한 줄로 (… 상담 032-576-2600 / 010-2660-8276)');
+            }
+          }
+        }
       }
       const status = issues.some(i => i.level === 'fail') ? 'fail' : (issues.length ? 'warn' : 'pass');
       return { status, type, typeLabel: GATE_TYPE_LABEL[type], issues, chars: n };

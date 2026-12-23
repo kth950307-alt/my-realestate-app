@@ -247,7 +247,7 @@
 
   <header class="hero">
     <div class="tag">블로그 글 1초 정리 · 표 자동 인식</div>
-    <h1>✨ 블로그 글 줄바꿈 정리기 <span class="ver" id="verTag" title="복사 서식 최신 버전">v12.15-1</span></h1>
+    <h1>✨ 블로그 글 줄바꿈 정리기 <span class="ver" id="verTag" title="복사 서식 최신 버전">v12.23-1</span></h1>
     <p>제미나이·챗GPT가 써준 글을 그대로 붙여넣고 버튼 한 번만 누르면, <b>별표(**)</b>는 사라지고 <b>문장 중간에 끊긴 줄</b>이 이어집니다. 매물 원고의 <b>표</b>는 네이버 블로그에서 깨지지 않는 <b>표 서식</b>으로 살려서 복사됩니다.</p>
   </header>
 
@@ -369,7 +369,7 @@
         </div>
       </div>
       <div id="tagChips" class="tag-chips"><span class="kw-empty">원고 맨 아래 #태그를 넣으면 자동으로 여기로 분리됩니다.</span></div>
-      <div class="tag-note">· 원문 입력칸은 그대로 두고, 복사되는 본문에서만 #태그를 뺍니다. 네이버에는 아래 [태그] 칸에 따로 넣어 주세요.</div>
+      <div class="tag-note">· 원문 입력칸은 그대로 두고, 복사되는 본문에서만 #태그를 뺍니다. 네이버에는 아래 [태그] 칸에 따로 넣어 주세요.<br>· <b>해시태그는 최대 5개로 통일</b> — 5개를 넘는 초과분은 표시·복사에서 잘립니다. (2026-12-23)</div>
     </div>
   </section>
 
@@ -438,7 +438,8 @@
   <p class="hint">
     · 원고에 <b>표</b>(항목·내용이 줄줄이 묶인 표)가 있으면 자동으로 표 서식이 살아나고, 표가 없는 맛집·일상 원고는 <b>문단만</b> 깔끔하게 복사됩니다.<br>
     · 아래 <b>③ 올리기 전 점검</b>에 제목과 필수 키워드를 넣으면, 네이버 검색에 실제로 보이는 <b>첫 2줄</b>과 <b>키워드 횟수</b>를 바로 확인할 수 있습니다.<br>
-    · <b>해시태그</b>는 원고 맨 아래 #태그를 자동으로 분리해 [해시태그만 복사] 버튼으로 따로 챙길 수 있습니다.<br>
+    · <b>해시태그</b>는 원고 맨 아래 #태그를 자동으로 분리해 <b>최대 5개</b>만 [해시태그만 복사] 버튼으로 따로 챙길 수 있습니다.<br>
+    · <b>공장·창고 원고의 `10. 문의`</b>는 <b>`10. 문의` → 매물 핵심 요약 → (명함 자리) → `인천공장전문 우리부동산 김소장 매매·임대·신축공장 분양 상담 032-576-2600 / 010-2660-8276` → 해시태그(최대 5개)</b> 순서로 자동 정리하고, <b>'사장님 작업실에서 매물 조회와 블로그 도구' 안내 줄과 studio.html 주소</b>는 복사본에서 자동으로 지웁니다.<br>
     · <b>서식 복사</b>는 네이버에 <b>그냥 붙여넣기(Ctrl+V)</b> — 폰은 입력창을 길게 눌러 [붙여넣기]. 표 테두리와 문단, <b>소제목 굵은 글씨</b>가 그대로 들어갑니다.<br>
     · 소제목은 <b>번호(1. 2. 3. / ① / Q1.)</b>·<b>이모지(📍 🍽️ 🏢 📝)</b>·<b>김소장 총평·매물 문의</b>처럼 시작하는 줄이면 <b>PC·모바일 모드 모두 자동으로 굵게</b> 나갑니다. 번호 줄은 본문과 섞이지 않고 한 줄로 떨어집니다.<br>
     · <b>텍스트만 복사</b>는 글자만 담기니, 서식 없이 넣을 때는 <b>Ctrl+Shift+V</b>로 붙여넣으세요.<br>
@@ -1092,22 +1093,122 @@
     return { list: out, dup: dup };
   }
 
+  /* ============================================================
+     해시태그 최대 5개 통일 · 작업실 안내 줄/주소 제거 · 문의 블록 순서 (2026-12-23)
+     대표님 지시: "작업실에서 조회 블로그도구 밑에 주소는 다 지워줘 앞으로. 해시태그 최대 5개로 통일"
+     "문의에 {동} {산단} 갖춘 매물입니다. 제일 먼저 나오게 하고 그 밑에 인천공장전문"
+     ============================================================ */
+  var MAX_TAGS = 5;
+  var STUDIO_PROMO_RE = /(?:사장님\s*작업실에서|매물\s*조회[와·]?\s*블로그\s*도구|studio\.html)/i;
+  var FACTORY_CONTACT_RE = /인천공장전문|신축공장\s*분양\s*상담/;
+  var INQUIRY_HEAD_RE = /^\s*(?:\*\*)?\s*10\s*[.)]\s*문의\s*(?:\*\*)?\s*$/;
+  var TAG_LINE_RE = /^#[^\s#]+(?:\s+#[^\s#]+)*$/;
+  var FACTORY_CONTACT_DEFAULT = "인천공장전문 우리부동산 김소장 매매·임대·신축공장 분양 상담 032-576-2600 / 010-2660-8276";
+
+  /* '사장님 작업실에서 매물 조회와 블로그 도구를 바로 쓰실 수 있습니다.' 줄과
+     그 밑의 studio.html 주소 줄을 전부 지운다 (공통 · 앞으로 모든 원고). */
+  function stripStudioPromo(raw){
+    var lines = String(raw || "").replace(/\r\n?/g, "\n").split("\n");
+    var out = [];
+    for(var i = 0; i < lines.length; i++){
+      var t = lines[i].trim();
+      if(t && STUDIO_PROMO_RE.test(t)) continue;
+      out.push(lines[i]);
+    }
+    return out.join("\n");
+  }
+
+  /* 공장·창고 원고의 `10. 문의` 블록을 확정 순서로 정리한다.
+     10. 문의 → 매물 핵심 요약 → (명함 자리) → 인천공장전문 우리부동산 김소장 … → 해시태그 */
+  function normalizeInquirySection(raw){
+    var lines = String(raw || "").replace(/\r\n?/g, "\n").split("\n");
+    var hi = -1, i, j;
+    for(i = lines.length - 1; i >= 0; i--){
+      if(INQUIRY_HEAD_RE.test(lines[i].trim())){ hi = i; break; }
+    }
+    if(hi < 0) return raw;
+
+    /* 맨 아래 해시태그 줄(들)은 그대로 맨 끝에 둔다 */
+    var tagStart = lines.length;
+    for(j = lines.length - 1; j > hi; j--){
+      var tj = lines[j].trim();
+      if(!tj) continue;
+      if(TAG_LINE_RE.test(tj)){ tagStart = j; continue; }
+      break;
+    }
+    var tailTags = lines.slice(tagStart).map(function(s){ return s.trim(); }).filter(function(s){ return TAG_LINE_RE.test(s); });
+    var mid = lines.slice(hi + 1, tagStart);
+
+    /* 빈 줄 기준 문단(블록)으로 나눈다 */
+    var blocks = [], cur = [];
+    for(j = 0; j < mid.length; j++){
+      if(!mid[j].trim()){
+        if(cur.length){ blocks.push(cur.join("\n")); cur = []; }
+      } else cur.push(mid[j]);
+    }
+    if(cur.length) blocks.push(cur.join("\n"));
+
+    /* 작업실 안내 줄·주소가 섞인 블록은 버린다 */
+    blocks = blocks.filter(function(b){ return !STUDIO_PROMO_RE.test(b); });
+
+    var contactParts = [], others = [];
+    blocks.forEach(function(b){
+      var flat = b.replace(/\s+/g, " ").trim();
+      if(FACTORY_CONTACT_RE.test(flat) && !/갖춘|흔치|권합니다|안내드리겠습니다/.test(flat)) contactParts.push(flat);
+      else others.push(b.replace(/\s+$/, ""));
+    });
+    if(!contactParts.length) return lines.join("\n");   /* 인천공장전문 문구가 없으면 순서만 유지 */
+
+    var contact = contactParts.join(" ").replace(/\s+/g, " ").trim();
+    if(!/인천공장전문/.test(contact)) contact = "인천공장전문 " + contact;
+    if(!/인천공장전문\s+우리부동산\s+김소장/.test(contact)) contact = FACTORY_CONTACT_DEFAULT;
+
+    var out = [];
+    var headLines = lines.slice(0, hi);
+    while(headLines.length && !headLines[headLines.length - 1].trim()) headLines.pop();
+    if(headLines.length) out.push(headLines.join("\n"));
+    out.push("");
+    out.push(lines[hi].trim());
+    out.push("");
+    others.forEach(function(b){ out.push(b); out.push(""); });
+    out.push(contact);
+    out.push("");
+    if(tailTags.length) out.push(tailTags.join("\n"));
+    return out.join("\n").replace(/\s+$/, "") + "\n";
+  }
+
+  function normalizeFactoryPost(raw){
+    return normalizeInquirySection(stripStudioPromo(raw));
+  }
+
+  /* 본문에 해시태그를 남겨 복사하는 경우에도 맨 끝 태그는 최대 5개로 자른다 */
+  function capTrailingHashtags(raw){
+    var s = splitTrailingTags(raw);
+    var u = uniqTags(s.tags).list.slice(0, MAX_TAGS);
+    if(!u.length) return raw;
+    return s.body.replace(/\s+$/, "") + "\n\n" + u.join(" ");
+  }
+
   function renderTagBox(tags){
     var u = uniqTags(tags);
-    var over = u.list.length > 30;
-    tagCountEl.textContent = u.list.length + "개" + (u.dup ? " (중복 " + u.dup + " 제외)" : "");
+    var picked = u.list.slice(0, MAX_TAGS);
+    var extra = u.list.length - picked.length;
+    var over = extra > 0;
+    tagCountEl.textContent = picked.length + "개" +
+      (over ? " (최대 " + MAX_TAGS + "개 · 초과 " + extra + "개 잘림)" : "") +
+      (u.dup ? " (중복 " + u.dup + " 제외)" : "");
     tagCountEl.classList.toggle("over", over);
-    tagCountEl.title = over ? "네이버 태그는 30개까지만 등록됩니다" : "";
-    if(!u.list.length){
+    tagCountEl.title = over ? ("해시태그는 최대 " + MAX_TAGS + "개로 통일합니다 — 앞 " + picked.length + "개만 표시·복사합니다") : "";
+    if(!picked.length){
       tagChipsEl.innerHTML = '<span class="kw-empty">원고 맨 아래 #태그를 넣으면 자동으로 여기로 분리됩니다.</span>';
     } else {
       var html = [];
-      for(var i = 0; i < u.list.length; i++){
-        html.push('<span class="tag-chip">' + escHtml(u.list[i]) + '</span>');
+      for(var i = 0; i < picked.length; i++){
+        html.push('<span class="tag-chip">' + escHtml(picked[i]) + '</span>');
       }
       tagChipsEl.innerHTML = html.join("");
     }
-    return u.list;
+    return picked;
   }
 
   function parseKeywords(){
@@ -1198,14 +1299,15 @@
   }
 
   function render(){
-    var raw = inputEl.value;
+    /* 2026-12-23: 작업실 안내 줄/주소 제거 + 공장 문의 블록 순서 정리 */
+    var raw = normalizeFactoryPost(inputEl.value);
     var cnt = countText(raw);
     inMeta.textContent = cnt.withSpace.toLocaleString("ko-KR") + "자";
 
-    /* 해시태그 분리 → 점검 칸에 보여주고, 복사되는 본문에서는 뺀다 */
+    /* 해시태그 분리 → 점검 칸에 최대 5개만 보여주고, 복사되는 본문에서는 뺀다 */
     var split = splitTrailingTags(raw);
     renderTagBox(split.tags);
-    var bodyRaw = stripEl.checked ? split.body : raw;
+    var bodyRaw = stripEl.checked ? split.body : capTrailingHashtags(raw);
 
     if(!raw.trim()){
       lastResult = ""; lastHtml = "";
@@ -1463,14 +1565,16 @@
   } catch(e){}
 
   document.getElementById("btnCopyTags").addEventListener("click", function(){
-    var u = uniqTags(splitTrailingTags(inputEl.value).tags);
-    if(!u.list.length){
+    var u = uniqTags(splitTrailingTags(normalizeFactoryPost(inputEl.value)).tags);
+    var picked = u.list.slice(0, MAX_TAGS);
+    if(!picked.length){
       showToast("복사할 해시태그가 없습니다", "원고 맨 아래에 #태그를 넣고 다시 눌러 주세요.", true);
       return;
     }
-    copyText(u.list.join(" "), function(ok){
+    copyText(picked.join(" "), function(ok){
       if(ok){
-        showToast("✅ 해시태그 " + u.list.length + "개 복사 완료", "네이버 글쓰기 아래 [태그] 칸에 붙여넣으세요.");
+        showToast("✅ 해시태그 " + picked.length + "개 복사 완료",
+          (u.list.length > MAX_TAGS ? "최대 " + MAX_TAGS + "개 기준 — 초과 " + (u.list.length - MAX_TAGS) + "개는 잘렸습니다." : "네이버 글쓰기 아래 [태그] 칸에 붙여넣으세요."));
       } else {
         showToast("자동 복사가 막혔습니다", "위 해시태그를 길게 눌러 직접 복사해 주세요.", true);
       }

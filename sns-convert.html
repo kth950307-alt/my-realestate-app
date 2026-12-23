@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>✨ 블로그 원고 → 스레드·인스타 10초 변환 — 우리부동산 작업실</title>
-<meta name="description" content="완성된 블로그 제목·원고를 붙여넣고 카테고리를 고르면 스레드용 3단 훅 포스트(500자)와 인스타그램 본문·해시태그(15~20개)를 10초 만에 만들어 주는 도구">
+<meta name="description" content="완성된 블로그 제목·원고를 붙여넣고 카테고리를 고르면 스레드용 3단 훅 포스트(500자)와 인스타그램 본문·해시태그(최대 5개)를 10초 만에 만들어 주는 도구">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -132,7 +132,7 @@
       <button type="button" class="hbtn" id="btnReset">새로 쓰기</button>
     </div>
   </div>
-  <div class="sub">완성된 원고를 붙여넣고 카테고리만 고르면 <b>스레드 3단 훅 포스트(500자)</b>와 <b>인스타 본문·해시태그(15~20개)</b>가 한 번에 나옵니다.</div>
+  <div class="sub">완성된 원고를 붙여넣고 카테고리만 고르면 <b>스레드 3단 훅 포스트(500자)</b>와 <b>인스타 본문·해시태그(최대 5개)</b>가 한 번에 나옵니다.</div>
 </header>
 
 <div class="wrap">
@@ -190,7 +190,7 @@
 
     <section class="pane">
       <h3><span class="em">📸</span> 인스타 본문 &amp; 해시태그 <span class="sub">카드뉴스 첫 장 캡션</span></h3>
-      <p class="note">첫 장 훅 → 줄바꿈 정리한 요약 → 저장·공유 유도 → 해시태그 15~20개.</p>
+      <p class="note">첫 장 훅 → 줄바꿈 정리한 요약 → 저장·공유 유도 → 해시태그 최대 5개.</p>
       <textarea class="outbox" id="insta" spellcheck="false" placeholder="[⚡ 10초 변환]을 누르면 여기에 나옵니다."></textarea>
       <div class="meter">
         <span class="count" id="igCount"><b>0</b>자</span>
@@ -465,17 +465,8 @@
     };
     extra.forEach(push);
     base.forEach(push);
-    /* 15~20개로 맞춘다 */
-    if(out.length > 20) out = out.slice(0, 20);
-    while(out.length < 15 && base.length){
-      var more = base[out.length % base.length];
-      push(more + '추천');
-      if(out.length >= 15) break;
-      push(more + '정보');
-      if(out.length >= 20) break;
-      base = base.slice(1);
-    }
-    return out;
+    /* 해시태그는 최대 5개로 통일 (2026-12-23) */
+    return out.slice(0, 5);
   }
 
   /* ═══════════ 화면 ═══════════ */
@@ -498,7 +489,7 @@
     c.className = 'count' + (n > 2200 ? ' bad' : (n > 2000 ? ' warn' : ''));
     c.innerHTML = '<b>' + n + '</b>자';
     var tags = (v.match(/#[^\s#]+/g) || []);
-    $('igTagsN').textContent = '해시태그 ' + tags.length + '개' + (tags.length >= 15 && tags.length <= 20 ? ' ✓' : '');
+    $('igTagsN').textContent = '해시태그 ' + tags.length + '개' + (tags.length <= 5 ? ' ✓' : '');
   }
   function showResult(){
     $('threads').value = lastThreads;

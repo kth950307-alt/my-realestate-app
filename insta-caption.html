@@ -182,7 +182,7 @@
       ① <b>첫 줄 후킹</b> — 스크롤을 멈추게 하는 한 줄(짧게, 숫자·지역 먼저)<br>
       ② <b>매장 정보</b> — 매장명·위치·대표메뉴 가격·영업시간·주차·결제수단을 <b>·</b>로 깔끔하게<br>
       ③ <b>김소장 한 줄 팁</b> — 실제로 가서 느낀 한 가지만<br>
-      ④ <b>해시태그</b> — 지역 + 메뉴 + 매장, 8~10개<br>
+      ④ <b>해시태그</b> — 지역 + 메뉴 + 매장, 최대 5개<br>
       ⑤ <b>썸네일 2줄 문구</b> — 카드뉴스에 그대로 얹는 짧은 두 줄<br>
       ⑥ <b>사진 업로드 순서</b> — 커버→메인메뉴→사이드→외관/내부→메뉴판, 몽실이에게 그대로 전달
     </p>
@@ -606,7 +606,8 @@ window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.p
     if(ctx.mainMenu) push(ctx.mainMenu.name.replace(/\s/g,''));
     if(ctx.open24) push((area||ctx.city||'') + '24시맛집');
     push('내돈내산');
-    return tags.slice(0, 10);
+    /* 해시태그는 최대 5개로 통일 (2026-12-23) */
+    return tags.slice(0, 5);
   }
 
   /* ───────── 썸네일 2줄 ───────── */

@@ -24,7 +24,7 @@
       `–`(U+2013), `―`(U+2015), 문장 구분용 단독 `ㅡ`(U+3161) 가 본문·제목·대안 제목·
       priority_reason 에 있으면 FAIL
       ※ 숫자 범위 하이픈(2026-12-22, 1~8), 물결(~), URL·파일명·코드 식별자의 하이픈은 허용
-    - 해시태그(#...) 5개 이상
+    - 해시태그(#...) 최대 5개 (2026-12-23 HASHTAG-MAX5 — 초과 시 WARN · 기존 글은 발행 유지)
     - 총평/마무리 문단 존재
     - index.json 에 등록된 이미지 파일이 실제 경로에 존재
   [뉴스·청약]
@@ -180,7 +180,20 @@ NEWS_IMAGE_COUNT = 10
 FOOD_IMAGE_MIN = 10
 # 체험단 기준 40장 (2026-12-22 · 대표님 지시 "체험단 사진 40장 정도" · FOOD-PHOTOS-MAX-20261222: 드라이브 사진 최대한 반영)
 FOOD_IMAGE_MAX = 40
-HASHTAG_MIN = 5
+HASHTAG_MAX = 5
+# 해시태그 최대 5개 통일 (2026-12-23 · HASHTAG-MAX5) — 대표님 지시 "해시태그 최대 5개로 통일"
+# 기존 발행 글은 15개 내외라 초과는 FAIL 이 아닌 WARN 으로 두어 기존 글을 깨지 않는다.
+HASHTAG_NEW_RULE_DATE = "2026-12-23"
+
+# ---- 작업실 안내 줄·studio.html 주소 금지 (2026-12-23 · STUDIO-LINK) ----
+# 대표님 지시: "작업실에서 조회 블로그도구 밑에 주소는 다 지워줘 앞으로"
+# `사장님 작업실에서 매물 조회와 블로그 도구를 바로 쓰실 수 있습니다.` + studio.html 링크 줄.
+STUDIO_PROMO_RE = re.compile(r"사장님\s*작업실에서|매물\s*조회[와·]?\s*블로그\s*도구|studio\.html", re.I)
+
+# ---- 공장·창고 `10. 문의` 확정 순서 (2026-12-23 · INQUIRY-ORDER) ----
+# 10. 문의 → 매물 핵심 요약 → (명함 자리) → 인천공장전문 우리부동산 김소장 … → 해시태그(최대 5개)
+FACTORY_INQUIRY_HEAD_RE = re.compile(r"(?m)^\s*(?:\*\*)?\s*10\s*[.)]\s*문의\s*(?:\*\*)?\s*$")
+FACTORY_TAG_LINE_RE = re.compile(r"^#[^\s#]+(?:\s+#[^\s#]+)*$")
 
 TYPE_LABEL = {
     "news": "뉴스·청약",
@@ -277,6 +290,42 @@ def find_factory_slug_hits(slug: str) -> list[str]:
         if term in low:
             hits.append(f"slug '{term}'")
     return hits
+
+
+def find_studio_promo_lines(body: str) -> list[str]:
+    """작업실 안내 줄·studio.html 주소 줄을 찾는다."""
+    return [ln.strip() for ln in body.splitlines() if ln.strip() and STUDIO_PROMO_RE.search(ln)]
+
+
+def find_factory_inquiry_issues(body: str) -> list[str]:
+    """공장·창고 `10. 문의` 블록이 확정 순서인지 점검한다.
+
+    순서: 10. 문의 → 매물 핵심 요약 → (명함 자리) → 인천공장전문 … → 해시태그.
+    """
+    issues: list[str] = []
+    m = None
+    for mm in FACTORY_INQUIRY_HEAD_RE.finditer(body):
+        m = mm
+    if not m:
+        return issues
+    lines = body[m.end():].splitlines()
+    sec: list[str] = []
+    for ln in lines:
+        if FACTORY_TAG_LINE_RE.match(ln.strip()):
+            break
+        sec.append(ln)
+    sec_text = "\n".join(sec).strip()
+    ci = sec_text.find("인천공장전문")
+    if ci < 0:
+        return issues
+    before = sec_text[:ci]
+    paras = [p.strip() for p in re.split(r"\n\s*\n", before) if p.strip()]
+    if not paras:
+        issues.append("`10. 문의` 바로 밑에 인천공장전문이 먼저 옴 → 매물 핵심 요약(…갖춘 매물…)을 먼저")
+    contact_line = sec_text[ci:].splitlines()[0].strip() if sec_text[ci:] else ""
+    if "032-576-2600" not in contact_line or "/" not in contact_line:
+        issues.append("인천공장전문 연락처는 '인천공장전문 우리부동산 김소장 매매·임대·신축공장 분양 상담 032-576-2600 / 010-2660-8276' 한 줄로")
+    return issues
 
 
 def extract_hashtags(body: str) -> list[str]:
@@ -503,12 +552,30 @@ def validate_post(root: Path, post: dict) -> Report:
         else:
             rep.add("pass", f"소제목 {len(subs)}개 모두 이모지 포함")
 
-    # ---- 공통: 해시태그 ≥ 5 ------------------------------------------------
+    # ---- 공통: 해시태그 최대 5개 (2026-12-23 · HASHTAG-MAX5) ---------------
+    # 2026-12-23 이후 신규 글부터 최대 5개. 그전 발행·등록 글은 기존 기준 유지(기존 글을 깨지 않는다).
+    post_date = str(post.get("date") or "")
     hashtags = extract_hashtags(body)
-    if len(hashtags) < HASHTAG_MIN:
-        rep.add("fail", f"해시태그 {len(hashtags)}개 (최소 {HASHTAG_MIN}개 필요)")
+    if post_date >= HASHTAG_NEW_RULE_DATE:
+        if len(hashtags) == 0:
+            rep.add("fail", "해시태그 없음 (최대 5개 · 최소 1개 필요)")
+        elif len(hashtags) > HASHTAG_MAX:
+            rep.add("warn", f"해시태그 {len(hashtags)}개 (최대 {HASHTAG_MAX}개 초과 · 2026-12-23 신규 기준 → 앞 5개만 남기기)")
+        else:
+            rep.add("pass", f"해시태그 {len(hashtags)}개 (최대 {HASHTAG_MAX}개)")
     else:
-        rep.add("pass", f"해시태그 {len(hashtags)}개")
+        if len(hashtags) < 5:
+            rep.add("warn", f"해시태그 {len(hashtags)}개 (기존 기준 최소 5개)")
+        else:
+            rep.add("pass", f"해시태그 {len(hashtags)}개 (기존 기준)")
+
+    # ---- 작업실 안내 줄·studio.html 주소 금지 (2026-12-23 이후 글 · STUDIO-LINK) ----
+    if post_date >= HASHTAG_NEW_RULE_DATE:
+        promo_lines = find_studio_promo_lines(body)
+        if promo_lines:
+            rep.add("warn", f"작업실 안내 줄·studio.html 주소 {len(promo_lines)}줄 → 삭제 (2026-12-23 신규 기준)")
+        else:
+            rep.add("pass", "작업실 안내 줄·studio.html 주소 없음")
 
     # ---- 공통: 총평/마무리 -------------------------------------------------
     has_review = bool(TOTAL_REVIEW_RE.search(body))
@@ -602,6 +669,14 @@ def validate_post(root: Path, post: dict) -> Report:
             rep.add("fail", f"상세 주소·업체명 노출 {len(addr_hits)}건: {sample} {FACTORY_ADDR_FIX_HINT}")
         else:
             rep.add("pass", "상세 지번·도로명·업체명 노출 없음")
+        # ---- `10. 문의` 확정 순서 (2026-12-23 이후 글 · INQUIRY-ORDER) ----
+        if post_date >= HASHTAG_NEW_RULE_DATE:
+            inq_issues = find_factory_inquiry_issues(body)
+            if inq_issues:
+                for it in inq_issues:
+                    rep.add("warn", f"`10. 문의` 순서: {it}")
+            elif FACTORY_INQUIRY_HEAD_RE.search(body):
+                rep.add("pass", "`10. 문의` 순서 정상 (요약 → 인천공장전문 → 해시태그)")
 
     return rep
 
