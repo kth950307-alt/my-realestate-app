@@ -379,6 +379,17 @@
       "thumb_url": "posts/2026-12-23-gyeongseo-54/thumb.png",
       "thumb_sha256": "353e9f7aef123f83bac6876a7d9c56131b810b68a3c2b95bd2b5d4a48f65dc59",
       "thumb_dhash": 10526082524952081270
+    },
+    "2026-12-23-gyeongseo-standalone-600": {
+      "template": "factory_k_600",
+      "palette": "photo",
+      "variant": "600",
+      "bg_id": "photo:posts/2026-12-23-gyeongseo-standalone-600/20261209_141402.jpg",
+      "bg_sha256": "fcea179e46e6a08eb687771ffd01f23bff8bd63e3e739005866ea9b8620ed99e",
+      "bg_dhash": 12770424600871327796,
+      "thumb_url": "posts/2026-12-23-gyeongseo-standalone-600/thumb.png",
+      "thumb_sha256": "73806a71b4359b4cfd07d0e36002ec13f10007ff0eec0749b97b0e376c0c66ee",
+      "thumb_dhash": 12834181439942089334
     }
   }
 }
