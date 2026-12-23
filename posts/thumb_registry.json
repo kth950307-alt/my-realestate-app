@@ -337,6 +337,17 @@
       "thumb_url": "posts/2026-12-22-capital-area-movein-2027/thumb.png",
       "thumb_sha256": "a60ee5c518741c858e9d032b79575c446ce89bc9679f984a3d2a77375433b6fe",
       "thumb_dhash": 10874692017969974496
+    },
+    "2026-12-23-universal-public-rental-youth-loan": {
+      "template": "magazine_cover_univrent",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:univrent",
+      "thumb_url": "posts/2026-12-23-universal-public-rental-youth-loan/thumb.png",
+      "bg_sha256": "1289f6ab72d9dbf583678bc201ab323e8c0a21738237937808caa8a1792511b3",
+      "bg_dhash": 15682069289025876478,
+      "thumb_sha256": "24cd7231f441c167db386358007207a46dd13b9213ce83a67453c84fdefa898b",
+      "thumb_dhash": 4248104018938807535
     }
   }
 }

@@ -1,5 +1,75 @@
 [
   {
+    "slug": "2026-12-23-universal-public-rental-youth-loan",
+    "date": "2026-12-23",
+    "category": "부동산 뉴스",
+    "short_title": "보편형 공공임대주택 3만 가구 · 중위소득 200% · 자산 5.1억 · 청년 버팀목 4억·만 39세",
+    "title": "보편형 공공임대주택 3만 가구, 중위소득 200%·자산 5.1억까지…청년 버팀목 전세대출 4억·만 39세",
+    "alt_titles": [
+      "청년 버팀목 전세대출 보증금 4억·만 39세, 2027년 달라지는 전월세 문턱 5가지",
+      "보편형 공공임대주택 임대료 시세 80~90%, 기본 8년·자녀 1명당 4년 최장 20년",
+      "LH 공실 5만7000가구 소득·자산 없이 무주택자에게…2027년 1월 중순 첫 모집"
+    ],
+    "body_url": "posts/2026-12-23-universal-public-rental-youth-loan/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-23-universal-public-rental-youth-loan/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-23-universal-public-rental-youth-loan/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-23-universal-public-rental-youth-loan/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-23-universal-public-rental-youth-loan/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-23-universal-public-rental-youth-loan/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-23-universal-public-rental-youth-loan/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-23-universal-public-rental-youth-loan/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-23-universal-public-rental-youth-loan/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-23-universal-public-rental-youth-loan/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-23-universal-public-rental-youth-loan/slide-8.png",
+        "filename": "slide-8.png"
+      }
+    ],
+    "priority_score": 95,
+    "priority_reason": "2026-12-22 국무회의 '3대 민생 프로젝트' 국민 주거권 보장 프로젝트, 보편형 공공임대주택 3만 가구·중위소득 200%·자산 5억 1,000만 원, 청년 버팀목 전세대출 만 39세·4억, LH 공실 5만7000가구",
+    "thumb_template": "magazine_cover_univrent",
+    "thumb_template_label": "② 매거진 실사 커버형",
+    "thumb_bg": "magazine_cover:big:univrent"
+  },
+  {
     "slug": "2026-12-22-cheongna-daeseonggop-renewal",
     "date": "2026-12-22",
     "category": "일상·맛집",
