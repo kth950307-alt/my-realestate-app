@@ -518,11 +518,20 @@
 
         <div class="cardTitle" style="margin:14px 0 8px">체크리스트 (최대 5줄 · 직접 적기)</div>
 
-        <label class="f"><span>체크 1</span><input type="text" id="chk0" maxlength="34"></label>
-        <label class="f"><span>체크 2</span><input type="text" id="chk1" maxlength="34"></label>
-        <label class="f"><span>체크 3</span><input type="text" id="chk2" maxlength="34"></label>
-        <label class="f"><span>체크 4</span><input type="text" id="chk3" maxlength="34"></label>
-        <label class="f"><span>체크 5</span><input type="text" id="chk4" maxlength="34"></label>
+        <label class="boxToggleRow" for="kCheckOn">
+          <input type="checkbox" id="kCheckOn">
+          <span class="bt">체크리스트 박스 표시
+            <span class="bs">기본 꺼짐 — 꺼 두면 썸네일·PNG·JPG에서 우측 하단 흰 박스가 사라지고 공장 사진이 그대로 다 보입니다. 다시 켜면 아래 칸이 열립니다</span>
+          </span>
+        </label>
+
+        <div id="kCheckBody" hidden>
+          <label class="f"><span>체크 1</span><input type="text" id="chk0" maxlength="34"></label>
+          <label class="f"><span>체크 2</span><input type="text" id="chk1" maxlength="34"></label>
+          <label class="f"><span>체크 3</span><input type="text" id="chk2" maxlength="34"></label>
+          <label class="f"><span>체크 4</span><input type="text" id="chk3" maxlength="34"></label>
+          <label class="f"><span>체크 5</span><input type="text" id="chk4" maxlength="34"></label>
+        </div>
 
         <div class="cardTitle" style="margin:14px 0 8px">하단 얇은 바 — 면적·층고 (핵심 스펙)</div>
         <div class="specGrid">
@@ -2178,12 +2187,15 @@ function drawK(){
   const specY = Math.max(y + 16, 344);
   if (sub) kSpecBadge(sub, M, specY, 70);
 
-  /* 체크리스트 박스 — bodySize 슬라이더가 줄 높이·점 크기까지 함께 조절 */
+  /* 체크리스트 박스 — bodySize 슬라이더가 줄 높이·점 크기까지 함께 조절
+     기본 OFF(kCheckOn 미체크)면 아예 그리지 않는다 — 공장 사진이 시원하게 다 보이도록 */
   const boxW = 646, boxX = W - M - boxW;
   const items = [];
-  for (let i = 0; i < 5; i++){
-    const v = (S['chk' + i] || '').trim();
-    if (v) items.push(v);
+  if (kCheckOn()){
+    for (let i = 0; i < 5; i++){
+      const v = (S['chk' + i] || '').trim();
+      if (v) items.push(v);
+    }
   }
 
   function layoutChecks(cfs){
@@ -2916,6 +2928,8 @@ function drawImpactBg(boxOn){
 const IMP_BOX_HI_DARK = { yellow:'#B45309', red:'#DC2626', blue:'#1D4ED8', mint:'#047857' };
 
 function impBoxOn(){ const el = $('impBoxOn'); return el ? !!el.checked : true; }
+/* 김해 진영읍형(K) 우측 하단 흰 체크리스트 박스 — 기본 OFF(안 그림). 저장값이 없어도 OFF로 시작 */
+function kCheckOn(){ const el = $('kCheckOn'); return !!(el && el.checked); }
 function impBoxStyleKey(){
   const v = String(val('impBoxStyle') || 'glass');
   return (v === 'pill' || v === 'editorial') ? v : 'glass';
@@ -3838,6 +3852,7 @@ function saveState(){
       tplRatio: TPL_M.ratio, tplFit: TPL_M.fit, tplView: TPL_M.view };
     if ($('magWmOn')) data.magWmOn = !!$('magWmOn').checked;
     if ($('impBoxOn')) data.impBoxOn = !!$('impBoxOn').checked;
+    if ($('kCheckOn')) data.kCheckOn = !!$('kCheckOn').checked;
     if (S.magPreset) data.magPreset = S.magPreset;
     TEXT_IDS.forEach(function(id){ data[id] = val(id); });
     localStorage.setItem(LS_KEY, JSON.stringify(data));
@@ -3860,6 +3875,7 @@ function loadState(){
       setVal('sumPriceSize', DEFAULTS.sumPriceSize);
       setVal('specSize', DEFAULTS.specSize);
       S.subManual = false;
+      if ($('kCheckOn')) $('kCheckOn').checked = false;
       setStyle('K'); setTrade(data.trade === 'sale' ? 'sale' : 'rent');
       return true;
     }
@@ -3873,6 +3889,8 @@ function loadState(){
     if (data.magPreset && presetInfo(data.magPreset)) S.magPreset = data.magPreset;
     if ($('magWmOn') && typeof data.magWmOn === 'boolean') $('magWmOn').checked = data.magWmOn;
     if ($('impBoxOn') && typeof data.impBoxOn === 'boolean') $('impBoxOn').checked = data.impBoxOn;
+    /* 체크리스트 박스는 기본 OFF — 저장값에 없던 사용자도 OFF로 시작 */
+    if ($('kCheckOn')) $('kCheckOn').checked = data.kCheckOn === true;
     /* 홈 피드 3종 템플릿 설정 복원 */
     if (data.tplRatio === '45' || data.tplRatio === '11') TPL_M.ratio = data.tplRatio;
     if (data.tplFit && typeof data.tplFit === 'object'){
@@ -3933,6 +3951,8 @@ function fillDefaults(){
   ['T1', 'T2', 'T3'].forEach(function(k){ TPL_M.view[k] = { zoom: 100, x: 50, y: 50 }; });
   /* 하단 3칸 요약박스는 기본 표시(글래스) */
   if ($('impBoxOn')) $('impBoxOn').checked = true;
+  /* 김해 진영읍형 체크리스트 박스는 기본 숨김 */
+  if ($('kCheckOn')) $('kCheckOn').checked = false;
 }
 
 /* ------------------------------------------------------------------ images */
@@ -4559,6 +4579,8 @@ function updatePanels(){
   const boxOn = impBoxOn();
   hide('impBoxBody', !boxOn);
   hide('boxHiRow', !boxOn);
+  /* K 체크리스트 박스 OFF(기본): 체크 입력칸을 접는다 */
+  hide('kCheckBody', !kCheckOn());
   /* 매거진형: 자기 칸만 */
   ['magBgCard', 'magWordCard', 'magCopyCard', 'magWmCard'].forEach(function(id){
     const el = $(id);
@@ -4864,6 +4886,8 @@ function init(){
   if ($('magWmOn')) $('magWmOn').addEventListener('change', function(){ render(); saveState(); });
   /* 임팩트형 요약박스 ON/OFF */
   if ($('impBoxOn')) $('impBoxOn').addEventListener('change', function(){ updatePanels(); render(); saveState(); });
+  /* 김해 진영읍형 체크리스트 박스 ON/OFF (기본 OFF) */
+  if ($('kCheckOn')) $('kCheckOn').addEventListener('change', function(){ updatePanels(); render(); saveState(); });
 
   /* 임팩트형 색 선택 버튼 → 숨은 입력칸에 값을 넣고 다시 그린다 */
   [['pill1Seg', 'impPill1Color'], ['pill2Seg', 'impPill2Color'], ['accentSeg', 'impAccent'],
@@ -5089,6 +5113,12 @@ window.__thumb = { render: renderNow, state: S, setStyle: setStyle, setTrade: se
     if (o.style) setVal('impBoxStyle', o.style);
     updatePanels(); syncImpactSegs(); drawAll();
     return { on: impBoxOn(), style: impBoxStyleKey() };
+  },
+  kCheck: function(o){
+    o = o || {};
+    if (typeof o.on === 'boolean' && $('kCheckOn')) $('kCheckOn').checked = o.on;
+    updatePanels(); drawAll();
+    return { on: kCheckOn() };
   },
   presets: function(){ return MAG_PRESETS.map(function(p){ return p.f; }); },
   setPreset: function(f){ applyMagPreset(f, true); return S.magPreset; },
