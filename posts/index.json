@@ -1,5 +1,78 @@
 [
   {
+    "slug": "2026-12-24-dh-banpo-124-notice",
+    "date": "2026-12-24",
+    "category": "부동산 뉴스",
+    "short_title": "디에이치 반포124 입주자모집공고 · 84㎡ 최고 34억 7,710만 · 1월 4일 특별공급",
+    "title": "디에이치 반포124 분양가 확정, 84㎡ 최고 34억 7,710만…1월 4일 특별공급·계약금 6억 9,542만",
+    "alt_titles": [
+      "디에이치 반포124 일반분양 1,801가구, 특별공급 930가구…84㎡가 1,358가구 75.4%",
+      "디에이치 반포124 130㎡ 48억 780만, 1월 5일 1순위 해당지역 청약",
+      "디에이치 반포124 입주 2027년 12월, 거주의무 3년 유예·전매제한 3년·재당첨 10년"
+    ],
+    "body_url": "posts/2026-12-24-dh-banpo-124-notice/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-24-dh-banpo-124-notice/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-24-dh-banpo-124-notice/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-24-dh-banpo-124-notice/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-24-dh-banpo-124-notice/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-24-dh-banpo-124-notice/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-24-dh-banpo-124-notice/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-24-dh-banpo-124-notice/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-24-dh-banpo-124-notice/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-24-dh-banpo-124-notice/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-24-dh-banpo-124-notice/slide-8.png",
+        "filename": "slide-8.png"
+      }
+    ],
+    "priority_score": 99,
+    "priority_reason": "디에이치 반포124 입주자모집공고(2026.12.24), 청약홈 2026000608, 일반분양 1,801가구·특공 930, 84㎡ 최고 34억 7,710만·계약금 6억 9,542만, 130㎡ 48억 780만, 1월 4일 특공",
+    "deadline": "2027-01-04",
+    "deadline_label": "청약",
+    "deadline_note": "특별공급 2027.1.4 · 해당지역 1.5 · 기타지역 1.6 · 2순위 1.7 · 당첨 발표 1.13",
+    "thumb_template": "impact_cover_dhbanpo124",
+    "thumb_template_label": "① 임팩트형(트랙 A)",
+    "thumb_bg": "impact_cover:big:dhbanpo124"
+  },
+  {
     "slug": "2026-12-24-cheongcheon-101",
     "date": "2026-12-24",
     "category": "공장·창고",

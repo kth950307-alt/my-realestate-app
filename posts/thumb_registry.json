@@ -445,6 +445,17 @@
       "thumb_url": "posts/2026-12-24-cheongcheon-101/thumb.png",
       "thumb_sha256": "45e07f425a08d1c8b0d15934001d67889b30ac9f9c7f5f9391c60063cf8b848e",
       "thumb_dhash": 12832076005583042358
+    },
+    "2026-12-24-dh-banpo-124-notice": {
+      "template": "impact_cover_dhbanpo124",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:dhbanpo124",
+      "thumb_url": "posts/2026-12-24-dh-banpo-124-notice/thumb.png",
+      "bg_sha256": "769b71a1f03d9b7f5abdd5295d32c541e3c2785adc0bb0e5a7d3214f7fadbe68",
+      "bg_dhash": 11354731402172170244,
+      "thumb_sha256": "e4e2adf4bf317cde628d477932ba84ef24b4a5d9218c2a37df120719919f9f61",
+      "thumb_dhash": 16900507958308667401
     }
   }
 }
