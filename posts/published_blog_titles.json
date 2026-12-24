@@ -2,19 +2,55 @@
  "blogId": "woorirealestate__",
  "source": "naver PostTitleListAsync",
  "note": "원고함 기발행 글 자동 중복 차단기 대조용 — blog.naver.com/woorirealestate__ 기발행 제목",
- "syncedAt": "2026-12-24T10:19:01+09:00",
- "syncedDateKst": "2026-12-24 10:19",
+ "syncedAt": "2026-12-24T22:37:26+09:00",
+ "syncedDateKst": "2026-12-24 22:37",
  "count": 210,
  "requested": 210,
  "pagesFetched": 7,
- "totalBlogPosts": 1075,
- "oldestDate": "2026-10-17",
+ "totalBlogPosts": 1078,
+ "oldestDate": "2026-10-19",
  "newestDate": "2026-12-24",
  "posts": [
   {
+   "logNo": "224529745731",
+   "title": "디에이치 반포124 분양가 확정, 1년 안에 27억을 어떻게 모을까? 중도금 대출 40%만 되는 이유",
+   "addDate": "1시간 전",
+   "date": "2026-12-24",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224529745731"
+  },
+  {
+   "logNo": "224529544413",
+   "title": "가정동 맛집 인천의 왕장어 무한리필 루원시티점, 29,900원에 장어·소고기 등심·육회까지 (루원시티 맛집·루원시티 술집)",
+   "addDate": "5시간 전",
+   "date": "2026-12-24",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224529544413"
+  },
+  {
+   "logNo": "224529079839",
+   "title": "공공기관 지방이전 174곳 확정! 청라 항공안전기술원 김천·부평 한국폴리텍 울산",
+   "addDate": "9시간 전",
+   "date": "2026-12-24",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224529079839"
+  },
+  {
+   "logNo": "224529070757",
+   "title": "영등포자이 디그니티 조합원 취소분 4세대, 1월 4일 접수…잔금 90% 현금 21억 5,460만",
+   "addDate": "11시간 전",
+   "date": "2026-12-24",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224529070757"
+  },
+  {
    "logNo": "224528177794",
    "title": "경서동 1층 54평 공장, 호이스트 7.5톤에 보증금 1,890만·월 189만",
-   "addDate": "1시간 전",
+   "addDate": "13시간 전",
    "date": "2026-12-24",
    "categoryNo": "1",
    "parentCategoryNo": "1",
@@ -23,16 +59,16 @@
   {
    "logNo": "224528200244",
    "title": "[부동산 뉴스] 1월 4일 의견제출 마감, 2027 공시가격안, 인천 땅값은 1.30% 올랐습니다",
-   "addDate": "14시간 전",
+   "addDate": "2026. 12. 23.",
    "date": "2026-12-23",
-   "categoryNo": "1",
-   "parentCategoryNo": "1",
+   "categoryNo": "33",
+   "parentCategoryNo": "9",
    "url": "https://blog.naver.com/woorirealestate__/224528200244"
   },
   {
    "logNo": "224528042904",
    "title": "상동족발 화덕에구운쑈유족발, 순두부찌개·쟁반국수가 서비스에 극강의 부드러움을 가진 족발",
-   "addDate": "18시간 전",
+   "addDate": "2026. 12. 23.",
    "date": "2026-12-23",
    "categoryNo": "46",
    "parentCategoryNo": "13",
@@ -41,7 +77,7 @@
   {
    "logNo": "224528011567",
    "title": "인천 서해구 경서동 1층 86평 공장 임대 저온 저장실 사무실 구비",
-   "addDate": "18시간 전",
+   "addDate": "2026. 12. 23.",
    "date": "2026-12-23",
    "categoryNo": "15",
    "parentCategoryNo": "1",
@@ -50,7 +86,7 @@
   {
    "logNo": "224527863930",
    "title": "청년 버팀목 전세대출 보증금 4억·만 39세, 2027년 달라지는 전월세 문턱 5가지",
-   "addDate": "20시간 전",
+   "addDate": "2026. 12. 23.",
    "date": "2026-12-23",
    "categoryNo": "33",
    "parentCategoryNo": "9",
@@ -59,7 +95,7 @@
   {
    "logNo": "224527629934",
    "title": "부천 중동역 재개발 1조4,222억 터졌다! 현대·DL 이틀 만에 3,606가구, 경인선 지하화까지 겹치면 어디까지 갈까?",
-   "addDate": "23시간 전",
+   "addDate": "2026. 12. 23.",
    "date": "2026-12-23",
    "categoryNo": "42",
    "parentCategoryNo": "9",
@@ -1560,15 +1596,6 @@
    "url": "https://blog.naver.com/woorirealestate__/224466983043"
   },
   {
-   "logNo": "224466936053",
-   "title": "[인천 서해구 소형공장 임대] 화물승강기 완비 & 내부 사무실 구비 가좌동 2층 50평 알짜 제조·창고 임대",
-   "addDate": "2026. 11. 6.",
-   "date": "2026-11-06",
-   "categoryNo": "14",
-   "parentCategoryNo": "1",
-   "url": "https://blog.naver.com/woorirealestate__/224466936053"
-  },
-  {
    "logNo": "224466636722",
    "title": "[부천 노포 맛집] 간짜장 원탑인 줄 알았는데 볶음밥이 찐이다! 부천 '향원' 재방문 솔직 후기 🥢🔥",
    "addDate": "2026. 11. 6.",
@@ -1873,33 +1900,6 @@
    "categoryNo": "20",
    "parentCategoryNo": "1",
    "url": "https://blog.naver.com/woorirealestate__/224446424103"
-  },
-  {
-   "logNo": "224445789168",
-   "title": "코스트코 추천상품 내돈내산 17,970원에 무려 2마리 델리 신상품 프라이드치킨 솔직후기 치킨 페어링 매운 소스 꿀조합",
-   "addDate": "2026. 10. 18.",
-   "date": "2026-10-18",
-   "categoryNo": "18",
-   "parentCategoryNo": "13",
-   "url": "https://blog.naver.com/woorirealestate__/224445789168"
-  },
-  {
-   "logNo": "224444901724",
-   "title": "부평 산곡동맛집 숯불 향 가득한 숙성 프리미엄 원육의 참맛 청춘화로구이 솔직후기",
-   "addDate": "2026. 10. 17.",
-   "date": "2026-10-17",
-   "categoryNo": "17",
-   "parentCategoryNo": "13",
-   "url": "https://blog.naver.com/woorirealestate__/224444901724"
-  },
-  {
-   "logNo": "224444856030",
-   "title": "부평미용실 추천 부평어드맨즈 혜량 디자이너 커트 다운펌 솔직 후기 ✂️💈",
-   "addDate": "2026. 10. 17.",
-   "date": "2026-10-17",
-   "categoryNo": "18",
-   "parentCategoryNo": "13",
-   "url": "https://blog.naver.com/woorirealestate__/224444856030"
   }
  ]
 }
