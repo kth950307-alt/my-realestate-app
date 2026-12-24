@@ -390,6 +390,50 @@
       "thumb_url": "posts/2026-12-23-gyeongseo-standalone-600/thumb.png",
       "thumb_sha256": "73806a71b4359b4cfd07d0e36002ec13f10007ff0eec0749b97b0e376c0c66ee",
       "thumb_dhash": 12834181439942089334
+    },
+    "2026-12-24-yeongdeungpo-xi-dignity-cancel4": {
+      "template": "magazine_cover_ydpdignity",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:ydpdignity",
+      "thumb_url": "posts/2026-12-24-yeongdeungpo-xi-dignity-cancel4/thumb.png",
+      "bg_sha256": "f26a715132f252d73e48245c06b927d13ad15f0cad4921822684858fe6f6ac72",
+      "bg_dhash": 14708866765331772361,
+      "thumb_sha256": "a10d65b2025a06c08af125721d5caf390312c9cf83931517feeb584136a729ad",
+      "thumb_dhash": 1788710287960166878
+    },
+    "2026-12-24-public-agency-relocation-cheongna": {
+      "template": "impact_cover_publicreloc",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:publicreloc",
+      "thumb_url": "posts/2026-12-24-public-agency-relocation-cheongna/thumb.png",
+      "bg_sha256": "b6727eeed059871d760dd60c21f9e9bc1100c629e7a8358b98928915c848d7ba",
+      "bg_dhash": 15625772948147863554,
+      "thumb_sha256": "a3e43b9dbd951c0bf86df1ffc9d6c629a13e14c85de9329831eb9f0de3201c10",
+      "thumb_dhash": 12892374791013860096
+    },
+    "2026-12-24-sh-happy-housing-486": {
+      "template": "magazine_cover_shhappy486",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:shhappy486",
+      "thumb_url": "posts/2026-12-24-sh-happy-housing-486/thumb.png",
+      "bg_sha256": "03aa1a6800bebbb41e5ea33e6035788c70272cae18dff912250aa47d32325c2b",
+      "bg_dhash": 11142419509771721215,
+      "thumb_sha256": "c51a2f0e3cbe0980f4f00839929e712b6b13027c4cb637624dd7ceb0f5a83bed",
+      "thumb_dhash": 8138062368364083423
+    },
+    "2026-12-24-gyeyang-station-40k-proposal": {
+      "template": "impact_cover_gyeyang",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:gyeyang",
+      "thumb_url": "posts/2026-12-24-gyeyang-station-40k-proposal/thumb.png",
+      "bg_sha256": "c7765b79f08b1574ae3397fd6edbc79f09de7b2679e4a12f5d873ba6279b393d",
+      "bg_dhash": 5255978502487364783,
+      "thumb_sha256": "8babb8dae0ffb38e66ce54c88a1e46983b86d5905f0ea40411ddb043adbd3807",
+      "thumb_dhash": 12869795048952287700
     }
   }
 }
