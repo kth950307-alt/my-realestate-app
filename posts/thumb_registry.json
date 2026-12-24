@@ -434,6 +434,17 @@
       "bg_dhash": 5255978502487364783,
       "thumb_sha256": "8babb8dae0ffb38e66ce54c88a1e46983b86d5905f0ea40411ddb043adbd3807",
       "thumb_dhash": 12869795048952287700
+    },
+    "2026-12-24-cheongcheon-101": {
+      "template": "factory_k_101",
+      "palette": "photo",
+      "variant": "101",
+      "bg_id": "photo:posts/2026-12-24-cheongcheon-101/20261224_101929.jpg",
+      "bg_sha256": "798934f87b580fa1f526b8783b85261bc02d51529a662317d1453beff96c7ba2",
+      "bg_dhash": 17501148914307700531,
+      "thumb_url": "posts/2026-12-24-cheongcheon-101/thumb.png",
+      "thumb_sha256": "45e07f425a08d1c8b0d15934001d67889b30ac9f9c7f5f9391c60063cf8b848e",
+      "thumb_dhash": 12832076005583042358
     }
   }
 }
