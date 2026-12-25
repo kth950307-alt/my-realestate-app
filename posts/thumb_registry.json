@@ -2,6 +2,28 @@
   "version": 1,
   "generator": "scripts/thumbgen.py",
   "posts": {
+    "2026-12-25-harrington-mullae-unranked-128": {
+      "template": "magazine_cover_mullae128",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:mullae128",
+      "thumb_url": "posts/2026-12-25-harrington-mullae-unranked-128/thumb.png",
+      "bg_sha256": "9268407c386094815153abfa96de38c013034c328df5b6e5ba44d7e2d2a8cdc8",
+      "bg_dhash": 16480249778792530178,
+      "thumb_sha256": "ca1b4e79ecddb1b1bbefec867889009301dec24168678575e46e1b2824d1b7fd",
+      "thumb_dhash": 12885584522361684234
+    },
+    "2026-12-25-bucheon-jungdong-5zones-plan": {
+      "template": "magazine_cover_jungdong5",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:jungdong5",
+      "thumb_url": "posts/2026-12-25-bucheon-jungdong-5zones-plan/thumb.png",
+      "bg_sha256": "b183e255fe1b34863d78b81ca9145dc2b2f67c5b7d3841e446284659b10cb6c3",
+      "bg_dhash": 17704139266719865959,
+      "thumb_sha256": "555cb5ea15bcb994f063955870eeb745b66c8f0a08bfadd90716fb2633048871",
+      "thumb_dhash": 12869838849412602590
+    },
     "2026-12-22-dongtan-geumgang6-unranked": {
       "template": "magazine_cover_dongtan",
       "palette": "navy",
