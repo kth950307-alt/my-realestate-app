@@ -489,6 +489,28 @@
       "bg_dhash": 11500842040076230655,
       "thumb_sha256": "c5363a46f45f1db2ccdfc6627f3d4c51eb16cc9a568749b894da723fbd8ef6af",
       "thumb_dhash": 16365056620645237900
+    },
+    "2026-12-25-cheongyak-calendar-dec28-jan1": {
+      "template": "magazine_cover_calendar1228_sales",
+      "palette": "charcoal",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:cal1228_sales",
+      "thumb_url": "posts/2026-12-25-cheongyak-calendar-dec28-jan1/thumb.png",
+      "bg_sha256": "6fe5c1c903e66c2e0ec2507cf4e4289c4234a557fea66613cd2784f926e352ab",
+      "bg_dhash": 17869421786219231545,
+      "thumb_sha256": "54dc1fb67f6e4737e780d99e7236b085165292326aeb424af92f53ebcf946e3e",
+      "thumb_dhash": 5187430923346011790
+    },
+    "2026-12-25-public-rental-calendar-gwacheon-c2": {
+      "template": "magazine_cover_calendar1228_rental",
+      "palette": "charcoal",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:cal1228_rental",
+      "thumb_url": "posts/2026-12-25-public-rental-calendar-gwacheon-c2/thumb.png",
+      "bg_sha256": "2ecc5034bc7c4ac25e10dafefbfc5c71a83566ba87cd9de8205341113d2194c4",
+      "bg_dhash": 14173990318902345728,
+      "thumb_sha256": "706bde5ea07b70bc29b3b61a76d846ea4945e477fa89ea5ce37d512d52e5afb8",
+      "thumb_dhash": 12886710275792699651
     }
   }
 }
