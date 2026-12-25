@@ -1,5 +1,78 @@
 [
   {
+    "slug": "2026-12-25-geomdan-aa17-jungheung-sclass",
+    "date": "2026-12-25",
+    "category": "부동산 뉴스",
+    "short_title": "검단 AA17 중흥S-클래스 검단센트럴원 · 1,417세대 · 84㎡ 971세대 · 1월 모집공고 예정",
+    "title": "검단 AA17블록 중흥S-클래스 검단센트럴원 1,417세대, 1월 청약 전 꼭 봐야 할 체크리스트…84㎡만 971세대",
+    "alt_titles": [
+      "검단 AA17블록 중흥S-클래스 검단센트럴원, 분양가 84㎡ 6억 9천만~7억 9천만은 아직 시장 추정치",
+      "검단 중흥S-클래스 검단센트럴원 1,417세대, 모집공고 1월 15일 예정…계약금·재당첨·전매·실거주는 공고문에서",
+      "검단 AA17 검단센트럴원, 84㎡가 971세대·84A만 625세대…1월 청약 전 타입별 물량부터"
+    ],
+    "body_url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/slide-8.png",
+        "filename": "slide-8.png"
+      }
+    ],
+    "priority_score": 90,
+    "priority_reason": "검단 AA17블록 중흥S-클래스 검단센트럴원 1,417세대(84㎡ 971세대·84A 625), 공공택지 분양가상한제, 모집공고 2027.1.15 예정, 농구협회 기관추천 특공 12.22 시작",
+    "deadline": "2027-01-15",
+    "deadline_label": "모집공고 예정",
+    "deadline_note": "2027.1.15 모집공고 예정 · 1.22 견본주택 · 1.25 특별공급 예정 (시행사 안내 기준, 공고 전)",
+    "thumb_template": "magazine_cover_geomdan_aa17",
+    "thumb_template_label": "② 풀블리드 매거진 커버형(트랙 A · 상단 워터마크·중앙 훅·하단 경고 카피)",
+    "thumb_bg": "magazine_cover:big:geomdan_aa17"
+  },
+  {
     "slug": "2026-12-25-harrington-mullae-unranked-128",
     "date": "2026-12-25",
     "category": "부동산 뉴스",

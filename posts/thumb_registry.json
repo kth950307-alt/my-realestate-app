@@ -478,6 +478,17 @@
       "bg_dhash": 11354731402172170244,
       "thumb_sha256": "e4e2adf4bf317cde628d477932ba84ef24b4a5d9218c2a37df120719919f9f61",
       "thumb_dhash": 16900507958308667401
+    },
+    "2026-12-25-geomdan-aa17-jungheung-sclass": {
+      "template": "magazine_cover_geomdan_aa17",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:geomdan_aa17",
+      "thumb_url": "posts/2026-12-25-geomdan-aa17-jungheung-sclass/thumb.png",
+      "bg_sha256": "3966b35d3fcc33f8aeead58b1635c2f0d62c1d1d1518d37d714e3301d190f280",
+      "bg_dhash": 11500842040076230655,
+      "thumb_sha256": "c5363a46f45f1db2ccdfc6627f3d4c51eb16cc9a568749b894da723fbd8ef6af",
+      "thumb_dhash": 16365056620645237900
     }
   }
 }
