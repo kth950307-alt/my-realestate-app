@@ -795,6 +795,49 @@
     .body-preview p { margin: 0; }
     .body-preview strong { font-weight: 700; }
     .body-preview table { max-width: 100%; }
+
+    /* 🧩 사진 배치 대조판 (FOOD-STANDARD-20261224 · [사진: 장면] + photo-map.txt) */
+    .pb-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 9px; }
+    .pb-tab { font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .pb-tab.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .pb-tab .pb-tabcnt { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 800; opacity: .9; }
+    .pb-board { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .pb-summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+    .pb-progress-txt { font-size: 13px; font-weight: 900; color: var(--brand); }
+    .pb-progress { flex: 1 1 140px; min-width: 120px; height: 9px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .pb-progress > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #059669); border-radius: 999px; transition: width .18s; }
+    .pb-reset { border: 1px solid var(--border); background: #fff; color: var(--ink2); border-radius: 9px; padding: 6px 10px;
+      font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .pb-note { font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.55; margin: 0 0 9px; }
+    .pb-note.warn { color: #b45309; background: var(--amber-bg); border: 1px solid #fcd34d; border-radius: 9px; padding: 7px 9px; }
+    .pb-note.ok { color: var(--brand); background: var(--mint-bg); border: 1px solid #a7f3d0; border-radius: 9px; padding: 7px 9px; }
+    .pb-group { font-size: 12px; font-weight: 900; color: var(--ink2); padding: 7px 2px 4px; margin-top: 4px; border-top: 1px dashed var(--border); }
+    .pb-group:first-of-type { border-top: 0; margin-top: 0; }
+    .pb-row { display: flex; align-items: center; gap: 9px; padding: 7px; border-radius: 11px; border: 1px solid var(--border);
+      background: #fff; margin-bottom: 6px; }
+    .pb-row.done { background: var(--mint-bg); border-color: #a7f3d0; }
+    .pb-row.bad { border-color: #fecdd3; background: #fff7f8; }
+    .pb-check { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; cursor: pointer; }
+    .pb-check input { width: 20px; height: 20px; accent-color: #059669; cursor: pointer; margin: 0; }
+    .pb-no { flex: none; min-width: 34px; text-align: center; font-size: 11.5px; font-weight: 900; color: var(--brand);
+      background: var(--mint-bg); border: 1px solid #a7f3d0; border-radius: 8px; padding: 4px 5px; font-variant-numeric: tabular-nums; }
+    .pb-thumb { flex: none; width: 62px; height: 62px; border-radius: 9px; overflow: hidden; background: #e2e8f0; cursor: zoom-in;
+      border: 1px solid var(--border); display: block; }
+    .pb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pb-thumb.miss { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #b3261e; cursor: default; }
+    .pb-info { flex: 1; min-width: 0; }
+    .pb-scene { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.4; word-break: break-word; }
+    .pb-file { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 2px; word-break: break-all; }
+    .pb-flag { display: inline-block; font-size: 10.5px; font-weight: 800; color: #b45309; background: var(--amber-bg);
+      border: 1px solid #fcd34d; border-radius: 7px; padding: 1px 6px; margin-left: 5px; }
+    .pb-flag.bad { color: #b3261e; background: #fff1f2; border-color: #fecdd3; }
+    @media (max-width: 430px) {
+      .pb-board { padding: 9px; }
+      .pb-thumb { width: 50px; height: 50px; border-radius: 8px; }
+      .pb-no { min-width: 30px; font-size: 11px; }
+      .pb-scene { font-size: 12.5px; }
+    }
     .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* 원고·이미지함 : 서식 복사 · 이미지 일괄 저장 */
@@ -4363,6 +4406,274 @@
       renderClips();
     }
 
+
+    /* ============================================================
+       🧩 사진 배치 대조판 (FOOD-STANDARD-20261224)
+       본문의 `[사진: 장면]` 줄과 photo-map.txt 를 1:1 대조해 사진 번호·썸네일 미리보기를 나란히 보여주고,
+       발행할 때 한 장씩 체크(localStorage slug별 저장)하며 누락·순서 꼬임을 막는다.
+       · 새 형식 `[사진: 장면]` + photo-map.txt → 장면 옆에 사진 번호·파일명·썸네일
+       · 구 형식 `[사진 N - 장면] 파일명` → 줄 안의 파일명으로 그대로 대조(photo-map 없어도 동작)
+       · photo-map.txt 가 없는 일반 글은 대조판 탭을 숨기거나 "photo-map.txt 없음" 안내만 남긴다
+       ============================================================ */
+    const PB_LS_PREFIX = 'woori.photoBoard.v1.';
+    let pbState = null;
+
+    function pbParseBody(body){
+      const lines = String(body || '').replace(/\r\n?/g, '\n').split('\n').map(x => x.trim());
+      const out = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (!line) continue;
+        let m = line.match(/^\[사진\s*:\s*([^\]]+)\]\s*$/);
+        if (m) {
+          out.push({ kind: 'new', scene: m[1].trim(), file: '', no: null, line: i, heading: pbHeadingBefore(lines, i) });
+          continue;
+        }
+        m = line.match(/^\[사진\s*(\d+)\s*[-–—:.]?\s*([^\]]*)\]\s*(\S+)?/);
+        if (m) {
+          const fn = String(m[3] || '').split(/[?#]/)[0].split('/').pop();
+          out.push({ kind: 'old', scene: String(m[2] || '').trim(), file: fn, no: parseInt(m[1], 10), line: i, heading: pbHeadingBefore(lines, i) });
+        }
+      }
+      return out;
+    }
+    function pbHeadingBefore(lines, idx){
+      let j = idx - 1;
+      while (j >= 0 && !lines[j]) j--;
+      if (j < 0) return '';
+      const h = lines[j];
+      if (/^\[(?:사진|이미지|영상)/.test(h)) return '';
+      if (!/^[^A-Za-z0-9가-힣\s]/.test(h)) return '';
+      if (h.length > 42 || /[.?!]$/.test(h)) return '';
+      if (/^[#\[·✔•\-※*]/.test(h) || /^https?:/i.test(h)) return '';
+      return h;
+    }
+    function pbParseMap(text){
+      const out = [];
+      String(text || '').replace(/\r\n?/g, '\n').split('\n').forEach(line => {
+        const t = line.trim();
+        if (!t) return;
+        let m = t.match(/^(\d+)\s*[.)]\s*(\S+)\s*\|+\s*(.+)$/);
+        if (!m) return;
+        let scene = m[3].trim();
+        const sm = scene.match(/^\[?사진\s*:\s*([^\]]+?)\]?$/);
+        if (sm) scene = sm[1].trim();
+        out.push({ no: parseInt(m[1], 10), file: m[2].split(/[?#]/)[0].split('/').pop(), scene: scene });
+      });
+      return out;
+    }
+    function pbFileOf(img, i){
+      const src = String((img && (img.filename || img.url)) || '').split(/[?#]/)[0];
+      return src.split('/').filter(Boolean).pop() || ('image-' + (i + 1));
+    }
+    function pbStateGet(slug){
+      try {
+        const raw = JSON.parse(localStorage.getItem(PB_LS_PREFIX + slug) || '{}');
+        if (raw && typeof raw === 'object' && raw.checked && typeof raw.checked === 'object') return raw;
+      } catch (e) {}
+      return { checked: {} };
+    }
+    function pbStateSave(slug, st){
+      try { localStorage.setItem(PB_LS_PREFIX + slug, JSON.stringify(st)); } catch (e) {}
+    }
+    function pbRowKey(r, i){ return r.file ? ('f:' + r.file) : ('i:' + i); }
+    function pbMapUrl(p){
+      const bu = String((p && p.body_url) || '');
+      if (bu) return bu.replace(/[^\/]*$/, 'photo-map.txt');
+      if (p && p.slug) return 'posts/' + p.slug + '/photo-map.txt';
+      return '';
+    }
+
+    async function pbInit(p, body){
+      const reqId = (pbState && pbState.reqId ? pbState.reqId : 0) + 1;
+      pbState = { reqId: reqId, slug: String((p && p.slug) || ''), rows: [], extras: [], fromMap: false, missingMap: false, visible: false };
+      const tabs = document.getElementById('pbTabs');
+      const board = document.getElementById('photoBoard');
+      const bp = document.getElementById('bodyPreview');
+      if (!tabs || !board || !bp) return;
+      tabs.hidden = true; board.hidden = true; bp.hidden = false;
+      const placeholders = pbParseBody(body);
+      const imgs = Array.isArray(p && p.images) ? p.images : [];
+      const imgByFile = {};
+      imgs.forEach((im, i) => { imgByFile[pbFileOf(im, i)] = im; });
+
+      const cat = String((p && p.category) || '');
+      const isFood = /맛집|체험단|일상|카페/.test(cat) || (p._gate && p._gate.type === 'food');
+      if (!placeholders.length && !isFood) return;   /* 뉴스·공장 글은 대조판을 숨긴다 */
+
+      /* photo-map.txt 내려받기 (새 형식 [사진: 장면] 글이 있을 때만 — 구형 [사진 N] 글은 줄에 파일명이 있어 안 받는다) */
+      const needMap = placeholders.some(x => x.kind === 'new');
+      let mapItems = [];
+      const mapUrl = pbMapUrl(p);
+      if (needMap && mapUrl) {
+        try {
+          const r = await fetch(mapUrl + '?t=' + Date.now());
+          if (r.ok) mapItems = pbParseMap(await r.text());
+        } catch (e) { mapItems = []; }
+      }
+      if (!pbState || pbState.reqId !== reqId) return;   /* 그새 다른 글로 넘어갔으면 버림 */
+
+      const slug = pbState.slug;
+      const rows = [];
+      let mismatches = 0;
+
+      placeholders.forEach((ph, i) => {
+        let item = null;
+        if (ph.kind === 'new') {
+          if (mapItems.length) item = mapItems[i] || null;
+          else if (imgs.length === placeholders.length) {
+            item = { no: i + 1, file: pbFileOf(imgs[i], i), scene: ph.scene };
+          }
+          if (item && item.scene && ph.scene && item.scene !== ph.scene) mismatches++;
+        } else {
+          if (ph.file && imgByFile[ph.file]) {
+            const hit = mapItems.find(x => x.file === ph.file);
+            item = hit || { no: ph.no || (i + 1), file: ph.file, scene: ph.scene };
+          } else if (mapItems.length > i) {
+            item = mapItems[i];
+          } else if (ph.file) {
+            item = { no: ph.no || (i + 1), file: ph.file, scene: ph.scene };
+          }
+        }
+        const file = item ? item.file : '';
+        const img = file ? (imgByFile[file] || null) : null;
+        rows.push({
+          idx: i, ph: ph, map: item, file: file, url: img ? img.url : '',
+          no: item ? item.no : null,
+          sceneText: '[사진: ' + ph.scene + ']',
+          mapScene: item ? item.scene : '',
+          mismatch: !!(item && ph.kind === 'new' && item.scene && item.scene !== ph.scene),
+          missing: !item
+        });
+      });
+
+      /* photo-map에만 있고 본문에는 없는 사진 */
+      const usedFiles = new Set(rows.map(r => r.file).filter(Boolean));
+      const extras = mapItems.filter(m => !usedFiles.has(m.file));
+
+      pbState.rows = rows;
+      pbState.extras = extras;
+      pbState.mapCount = mapItems.length;
+      pbState.mismatches = mismatches;
+      pbState.fromMap = mapItems.length > 0;
+      pbState.missingMap = mapItems.length === 0;
+      pbState.imgCount = imgs.length;
+      pbState.visible = true;
+      pbState.placeholderCount = placeholders.length;
+      pbState.fromInline = placeholders.some(x => x.kind === 'old' && x.file);
+
+      const cnt = document.getElementById('pbTabCnt');
+      if (cnt) cnt.textContent = rows.length ? (rows.length + '장') : '';
+      tabs.hidden = false;
+      pbSwitch('body');
+      pbRender();
+    }
+
+    function pbRender(){
+      if (!pbState) return;
+      const board = document.getElementById('photoBoard');
+      if (!board) return;
+      const rows = pbState.rows || [];
+      const slug = pbState.slug;
+      const st = pbStateGet(slug);
+      const total = rows.length;
+      let doneN = 0;
+      rows.forEach((r, i) => { if (st.checked[pbRowKey(r, i)]) doneN++; });
+      const pct = total ? Math.round(doneN / total * 100) : 0;
+
+      const notes = [];
+      if (!total) {
+        notes.push('<div class="pb-note warn">📭 <b>photo-map.txt 없음</b> — 이 글에는 <b>[사진: 장면]</b> 표기와 photo-map.txt가 없어 대조판을 만들 수 없습니다. (맛집·체험단 새 양식으로 쓴 글만 대조판이 나옵니다.)</div>');
+      } else if (pbState.missingMap) {
+        notes.push(pbState.fromInline
+          ? '<div class="pb-note warn">⚠️ <b>photo-map.txt 없음</b> — 구형 <b>[사진 N - 장면] 파일명</b> 줄에 적힌 파일명으로 대조했습니다. 새 양식(<b>[사진: 장면]</b> + photo-map.txt)이면 장면과 1:1로 더 정확히 맞춥니다.</div>'
+          : '<div class="pb-note warn">⚠️ <b>photo-map.txt 없음</b> — 사진 번호는 이미지 목록 순서로 임시 매칭했습니다. photo-map.txt를 함께 올리면 장면과 정확히 대조됩니다.</div>');
+      } else {
+        notes.push('<div class="pb-note ok">✅ <b>photo-map.txt</b> ' + pbState.mapCount + '장 · 본문 <b>[사진: 장면]</b> ' + total + '곳 1:1 대조' + (pbState.mismatches ? ' · <b>문구 불일치 ' + pbState.mismatches + '곳</b>' : ' · 문구 불일치 없음') + '</div>');
+      }
+      if (pbState.extras && pbState.extras.length) {
+        notes.push('<div class="pb-note warn">📌 <b>photo-map에만 있는 사진 ' + pbState.extras.length + '장</b> (본문에 자리 없음): ' +
+          pbState.extras.map(x => '#' + String(x.no).padStart(2, '0') + ' ' + gateEsc(x.file)).join(', ') + '</div>');
+      }
+      if (doneN === total && total > 0) {
+        notes.push('<div class="pb-note ok">🎉 <b>' + total + ' / ' + total + '장 완료</b> — 모든 자리의 사진을 넣었습니다. 발행 전에 글에서 사진 순서를 한 번만 더 눈으로 확인하세요.</div>');
+      }
+
+      let lastHeading = '';
+      const rowHtml = rows.map((r, i) => {
+        const key = pbRowKey(r, i);
+        const on = !!st.checked[key];
+        let html = '';
+        if (r.ph.heading && r.ph.heading !== lastHeading) {
+          lastHeading = r.ph.heading;
+          html += '<div class="pb-group">' + gateEsc(lastHeading) + '</div>';
+        }
+        const noTxt = r.no ? '#' + String(r.no).padStart(2, '0') : '—';
+        const thumb = r.url
+          ? '<a class="pb-thumb" href="' + gateEsc(r.url) + '" target="_blank" rel="noopener" title="크게 보기"><img src="' + gateEsc(r.url) + '" alt="' + gateEsc(r.ph.scene) + '" loading="lazy" onerror="this.parentNode.classList.add(\'miss\');this.parentNode.textContent=\'누락\';"></a>'
+          : '<span class="pb-thumb miss">사진 없음</span>';
+        const flags = [];
+        if (r.mismatch) flags.push('<span class="pb-flag">⚠️ 문구 불일치: ' + gateEsc(r.mapScene) + '</span>');
+        if (r.missing) flags.push('<span class="pb-flag bad">⚠️ photo-map 매칭 없음</span>');
+        if (!r.url) flags.push('<span class="pb-flag bad">⚠️ 이미지 파일 없음</span>');
+        html += '<div class="pb-row' + (on ? ' done' : '') + (r.mismatch || r.missing ? ' bad' : '') + '" data-pb-row="' + i + '" data-pb-key="' + gateEsc(key) + '">' +
+          '<label class="pb-check" title="발행 시 이 자리에 넣었는지 체크"><input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="pbToggle(' + i + ', this.checked)" aria-label="' + gateEsc(r.sceneText) + ' 넣음"></label>' +
+          '<span class="pb-no">' + noTxt + '</span>' +
+          thumb +
+          '<div class="pb-info">' +
+            '<div class="pb-scene">' + gateEsc(r.sceneText) + flags.join('') + '</div>' +
+            '<div class="pb-file">' + (r.file ? gateEsc(r.file) : '파일 매칭 없음') + '</div>' +
+          '</div>' +
+        '</div>';
+        return html;
+      }).join('');
+
+      board.innerHTML =
+        '<div class="pb-summary">' +
+          '<span class="pb-progress-txt" id="pbProgressTxt">' + (total ? ('진행률 ' + doneN + ' / ' + total + '장 완료') : '대조판 없음') + '</span>' +
+          '<span class="pb-progress" aria-hidden="true"><i id="pbProgressBar" style="width:' + pct + '%"></i></span>' +
+          (total ? '<button type="button" class="pb-reset" id="pbResetBtn" onclick="pbResetChecks()">🔄 체크 초기화</button>' : '') +
+        '</div>' +
+        notes.join('') +
+        (total ? rowHtml : '');
+    }
+
+    function pbSwitch(which){
+      const bp = document.getElementById('bodyPreview');
+      const board = document.getElementById('photoBoard');
+      const tb = document.getElementById('pbTabBody');
+      const td = document.getElementById('pbTabBoard');
+      if (!bp || !board) return;
+      const onBoard = which === 'board' && !!(pbState && pbState.visible);
+      bp.hidden = onBoard;
+      board.hidden = !onBoard;
+      if (tb) tb.classList.toggle('active', !onBoard);
+      if (td) td.classList.toggle('active', onBoard);
+    }
+    function pbToggle(i, on){
+      if (!pbState) return;
+      const rows = pbState.rows || [];
+      if (!rows[i]) return;
+      const slug = pbState.slug;
+      const st = pbStateGet(slug);
+      const key = pbRowKey(rows[i], i);
+      if (on) st.checked[key] = true; else delete st.checked[key];
+      pbStateSave(slug, st);
+      pbRender();
+    }
+    function pbResetChecks(){
+      if (!pbState) return;
+      const slug = pbState.slug;
+      const st = pbStateGet(slug);
+      st.checked = {};
+      pbStateSave(slug, st);
+      pbRender();
+      if (typeof showToast === 'function') showToast('사진 배치 체크를 초기화했습니다');
+    }
+    window.pbSwitch = pbSwitch;
+    window.pbToggle = pbToggle;
+    window.pbResetChecks = pbResetChecks;
+
     async function renderPostDetail(idx) {
       activePostIdx = idx;
       renderPostPills();
@@ -4500,7 +4811,12 @@
               <button class="btn-sub" onclick="copyBodyPlain()">텍스트만</button>
             </div>
           </div>
+          <div class="pb-tabs" id="pbTabs" hidden>
+            <button type="button" class="pb-tab active" id="pbTabBody" data-pb="body" onclick="pbSwitch('body')">📄 원고 본문</button>
+            <button type="button" class="pb-tab" id="pbTabBoard" data-pb="board" onclick="pbSwitch('board')">🧩 사진 배치 대조판 <span class="pb-tabcnt" id="pbTabCnt">-</span></button>
+          </div>
           <div class="body-preview" id="bodyPreview"></div>
+          <div class="pb-board" id="photoBoard" hidden></div>
           <div class="copy-hint">별표(**) 없이 소제목 <b>굵은 글씨</b>·문단 여백·표 서식이 그대로 담깁니다. 블로그 글쓰기에서 <b>Ctrl+V</b> (폰은 입력창을 길게 눌러 [붙여넣기]).</div>
         </div>
 
@@ -4525,6 +4841,7 @@
         document.getElementById('instaPreview').textContent = p.insta_caption;
       }
       bindHookCopy(detail);
+      try { pbInit(p, bodyText); } catch (e) { try { console.error(e); } catch (e2) {} }
     }
 
     function copyInstaCaption(){
