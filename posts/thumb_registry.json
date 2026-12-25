@@ -511,6 +511,17 @@
       "bg_dhash": 14173990318902345728,
       "thumb_sha256": "706bde5ea07b70bc29b3b61a76d846ea4945e477fa89ea5ce37d512d52e5afb8",
       "thumb_dhash": 12886710275792699651
+    },
+    "2026-12-25-sangsaeng-rental-tax-deadline": {
+      "template": "magazine_cover_sangsaeng1231",
+      "palette": "charcoal",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:sangsaeng1231",
+      "thumb_url": "posts/2026-12-25-sangsaeng-rental-tax-deadline/thumb.png",
+      "bg_sha256": "e4548602c237828d4b18a30428a4f1a0ba5a63bb8b1cbd19b0d71701c9f44087",
+      "bg_dhash": 17578668553500794455,
+      "thumb_sha256": "64eca47620c6606cb15cedbdaa51751b66ee8329f68c0e0e9d90e4979749be85",
+      "thumb_dhash": 16989272090116152862
     }
   }
 }
