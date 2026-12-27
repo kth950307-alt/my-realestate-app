@@ -522,6 +522,28 @@
       "bg_dhash": 17578668553500794455,
       "thumb_sha256": "64eca47620c6606cb15cedbdaa51751b66ee8329f68c0e0e9d90e4979749be85",
       "thumb_dhash": 16989272090116152862
+    },
+    "2026-12-27-gimpo-41eok-auction-typo-warning": {
+      "template": "magazine_cover_gimpo41",
+      "palette": "charcoal",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:gimpo41",
+      "thumb_url": "posts/2026-12-27-gimpo-41eok-auction-typo-warning/thumb.png",
+      "bg_sha256": "a2ee9fcdef2c551f0ed6026795c91e50760333de7ca97cadbd05167255f2dbca",
+      "bg_dhash": 9002968835312629755,
+      "thumb_sha256": "0eb0e606d8d0129fa7e0a9cc68cef6e2e4cdb7b2ff8566edd7650e6346b508df",
+      "thumb_dhash": 16927578495984515059
+    },
+    "2026-12-27-cheongdam-gangnam-auction-half-price": {
+      "template": "magazine_cover_cheongdam",
+      "palette": "charcoal",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:cheongdam",
+      "thumb_url": "posts/2026-12-27-cheongdam-gangnam-auction-half-price/thumb.png",
+      "bg_sha256": "5306a027f723d413a200ef22469456a181f0ecc1d022d30da72c942a94b17f6b",
+      "bg_dhash": 15857403888653435904,
+      "thumb_sha256": "680e42c12d23b3909f6ea7fefaab25f3c5d10d88951e8393db0e53c4554bffda",
+      "thumb_dhash": 11245717870238420558
     }
   }
 }
