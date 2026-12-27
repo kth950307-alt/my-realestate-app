@@ -2,19 +2,145 @@
  "blogId": "woorirealestate__",
  "source": "naver PostTitleListAsync",
  "note": "원고함 기발행 글 자동 중복 차단기 대조용 — blog.naver.com/woorirealestate__ 기발행 제목",
- "syncedAt": "2026-12-25T11:26:00+09:00",
- "syncedDateKst": "2026-12-25 11:26",
- "count": 210,
- "requested": 210,
- "pagesFetched": 7,
- "totalBlogPosts": 1080,
- "oldestDate": "2026-10-21",
- "newestDate": "2026-12-25",
+ "syncedAt": "2026-12-27T20:21:13+09:00",
+ "syncedDateKst": "2026-12-27 20:21",
+ "count": 300,
+ "requested": 300,
+ "pagesFetched": 10,
+ "totalBlogPosts": 1094,
+ "oldestDate": "2026-08-05",
+ "newestDate": "2026-12-27",
  "posts": [
+  {
+   "logNo": "224532859620",
+   "title": "강남 아파트 경매 유찰, 65억 청담브르넨 33억 반값…삼성동포스코더샵도 34억, 1월 입찰",
+   "addDate": "4분 전",
+   "date": "2026-12-27",
+   "categoryNo": "33",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224532859620"
+  },
+  {
+   "logNo": "224532663969",
+   "title": "상생임대주택 특례 12월 31일 종료, 임대료 5% 이내 재계약이 마지막…놓치면 실거주 2년 면제 없습니다",
+   "addDate": "3시간 전",
+   "date": "2026-12-27",
+   "categoryNo": "33",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224532663969"
+  },
+  {
+   "logNo": "224532418879",
+   "title": "농구 슛폼 분석 AI 2곳에 맡겨봤습니다 이제 농구도 AI가 필요하다..",
+   "addDate": "7시간 전",
+   "date": "2026-12-27",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224532418879"
+  },
+  {
+   "logNo": "224532417899",
+   "title": "구월동 로데오거리 까치네 떡볶이 내돈내산 후기, 4천 원 계란말이 김밥에 떡볶이 양념 듬뿍",
+   "addDate": "7시간 전",
+   "date": "2026-12-27",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224532417899"
+  },
+  {
+   "logNo": "224531654000",
+   "title": "부천중동맛집 902탭하우스, 교촌·도미노 저리가라 피자 치킨 다 맛있는 집",
+   "addDate": "2026. 12. 26.",
+   "date": "2026-12-26",
+   "categoryNo": "46",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224531654000"
+  },
+  {
+   "logNo": "224530938291",
+   "title": "검단 AA17블록 중흥S-클래스 검단센트럴원 1,417세대, 1월 청약 전 꼭 봐야 할 체크리스트…84㎡만 971세대",
+   "addDate": "2026. 12. 26.",
+   "date": "2026-12-26",
+   "categoryNo": "1",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224530938291"
+  },
+  {
+   "logNo": "224530936012",
+   "title": "과천주암 C2 신혼희망타운 행복주택 342호, 12월 28일 10시 LH청약플러스 접수…55㎡형이 312호",
+   "addDate": "2026. 12. 26.",
+   "date": "2026-12-26",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224530936012"
+  },
+  {
+   "logNo": "224530933173",
+   "title": "청약 달력 12월 28일~1월 1일, 전국 10곳 3,432가구…28일 하루에 무순위 5곳 332세대까지",
+   "addDate": "2026. 12. 26.",
+   "date": "2026-12-26",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224530933173"
+  },
+  {
+   "logNo": "224530941968",
+   "title": "일신나이키 크리스마스 세일, 2개 사면 추가 20%…사브리나 3 101,400원, 조던 13 레트로 207,200원, 농구화 좋아하면 여기 가야 합니다",
+   "addDate": "2026. 12. 26.",
+   "date": "2026-12-26",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224530941968"
+  },
+  {
+   "logNo": "224530905416",
+   "title": "해링턴 플레이스 문래 무순위 128세대, 84㎡ 16억 5,100만부터…12월 28일 하루 접수, 당첨되면 재당첨 10년",
+   "addDate": "2026. 12. 25.",
+   "date": "2026-12-25",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224530905416"
+  },
+  {
+   "logNo": "224530423680",
+   "title": "부천상동마라탕 라메이즈 마라탕 상동점, 국물의 깊이부터 다른 이곳은 마라탕 맛집이 맞습니다.",
+   "addDate": "2026. 12. 25.",
+   "date": "2026-12-25",
+   "categoryNo": "46",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224530423680"
+  },
+  {
+   "logNo": "224530413952",
+   "title": "응암동 미용실 그로잉헤어 응암점, 히피펌 잘하는  응암역 미용실 찾는다면",
+   "addDate": "2026. 12. 25.",
+   "date": "2026-12-25",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224530413952"
+  },
+  {
+   "logNo": "224528207196",
+   "title": "경인선 지하화 이달 말 고시, 9조5,360억, 2040년 완공 전에 확인할 3가지",
+   "addDate": "2026. 12. 25.",
+   "date": "2026-12-25",
+   "categoryNo": "1",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224528207196"
+  },
+  {
+   "logNo": "224530297750",
+   "title": "부천 중동 1기 신도시 5개 구역 특별정비계획 조건부 통과! 내년 상반기 지정·고시, 2027년 물량 2만 3,568호",
+   "addDate": "2026. 12. 25.",
+   "date": "2026-12-25",
+   "categoryNo": "33",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224530297750"
+  },
   {
    "logNo": "224528210919",
    "title": "주담대 소득산정 2027년 1월 1일부터, 성과급 받은 해에 한도 7,500만 원 줄어듭니다",
-   "addDate": "1시간 전",
+   "addDate": "2026. 12. 25.",
    "date": "2026-12-25",
    "categoryNo": "33",
    "parentCategoryNo": "9",
@@ -23,7 +149,7 @@
   {
    "logNo": "224529864715",
    "title": "청라 대성곱 리뉴얼 내돈내산, 선지전골·육회·천엽·소간 서비스에 계란치즈 볶음밥까지",
-   "addDate": "12시간 전",
+   "addDate": "2026. 12. 24.",
    "date": "2026-12-24",
    "categoryNo": "17",
    "parentCategoryNo": "13",
@@ -32,7 +158,7 @@
   {
    "logNo": "224529745731",
    "title": "디에이치 반포124 분양가 확정, 1년 안에 27억을 어떻게 모을까? 중도금 대출 40%만 되는 이유",
-   "addDate": "14시간 전",
+   "addDate": "2026. 12. 24.",
    "date": "2026-12-24",
    "categoryNo": "42",
    "parentCategoryNo": "9",
@@ -41,7 +167,7 @@
   {
    "logNo": "224529544413",
    "title": "가정동 맛집 인천의 왕장어 무한리필 루원시티점, 29,900원에 장어·소고기 등심·육회까지 (루원시티 맛집·루원시티 술집)",
-   "addDate": "18시간 전",
+   "addDate": "2026. 12. 24.",
    "date": "2026-12-24",
    "categoryNo": "17",
    "parentCategoryNo": "13",
@@ -50,7 +176,7 @@
   {
    "logNo": "224529079839",
    "title": "공공기관 지방이전 174곳 확정! 청라 항공안전기술원 김천·부평 한국폴리텍 울산",
-   "addDate": "22시간 전",
+   "addDate": "2026. 12. 24.",
    "date": "2026-12-24",
    "categoryNo": "42",
    "parentCategoryNo": "9",
@@ -1900,6 +2026,690 @@
    "categoryNo": "15",
    "parentCategoryNo": "1",
    "url": "https://blog.naver.com/woorirealestate__/224448752988"
+  },
+  {
+   "logNo": "224446925992",
+   "title": "고덕강일지구 3단지 토지임대부 분양주택 입주자모집공고",
+   "addDate": "2026. 10. 19.",
+   "date": "2026-10-19",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224446925992"
+  },
+  {
+   "logNo": "224446424103",
+   "title": "인천 원창동 1층 315평 단독 공장 창고임대",
+   "addDate": "2026. 10. 19.",
+   "date": "2026-10-19",
+   "categoryNo": "20",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224446424103"
+  },
+  {
+   "logNo": "224445789168",
+   "title": "코스트코 추천상품 내돈내산 17,970원에 무려 2마리 델리 신상품 프라이드치킨 솔직후기 치킨 페어링 매운 소스 꿀조합",
+   "addDate": "2026. 10. 18.",
+   "date": "2026-10-18",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224445789168"
+  },
+  {
+   "logNo": "224444901724",
+   "title": "부평 산곡동맛집 숯불 향 가득한 숙성 프리미엄 원육의 참맛 청춘화로구이 솔직후기",
+   "addDate": "2026. 10. 17.",
+   "date": "2026-10-17",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224444901724"
+  },
+  {
+   "logNo": "224444856030",
+   "title": "부평미용실 추천 부평어드맨즈 혜량 디자이너 커트 다운펌 솔직 후기 ✂️💈",
+   "addDate": "2026. 10. 17.",
+   "date": "2026-10-17",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224444856030"
+  },
+  {
+   "logNo": "224441641359",
+   "title": "루원시티맛집 18년 전통 원조의 귀환! 꽉 찬 곱과 두툼한 염통에 반한 '곰순네돌곱창 루원시티가정점' 솔직후기",
+   "addDate": "2026. 10. 14.",
+   "date": "2026-10-14",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224441641359"
+  },
+  {
+   "logNo": "224441528501",
+   "title": "서해구맛집 55년 전통의 역대급 매운간짜장과 묵직한 고추차돌짬뽕 동락반점 가정점 솔직후기",
+   "addDate": "2026. 10. 14.",
+   "date": "2026-10-14",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224441528501"
+  },
+  {
+   "logNo": "224440056822",
+   "title": "서울지역본부 2026년 2차 비분양전환형 든든전세주택 입주자 모집 총정리",
+   "addDate": "2026. 10. 13.",
+   "date": "2026-10-13",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224440056822"
+  },
+  {
+   "logNo": "224439995239",
+   "title": "코스트코 간식 추천 빈츠 상위호환 인생 과자 발견! 부르봉 알포트(Alfort) 내돈내산 찐후기 🍫🚢",
+   "addDate": "2026. 10. 13.",
+   "date": "2026-10-13",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224439995239"
+  },
+  {
+   "logNo": "224439964318",
+   "title": "후쿠오카 필수 쇼핑리스트 멘베이보다 더 맛있는 인생 과자 발견! 하카타 후우미안(風美庵) 명란 새우 센베이 솔직 후기 🦐🍘",
+   "addDate": "2026. 10. 13.",
+   "date": "2026-10-13",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224439964318"
+  },
+  {
+   "logNo": "224438343559",
+   "title": "부천맛집 살이 쏙쏙 발라지는 부드러운 국물닭발과 고소한 소금막창의 환상 조합! 신중동역맛집 닭발자국 중동점 솔직후기",
+   "addDate": "2026. 10. 11.",
+   "date": "2026-10-11",
+   "categoryNo": "46",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224438343559"
+  },
+  {
+   "logNo": "224434347650",
+   "title": "부천신중동맛집 푸짐한 생오리주물럭  야장 감성 터지는 주물공장 신중동점 솔직후기",
+   "addDate": "2026. 10. 7.",
+   "date": "2026-10-07",
+   "categoryNo": "46",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224434347650"
+  },
+  {
+   "logNo": "224433590568",
+   "title": "상동역 고기집 정육왕도 반한 두툼한 주먹고기와 3종 젓갈의 극강 조합! 야장 감성 터지는 '사나이식당 부천상동본점' 솔직후기",
+   "addDate": "2026. 10. 7.",
+   "date": "2026-10-07",
+   "categoryNo": "46",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224433590568"
+  },
+  {
+   "logNo": "224430644725",
+   "title": "[인천 가좌동 맛집 내돈내산] 주차 편하고 푸짐한 보리밥 한상차림! '작은정원 쭈꾸미볶음' 솔직후기 (오이냉국 & 된장찌개 기본 제공)",
+   "addDate": "2026. 10. 4.",
+   "date": "2026-10-04",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224430644725"
+  },
+  {
+   "logNo": "224430631601",
+   "title": "[광장시장 맛집 내돈내산] 바가지 걱정 끝! 마약김밥·녹두빈대떡·쌀떡볶이 3종 세트 종결지 '모녀김밥' 솔직후기",
+   "addDate": "2026. 10. 3.",
+   "date": "2026-10-03",
+   "categoryNo": "46",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224430631601"
+  },
+  {
+   "logNo": "224430621047",
+   "title": "왕십리 맛집 성시경 맛집 국물이 끝내주는 온면과 육즙 가득 눈꽃 고기만두 '춘향미엔 왕십리본점' 내돈내산 솔직후기",
+   "addDate": "2026. 10. 3.",
+   "date": "2026-10-03",
+   "categoryNo": "46",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224430621047"
+  },
+  {
+   "logNo": "224429512373",
+   "title": "[청라세차] 24시 자동화 프리미엄 케어! '웰컴워시 원창점' 캐스퍼 노터치 세차 & 무제한 구독권 솔직 체험기 🚗💦",
+   "addDate": "2026. 10. 2.",
+   "date": "2026-10-02",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224429512373"
+  },
+  {
+   "logNo": "224425299677",
+   "title": "청라우동맛집 35년 전통의 고추장 연탄불고기와 칼칼한 메밀우동의 환상 조합 메탄집 청라본점 점심특선 솔직후기",
+   "addDate": "2026. 9. 28.",
+   "date": "2026-09-28",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224425299677"
+  },
+  {
+   "logNo": "224423841950",
+   "title": "강남 농구 슈팅레슨 솔직후기 이정준 코치님의 스테이포커스 슈팅교정 1:1 트레이닝 1회차 찐후기",
+   "addDate": "2026. 9. 27.",
+   "date": "2026-09-27",
+   "categoryNo": "47",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224423841950"
+  },
+  {
+   "logNo": "224423830777",
+   "title": "청주 명물 오픈런으로 맛본 쫄쫄호떡 솔직후기! 겉바속딱 설탕 코팅 호떡 내돈내산 찐후기",
+   "addDate": "2026. 9. 27.",
+   "date": "2026-09-27",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224423830777"
+  },
+  {
+   "logNo": "224422679999",
+   "title": "압구정 핫플 스투시 서울 첫 방문기! 웨이팅 40분 솔직 후기  슈프림 비교 & 직원 후기 🧢🛹",
+   "addDate": "2026. 9. 25.",
+   "date": "2026-09-25",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224422679999"
+  },
+  {
+   "logNo": "224422363052",
+   "title": "부천역 맛집 하이디라오 부천점 솔직후기! 첫방문 꿀조합(토마토탕+우유마라)부터 건희소스, 수타면 쇼까지 완벽 공략법",
+   "addDate": "2026. 9. 25.",
+   "date": "2026-09-25",
+   "categoryNo": "46",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224422363052"
+  },
+  {
+   "logNo": "224420930570",
+   "title": "인천 서구 식품공장 임대 HACCP 인증 완비 금곡동 2층 91평 육가공 식품공장 임대",
+   "addDate": "2026. 9. 23.",
+   "date": "2026-09-23",
+   "categoryNo": "43",
+   "parentCategoryNo": "43",
+   "url": "https://blog.naver.com/woorirealestate__/224420930570"
+  },
+  {
+   "logNo": "224420064931",
+   "title": "부천대장 공공주택지구 A2블록 부천대장 하우스토리 디센트 입주자 모집공고 내용",
+   "addDate": "2026. 9. 22.",
+   "date": "2026-09-22",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224420064931"
+  },
+  {
+   "logNo": "224419993000",
+   "title": "인천계양 A6블록 공공분양주택 입주자모집공고  대장신도시 계양신도시",
+   "addDate": "2026. 9. 22.",
+   "date": "2026-09-22",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224419993000"
+  },
+  {
+   "logNo": "224418846257",
+   "title": "인천 서해구 사무실 임대 가재울역 역세권  가좌동 2층 55평 저렴한 사무실 임대",
+   "addDate": "2026. 9. 21.",
+   "date": "2026-09-21",
+   "categoryNo": "30",
+   "parentCategoryNo": "30",
+   "url": "https://blog.naver.com/woorirealestate__/224418846257"
+  },
+  {
+   "logNo": "224417652159",
+   "title": "노량진 수산시장 횟집 바가지 걱정 없는 인어교주해적단으로 예약한 땅끝마을 '민어스페셜' 대자 솔직후기 초장집 해운대 후기",
+   "addDate": "2026. 9. 20.",
+   "date": "2026-09-20",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224417652159"
+  },
+  {
+   "logNo": "224417586753",
+   "title": "부천 역곡 맛집 입소문 난 '아빠짬뽕' 솔직후기! 불향 짬뽕과 탕수육 내돈내산 후기",
+   "addDate": "2026. 9. 20.",
+   "date": "2026-09-20",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224417586753"
+  },
+  {
+   "logNo": "224415843943",
+   "title": "인천 서구 사무실 임대 가재울역 역세권 가좌동 2층 23평 초가성비 사무실 임대",
+   "addDate": "2026. 9. 18.",
+   "date": "2026-09-18",
+   "categoryNo": "30",
+   "parentCategoryNo": "30",
+   "url": "https://blog.naver.com/woorirealestate__/224415843943"
+  },
+  {
+   "logNo": "224415769024",
+   "title": "인천 가좌동 식품공장 임대 지하 1층 300평 월 500만원 냉동·냉장 약 50평  육가공 공장 시설 협의",
+   "addDate": "2026. 9. 18.",
+   "date": "2026-09-18",
+   "categoryNo": "43",
+   "parentCategoryNo": "43",
+   "url": "https://blog.naver.com/woorirealestate__/224415769024"
+  },
+  {
+   "logNo": "224414795818",
+   "title": "대성마켓 제철 신안 활새우1kg 1만 원대 파격 특가! 활새우 전국 최저가",
+   "addDate": "2026. 9. 17.",
+   "date": "2026-09-17",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224414795818"
+  },
+  {
+   "logNo": "224413775648",
+   "title": "인천 제물포구 공장 임대 호이스트 2.8톤 있는송현동 1층 75평 공장 임대  2층 사무실",
+   "addDate": "2026. 9. 16.",
+   "date": "2026-09-16",
+   "categoryNo": "15",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224413775648"
+  },
+  {
+   "logNo": "224412428824",
+   "title": "청라 야끼니꾸 맛집 하나레 신메뉴 블라썸 코스로 제대로 힐링하고 온 '야끼니꾸 하나레' 솔직후기",
+   "addDate": "2026. 9. 15.",
+   "date": "2026-09-15",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224412428824"
+  },
+  {
+   "logNo": "224412367777",
+   "title": "[인천 서구 공장 임대]  석남동 1층 60평 소형공장 창고 임대 동력충분",
+   "addDate": "2026. 9. 15.",
+   "date": "2026-09-15",
+   "categoryNo": "15",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224412367777"
+  },
+  {
+   "logNo": "224412320587",
+   "title": "[제철 활새우 택배] 가을 제철 신안 생새우 1kg 내돈내산! 완도총각네 수산물 내돈내산 🦐✨",
+   "addDate": "2026. 9. 15.",
+   "date": "2026-09-15",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224412320587"
+  },
+  {
+   "logNo": "224411070499",
+   "title": "[인천 서구 냉동창고 임대] 14평 냉동고 설비 및 축산물시장 인접! 가좌동 1층 23평 육가공 유통창고 임대",
+   "addDate": "2026. 9. 14.",
+   "date": "2026-09-14",
+   "categoryNo": "43",
+   "parentCategoryNo": "43",
+   "url": "https://blog.naver.com/woorirealestate__/224411070499"
+  },
+  {
+   "logNo": "224411010462",
+   "title": "인천 북항 창고 임대  대형차 작업 최상 및 사무실 구비 원창동 1층 147평 + 2층 34평 창고 임대",
+   "addDate": "2026. 9. 14.",
+   "date": "2026-09-14",
+   "categoryNo": "16",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224411010462"
+  },
+  {
+   "logNo": "224409427055",
+   "title": "청라삼계탕맛집 이만기도 인정한 진한 한방 국물! 부드러운 닭고기와 찰밥 보양식 '건강약초삼계탕 청라점' 솔직후기",
+   "addDate": "2026. 9. 12.",
+   "date": "2026-09-12",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224409427055"
+  },
+  {
+   "logNo": "224407033166",
+   "title": "인천 서구 공장 임대 가재울역 인근 가좌동 1층 60평 소형공장 임대",
+   "addDate": "2026. 9. 10.",
+   "date": "2026-09-10",
+   "categoryNo": "15",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224407033166"
+  },
+  {
+   "logNo": "224405032586",
+   "title": "서구청맛집 노량진 새벽 경매로 공수해 맛과 가성비 다 챙긴 오마카세 '스시분초' 솔직후기",
+   "addDate": "2026. 9. 8.",
+   "date": "2026-09-08",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224405032586"
+  },
+  {
+   "logNo": "224403415303",
+   "title": "인천 서해구 공장 임대 화물승강기 완비 및 평당 15,000원대 초가성비 가좌동 3층 119평 공장 창고 임대",
+   "addDate": "2026. 9. 7.",
+   "date": "2026-09-07",
+   "categoryNo": "16",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224403415303"
+  },
+  {
+   "logNo": "224401076195",
+   "title": "송도 화덕피자 맛집 피자 257 송도 센트럴파크점, 유럽 감성 야장에서 즐기는 수제 화덕피자 솔직후기",
+   "addDate": "2026. 9. 4.",
+   "date": "2026-09-04",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224401076195"
+  },
+  {
+   "logNo": "224400993879",
+   "title": "청라 맛집 15년 터줏대감  2+1 가성비 폭발하는 숯불닭갈비  '논닭숯불닭갈비 청라본점' 솔직후기",
+   "addDate": "2026. 9. 4.",
+   "date": "2026-09-04",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224400993879"
+  },
+  {
+   "logNo": "224399937545",
+   "title": "컴퓨터 수리 솔직후기 숨고 출장 점검비 4만 원 내고 동네 매장에서 반값 수리한 내돈내산 썰 💻",
+   "addDate": "2026. 9. 3.",
+   "date": "2026-09-03",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224399937545"
+  },
+  {
+   "logNo": "224399913242",
+   "title": "청라 컴퓨터수리 내돈내산 단골 확정! 덤탱이 없는  사장님께 반값 수리받고 온 솔직 후기 💻🔧",
+   "addDate": "2026. 9. 3.",
+   "date": "2026-09-03",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224399913242"
+  },
+  {
+   "logNo": "224399722154",
+   "title": "가좌동 1층 65평 공장 창고 임대 공유마당 구비 차량작업 수월",
+   "addDate": "2026. 9. 3.",
+   "date": "2026-09-03",
+   "categoryNo": "15",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224399722154"
+  },
+  {
+   "logNo": "224397428656",
+   "title": "인천 서해구 단독공장 임대 호이스트 2기 및 사무동 완비 석남동 1층 139평 천막 20평",
+   "addDate": "2026. 9. 1.",
+   "date": "2026-09-01",
+   "categoryNo": "16",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224397428656"
+  },
+  {
+   "logNo": "224397145265",
+   "title": "[용산 아이맥스] '오디세이' 용아맥 관람 찐 후기! 오른쪽 끝자리 솔직 후기 🎬✨",
+   "addDate": "2026. 9. 1.",
+   "date": "2026-09-01",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224397145265"
+  },
+  {
+   "logNo": "224397107048",
+   "title": "청라 루원시티맛집 채운담 샤브샤브 & 60여 가지 프리미엄 샐러드바 뷔페 솔직후기",
+   "addDate": "2026. 9. 1.",
+   "date": "2026-09-01",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224397107048"
+  },
+  {
+   "logNo": "224396326776",
+   "title": "2026년 2차 SH 행복주택 입주자모집 공고 완벽 정리 (서울리츠 포함 총 1,484호)",
+   "addDate": "2026. 8. 31.",
+   "date": "2026-08-31",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224396326776"
+  },
+  {
+   "logNo": "224396061953",
+   "title": "인천 서해구 공장 임대 호이스트 3톤 가좌동 1층 95평 단독공장 임대",
+   "addDate": "2026. 8. 31.",
+   "date": "2026-08-31",
+   "categoryNo": "15",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224396061953"
+  },
+  {
+   "logNo": "224395820699",
+   "title": "인천 서해구 공장 임대 경서동 1층 129평 공장 임대",
+   "addDate": "2026. 8. 31.",
+   "date": "2026-08-31",
+   "categoryNo": "16",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224395820699"
+  },
+  {
+   "logNo": "224394313652",
+   "title": "[부천 고기집] 가성비 좋은 커플세트가 완벽했던 '한우집 투뿔사위 부천직영점' 솔직후기",
+   "addDate": "2026. 8. 29.",
+   "date": "2026-08-29",
+   "categoryNo": "46",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224394313652"
+  },
+  {
+   "logNo": "224393069249",
+   "title": "[인천 석남 맛집] 전국 3대 짬뽕의 위엄! 묵직하고 진한 차돌짬뽕에 제대로 반한 고구려짬뽕10101 석남점 솔직후기",
+   "addDate": "2026. 8. 28.",
+   "date": "2026-08-28",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224393069249"
+  },
+  {
+   "logNo": "224391922990",
+   "title": "인천 가좌동 1층 150평 무권리 식품공장 임대 냉동창고",
+   "addDate": "2026. 8. 27.",
+   "date": "2026-08-27",
+   "categoryNo": "43",
+   "parentCategoryNo": "43",
+   "url": "https://blog.naver.com/woorirealestate__/224391922990"
+  },
+  {
+   "logNo": "224391851633",
+   "title": "인천 서구 공장 임대 전체 리모델링 완료  석남동 1층 119평 공장 임대",
+   "addDate": "2026. 8. 27.",
+   "date": "2026-08-27",
+   "categoryNo": "16",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224391851633"
+  },
+  {
+   "logNo": "224389642918",
+   "title": "[부천 짬뽕]확장이전으로 더 쾌적해진 괴안동 맛집!  짜장  짬뽕 탕수육 알뜰세트에 반한 '연짬뽕' 솔직후기",
+   "addDate": "2026. 8. 25.",
+   "date": "2026-08-25",
+   "categoryNo": "46",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224389642918"
+  },
+  {
+   "logNo": "224389550897",
+   "title": "[부천역미용실] 깔끔한 다운펌 & 컷의 정석 '인히어센트 부천대점' 현 디자이너 솔직 후기  ✂️💈",
+   "addDate": "2026. 8. 25.",
+   "date": "2026-08-25",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224389550897"
+  },
+  {
+   "logNo": "224388256304",
+   "title": "정부 8·13 부동산 정책 핵심 요약! 신규 택지 지정부터 혼인신고 페널티 해소까지🏡✨",
+   "addDate": "2026. 8. 24.",
+   "date": "2026-08-24",
+   "categoryNo": "45",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224388256304"
+  },
+  {
+   "logNo": "224384544361",
+   "title": "[부천맛집] 1,000평 규모의 럭셔리 룸식당! 육즙 터지는돼지생갈비와 명품 8첩 상차림에 반한 '경인로570숯불구이' 솔직후기",
+   "addDate": "2026. 8. 20.",
+   "date": "2026-08-20",
+   "categoryNo": "46",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224384544361"
+  },
+  {
+   "logNo": "224384312539",
+   "title": "[인천 미추홀구 공장 임대] 도화 1층 145평 공장 창고 임대",
+   "addDate": "2026. 8. 20.",
+   "date": "2026-08-20",
+   "categoryNo": "16",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224384312539"
+  },
+  {
+   "logNo": "224384279022",
+   "title": "인천 도화동 1층 115평 저렴한 공장 창고 임대",
+   "addDate": "2026. 8. 20.",
+   "date": "2026-08-20",
+   "categoryNo": "16",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224384279022"
+  },
+  {
+   "logNo": "224382591841",
+   "title": "[청라 맛집] 인생 양꼬치를 맛보고 온 도문일야 두툼한 고기 두께와 가성비에 반한 솔직후기",
+   "addDate": "2026. 8. 18.",
+   "date": "2026-08-18",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224382591841"
+  },
+  {
+   "logNo": "224382214036",
+   "title": "[부동산 팩트체크] 재개발 빌라 사도 될까? 수억 날리는 '물딱지' 완벽 분석 & 실전 방어법 🚨",
+   "addDate": "2026. 8. 18.",
+   "date": "2026-08-18",
+   "categoryNo": "33",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224382214036"
+  },
+  {
+   "logNo": "224382032730",
+   "title": "[2026년 1차 일반주택형 미리내집] 신혼·신생아 매입임대주택Ⅱ 128세대 입주자 모집공고 완벽 분석 & 청약 팩트체크 🏡✨",
+   "addDate": "2026. 8. 18.",
+   "date": "2026-08-18",
+   "categoryNo": "42",
+   "parentCategoryNo": "9",
+   "url": "https://blog.naver.com/woorirealestate__/224382032730"
+  },
+  {
+   "logNo": "224380496518",
+   "title": "[청라맛집] 살살 녹는 우대갈비 재방문 후기 호수공원 근처 가족 모임 및 회식장소 추천 돌담우대갈비",
+   "addDate": "2026. 8. 16.",
+   "date": "2026-08-16",
+   "categoryNo": "17",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224380496518"
+  },
+  {
+   "logNo": "224377234007",
+   "title": "인천 서해구 공장 임대 원창동 1층 117평 + 2층 117평 제조 공장 창고 임대",
+   "addDate": "2026. 8. 13.",
+   "date": "2026-08-13",
+   "categoryNo": "20",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224377234007"
+  },
+  {
+   "logNo": "224376494467",
+   "title": "인천 서해구 상가 임대 식품 제조장 적합 원창동 1층 29평 제1종 근생상가 임대",
+   "addDate": "2026. 8. 12.",
+   "date": "2026-08-12",
+   "categoryNo": "30",
+   "parentCategoryNo": "30",
+   "url": "https://blog.naver.com/woorirealestate__/224376494467"
+  },
+  {
+   "logNo": "224376238895",
+   "title": "인천 서해구 공장 매매 해썹 인증 시설 완비 석남동 대지 197평, 연면적 268평 식품공장 매매",
+   "addDate": "2026. 8. 12.",
+   "date": "2026-08-12",
+   "categoryNo": "43",
+   "parentCategoryNo": "43",
+   "url": "https://blog.naver.com/woorirealestate__/224376238895"
+  },
+  {
+   "logNo": "224376071987",
+   "title": "인천 서구 공장 매매 해썹시공중인 원창동 식품공장 매매",
+   "addDate": "2026. 8. 12.",
+   "date": "2026-08-12",
+   "categoryNo": "43",
+   "parentCategoryNo": "43",
+   "url": "https://blog.naver.com/woorirealestate__/224376071987"
+  },
+  {
+   "logNo": "224375995700",
+   "title": "인천 서해구 공장 임대 경서동 1층 110평 가성비 공장 창고 임대",
+   "addDate": "2026. 8. 12.",
+   "date": "2026-08-12",
+   "categoryNo": "16",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224375995700"
+  },
+  {
+   "logNo": "224374559045",
+   "title": "[청라 핫플] 역대급 규모! 다이소 인천청라3호점 오픈 방문 찐 후기 품절대란 바다포도팩 득템",
+   "addDate": "2026. 8. 11.",
+   "date": "2026-08-11",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224374559045"
+  },
+  {
+   "logNo": "224373731832",
+   "title": "석남동 2층 75평 공장 창고 임대 화물승강기 2T",
+   "addDate": "2026. 8. 10.",
+   "date": "2026-08-10",
+   "categoryNo": "15",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224373731832"
+  },
+  {
+   "logNo": "224371127047",
+   "title": "청라 핫플 메가타운약국 2탄 오픈 이벤트부터 품절 대란 품목(리포직·아젤리아·애크논) & 키즈 영양제까지 🛒💊",
+   "addDate": "2026. 8. 7.",
+   "date": "2026-08-07",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224371127047"
+  },
+  {
+   "logNo": "224369838891",
+   "title": "청라 소식 드디어 오늘 오픈! 300평 창고형 '메가타운약국' 오픈 방문 찐 후기 비맥스제트 역대급 가격 🛒💊",
+   "addDate": "2026. 8. 6.",
+   "date": "2026-08-06",
+   "categoryNo": "18",
+   "parentCategoryNo": "13",
+   "url": "https://blog.naver.com/woorirealestate__/224369838891"
+  },
+  {
+   "logNo": "224368899342",
+   "title": "인천 서해구 공장 임대 경서동 1층 200평 가성비 공장 창고 임대",
+   "addDate": "2026. 8. 5.",
+   "date": "2026-08-05",
+   "categoryNo": "19",
+   "parentCategoryNo": "1",
+   "url": "https://blog.naver.com/woorirealestate__/224368899342"
   }
  ]
 }
