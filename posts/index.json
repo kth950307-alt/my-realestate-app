@@ -1,5 +1,505 @@
 [
   {
+    "slug": "2026-12-27-dingtian-yongsan",
+    "date": "2026-12-27",
+    "category": "맛집·체험단",
+    "short_title": "딩티엔 용산점 · 마파두부·어향가지·옌수지 60,500원",
+    "title": "용산역 대만음식 딩티엔 용산점, 마파두부·어향가지·대만치킨 4가지 60,500원, 맥주 안주로 다시 갑니다",
+    "alt_titles": [
+      "용산 대만음식 딩티엔 용산점, 고수·마라 마파두부에 바삭한 어향가지까지 솔직 후기",
+      "딩티엔 용산점, 용산역 1번 출구 566m 대만 요리 4가지 가격과 영업시간",
+      "용산 골목 대만음식 딩티엔, 옌수지(대만치킨)는 밥보다 맥주 안주로 딱"
+    ],
+    "body_url": "posts/2026-12-27-dingtian-yongsan/body.txt",
+    "images": [
+      {
+        "label": "도로에서 본 외관",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_134955.jpg",
+        "filename": "20261227_134955.jpg"
+      },
+      {
+        "label": "입구 스탠드 배너",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135005.jpg",
+        "filename": "20261227_135005.jpg"
+      },
+      {
+        "label": "가게 앞 메뉴판",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135009.jpg",
+        "filename": "20261227_135009.jpg"
+      },
+      {
+        "label": "어향가지·마파두부 배너",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135014.jpg",
+        "filename": "20261227_135014.jpg"
+      },
+      {
+        "label": "카운터와 술 항아리",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135049.jpg",
+        "filename": "20261227_135049.jpg"
+      },
+      {
+        "label": "창가 좌석과 입구",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135105.jpg",
+        "filename": "20261227_135105.jpg"
+      },
+      {
+        "label": "나무 문과 창가 테이블",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135133.jpg",
+        "filename": "20261227_135133.jpg"
+      },
+      {
+        "label": "창가와 출입문",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135140.jpg",
+        "filename": "20261227_135140.jpg"
+      },
+      {
+        "label": "카운터",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135347.jpg",
+        "filename": "20261227_135347.jpg"
+      },
+      {
+        "label": "鼎天 로고 벽면",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140843.jpg",
+        "filename": "20261227_140843.jpg"
+      },
+      {
+        "label": "鼎天 로고와 홀",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140846.jpg",
+        "filename": "20261227_140846.jpg"
+      },
+      {
+        "label": "창가에서 본 골목",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_142517.jpg",
+        "filename": "20261227_142517.jpg"
+      },
+      {
+        "label": "기본 반찬 무절임",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135119.jpg",
+        "filename": "20261227_135119.jpg"
+      },
+      {
+        "label": "딩티엔 종이백",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135328.jpg",
+        "filename": "20261227_135328.jpg"
+      },
+      {
+        "label": "마파두부덮밥 첫 상",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135738.jpg",
+        "filename": "20261227_135738.jpg"
+      },
+      {
+        "label": "마파두부덮밥과 공기밥",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135800.jpg",
+        "filename": "20261227_135800.jpg"
+      },
+      {
+        "label": "마파두부 클로즈업",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135741.jpg",
+        "filename": "20261227_135741.jpg"
+      },
+      {
+        "label": "마파두부 한 숟갈",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135805.jpg",
+        "filename": "20261227_135805.jpg"
+      },
+      {
+        "label": "두부 건져 올리기",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135813.jpg",
+        "filename": "20261227_135813.jpg"
+      },
+      {
+        "label": "밥에 얹은 마파두부",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135947.jpg",
+        "filename": "20261227_135947.jpg"
+      },
+      {
+        "label": "마파두부 그릇 가득",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135958.jpg",
+        "filename": "20261227_135958.jpg"
+      },
+      {
+        "label": "마파두부 한 입",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140029.jpg",
+        "filename": "20261227_140029.jpg"
+      },
+      {
+        "label": "공기밥",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135744(0).jpg",
+        "filename": "20261227_135744(0).jpg"
+      },
+      {
+        "label": "마파두부 두 번째 숟갈",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140114.jpg",
+        "filename": "20261227_140114.jpg"
+      },
+      {
+        "label": "우육쌀국수",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140129.jpg",
+        "filename": "20261227_140129.jpg"
+      },
+      {
+        "label": "우육쌀국수와 마파두부",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140132.jpg",
+        "filename": "20261227_140132.jpg"
+      },
+      {
+        "label": "네 가지 메뉴 한 상",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140110.jpg",
+        "filename": "20261227_140110.jpg"
+      },
+      {
+        "label": "네 가지 메뉴 두 번째",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140116.jpg",
+        "filename": "20261227_140116.jpg"
+      },
+      {
+        "label": "어향가지",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140141.jpg",
+        "filename": "20261227_140141.jpg"
+      },
+      {
+        "label": "어향가지 클로즈업",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140152.jpg",
+        "filename": "20261227_140152.jpg"
+      },
+      {
+        "label": "어향가지 집어 올리기",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140233.jpg",
+        "filename": "20261227_140233.jpg"
+      },
+      {
+        "label": "어향가지 단면",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140630.jpg",
+        "filename": "20261227_140630.jpg"
+      },
+      {
+        "label": "어향가지 한 입",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140705.jpg",
+        "filename": "20261227_140705.jpg"
+      },
+      {
+        "label": "어향가지 한 점",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140735(0).jpg",
+        "filename": "20261227_140735(0).jpg"
+      },
+      {
+        "label": "옌수지 대만치킨 한 접시",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140802.jpg",
+        "filename": "20261227_140802.jpg"
+      },
+      {
+        "label": "옌수지와 어향가지",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_141043.jpg",
+        "filename": "20261227_141043.jpg"
+      },
+      {
+        "label": "치킨 한 점 집게로",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_141522.jpg",
+        "filename": "20261227_141522.jpg"
+      },
+      {
+        "label": "치킨과 그린빈",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_135920.jpg",
+        "filename": "20261227_135920.jpg"
+      },
+      {
+        "label": "알감자 한 점",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140242.jpg",
+        "filename": "20261227_140242.jpg"
+      },
+      {
+        "label": "치킨 단면",
+        "url": "posts/2026-12-27-dingtian-yongsan/20261227_140136.jpg",
+        "filename": "20261227_140136.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-27-yeokgok-bukgyeong",
+    "date": "2026-12-27",
+    "category": "맛집·내돈내산",
+    "short_title": "역곡 북경 · 양념탕수육+간짜장 세트 22,000원 · 마파두부밥 10,000원",
+    "title": "역곡 중국집 북경, 양념탕수육·간짜장·마파두부밥 3접시 38,000원, 탕수육은 여기가 1등",
+    "alt_titles": [
+      "부천 역곡 북경, 특제 소스 양념탕수육이 1등인 이유",
+      "역곡역 중국집 북경 내돈내산, 양념탕수육·불향 간짜장·마파두부밥·군만두 후기",
+      "역곡 북경 메뉴 가격, 양념탕수육 세트 22,000원·마파두부밥 10,000원·영업시간 10:00~22:00"
+    ],
+    "body_url": "posts/2026-12-27-yeokgok-bukgyeong/body.txt",
+    "images": [
+      {
+        "label": "테이블에 차려진 양념탕수육과 간짜장",
+        "url": "posts/2026-12-27-yeokgok-bukgyeong/20261226_135225.jpg",
+        "filename": "20261226_135225.jpg"
+      },
+      {
+        "label": "홀 안쪽과 큰 창문",
+        "url": "posts/2026-12-27-yeokgok-bukgyeong/20261226_135229.jpg",
+        "filename": "20261226_135229.jpg"
+      },
+      {
+        "label": "벽면 메뉴판",
+        "url": "posts/2026-12-27-yeokgok-bukgyeong/20261226_135227.jpg",
+        "filename": "20261226_135227.jpg"
+      },
+      {
+        "label": "양념탕수육",
+        "url": "posts/2026-12-27-yeokgok-bukgyeong/20261226_135200.jpg",
+        "filename": "20261226_135200.jpg"
+      },
+      {
+        "label": "양념탕수육 다른 각도",
+        "url": "posts/2026-12-27-yeokgok-bukgyeong/20261226_142220.jpg",
+        "filename": "20261226_142220.jpg"
+      },
+      {
+        "label": "간짜장 소스",
+        "url": "posts/2026-12-27-yeokgok-bukgyeong/20261226_135208.jpg",
+        "filename": "20261226_135208.jpg"
+      },
+      {
+        "label": "간짜장 면 접시",
+        "url": "posts/2026-12-27-yeokgok-bukgyeong/20261226_135224.jpg",
+        "filename": "20261226_135224.jpg"
+      },
+      {
+        "label": "간짜장 면발",
+        "url": "posts/2026-12-27-yeokgok-bukgyeong/20261226_135244.jpg",
+        "filename": "20261226_135244.jpg"
+      },
+      {
+        "label": "마파두부밥",
+        "url": "posts/2026-12-27-yeokgok-bukgyeong/20261226_135202.jpg",
+        "filename": "20261226_135202.jpg"
+      },
+      {
+        "label": "군만두 여섯 개",
+        "url": "posts/2026-12-27-yeokgok-bukgyeong/20261226_135422.jpg",
+        "filename": "20261226_135422.jpg"
+      },
+      {
+        "label": "군만두 단면",
+        "url": "posts/2026-12-27-yeokgok-bukgyeong/20261226_142602.jpg",
+        "filename": "20261226_142602.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-27-jamsil-bondi",
+    "date": "2026-12-27",
+    "category": "맛집·내돈내산",
+    "short_title": "본디 잠실본점 · 큰 한판 79,000원 · 장작 껍데기",
+    "title": "잠실 고기집 본디 잠실본점, 직원이 다 구워주는 큰 한판 79,000원, 장작 껍데기 꼭 드세요",
+    "alt_titles": [
+      "송리단길 고기집 본디 잠실본점, 큰 한판·장작 껍데기·수제 청국장 후기",
+      "잠실 본디, 석촌역 2번 출구 309m 직원이 다 구워주는 돼지고기 한판",
+      "잠실 송리단길 본디 내돈내산, 큰 한판 79,000원·열무 물냉면 7,000원·영업시간 12:00~22:30"
+    ],
+    "body_url": "posts/2026-12-27-jamsil-bondi/body.txt",
+    "images": [
+      {
+        "label": "저녁 본디 외관과 장작",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_205705.jpg",
+        "filename": "20261226_205705.jpg"
+      },
+      {
+        "label": "음료 냉장고와 주방",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_205035.jpg",
+        "filename": "20261226_205035.jpg"
+      },
+      {
+        "label": "수제 청국장",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_201554.jpg",
+        "filename": "20261226_201554.jpg"
+      },
+      {
+        "label": "불판에 오르는 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_201806.jpg",
+        "filename": "20261226_201806.jpg"
+      },
+      {
+        "label": "연기 피어오르는 불판",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_201808.jpg",
+        "filename": "20261226_201808.jpg"
+      },
+      {
+        "label": "감자와 함께 오른 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_201948.jpg",
+        "filename": "20261226_201948.jpg"
+      },
+      {
+        "label": "직원이 고기를 굽는 모습",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202010.jpg",
+        "filename": "20261226_202010.jpg"
+      },
+      {
+        "label": "불판 위 고기 뒤집기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202012.jpg",
+        "filename": "20261226_202012.jpg"
+      },
+      {
+        "label": "집게로 뒤집는 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202015.jpg",
+        "filename": "20261226_202015.jpg"
+      },
+      {
+        "label": "불판 가득 찬 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202054.jpg",
+        "filename": "20261226_202054.jpg"
+      },
+      {
+        "label": "그릴에 오른 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202055.jpg",
+        "filename": "20261226_202055.jpg"
+      },
+      {
+        "label": "불판 위 노릇한 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202059.jpg",
+        "filename": "20261226_202059.jpg"
+      },
+      {
+        "label": "앞접시에 담아주는 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_201618.jpg",
+        "filename": "20261226_201618.jpg"
+      },
+      {
+        "label": "앞접시 고기 한 점",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_201619.jpg",
+        "filename": "20261226_201619.jpg"
+      },
+      {
+        "label": "고기 한 점",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_201631.jpg",
+        "filename": "20261226_201631.jpg"
+      },
+      {
+        "label": "소스에 찍은 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202305.jpg",
+        "filename": "20261226_202305.jpg"
+      },
+      {
+        "label": "고기 한 점 더",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202306.jpg",
+        "filename": "20261226_202306.jpg"
+      },
+      {
+        "label": "불판 위 감자와 열무김치",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202342.jpg",
+        "filename": "20261226_202342.jpg"
+      },
+      {
+        "label": "열무김치",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202345.jpg",
+        "filename": "20261226_202345.jpg"
+      },
+      {
+        "label": "열무김치에 싼 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202356.jpg",
+        "filename": "20261226_202356.jpg"
+      },
+      {
+        "label": "열무김치 조합",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202357.jpg",
+        "filename": "20261226_202357.jpg"
+      },
+      {
+        "label": "열무김치와 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202400.jpg",
+        "filename": "20261226_202400.jpg"
+      },
+      {
+        "label": "감자와 열무김치",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_202537.jpg",
+        "filename": "20261226_202537.jpg"
+      },
+      {
+        "label": "불판 위 감자와 토치",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203032.jpg",
+        "filename": "20261226_203032.jpg"
+      },
+      {
+        "label": "불꽃 오르는 불판",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203115.jpg",
+        "filename": "20261226_203115.jpg"
+      },
+      {
+        "label": "불꽃 쇼",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203144.jpg",
+        "filename": "20261226_203144.jpg"
+      },
+      {
+        "label": "불꽃과 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203151.jpg",
+        "filename": "20261226_203151.jpg"
+      },
+      {
+        "label": "불꽃 켜진 그릴",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203234.jpg",
+        "filename": "20261226_203234.jpg"
+      },
+      {
+        "label": "껍데기와 고소한 가루",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203305.jpg",
+        "filename": "20261226_203305.jpg"
+      },
+      {
+        "label": "껍데기 집게로 집기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203306.jpg",
+        "filename": "20261226_203306.jpg"
+      },
+      {
+        "label": "껍데기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203308(0).jpg",
+        "filename": "20261226_203308(0).jpg"
+      },
+      {
+        "label": "껍데기 한 점",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203317.jpg",
+        "filename": "20261226_203317.jpg"
+      },
+      {
+        "label": "껍데기 결",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203319.jpg",
+        "filename": "20261226_203319.jpg"
+      },
+      {
+        "label": "껍데기와 빨간 소스",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203544.jpg",
+        "filename": "20261226_203544.jpg"
+      },
+      {
+        "label": "껍데기와 소스 접시",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203554.jpg",
+        "filename": "20261226_203554.jpg"
+      },
+      {
+        "label": "열무 물냉면",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_204428.jpg",
+        "filename": "20261226_204428.jpg"
+      },
+      {
+        "label": "열무 물냉면 면발",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_204437.jpg",
+        "filename": "20261226_204437.jpg"
+      },
+      {
+        "label": "열무 물냉면 한 그릇",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_204614.jpg",
+        "filename": "20261226_204614.jpg"
+      },
+      {
+        "label": "불판 뒤편 고기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203053.jpg",
+        "filename": "20261226_203053.jpg"
+      },
+      {
+        "label": "불꽃 위 껍데기",
+        "url": "posts/2026-12-27-jamsil-bondi/20261226_203158.jpg",
+        "filename": "20261226_203158.jpg"
+      }
+    ]
+  },
+  {
     "slug": "2026-12-27-gimpo-41eok-auction-typo-warning",
     "date": "2026-12-27",
     "category": "부동산 뉴스",
