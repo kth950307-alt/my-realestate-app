@@ -2934,6 +2934,11 @@
         if(n > 3500) return { cls: '', short: '길게 씀', label: '길게 씀 (공장 기준 3,500자 초과)' };
         return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (공장·매물 기준)' };
       }
+      if(type === 'food'){   /* 🍽️ 맛집·체험단 원고는 1,500~2,500자 적정 (2026-12-27 FOOD-RULE) */
+        if(n < 1500) return { cls: 'short', short: '⚠️ 짧음', label: '⚠️ 짧음 (맛집·체험단 기준 1,500자 미만)' };
+        if(n > 2500) return { cls: 'over', short: '⚠️ 김', label: '⚠️ 김 (맛집·체험단 기준 2,500자 초과)' };
+        return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (1,500~2,500자)' };
+      }
       if(n > 4300) return { cls: 'over', short: '⚠️ 김', label: '⚠️ 김 (초과)' };
       if(n < 2500) return { cls: 'short', short: '⚠️ 짧음', label: '⚠️ 짧음' };
       return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (3,500자 안팎)' };
