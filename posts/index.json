@@ -1,5 +1,353 @@
 [
   {
+    "slug": "2026-12-28-precedent-earnest-money-565",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "민법 제565조 해약금 · 문자로 조건 확정+송금이면 매매계약 · 가계약금은 해약금 아님",
+    "title": "가계약금 반환, 집주인이 안 판다는데 두 배 받을 수 있을까 (민법 제565조 해약금)",
+    "alt_titles": [
+      "문자로 매매대금·계약금·중도금·잔금 지급일까지 정하고 송금했다면 이미 매매계약…단순 변심 해지 안 됩니다",
+      "'가계약금'이라고 적혀 있고 핵심 조건 미정이면 해약금 아닙니다…몰취·배액 없이 그대로 돌려받습니다",
+      "대법원 2022다247187·전주지법 2021나6726·대전지법 2025가단32732로 본 가계약금과 계약금의 경계"
+    ],
+    "body_url": "posts/2026-12-28-precedent-earnest-money-565/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/6",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/6",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/6",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/6",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/6",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/6",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "장면 1 · 휴대폰 문자로 매매 조건을 확인하며 계좌 이체를 하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 아파트 현관 앞에서 집을 보지 못하고 발길을 돌리는 매수인 (재구성)",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 중개사무소에서 계약금 입금 내역과 문자 내용을 대조하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 휴대폰 문자로 매매 조건을 확인하며 계좌 이체를 하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 아파트 현관 앞에서 집을 보지 못하고 발길을 돌리는 매수인 (재구성)",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 중개사무소에서 계약금 입금 내역과 문자 내용을 대조하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-earnest-money-565/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "priority_score": 90,
+    "priority_reason": "민법 제565조 해약금: 문자로 매매대금·계약금·중도금·잔금 확정+송금이면 매매계약 성립(대전지법 천안지원 2025가단32732), 계약 후 변심 해지 불가·계약금 6,100만 원 몰취(2020가단16102), 가계약금은 조건 미정이면 해약금 아님·반환(2021나6726·2022다247187·2025가소314432), 2014다231378 언급",
+    "thumb_template": "magazine_cover_gaegyeyak",
+    "thumb_template_label": "② 매거진 실사 커버형(트랙 B)",
+    "thumb_bg": "magazine_cover:big:gaegyeyak"
+  },
+  {
+    "slug": "2026-12-28-precedent-2025gadan12529-noise-rescission",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "전주지법 2025가단12529 · 하자담보 1개월 지나도 고지의무 위반으로 매매계약 해제 · 5,226만 원",
+    "title": "아파트 매매 소음 하자, 기준치 넘는 급수펌프 소음 숨긴 매도인…매매계약 해제됐습니다 (2026 판례)",
+    "alt_titles": [
+      "전주지법 2026. 6. 2. 선고 2025가단12529, 하자담보 1개월 특약 지났어도 고지의무 위반은 따로",
+      "하루 8회, 1회 10~16분 급수펌프 소음…작은방 기준치 초과, 매도인은 살면서 알았거나 알 수 있었다",
+      "매매대금 4,800만 원 반환 + 중개수수료 26만 원 + 위자료 400만 원 = 5,226만 원"
+    ],
+    "body_url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/6",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/6",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/6",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/6",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/6",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/6",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "장면 1 · 아파트 기계실 급수펌프와 소음 측정기를 살펴보는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 이사 간 빈 집에서 매매계약서를 다시 펼쳐 보는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 관리사무소에서 소음 민원 이력을 확인하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 아파트 기계실 급수펌프와 소음 측정기를 살펴보는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 이사 간 빈 집에서 매매계약서를 다시 펼쳐 보는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 관리사무소에서 소음 민원 이력을 확인하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "priority_score": 92,
+    "priority_reason": "전주지법 2026. 6. 2. 선고 2025가단12529: 급수펌프 소음 하루 8회·1회 10~16분, 작은방이 공동주택관리법·소음·진동관리법 기준치 초과, '하자담보책임은 잔금일 이후 1개월' 제척기간 도과로 하자담보 해제는 기각하되 고지의무 위반(대법원 2012다200615)으로 계약 해제·위자료 400만 원, 합계 5,226만 원",
+    "thumb_template": "impact_cover_noise",
+    "thumb_template_label": "① 임팩트형(트랙 A · 하단 딥네이비 밴드)",
+    "thumb_bg": "impact_cover:big:noise"
+  },
+  {
+    "slug": "2026-12-28-precedent-hyunsangtae-warranty-6months",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "현 시설상태 특약은 설명·확인한 하자만 면책 · 하자를 안 날부터 6개월(민법 제582조) 제척기간",
+    "title": "아파트 매매 \"현 시설상태\" 특약, 몰랐던 누수·결로도 물어줘야 하나…6개월 지나면 끝입니다",
+    "alt_titles": [
+      "서울북부지법 2021. 10. 6. 선고 2020나43464, 현 시설상태 문구는 설명 듣거나 직접 확인한 하자만 면책",
+      "서울중앙지법 2024. 7. 9. 선고 2022가단5316482, 283억 건물 지하·창호 누수는 6개월 제척기간 도과",
+      "하자를 안 날부터 6개월(민법 제582조)…옥상 누수·화장실 배관 막힘만 남아 각 1,917,445원·958,722원"
+    ],
+    "body_url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/6",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/6",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/6",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/6",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/6",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/6",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "장면 1 · 매매계약서 특약과 중개대상물 확인서를 나란히 놓고 비교하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 발견 날짜를 달력에 표시하며 6개월 시효를 따져 보는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/scene-2.png",
+        "filename": "scene-2.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 매매계약서 특약과 중개대상물 확인서를 나란히 놓고 비교하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 발견 날짜를 달력에 표시하며 6개월 시효를 따져 보는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/scene-2.png",
+        "filename": "scene-2.png"
+      }
+    ],
+    "priority_score": 91,
+    "priority_reason": "서울북부지법 2021. 10. 6. 선고 2020나43464·서울중앙지법 2024. 7. 9. 선고 2022가단5316482: '현 시설상태' 특약은 설명·확인한 하자만 면책, 2022. 4. 6. 알고 10. 19. 소 제기로 지하·창호 누수는 민법 제582조 6개월 제척기간 도과, 옥상 누수·화장실 배관 막힘 9,587,229원 책임 50%",
+    "thumb_template": "magazine_cover_hyunsangtae",
+    "thumb_template_label": "② 매거진 실사 커버형(트랙 B)",
+    "thumb_bg": "magazine_cover:big:hyunsangtae"
+  },
+  {
+    "slug": "2026-12-28-precedent-2024gadan305987-mold-leak",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "인천 남동구 9.4억 아파트 곰팡이·누수 · '현 시설상태' 특약에도 1,213만 원 배상 (인천지법 2025. 11. 6.)",
+    "title": "아파트 매매 하자 곰팡이·누수, '현 시설상태' 특약에도 매도인이 1,213만 원 배상 (2024가단305987)",
+    "alt_titles": [
+      "인천 남동구 9억 4,000만 원 아파트, 입주 뒤 드레스룸 곰팡이·시트지 들뜸…발코니 배관 누수였다",
+      "'17년차 아파트 중대한 하자 빼고 매수인 수리' 특약, 법원 \"배관 누수는 중대한 하자·면책 아니다\"",
+      "하자보수비 15,162,748원에서 20% 감경, 천 원 미만 버림 1,213만 원…소송비용 원고 20%·매도인 80%"
+    ],
+    "body_url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/6",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/6",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/6",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/6",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/6",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/6",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "장면 1 · 벽 하단 시트가 들뜨고 곰팡이가 올라온 집 안을 살펴보는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 매매계약서의 특약 조항을 손가락으로 짚어 보는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/scene-2.png",
+        "filename": "scene-2.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 벽 하단 시트가 들뜨고 곰팡이가 올라온 집 안을 살펴보는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 매매계약서의 특약 조항을 손가락으로 짚어 보는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/scene-2.png",
+        "filename": "scene-2.png"
+      }
+    ],
+    "priority_score": 94,
+    "priority_reason": "인천지법 2025. 11. 6. 선고 2024가단305987: 남동구 9.4억 아파트 발코니 배관 누수·곰팡이, '현 시설상태·중대한 하자 빼고 매수인 수리' 특약에도 매도인 하자담보책임, 15,162,748원에서 20% 감경해 12,130,000원 배상",
+    "thumb_template": "impact_cover_mold",
+    "thumb_template_label": "① 임팩트형(트랙 A · 하단 딥네이비 밴드)",
+    "thumb_bg": "impact_cover:big:mold"
+  },
+  {
     "slug": "2026-12-28-precedent-2026da203203-renewal-refusal",
     "date": "2026-12-28",
     "category": "부동산 뉴스",

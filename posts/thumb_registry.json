@@ -610,6 +610,50 @@
       "bg_dhash": 16630848654532850424,
       "thumb_sha256": "6d434ef4e275b146c6cea31895e0b0d00fca1a273725203c9d41bd52e2ed5a71",
       "thumb_dhash": 9001141445757235424
+    },
+    "2026-12-28-precedent-2024gadan305987-mold-leak": {
+      "template": "impact_cover_mold",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:mold",
+      "thumb_url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/thumb.png",
+      "bg_sha256": "bd76b27cc302ce0a5eb45fae7477e9b9f81bef1aee70b8d0ade2b585af2c24bf",
+      "bg_dhash": 16204205254825455840,
+      "thumb_sha256": "e518d1564d902b2004c1bb4a08b0568d79d83b192f0f55601c3cddefc5d3f83b",
+      "thumb_dhash": 3659412972996210784
+    },
+    "2026-12-28-precedent-hyunsangtae-warranty-6months": {
+      "template": "magazine_cover_hyunsangtae",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:hyunsangtae",
+      "thumb_url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/thumb.png",
+      "bg_sha256": "57bdb67e8cc45fa6230ccfdcfe53cc04d7dfd8102da9dfd235afb9f31a870598",
+      "bg_dhash": 16730876497304412898,
+      "thumb_sha256": "e11149dce2115771982ae9f5d6170973bb56ba6a6ac48b22624a63dcc40640dc",
+      "thumb_dhash": 8411090244744757955
+    },
+    "2026-12-28-precedent-2025gadan12529-noise-rescission": {
+      "template": "impact_cover_noise",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:noise",
+      "thumb_url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/thumb.png",
+      "bg_sha256": "cec6feb25f0e3d7dd8e159af5d5d3219b645d8c69cebd837278765e7dd33a94d",
+      "bg_dhash": 13606727861835173891,
+      "thumb_sha256": "f9e7d479432f8ea239b5fe3dcdb7b7033ad0d51042ca00122ee12c8d89bc792b",
+      "thumb_dhash": 13131082696515653665
+    },
+    "2026-12-28-precedent-earnest-money-565": {
+      "template": "magazine_cover_gaegyeyak",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:gaegyeyak",
+      "thumb_url": "posts/2026-12-28-precedent-earnest-money-565/thumb.png",
+      "bg_sha256": "f9037208fde17b6bfb583fd2116290e23365536c4cb3b1fdca8158d53bfcf7bf",
+      "bg_dhash": 17358729888440221685,
+      "thumb_sha256": "ac7b1cb64e150a8f8983bfad361b8256075c851ae6515a37c759c18af930744a",
+      "thumb_dhash": 18039984929710266836
     }
   }
 }

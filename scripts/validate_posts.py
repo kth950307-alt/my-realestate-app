@@ -623,14 +623,21 @@ def validate_post(root: Path, post: dict) -> Report:
             rep.add("pass", "핵심 요약 포함")
         else:
             rep.add("fail", "`핵심 요약` 문단 없음")
-        # 장면 이미지(scene_images)를 따로 등록한 판례·기획 글은 기본 10장 + 장면 이미지 장수를 허용 (SCENE-IMAGES-20261228)
+        # 장면 이미지(scene_images)를 따로 등록한 판례·기획 글은 PRECEDENT-STANDARD-20261228 적용
+        # (썸네일 1 + 차콜 슬라이드 5~9장 + 장면 이미지 2~3장). 기존 뉴스 글은 10장 고정 유지.
         scene_imgs = post.get("scene_images")
         scene_n = len(scene_imgs) if isinstance(scene_imgs, list) else 0
-        if len(images) != NEWS_IMAGE_COUNT + scene_n:
-            extra = f" + 장면 이미지 {scene_n}장" if scene_n else ""
-            rep.add("fail", f"이미지 {len(images)}장 (뉴스·청약 기준 {NEWS_IMAGE_COUNT}장{extra})")
-        elif scene_n:
-            rep.add("pass", f"이미지 {len(images)}장 (기본 {NEWS_IMAGE_COUNT}장 + 장면 이미지 {scene_n}장)")
+        if scene_n:
+            files = [str((im or {}).get("filename") or "") for im in images]
+            slide_n = sum(1 for f in files if re.fullmatch(r"slide-\d+\.png", f))
+            thumb_n = sum(1 for f in files if f == "thumb.png")
+            if (5 <= slide_n <= 9 and 2 <= scene_n <= 3 and thumb_n == 1
+                    and len(images) == thumb_n + slide_n + scene_n):
+                rep.add("pass", f"이미지 {len(images)}장 (썸네일 1 + 슬라이드 {slide_n}장 + 장면 이미지 {scene_n}장 · 판례 5~9장 기준)")
+            else:
+                rep.add("fail", f"이미지 {len(images)}장 (판례 기준: 썸네일 1 + 슬라이드 5~9장 + 장면 2~3장 / 현재 슬라이드 {slide_n}·장면 {scene_n}·썸네일 {thumb_n})")
+        elif len(images) != NEWS_IMAGE_COUNT:
+            rep.add("fail", f"이미지 {len(images)}장 (뉴스·청약 기준 {NEWS_IMAGE_COUNT}장)")
         else:
             rep.add("pass", f"이미지 {len(images)}장")
 

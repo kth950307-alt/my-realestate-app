@@ -3013,9 +3013,16 @@
       if(type === 'news'){
         if(n < GATE_NEWS_MIN || n > GATE_NEWS_MAX) add('fail', `분량 ${fmtNum(n)}자 (기준 ${fmtNum(GATE_NEWS_MIN)}~${fmtNum(GATE_NEWS_MAX)}자)`);
         if(!body.includes('핵심 요약')) add('fail', '`핵심 요약` 문단 없음');
-        /* SCENE-IMAGES-20261228: scene_images 를 따로 등록한 판례·기획 글은 기본 10장 + 장면 이미지 장수 허용 */
+        /* SCENE-IMAGES-20261228 + PRECEDENT-STANDARD-20261228: scene_images 를 따로 등록한 판례·기획 글은
+           썸네일 1 + 차콜 슬라이드 5~9장 + 장면 이미지 2~3장 허용. 기존 뉴스 글은 10장 고정 유지. */
         const sceneImgN = (p && Array.isArray(p.scene_images)) ? p.scene_images.length : 0;
-        if(imgs.length !== GATE_NEWS_IMGS + sceneImgN) add('fail', `이미지 ${imgs.length}장 (기준 ${GATE_NEWS_IMGS + sceneImgN}장)`);
+        if(sceneImgN){
+          const imgFiles = imgs.map(im => String((im && im.filename) || ''));
+          const slideN = imgFiles.filter(f => /^slide-\d+\.png$/.test(f)).length;
+          const thumbN = imgFiles.filter(f => f === 'thumb.png').length;
+          if(!(slideN >= 5 && slideN <= 9 && sceneImgN >= 2 && sceneImgN <= 3 && thumbN === 1 && imgs.length === thumbN + slideN + sceneImgN))
+            add('fail', `이미지 ${imgs.length}장 (판례 기준: 썸네일 1 + 슬라이드 5~9장 + 장면 이미지 2~3장)`);
+        } else if(imgs.length !== GATE_NEWS_IMGS) add('fail', `이미지 ${imgs.length}장 (기준 ${GATE_NEWS_IMGS}장)`);
       } else if(type === 'food'){
         if(imgs.length && (imgs.length < GATE_FOOD_MIN || imgs.length > GATE_FOOD_MAX)) add('warn', `이미지 ${imgs.length}장 (보통 ${GATE_FOOD_MIN}~${GATE_FOOD_MAX}장)`);
       } else if(type === 'factory'){
@@ -4127,7 +4134,11 @@
         L.push('   → ' + e.rule);
       });
       L.push('');
-      if (data.type === 'news') L.push('※ 1번 thumb은 대표사진, slide-0은 ✔ 핵심 요약 5줄 바로 위, slide-1~8은 1~8번 소제목 바로 위에 각각 한 장씩.');
+      if (data.type === 'news') {
+        const slideFiles = (data.entries || []).map(e => String(e.url || '')).filter(u => /slide-\d+\.png$/.test(u));
+        const lastSlide = slideFiles.length ? slideFiles.length - 1 : 8;
+        L.push('※ 1번 thumb은 대표사진, slide-0은 ✔ 핵심 요약 5줄 바로 위, slide-1~' + lastSlide + '은 ' + (lastSlide ? '1~' + lastSlide + '번' : '') + ' 소제목 바로 위에 각각 한 장씩.');
+      }
       if (data.type === 'food') L.push('※ 본문의 [사진 N - 설명] 자리 표시 줄을 해당 사진으로 바꿔 넣고, 자리 표시 글자는 남기지 마.');
       if (data.type === 'factory') L.push('※ 스펙 표(1번)는 인삿말 바로 아래 1번 소제목 위, 현장 사진은 각 사진 설명과 맞는 번호 소제목 아래에 순서대로.');
       /* FOOD-PHOTOS-MAX-20261222: 13장 이상 = 나눠 넣기 / 일상·맛집·체험단 = 그룹사진(콜라주)·슬라이드 허용 안내 */
