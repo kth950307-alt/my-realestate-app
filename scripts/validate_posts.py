@@ -623,8 +623,14 @@ def validate_post(root: Path, post: dict) -> Report:
             rep.add("pass", "핵심 요약 포함")
         else:
             rep.add("fail", "`핵심 요약` 문단 없음")
-        if len(images) != NEWS_IMAGE_COUNT:
-            rep.add("fail", f"이미지 {len(images)}장 (뉴스·청약 기준 {NEWS_IMAGE_COUNT}장)")
+        # 장면 이미지(scene_images)를 따로 등록한 판례·기획 글은 기본 10장 + 장면 이미지 장수를 허용 (SCENE-IMAGES-20261228)
+        scene_imgs = post.get("scene_images")
+        scene_n = len(scene_imgs) if isinstance(scene_imgs, list) else 0
+        if len(images) != NEWS_IMAGE_COUNT + scene_n:
+            extra = f" + 장면 이미지 {scene_n}장" if scene_n else ""
+            rep.add("fail", f"이미지 {len(images)}장 (뉴스·청약 기준 {NEWS_IMAGE_COUNT}장{extra})")
+        elif scene_n:
+            rep.add("pass", f"이미지 {len(images)}장 (기본 {NEWS_IMAGE_COUNT}장 + 장면 이미지 {scene_n}장)")
         else:
             rep.add("pass", f"이미지 {len(images)}장")
 

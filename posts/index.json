@@ -1,5 +1,107 @@
 [
   {
+    "slug": "2026-12-28-precedent-2026da203203-renewal-refusal",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "실거주 갱신거절 후 재임대 · 대법원 2026다203203 상고기각 · 배상 3,080만 원",
+    "title": "실거주 갱신거절로 내보낸 집주인, 다른 세입자 들였다가 3,080만 원 물었습니다 (2026다203203)",
+    "alt_titles": [
+      "실거주 갱신거절 뒤 2년 안에 다시 세 놨다면, 집주인이 3,080만 원 물었습니다",
+      "계약갱신 실거주 거절 후 제3자 임대…대법원 \"예측 불가능성·불가피성 증명은 임대인\"",
+      "보증금 6억 6,000만 원 전세, 갱신거절 뒤 8억 2,000만 원 재임대…대법원 상고기각"
+    ],
+    "body_url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/slide-8.png",
+        "filename": "slide-8.png"
+      },
+      {
+        "label": "장면 1 · 짐 상자와 함께 빈 아파트에 남은 세입자 (재구성)",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 갱신거절 통보를 전화로 받는 세입자 (재구성)",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 임대차계약서와 등기부등본을 대조하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 짐 상자와 함께 빈 아파트에 남은 세입자 (재구성)",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 갱신거절 통보를 전화로 받는 세입자 (재구성)",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 임대차계약서와 등기부등본을 대조하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "priority_score": 93,
+    "priority_reason": "대법원 2026. 9. 10. 선고 2026다203203 상고기각: 실거주 갱신거절 뒤 갱신되었을 2년 안에 제3자 재임대, 제6조의3 제5항 '정당한 사유'는 예측 불가능성+불가피성·증명책임 임대인, 배상 30,799,992원",
+    "thumb_template": "magazine_cover_precedent",
+    "thumb_template_label": "② 매거진형(트랙 B · 상단 워터마크 + 하단 그라데이션)",
+    "thumb_bg": "magazine_cover:big:precedent"
+  },
+  {
     "slug": "2026-12-28-president-housing-comment",
     "date": "2026-12-28",
     "category": "부동산 뉴스",

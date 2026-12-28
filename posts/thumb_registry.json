@@ -599,6 +599,17 @@
       "bg_dhash": 14282209410439114749,
       "thumb_sha256": "b2aaab380edcaa2e5df70016d847bfd47b0f0b2439c669ab30beaa60e3db034c",
       "thumb_dhash": 13434927042454451802
+    },
+    "2026-12-28-precedent-2026da203203-renewal-refusal": {
+      "template": "magazine_cover_precedent",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:precedent",
+      "thumb_url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/thumb.png",
+      "bg_sha256": "caf63519d3db439dc73c6d620697a3e7c4635b3769c66c82e766d4d96a800a96",
+      "bg_dhash": 16630848654532850424,
+      "thumb_sha256": "6d434ef4e275b146c6cea31895e0b0d00fca1a273725203c9d41bd52e2ed5a71",
+      "thumb_dhash": 9001141445757235424
     }
   }
 }

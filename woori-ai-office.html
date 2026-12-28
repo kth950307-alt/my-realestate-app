@@ -3013,7 +3013,9 @@
       if(type === 'news'){
         if(n < GATE_NEWS_MIN || n > GATE_NEWS_MAX) add('fail', `분량 ${fmtNum(n)}자 (기준 ${fmtNum(GATE_NEWS_MIN)}~${fmtNum(GATE_NEWS_MAX)}자)`);
         if(!body.includes('핵심 요약')) add('fail', '`핵심 요약` 문단 없음');
-        if(imgs.length !== GATE_NEWS_IMGS) add('fail', `이미지 ${imgs.length}장 (기준 ${GATE_NEWS_IMGS}장)`);
+        /* SCENE-IMAGES-20261228: scene_images 를 따로 등록한 판례·기획 글은 기본 10장 + 장면 이미지 장수 허용 */
+        const sceneImgN = (p && Array.isArray(p.scene_images)) ? p.scene_images.length : 0;
+        if(imgs.length !== GATE_NEWS_IMGS + sceneImgN) add('fail', `이미지 ${imgs.length}장 (기준 ${GATE_NEWS_IMGS + sceneImgN}장)`);
       } else if(type === 'food'){
         if(imgs.length && (imgs.length < GATE_FOOD_MIN || imgs.length > GATE_FOOD_MAX)) add('warn', `이미지 ${imgs.length}장 (보통 ${GATE_FOOD_MIN}~${GATE_FOOD_MAX}장)`);
       } else if(type === 'factory'){
