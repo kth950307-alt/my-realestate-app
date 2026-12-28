@@ -192,7 +192,7 @@ STUDIO_PROMO_RE = re.compile(r"사장님\s*작업실에서|매물\s*조회[와·
 
 # ---- 공장·창고 `10. 문의` 확정 순서 (2026-12-23 · INQUIRY-ORDER) ----
 # 10. 문의 → 매물 핵심 요약 → (명함 자리) → 인천공장전문 우리부동산 김소장 … → 해시태그(최대 5개)
-FACTORY_INQUIRY_HEAD_RE = re.compile(r"(?m)^\s*(?:\*\*)?\s*10\s*[.)]\s*문의\s*(?:\*\*)?\s*$")
+FACTORY_INQUIRY_HEAD_RE = re.compile(r"(?m)^\s*(?:\*\*)?\s*10\s*[.)]\s*(?:매물\s*요약\s*(?:및\s*)?)?문의\s*(?:\*\*)?\s*$")
 FACTORY_TAG_LINE_RE = re.compile(r"^#[^\s#]+(?:\s+#[^\s#]+)*$")
 
 TYPE_LABEL = {
