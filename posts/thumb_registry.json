@@ -654,6 +654,50 @@
       "bg_dhash": 17358729888440221685,
       "thumb_sha256": "ac7b1cb64e150a8f8983bfad361b8256075c851ae6515a37c759c18af930744a",
       "thumb_dhash": 18039984929710266836
+    },
+    "2026-12-28-precedent-2024da305605-key-money-direct-business": {
+      "template": "impact_cover_premium",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:premium",
+      "thumb_url": "posts/2026-12-28-precedent-2024da305605-key-money-direct-business/thumb.png",
+      "bg_sha256": "53745457aec22f2ea682ef8ec09f3bbd2fe0120db6a452420178323abc3df924",
+      "bg_dhash": 1785059108902765411,
+      "thumb_sha256": "6a7fc6d3368cb57c01640d5de447bc3c29888219b068fca02f9ad7429b7d52d0",
+      "thumb_dhash": 12882819441145020736
+    },
+    "2026-12-28-precedent-2025da210307-three-months-arrears": {
+      "template": "magazine_cover_arrears",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:arrears",
+      "thumb_url": "posts/2026-12-28-precedent-2025da210307-three-months-arrears/thumb.png",
+      "bg_sha256": "47bcc207e7ed550b221af34b940aedb34e51c9955222bedb055941a6efad7e95",
+      "bg_dhash": 8199309688003782953,
+      "thumb_sha256": "9ae90236709376194114bafccc447214dae464c1e2753ca0a9bcf83b54730829",
+      "thumb_dhash": 15328694413895691364
+    },
+    "2026-12-28-precedent-2024da315046-implicit-renewal": {
+      "template": "impact_cover_renewal",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:renewal",
+      "thumb_url": "posts/2026-12-28-precedent-2024da315046-implicit-renewal/thumb.png",
+      "bg_sha256": "f33d9b74c83282d5c5089acea4c3087d058f657ce9492bbf9c140b5d3c3d1610",
+      "bg_dhash": 17796097590952128226,
+      "thumb_sha256": "177a90dd5665528c070646f0af595f58aa5bad0e26a1a8dd0b3d447b1e3cd7fd",
+      "thumb_dhash": 13467722605339398115
+    },
+    "2026-12-28-precedent-2007da91336-repair-restoration": {
+      "template": "magazine_cover_repair",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:repair",
+      "thumb_url": "posts/2026-12-28-precedent-2007da91336-repair-restoration/thumb.png",
+      "bg_sha256": "37bf0091ab204aa7bc962faa5e57d52ccde7641ec3dd30fd4ee43b0014894572",
+      "bg_dhash": 54263958329646948,
+      "thumb_sha256": "6895ca7d1e6a045fdab5822b08112b823e5e60ac1ed4e783176def45cc96c2e1",
+      "thumb_dhash": 6985842547786358518
     }
   }
 }
