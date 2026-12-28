@@ -872,103 +872,81 @@
       .body-actions .btn-primary { flex: 1 1 auto; padding: 10px 12px; }
       .body-actions .btn-sub { flex: 0 0 auto; }
     }
-    /* 🤖 네비(버드) 임시저장용 : 개별 이미지 직링크 · 삽입 위치 · 지시문 복사 (2026-12-22) */
-    .navi-box {
+    /* 🎬 네이버 클립 : 릴스·클립 공개 직링크 카드 (2026-12-22 · PC 업로드 가이드/발행완료/원클릭 다운로드 2026-12-28) */
+    .clips-wrap { display: none; }
+    .clips-wrap.open { display: block; }
+    .clip-guide {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; box-shadow: var(--shadow);
-      margin-bottom: 14px; overflow: hidden;
+      border-radius: 18px; box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden;
     }
-    .navi-box > summary {
+    .clip-guide > summary {
       list-style: none; cursor: pointer; display: flex; align-items: center;
       justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      padding: 15px 18px; background: linear-gradient(135deg, #e9f7f1 0%, #f5fbf8 100%);
+      padding: 13px 16px; background: linear-gradient(135deg, #e9f7f1 0%, #f5fbf8 100%);
+      font-size: 13.5px; font-weight: 800; color: var(--brand); line-height: 1.45;
     }
-    .navi-box > summary::-webkit-details-marker { display: none; }
-    .navi-sum-title { font-size: 14px; font-weight: 800; color: var(--brand); }
-    .navi-caret {
+    .clip-guide > summary::-webkit-details-marker { display: none; }
+    .clip-guide-caret {
       font-size: 11.5px; font-weight: 800; color: var(--brand);
       background: var(--mint-bg); border-radius: 999px; padding: 3px 10px; flex: none;
     }
-    .navi-box[open] .navi-caret::after { content: '접기 ▴'; }
-    .navi-box:not([open]) .navi-caret::after { content: '펼치기 ▾'; }
-    .navi-inner { padding: 2px 18px 16px; }
-    .navi-lead {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px 10px; flex-wrap: wrap; margin: 10px 0 10px;
-    }
-    .navi-lead-txt { font-size: 12px; color: var(--muted); line-height: 1.55; flex: 1; min-width: 200px; }
-    .navi-lead-txt b { color: var(--brand); }
-    .btn-navi {
-      border: none; background: var(--brand); color: #fff;
-      border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 800;
-      cursor: pointer; white-space: nowrap;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    .clip-guide[open] .clip-guide-caret::after { content: '접기 ▴'; }
+    .clip-guide:not([open]) .clip-guide-caret::after { content: '펼치기 ▾'; }
+    .clip-guide-inner { padding: 12px 16px 15px; display: grid; gap: 10px; }
+    .clip-guide-top { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+    .clip-guide-open {
+      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      background: var(--brand); color: #fff; border-radius: 10px; padding: 9px 14px;
+      font-size: 13px; font-weight: 800; white-space: nowrap;
       box-shadow: 0 3px 10px rgba(19,70,57,0.18);
     }
-    .btn-navi:active { transform: scale(0.97); }
-    .navi-list { display: grid; gap: 6px; }
-    .navi-item {
-      border: 1px solid var(--border); border-radius: 12px;
-      background: var(--surface-soft); padding: 8px 10px;
+    .clip-guide-open:active { transform: scale(0.97); }
+    .clip-guide-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    .clip-steps { margin: 0; padding: 0; list-style: none; counter-reset: clipstep; display: grid; gap: 6px; }
+    .clip-steps li {
+      counter-increment: clipstep; position: relative; padding: 7px 10px 7px 34px;
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px;
+      font-size: 12.5px; color: var(--text); line-height: 1.5;
     }
-    .navi-item-row { display: flex; align-items: center; gap: 6px 7px; flex-wrap: wrap; }
-    .navi-no {
-      flex: none; min-width: 22px; height: 22px; border-radius: 7px; padding: 0 6px;
-      background: var(--brand); color: #fff; font-size: 11.5px; font-weight: 800;
-      display: inline-flex; align-items: center; justify-content: center;
+    .clip-steps li::before {
+      content: counter(clipstep); position: absolute; left: 9px; top: 8px;
+      width: 18px; height: 18px; border-radius: 6px; background: var(--brand); color: #fff;
+      font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
     }
-    .navi-file { font-size: 12.5px; font-weight: 800; color: var(--text); word-break: break-all; }
-    .navi-pos {
-      font-size: 11.5px; font-weight: 800; color: var(--brand);
-      background: var(--mint-bg); border-radius: 8px; padding: 3px 8px; line-height: 1.4;
-      word-break: break-word;
+    .clip-steps li b, .clip-guide-checks li b { color: var(--brand); }
+    .clip-guide-sub { font-size: 12.5px; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .clip-guide-checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+    .clip-guide-checks li { font-size: 12.5px; color: var(--text); line-height: 1.55; padding-left: 2px; }
+    .clip-guide-warn {
+      font-size: 12px; color: var(--amber); background: var(--amber-bg);
+      border-radius: 10px; padding: 8px 11px; line-height: 1.55;
     }
-    .navi-item-row .copy-btn { margin-left: auto; }
-    .navi-url {
-      font-size: 11px; color: var(--muted); margin: 3px 0 0 29px; word-break: break-all;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      line-height: 1.5; user-select: all;
+    .clip-guide-warn b { color: #92400e; }
+    .clip-filter-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+    .clip-filter-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px;
     }
-    .navi-detail { font-size: 11px; color: var(--muted); margin: 1px 0 0 29px; line-height: 1.45; }
-    .navi-foot { font-size: 11.5px; color: var(--muted); margin-top: 9px; line-height: 1.55; }
-    .navi-foot b { color: var(--brand); }
-    .navi-tip {
-      font-size: 11.5px; color: var(--brand); background: var(--mint-bg);
-      border-radius: 9px; padding: 7px 10px; margin: 0 0 8px; line-height: 1.5;
+    .clip-filter-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .clip-filter-btn .clip-cnt {
+      font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 7px;
+      background: var(--mint-bg); color: var(--brand);
     }
-    /* OFFICE-NAVI-SPLIT-20261222: 사진 11장 이상 원고만 복사 + 10장 단위 분할 복사 버튼 */
-    .navi-split {
-      border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft);
-      padding: 10px 12px; margin: 0 0 10px;
-    }
-    .navi-split-head { font-size: 11.5px; font-weight: 700; color: var(--muted); margin: 0 0 7px; line-height: 1.55; }
-    .navi-split-head b { color: var(--brand); }
-    .navi-split-btns { display: flex; flex-wrap: wrap; gap: 6px; }
-    .btn-navi-split {
-      border: 1px solid var(--brand); background: var(--surface); color: var(--brand);
-      border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 800;
-      cursor: pointer; white-space: nowrap; font-family: inherit;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    }
-    .btn-navi-split.plain { background: var(--mint-bg); }
-    .btn-navi-split:active { transform: scale(0.97); }
-    @media (max-width: 430px) {
-      .navi-box > summary { padding: 13px 14px; }
-      .navi-inner { padding: 2px 14px 14px; }
-      .navi-lead .btn-navi { width: 100%; padding: 11px 12px; }
-      .navi-split-btns .btn-navi-split { flex: 1 1 calc(50% - 6px); }
-      .navi-url, .navi-detail { margin-left: 0; }
-    }
-    /* 🎬 네이버 클립 : 릴스·클립 공개 직링크 카드 (2026-12-22) */
-    .clips-wrap { display: none; }
-    .clips-wrap.open { display: block; }
+    .clip-filter-btn.active .clip-cnt { background: rgba(255,255,255,0.22); color: #fff; }
+    .clip-filter-hint { font-size: 11.5px; color: var(--muted); margin-left: auto; line-height: 1.4; }
+    .clip-filter-hint b { color: var(--brand); }
     .clip-list { display: grid; gap: 12px; margin-bottom: 10px; }
     .clip-card {
       display: flex; gap: 14px; align-items: stretch;
       background: var(--surface); border: 1px solid var(--border);
       border-left: 4px solid var(--mint); border-radius: 16px;
       padding: 13px; box-shadow: var(--shadow);
+      transition: opacity .15s ease;
     }
+    .clip-card.is-pub { opacity: 0.5; border-left-color: #94a3b8; background: var(--surface-soft); }
+    .clip-card.is-pub:hover { opacity: 0.9; }
     .clip-cover {
       flex: none; width: 104px; height: 185px; border-radius: 12px; overflow: hidden;
       background: #0d1b16; display: block; border: 1px solid var(--border);
@@ -982,34 +960,78 @@
     }
     .clip-badge.draft { background: var(--amber-bg); color: var(--amber); }
     .clip-badge.done { background: #e8eef6; color: #274b7a; }
+    .clip-badge.pub { background: #e8eef6; color: #274b7a; }
     .clip-date { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .clip-pub-btn {
+      margin-left: auto; border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--muted); border-radius: 999px; padding: 5px 10px;
+      font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .clip-pub-btn:hover { border-color: var(--brand); color: var(--brand); background: var(--mint-bg); }
+    .clip-pub-btn.on { background: var(--brand); border-color: var(--brand); color: #fff; }
     .clip-title { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.4; word-break: keep-all; }
     .clip-desc {
       font-size: 12px; color: var(--muted); line-height: 1.55;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
+    .clip-dl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .btn-clip-dl {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--brand); color: #fff; text-decoration: none;
+      border-radius: 12px; padding: 11px 18px; font-size: 14px; font-weight: 800;
+      white-space: nowrap; box-shadow: 0 4px 12px rgba(19,70,57,0.22); line-height: 1.2;
+    }
+    .btn-clip-dl:hover { background: #0f3a30; }
+    .btn-clip-dl:active { transform: scale(0.97); }
+    .clip-dl-note { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .clip-actionbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .clip-act {
+      display: inline-flex; align-items: center; gap: 4px; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--brand); background: var(--surface); color: var(--brand);
+      border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 800;
+      white-space: nowrap; font-family: inherit; line-height: 1.2;
+    }
+    .clip-act:hover { background: var(--mint-bg); }
+    .clip-act:active { transform: scale(0.97); }
     .clip-links { display: flex; gap: 6px; flex-wrap: wrap; }
     .clip-link {
       display: inline-flex; align-items: center; gap: 4px;
       border: 1px solid var(--border); background: var(--surface-soft); color: var(--brand);
       border-radius: 9px; padding: 6px 10px; font-size: 11.5px; font-weight: 700;
-      text-decoration: none; white-space: nowrap;
+      text-decoration: none; white-space: nowrap; cursor: pointer; font-family: inherit;
     }
     .clip-link:hover { background: var(--mint-bg); border-color: var(--brand); }
     .clip-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 2px; }
     .btn-clip-navi {
-      border: none; background: var(--brand); color: #fff;
-      border-radius: 10px; padding: 9px 14px; font-size: 12.5px; font-weight: 800;
+      border: 1px solid var(--border); background: var(--surface); color: var(--brand);
+      border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 800;
       cursor: pointer; white-space: nowrap; font-family: inherit;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-clip-navi:hover { background: var(--mint-bg); border-color: var(--brand); }
+    .btn-clip-navi:active { transform: scale(0.97); }
+    /* 원고 상세의 네비 임시저장 블록 자리 — 클립 탭으로 가는 가벼운 안내 (2026-12-28) */
+    .clip-shortcut {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap;
+      padding: 12px 16px;
+    }
+    .clip-shortcut-txt { font-size: 12.5px; color: var(--muted); line-height: 1.55; flex: 1; min-width: 200px; }
+    .clip-shortcut-txt b { color: var(--brand); }
+    .btn-clip-go {
+      border: none; background: var(--brand); color: #fff; border-radius: 10px;
+      padding: 9px 14px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      font-family: inherit; display: inline-flex; align-items: center; gap: 5px;
       box-shadow: 0 3px 10px rgba(19,70,57,0.18);
     }
-    .btn-clip-navi:active { transform: scale(0.97); }
+    .btn-clip-go:active { transform: scale(0.97); }
     @media (max-width: 520px) {
       .clip-card { gap: 10px; padding: 11px; }
       .clip-cover { width: 84px; height: 149px; border-radius: 10px; }
       .clip-title { font-size: 13.5px; }
-      .clip-actions .btn-clip-navi { flex: 1 1 auto; }
+      .btn-clip-dl { flex: 1 1 auto; }
+      .clip-filter-hint { margin-left: 0; width: 100%; }
+      .clip-guide > summary { padding: 12px 13px; }
+      .clip-guide-inner { padding: 10px 13px 13px; }
     }
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
@@ -1186,8 +1208,42 @@
         <span class="posts-head-title">🎬 네이버 클립 · 릴스 공개 직링크</span>
         <span class="posts-head-sub" id="clipsHeadSub">불러오는 중...</span>
       </div>
+
+      <details class="clip-guide" id="clipPcGuide">
+        <summary>
+          <span>💻 PC에서 네이버 클립 올리기 — 4단계 + 놓치면 안 되는 설정 4가지</span>
+          <span class="clip-guide-caret"></span>
+        </summary>
+        <div class="clip-guide-inner">
+          <div class="clip-guide-top">
+            <a class="clip-guide-open" href="https://clipcreators.naver.com/web" target="_blank" rel="noopener">↗ 클립 크리에이터 웹 열기</a>
+            <span class="clip-guide-note">PC 크롬에서 열면 영상·커버·원고를 그대로 올릴 수 있습니다.</span>
+          </div>
+          <ol class="clip-steps">
+            <li><b>로그인</b> — 네이버 계정으로 클립 크리에이터 웹에 로그인</li>
+            <li><b>[업로드] &gt; 동영상 업로드</b> — 상단 업로드 메뉴에서 동영상 업로드 선택</li>
+            <li><b>final.mp4 드래그</b> — 카드에서 <b>⬇ 영상 받기</b>로 저장한 파일을 업로드 화면에 끌어다 놓기</li>
+            <li><b>cover.jpg · naver_clip.txt 붙여넣기</b> — 커버 이미지를 올리고, 카드의 <b>📋 클립 원고 복사</b>를 눌러 제목·설명·해시태그를 그대로 붙여넣기</li>
+          </ol>
+          <div class="clip-guide-sub">✅ 놓치면 안 되는 설정 4가지</div>
+          <ul class="clip-guide-checks">
+            <li><b>① 카테고리</b> — 노출에 영향을 줍니다. 콘텐츠에 맞는 카테고리를 고르세요.</li>
+            <li><b>② 정보 태그</b> — 가게·장소 태그(맛집이면 가게 이름과 주소).</li>
+            <li><b>③ 콘텐츠 링크</b> — 발행한 블로그 글 URL. 설명란 링크는 클릭되지 않으니 콘텐츠 링크에 넣어야 합니다.</li>
+            <li><b>④ 광고·협찬 설정</b> — 체험단·협찬 글이면 <b>ON</b>.</li>
+          </ul>
+          <div class="clip-guide-warn">⚠️ <b>등록 예약(최대 30일)</b>은 PC 전용입니다. PC에서 만든 <b>초안은 모바일과 공유되지 않습니다.</b></div>
+        </div>
+      </details>
+
+      <div class="clip-filter-bar" id="clipFilterBar">
+        <button type="button" class="clip-filter-btn" data-clip-filter="unpub" onclick="setClipFilter('unpub')">미발행만 <span class="clip-cnt" id="clipCntUnpub">-</span></button>
+        <button type="button" class="clip-filter-btn active" data-clip-filter="all" onclick="setClipFilter('all')">전체 <span class="clip-cnt" id="clipCntAll">-</span></button>
+        <span class="clip-filter-hint">카드의 <b>✅ 발행완료</b>를 누르면 아래로 내려가 흐리게 표시됩니다. 한 번 더 누르면 복구.</span>
+      </div>
+
       <div class="clip-list" id="clipList"></div>
-      <div class="copy-hint">📋 <b>네비 클립 지시문 복사</b>를 누르면 영상·커버 공개 직링크, 연결 블로그 글, 제목·설명·해시태그, “발행 금지 · 임시저장까지만”이 한 번에 복사됩니다. 네비에게 그대로 붙여넣으면 끝.</div>
+      <div class="copy-hint">⬇ <b>영상 받기</b>로 mp4를 바로 저장하고 위 PC 가이드대로 네이버 클립에 올리세요. <b>📋 네비 클립 지시문 복사</b>는 네비에게 임시저장을 맡길 때 쓰는 보조 버튼입니다.</div>
     </div>
   </div>
   <div id="toast" class="toast">복사되었습니다</div>
@@ -3946,355 +4002,37 @@
     }
 
     /* ============================================================
-       🤖 네비(버드) 임시저장용 — 개별 이미지 직링크 · 삽입 위치 · 지시문 복사 (2026-12-22)
-       네비(네이버 버드)는 ZIP 대신 GitHub Pages의 개별 PNG URL을 직접 받아
-       네이버 스마트에디터 ONE에 고화질로 넣는다. 위치는 본문 구조에서 동적으로 계산한다.
-       · 부동산 뉴스·청약 : thumb → 대표사진(인삿말 아래) / slide-0 → ✔ 핵심 요약 위 / slide-N → N번 소제목 위
-       · 일상·맛집·체험단 : 본문의 [사진 N - 설명] 파일명 자리
-       · 공장·창고        : spec-table → 인삿말 아래(1번 소제목 위) / 현장 사진 → 소제목 아래
+       🎬 네이버 클립 · 릴스 공개 직링크 : clips/index.json 카드 (2026-12-22 · 2026-12-28 개편)
+       · 카드: 커버 썸네일 · 제목 · 상태 배지 · ⬇ 영상/커버 받기 · 원고 복사 · 드라이브 원본
+       · 발행완료 토글(localStorage woori_clip_published_v1) → 미발행 아래로 정렬 + 흐리게
+       · 미발행만 / 전체 필터 · [📋 네비 클립 지시문 복사] 보조 버튼 유지
        ============================================================ */
     const OFFICE_LIVE_BASE = 'https://kth950307-alt.github.io/my-realestate-app/';
-
-    function naviAbsUrl(u){
-      const raw = String(u == null ? '' : u).trim();
-      if (!raw) return '';
-      if (/^https?:\/\//i.test(raw)) return raw;
-      try {
-        if (/^https?:$/.test(location.protocol) && /kth950307-alt\.github\.io$/i.test(location.hostname)) {
-          return new URL(raw, location.href).href;
-        }
-      } catch (e) {}
-      return OFFICE_LIVE_BASE + raw.replace(/^(?:\.\/|\/)+/, '');
-    }
-
-    function naviFileOf(img, i){
-      const src = String((img && (img.filename || img.url)) || '').split(/[?#]/)[0];
-      const fn = src.split('/').filter(Boolean).pop();
-      return fn || ('image-' + (i + 1) + '.png');
-    }
-
-    /* 뉴스·청약: 본문의 '1. 소제목' 번호 줄 → 번호별 제목 */
-    function naviNewsHeadings(body){
-      const map = {};
-      String(body || '').replace(/\r\n?/g, '\n').split('\n').forEach(line => {
-        const m = line.trim().match(/^(\d{1,2})\.\s+(.+)$/);
-        if (!m) return;
-        const n = parseInt(m[1], 10);
-        if (!(n in map) && m[2].trim().length >= 2) map[n] = m[2].trim();
-      });
-      return map;
-    }
-
-    /* 일상·맛집: 본문의 '[사진 N - 설명] 파일명' 줄 → 파일명별 자리 번호·설명·바로 위 소제목 */
-    function naviFoodHeadingBefore(lines, idx){
-      /* '[사진' 줄 바로 위(빈 줄 건너뛰기)가 이모지로 시작하는 후킹 소제목일 때만 소제목으로 본다 */
-      let j = idx - 1;
-      while (j >= 0 && !lines[j]) j--;
-      if (j < 0) return '';
-      const h = lines[j];
-      if (/^\[(?:사진|이미지|영상)/.test(h)) return '';
-      if (!/^[^A-Za-z0-9가-힣\s]/.test(h)) return '';
-      if (h.length > 42 || /[.?!]$/.test(h)) return '';
-      if (/^[#\[·✔•\-※*]/.test(h) || /^https?:/i.test(h)) return '';
-      return h;
-    }
-    function naviFoodPlaceholders(body){
-      const lines = String(body || '').replace(/\r\n?/g, '\n').split('\n').map(x => x.trim());
-      const map = {};
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        if (!line) continue;
-        const m = line.match(/^\[(?:사진|이미지)\s*(\d+)\s*[-–—:.]?\s*([^\]]*)\]\s*(\S+)?/);
-        if (m) {
-          const fn = String(m[3] || '').split(/[?#]/)[0].split('/').pop();
-          if (fn && !map[fn]) map[fn] = { no: parseInt(m[1], 10), desc: (m[2] || '').trim(), heading: naviFoodHeadingBefore(lines, i) };
-        }
-      }
-      return map;
-    }
-
-    /* 이미지별 { 번호, 파일명, 직링크, 위치(짧은 배지), 위치 설명, 지시문용 위치 문구 } */
-    function buildNaviData(p, body, type){
-      const imgs = Array.isArray(p && p.images) ? p.images : [];
-      const t = type || gateType(p, body || '');
-      const entries = [];
-      if (!imgs.length) return { type: t, entries: entries };
-
-      if (t === 'news') {
-        const heads = naviNewsHeadings(body);
-        imgs.forEach((im, i) => {
-          const fn = naviFileOf(im, i);
-          const lab = String(im.label || '');
-          const base = fn.toLowerCase();
-          let short = '', detail = '';
-          if (/thumb|대표/i.test(base) || /대표/.test(lab)) {
-            short = '대표사진 · 인삿말 아래';
-            detail = '인삿말 바로 아래 (대표사진)';
-          } else if (/slide[-_ ]?0(?!\d)/i.test(base) || /요약/.test(lab)) {
-            short = '핵심 요약 위';
-            detail = '✔ 핵심 요약 5줄 바로 위';
-          } else {
-            let n = null;
-            const mf = base.match(/slide[-_ ]?(\d{1,2})/);
-            if (mf) n = parseInt(mf[1], 10);
-            if (n == null) {
-              const ml = lab.match(/(?:슬라이드|사진)\s*(\d{1,2})/);
-              if (ml) n = parseInt(ml[1], 10);
-            }
-            if (n != null) {
-              const hd = heads[n] ? clipText(heads[n], 34) : '';
-              short = n + '번 소제목 위';
-              detail = hd ? (n + "번 소제목 '" + hd + "' 바로 위") : (n + '번 소제목 바로 위');
-            } else {
-              short = '본문 사진 ' + (i + 1);
-              detail = '본문 흐름에 맞춰 순서대로';
-            }
-          }
-          entries.push({ no: i + 1, file: fn, url: naviAbsUrl(im.url), label: lab, short: short, detail: detail, rule: detail });
-        });
-        return { type: t, entries: entries };
-      }
-
-      if (t === 'food') {
-        const ph = naviFoodPlaceholders(body);
-        imgs.forEach((im, i) => {
-          const fn = naviFileOf(im, i);
-          const x = ph[fn];
-          let short = '', detail = '';
-          if (x) {
-            const hd = x.heading ? clipText(x.heading, 28) : '';
-            short = '사진 ' + x.no + ' 자리';
-            detail = (hd ? "소제목 '" + hd + "' 아래 " : '') + '[사진 ' + x.no + (x.desc ? ' - ' + clipText(x.desc, 24) : '') + '] 자리';
-          } else {
-            short = '사진 순서 ' + (i + 1);
-            detail = '본문 흐름에 맞춰 사진 순서대로';
-          }
-          entries.push({ no: i + 1, file: fn, url: naviAbsUrl(im.url), label: String(im.label || ''), short: short, detail: detail, rule: detail });
-        });
-        return { type: t, entries: entries };
-      }
-
-      if (t === 'factory') {
-        imgs.forEach((im, i) => {
-          const fn = naviFileOf(im, i);
-          const lab = String(im.label || '');
-          const base = fn.toLowerCase();
-          let short = '', detail = '', rule = '';
-          if (/spec|스펙/.test(base) || /스펙\s*표/.test(lab)) {
-            short = '스펙 표 · 인삿말 아래';
-            detail = '인삿말 바로 아래, 1번 소제목 위 (스펙 표)';
-            rule = '스펙 표 · 인삿말 바로 아래(1번 소제목 위)';
-          } else {
-            const ml = lab.match(/사진\s*(\d{1,2})/);
-            const no = ml ? parseInt(ml[1], 10) : (i + 1);
-            const labShort = clipText(lab.replace(/^사진\s*\d+\s*[-–—:.]?\s*/, ''), 34);
-            short = '현장 사진 ' + no + ' · 소제목 아래';
-            detail = labShort ? ('사진 설명 ' + labShort + ' — 내용에 맞는 번호 소제목 아래') : '내용에 맞는 번호 소제목 아래';
-            rule = '현장 사진 ' + no + (labShort ? " ('" + labShort + "')" : '') + ' → 내용에 맞는 번호 소제목 아래';
-          }
-          entries.push({ no: i + 1, file: fn, url: naviAbsUrl(im.url), label: lab, short: short, detail: detail, rule: rule });
-        });
-        return { type: t, entries: entries };
-      }
-
-      imgs.forEach((im, i) => {
-        const fn = naviFileOf(im, i);
-        entries.push({
-          no: i + 1, file: fn, url: naviAbsUrl(im.url), label: String(im.label || ''),
-          short: '본문 사진 ' + (i + 1), detail: '본문 흐름에 맞춰 순서대로',
-          rule: '본문 ' + (i + 1) + '번째 사진 자리'
-        });
-      });
-      return { type: t, entries: entries };
-    }
-
-    function naviRuleShort(t){
-      if (t === 'news') return '대표사진은 인삿말 아래 · 슬라이드는 각 소제목 위';
-      if (t === 'food') return '본문 [사진 N] 자리 순서대로';
-      if (t === 'factory') return '스펙 표는 인삿말 아래 · 현장 사진은 소제목 아래';
-      return '';
-    }
-
-    /* FOOD-PHOTOS-MAX-20261222: 이미지 13장 이상 = 한 번에 10~12장씩 나눠 넣기 배치 문구 */
-    function naviBatchText(n){
-      const out = [];
-      for (let s = 1; s <= n; s += 12) out.push((out.length + 1) + '차: ' + s + '~' + Math.min(n, s + 11) + '번');
-      return out.join(', ');
-    }
-
-    /* 🗒️ 네비에게 그대로 붙여넣을 지시문 — 글 제목·카테고리 + 개별 URL + 위치 + 발행 금지·임시저장까지만 */
-    function buildNaviInstruction(p, body, type){
-      const data = buildNaviData(p, body, type);
-      const title = String((p && (p.title || p.short_title)) || '').replace(/\s+/g, ' ').trim();
-      const cat = String((p && p.category) || '').trim() || GATE_TYPE_LABEL[data.type] || '';
-      const n = data.entries.length;
-      const L = [];
-      L.push('[' + cat + '] ' + title);
-      L.push('');
-      L.push('AI 사무실 원고함의 이 원고를 네이버 블로그 스마트에디터 ONE에 임시저장해 줘. 발행은 금지, 임시저장까지만!');
-      L.push('아래 개별 이미지 ' + n + '장을 순서대로 받아서, 본문 위아래 지정 위치에 개별 이미지 URL을 순서대로 삽입해 줘. 1번은 대표사진. 사진을 글 맨 위에 몰아넣지 마.');
-      L.push('문단 사이 빈 줄과 [사진 N] 자리 앞뒤 빈 줄을 꼭 유지하고, 이모지로 시작하는 소제목은 굵게(B) 적용해 줘.');
-      L.push('');
-      L.push('● 개별 이미지 URL + 삽입 위치');
-      data.entries.forEach(e => {
-        L.push(e.no + '. ' + e.url);
-        L.push('   → ' + e.rule);
-      });
-      L.push('');
-      if (data.type === 'news') {
-        const slideFiles = (data.entries || []).map(e => String(e.url || '')).filter(u => /slide-\d+\.png$/.test(u));
-        const lastSlide = slideFiles.length ? slideFiles.length - 1 : 8;
-        L.push('※ 1번 thumb은 대표사진, slide-0은 ✔ 핵심 요약 5줄 바로 위, slide-1~' + lastSlide + '은 ' + (lastSlide ? '1~' + lastSlide + '번' : '') + ' 소제목 바로 위에 각각 한 장씩.');
-      }
-      if (data.type === 'food') L.push('※ 본문의 [사진 N - 설명] 자리 표시 줄을 해당 사진으로 바꿔 넣고, 자리 표시 글자는 남기지 마.');
-      if (data.type === 'factory') L.push('※ 스펙 표(1번)는 인삿말 바로 아래 1번 소제목 위, 현장 사진은 각 사진 설명과 맞는 번호 소제목 아래에 순서대로.');
-      /* FOOD-PHOTOS-MAX-20261222: 13장 이상 = 나눠 넣기 / 일상·맛집·체험단 = 그룹사진(콜라주)·슬라이드 허용 안내 */
-      if (n >= 13) L.push('※ 이미지가 13장 이상이면 한 번에 10~12장씩 나눠 넣어 줘(' + naviBatchText(n) + ').');
-      if (data.type === 'food') L.push('※ 비슷한 사진, 홀(내부) 사진, 메인 사진들은 그룹사진(콜라주)이나 슬라이드로 묶어 넣어도 됩니다.');
-      const bodyUrl = p && p.body_url ? naviAbsUrl(p.body_url) : '';
-      if (bodyUrl) L.push('원고 본문: ' + bodyUrl);
-      L.push('발행 금지 · 임시저장까지만.');
-      return L.join('\n');
-    }
-
-    function copyNaviInstruction(){
-      const p = window.__currentPost || postsCache[activePostIdx] || {};
-      const body = window.__currentBody || '';
-      const type = (p._gate && p._gate.type) || gateType(p, body);
-      const txt = buildNaviInstruction(p, body, type);
-      window.__lastNaviInstruction = txt;
-      copyText(txt, '네비 지시문');
-    }
-
-    /* OFFICE-NAVI-SPLIT-20261222: 사진 10장 단위 분할 · 원고만 복사 */
-    function naviSplitRanges(n){
-      const out = [];
-      for (let s = 1; s <= n; s += 10) out.push({ start: s, end: Math.min(n, s + 9) });
-      return out;
-    }
-
-    /* 원고만 지시문용 본문: 사진 자리 표시 [사진 N]은 남기고 줄 끝의 사진 파일명·URL만 뺀다 */
-    function naviPlainBody(body){
-      return String(body || '').replace(/\r\n?/g, '\n').split('\n').map(line =>
-        line.replace(/^(\s*\[(?:사진|이미지)\s*\d+[^\]]*\])\s*(?:https?:\/\/\S+|\S+\.(?:jpe?g|png|webp|gif|bmp)(?:\?\S*)?)\s*$/i, '$1')
-      ).join('\n');
-    }
-
-    function buildNaviPlainInstruction(p, body, type){
-      const data = buildNaviData(p, body, type);
-      const title = String((p && (p.title || p.short_title)) || '').replace(/\s+/g, ' ').trim();
-      const cat = String((p && p.category) || '').trim() || GATE_TYPE_LABEL[data.type] || '';
-      const plain = naviPlainBody(body);
-      const L = [];
-      L.push('[' + cat + '] ' + title);
-      L.push('');
-      L.push('AI 사무실 원고함의 이 원고를 네이버 블로그 스마트에디터 ONE에 사진 없이 원고만 깔끔하게 임시저장해 줘. 발행은 금지, 임시저장까지만!');
-      L.push('사진 자리 표시 [사진N]은 지우지 말고 그대로 유지해 줘. 이번에는 사진을 넣지 마.');
-      L.push('문단 사이 빈 줄과 [사진 N] 자리 앞뒤 빈 줄을 꼭 유지하고, 이모지로 시작하는 소제목은 굵게(B) 적용해 줘.');
-      L.push('');
-      L.push('● 원고 본문');
-      L.push(plain);
-      L.push('');
-      L.push('발행 금지 · 임시저장까지만.');
-      return L.join('\n');
-    }
-
-    function buildNaviSplitInstruction(p, body, type, start, end){
-      const data = buildNaviData(p, body, type);
-      const title = String((p && (p.title || p.short_title)) || '').replace(/\s+/g, ' ').trim();
-      const cat = String((p && p.category) || '').trim() || GATE_TYPE_LABEL[data.type] || '';
-      const part = data.entries.slice(start - 1, end);
-      const L = [];
-      L.push('[' + cat + '] ' + title);
-      L.push('');
-      L.push('방금 임시저장한 글의 원고는 그대로 두고, 이번에는 ' + start + '번~' + end + '번 사진만 아래 공개 URL에서 내려받아 해당 사진 자리 표시를 지우고 그 위치에 넣어 줘. 발행은 금지, 임시저장까지만!');
-      if (start === 1) L.push('1번을 대표사진으로 지정해 줘.');
-      if (data.type === 'food') L.push('(비슷한 컷은 그룹사진이나 슬라이드로 묶어도 됨)');
-      L.push('');
-      L.push('● ' + start + '번~' + end + '번 사진 공개 URL + 삽입 위치');
-      part.forEach(e => {
-        L.push(e.no + '. ' + e.url);
-        L.push('   → ' + e.rule);
-      });
-      L.push('');
-      L.push('발행 금지 · 임시저장까지만.');
-      return L.join('\n');
-    }
-
-    function copyNaviPlain(){
-      const p = window.__currentPost || postsCache[activePostIdx] || {};
-      const body = window.__currentBody || '';
-      const type = (p._gate && p._gate.type) || gateType(p, body);
-      const txt = buildNaviPlainInstruction(p, body, type);
-      window.__lastNaviInstruction = txt;
-      copyText(txt, '네비 원고만 지시문');
-    }
-
-    function copyNaviSplit(start, end){
-      const p = window.__currentPost || postsCache[activePostIdx] || {};
-      const body = window.__currentBody || '';
-      const type = (p._gate && p._gate.type) || gateType(p, body);
-      const txt = buildNaviSplitInstruction(p, body, type, start, end);
-      window.__lastNaviInstruction = txt;
-      copyText(txt, '네비 ' + start + '~' + end + '번 사진 지시문');
-    }
-
-    function naviBoxHtml(p, body, type){
-      const data = buildNaviData(p, body, type);
-      if (!data.entries.length) return '';
-      const catLabel = String((p && p.category) || '').trim() || GATE_TYPE_LABEL[data.type] || '';
-      const rule = naviRuleShort(data.type);
-      const naviN = data.entries.length;
-      const naviSplitHtml = naviN >= 11 ? `
-          <div class="navi-split" id="naviSplit">
-            <div class="navi-split-head">📸 사진 ${naviN}장: 네비는 한 번에 10~12장까지만 받아서, 아래 버튼으로 <b>원고만 먼저</b> 넣고 <b>사진을 10장씩</b> 차례로 붙여넣으세요.</div>
-            <div class="navi-split-btns">
-              <button type="button" class="btn-navi-split plain" id="naviPlainBtn" onclick="copyNaviPlain()">📝 원고만 복사</button>
-              ${naviSplitRanges(naviN).map(r => `<button type="button" class="btn-navi-split" data-navi-start="${r.start}" data-navi-end="${r.end}" onclick="copyNaviSplit(${r.start}, ${r.end})">📸 ${r.start}~${r.end}번</button>`).join('')}
-            </div>
-          </div>` : '';
-      const naviTip = (naviN >= 13 || data.type === 'food')
-        ? `<div class="navi-tip">${naviN >= 13 ? '📦 이미지 ' + naviN + '장 → 지시문에 “한 번에 10~12장씩 나눠 넣기(' + naviBatchText(naviN) + ')” 안내 포함.' : ''}${data.type === 'food' ? (naviN >= 13 ? ' ' : '') + '🖼️ 비슷한 사진, 홀(내부) 사진, 메인 사진은 그룹사진(콜라주)이나 슬라이드로 묶어도 된다는 안내 포함.' : ''}</div>`
-        : '';
-      return `
-      <details class="navi-box" id="naviBox" open>
-        <summary>
-          <span class="navi-sum-title">🤖 네비(버드) 임시저장용 — 개별 이미지 ${data.entries.length}장 · 삽입 위치</span>
-          <span class="navi-caret"></span>
-        </summary>
-        <div class="navi-inner">
-          <div class="navi-lead">
-            <span class="navi-lead-txt"><b>${gateEsc(catLabel)}</b> · 아래 개별 PNG 직링크를 네비가 직접 받아 스마트에디터 ONE에 넣습니다. <b>발행 금지 · 임시저장까지만</b>${rule ? ' · ' + gateEsc(rule) : ''}</span>
-            <button type="button" class="btn-navi" id="naviCopyBtn" onclick="copyNaviInstruction()">📋 네비 지시문 복사</button>
-          </div>
-          ${naviSplitHtml}
-          ${naviTip}
-          <div class="navi-list">
-            ${data.entries.map(e => `
-              <div class="navi-item">
-                <div class="navi-item-row">
-                  <span class="navi-no">${e.no}</span>
-                  <span class="navi-file">${gateEsc(e.file)}</span>
-                  <span class="navi-pos">${gateEsc(e.short)}</span>
-                  <button type="button" class="copy-btn" data-navi-url="${gateEsc(e.url)}" onclick="copyText(this.getAttribute('data-navi-url')||'', '이미지 주소')">URL 복사</button>
-                </div>
-                <div class="navi-url">${gateEsc(e.url)}</div>
-                ${e.detail ? `<div class="navi-detail">${gateEsc(e.detail)}</div>` : ''}
-              </div>`).join('')}
-          </div>
-          <div class="navi-foot">📋 <b>네비 지시문 복사</b>를 누르면 글 제목 · 카테고리 · ${data.entries.length}개 직링크 · 삽입 위치 · “발행 금지 · 임시저장까지만”이 한 번에 복사됩니다. 네비에게 그대로 붙여넣으면 끝.</div>
-        </div>
-      </details>`;
-    }
-
-    /* ============================================================
-       🎬 네이버 클립 · 릴스 공개 직링크 : clips/index.json 카드 + 네비 클립 지시문 복사 (2026-12-22)
-       GitHub Pages의 clips/<slug>/final.mp4 · cover.jpg를 네비(버드)가 직접 받아 네이버 클립에 임시저장한다.
-       · 카드: 커버 썸네일 · 제목 · 상태 배지 · 영상 직링크 열기 · 연결 블로그 글 링크
-       · [📋 네비 클립 지시문 복사] : 발행 금지 + 영상·커버 공개 직링크 + 블로그 글 URL + 제목·설명·해시태그
-       ============================================================ */
     let clipsCache = [];
     let clipsFetching = false;
+    let clipFilter = 'all';   /* 'all' | 'unpub' */
+    const CLIP_PUB_LS_KEY = 'woori_clip_published_v1';
+    let clipPubMap = {};
+    try {
+      const rawPub = JSON.parse(localStorage.getItem(CLIP_PUB_LS_KEY) || '{}');
+      clipPubMap = (rawPub && typeof rawPub === 'object' && !Array.isArray(rawPub)) ? rawPub : {};
+    } catch (e) { clipPubMap = {}; }
+    function clipIsPublished(c){ return !!(c && clipPubMap[String(c.slug || '')]); }
+    function clipSavePublished(){ try { localStorage.setItem(CLIP_PUB_LS_KEY, JSON.stringify(clipPubMap)); } catch (e) {} }
+    function clipTogglePublished(idx){
+      const c = clipsCache[idx] || {};
+      const key = String(c.slug || ('idx-' + idx));
+      const nowOn = !clipPubMap[key];
+      if (nowOn) clipPubMap[key] = true; else delete clipPubMap[key];
+      clipSavePublished();
+      renderClips();
+      showToast(nowOn ? '발행완료로 내렸습니다' : '미발행으로 되돌렸습니다');
+    }
+    function setClipFilter(f){
+      clipFilter = (f === 'unpub') ? 'unpub' : 'all';
+      renderClips();
+    }
+
     const CLIP_STATUS_LABEL = { ready: '공개 준비 완료', draft: '준비 중', done: '발행 완료' };
 
     function clipAbsUrl(u){
@@ -4324,6 +4062,25 @@
       const tags = Array.isArray(raw) ? raw : String(raw || '').split(/\s+/);
       return tags.map(t => String(t || '').trim()).filter(Boolean)
         .map(t => t.charAt(0) === '#' ? t : '#' + t).join(' ');
+    }
+    /* 원고 텍스트(naver_clip.txt / insta_caption.txt) — index.json 원문 우선, 없으면 제목·설명·해시태그로 조립 */
+    function clipNaverText(c){
+      c = c || {};
+      if (c.naver_clip) return String(c.naver_clip);
+      const tags = clipHashtagLine(c).replace(/#/g, '').replace(/\s+/g, ', ');
+      const L = ['제목: ' + String(c.title || '').trim(), '', '설명:', String(c.description || '').trim()];
+      if (tags) { L.push('', '태그: ' + tags); }
+      return L.join('\n');
+    }
+    function clipInstaText(c){
+      c = c || {};
+      if (c.insta_caption) return String(c.insta_caption);
+      return [String(c.description || '').trim(), clipHashtagLine(c)].filter(Boolean).join('\n\n');
+    }
+    function copyClipText(idx, kind){
+      const c = clipsCache[idx] || {};
+      if (kind === 'insta') copyText(clipInstaText(c), '인스타 캡션');
+      else copyText(clipNaverText(c), '클립 원고');
     }
     /* 🗒️ 네비에게 그대로 붙여넣을 지시문 : 발행 금지 · 영상/커버 공개 직링크 · 블로그 글 URL · 제목·설명·해시태그 */
     function buildClipInstruction(c){
@@ -4363,46 +4120,79 @@
       const list = document.getElementById('clipList');
       const sub = document.getElementById('clipsHeadSub');
       const badge = document.getElementById('tabBadge-clips');
+      const total = clipsCache.length;
+      const pubN = clipsCache.filter(c => clipIsPublished(c)).length;
+      const unpubN = total - pubN;
       if (badge) {
-        badge.textContent = clipsCache.length ? String(clipsCache.length) : (clipsFetching ? '-' : '0');
-        badge.classList.toggle('zero', !clipsCache.length);
+        badge.textContent = total ? String(unpubN) : (clipsFetching ? '-' : '0');
+        badge.classList.toggle('zero', !unpubN);
       }
+      const cntU = document.getElementById('clipCntUnpub');
+      const cntA = document.getElementById('clipCntAll');
+      if (cntU) cntU.textContent = String(unpubN);
+      if (cntA) cntA.textContent = String(total);
+      document.querySelectorAll('#clipFilterBar .clip-filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.clipFilter === clipFilter);
+      });
+      if (sub) sub.textContent = total
+        ? (total + '편 · 미발행 ' + unpubN + '편 · 발행완료 ' + pubN + '편')
+        : (clipsFetching ? '불러오는 중...' : '0편');
       if (!list) return;
-      if (!clipsCache.length) {
+      if (!total) {
         list.innerHTML = '<div class="post-box">아직 등록된 클립이 없습니다. clips/index.json에 편을 추가하면 여기에 카드가 나옵니다.</div>';
-        if (sub) sub.textContent = clipsFetching ? '불러오는 중...' : '0편';
         return;
       }
-      const readyN = clipsCache.filter(c => clipStatusKey(c.status) === 'ready').length;
-      if (sub) sub.textContent = clipsCache.length + '편 · 공개 준비 완료 ' + readyN + '편';
-      list.innerHTML = clipsCache.map((c, i) => {
+      /* 미발행 먼저(원래 순서 유지) → 발행완료는 아래로 */
+      const shown = clipsCache.map((c, i) => ({ c: c, i: i }))
+        .filter(o => !(clipFilter === 'unpub' && clipIsPublished(o.c)));
+      shown.sort((a, b) => (clipIsPublished(a.c) ? 1 : 0) - (clipIsPublished(b.c) ? 1 : 0) || (a.i - b.i));
+      if (!shown.length) {
+        list.innerHTML = '<div class="post-box">미발행 클립이 없습니다 — 모두 발행완료입니다. <button type="button" class="clip-filter-btn" onclick="setClipFilter(\'all\')">전체 보기</button></div>';
+        return;
+      }
+      list.innerHTML = shown.map(o => {
+        const c = o.c, i = o.i;
         const st = clipStatusKey(c.status);
+        const pub = clipIsPublished(c);
+        const slug = String(c.slug || ('clip-' + i));
         const title = gateEsc(String(c.title || c.slug || ''));
         const cover = gateEsc(clipAbsUrl(c.cover_url));
         const video = clipAbsUrl(c.video_url);
         const blog = String(c.blog_url || '').trim();
+        const drive = String(c.drive_url || '').trim();
         const meta = [String(c.created_at || '').trim(), clipDuration(c.duration_sec)].filter(Boolean).join(' · ');
         const desc = gateEsc(String(c.description || '').replace(/\s*\n+\s*/g, ' '));
         return `
-        <div class="clip-card" data-clip-idx="${i}">
+        <div class="clip-card ${pub ? 'is-pub' : ''}" data-clip-idx="${i}" data-clip-slug="${gateEsc(slug)}">
           <a class="clip-cover" href="${gateEsc(video)}" target="_blank" rel="noopener" title="영상 직링크 열기">
             <img src="${cover}" alt="${title} 커버 이미지" loading="lazy" />
           </a>
           <div class="clip-body">
             <div class="clip-top">
               <span class="clip-badge ${st}">${gateEsc(CLIP_STATUS_LABEL[st])}</span>
+              ${pub ? '<span class="clip-badge pub">✅ 발행완료</span>' : ''}
               ${meta ? `<span class="clip-date">${gateEsc(meta)}</span>` : ''}
+              <button type="button" class="clip-pub-btn ${pub ? 'on' : ''}" onclick="clipTogglePublished(${i})" title="${pub ? '누르면 미발행으로 복구합니다' : '누르면 아래로 내려가고 흐리게 표시됩니다'}">${pub ? '↩️ 미발행으로 되돌리기' : '✅ 발행완료'}</button>
             </div>
             <div class="clip-title">${title}</div>
             ${desc ? `<div class="clip-desc">${desc}</div>` : ''}
+            <div class="clip-dl-row">
+              <a class="btn-clip-dl" href="${gateEsc(video)}" download="${gateEsc(slug)}.mp4">⬇ 영상 받기</a>
+              <span class="clip-dl-note">mp4·커버는 원클릭으로 바로 저장됩니다</span>
+            </div>
+            <div class="clip-actionbar">
+              <a class="clip-act" href="${cover}" download="${gateEsc(slug)}-cover.jpg">⬇ 커버 받기</a>
+              <button type="button" class="clip-act" onclick="copyClipText(${i}, 'naver')">📋 클립 원고 복사</button>
+              <button type="button" class="clip-act" onclick="copyClipText(${i}, 'insta')">📋 인스타 캡션 복사</button>
+              ${drive ? `<a class="clip-act" href="${gateEsc(drive)}" target="_blank" rel="noopener">↗ 드라이브 원본</a>` : ''}
+            </div>
             <div class="clip-links">
               <a class="clip-link" href="${gateEsc(video)}" target="_blank" rel="noopener">▶ 영상 직링크 열기</a>
-              <a class="clip-link" href="${cover}" target="_blank" rel="noopener">🖼️ 커버 이미지</a>
               ${blog ? `<a class="clip-link" href="${gateEsc(blog)}" target="_blank" rel="noopener">📝 연결 블로그 글</a>` : ''}
+              <button type="button" class="clip-link" data-copy-url="${gateEsc(video)}" onclick="copyText(this.getAttribute('data-copy-url')||'', '영상 직링크')">영상 URL 복사</button>
             </div>
             <div class="clip-actions">
               <button type="button" class="btn-clip-navi" onclick="copyClipInstruction(${i})">📋 네비 클립 지시문 복사</button>
-              <button type="button" class="copy-btn" data-copy-url="${gateEsc(video)}" onclick="copyText(this.getAttribute('data-copy-url')||'', '영상 직링크')">영상 URL 복사</button>
             </div>
           </div>
         </div>`;
@@ -4804,7 +4594,10 @@
         ${gate.type === 'news' ? renderHookBox(p, bodyText) : ''}
         ${gate.type === 'food' ? renderFoodChecklist(p, bodyText) : ''}
 
-        ${naviBoxHtml(p, bodyText, gate.type)}
+        <div class="post-box clip-shortcut">
+          <div class="clip-shortcut-txt">🎬 <b>릴스·네이버 클립</b>은 <b>네이버 클립</b> 탭에서 영상·커버를 바로 받아 PC에서 올립니다.</div>
+          <button type="button" class="btn-clip-go" onclick="switchMode('clips')">🎬 네이버 클립 탭에서 릴스 확인하기</button>
+        </div>
 
         <div class="post-box">
           <div class="post-sec-title">
