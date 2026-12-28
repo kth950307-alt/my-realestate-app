@@ -54,6 +54,13 @@
     - `--block-dup` 옵션을 주면 중복 의심이 하나라도 있을 때 exit 1 로 차단
     - 판정은 scripts/dup_guard.py 가 한다. (원고함 화면에서 발행 완료로 표시된
       글은 브라우저가 제외해 보여 준다 — CLI 는 index.json 전체를 대조한다.)
+  [가독성 문단] (2026-12-28 추가 · READABILITY-PARAGRAPH-20261228)
+    - 일반 본문 한 문단(빈 줄로 구분되는 블록)이 4문장 이상이면 FAIL
+      → 2~3문장(권장 2문장)씩 나누고 문단 사이에 빈 줄 1개(\n\n)를 넣는다.
+    - 제외: 📍 매장 정보 묶음 줄·리스트(- • ✔ ※ ① 등)·10. 매물 요약 4줄(위치:금액:스펙:참고:)·
+      표·해시태그·[사진: ...]/[영상: ...] 태그·소제목·장면 캡션(▲)·연락처 줄
+    - 문장 경계: `.` `?` `!` 뒤 공백. 숫자 소수점·날짜(2024. 12. 4. / 1. 26.)·
+      번호 소제목(1. )·괄호 내부·큰따옴표 안쪽 마침표는 경계로 보지 않는다.
   [공장·매물]
     - `작업홀` 금칙어 금지 (FAIL)
     - `부가세 별도` 언급 (없으면 WARN)
@@ -195,6 +202,26 @@ STUDIO_PROMO_RE = re.compile(r"사장님\s*작업실에서|매물\s*조회[와·
 FACTORY_INQUIRY_HEAD_RE = re.compile(r"(?m)^\s*(?:\*\*)?\s*10\s*[.)]\s*(?:매물\s*요약\s*(?:및\s*)?)?문의\s*(?:\*\*)?\s*$")
 FACTORY_TAG_LINE_RE = re.compile(r"^#[^\s#]+(?:\s+#[^\s#]+)*$")
 
+# ---- 문단 가독성 가드 (2026-12-28 추가 · READABILITY-PARAGRAPH-20261228) ----
+# 일반 본문 한 문단이 4문장 이상이면 FAIL. 매장 정보·리스트·요약·표·해시태그·사진 태그·소제목 제외.
+READABILITY_MAX_SENTENCES = 3
+READABILITY_DATE_FULL_RE = re.compile(r"(?<![\d.])\d{4}\.\s*\d{1,2}\.\s*\d{1,2}\.")
+READABILITY_DATE_MD_RE = re.compile(r"(?<![\d.])\d{1,2}\.\s*\d{1,2}\.")
+READABILITY_NUM_HEAD_RE = re.compile(r"(?m)^[ \t]*\d+\.(?=\s)")
+READABILITY_ABBREV_RE = re.compile(
+    r"(?<![가-힣A-Za-z])(?:No|vs|etc|cf|pp|p|Fig|Mr|Mrs|Dr)\.$", re.I
+)
+READABILITY_BOUNDARY_RE = re.compile(r"[.!?][\"'\”\’\)\]\}」』】]*")
+READABILITY_STORE_KEY_RE = re.compile(r"^[가-힣A-Za-z·/ ]{1,12}\s*:\s")
+READABILITY_SUMMARY_KEY_RE = re.compile(r"^(?:위치|금액|스펙|참고)\s*:")
+READABILITY_TAG_START_RE = re.compile(
+    r"^\[(?:사진|영상|스폰서|네이버 지도|이미지|지도|표|도면|출처|자료|첨부)"
+)
+READABILITY_BULLET_RE = re.compile(r"^(?:[-•✔※·]\s?|[①-⑳]|\d{1,2}\.\s)")
+READABILITY_TRAILING_EMOJI_RE = re.compile(
+    r"[\s\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]+$"
+)
+
 TYPE_LABEL = {
     "news": "뉴스·청약",
     "food": "맛집·일상",
@@ -225,6 +252,143 @@ def find_long_dashes(text: str) -> list[str]:
     return [m.group(0) for m in LONG_DASH_RE.finditer(text)] + [
         m.group(0) for m in STANDALONE_EU_RE.finditer(text)
     ]
+
+
+def readability_sentence_bounds(text: str) -> list[int]:
+    """가독성 가드용 문장 종료 위치 목록 (READABILITY-PARAGRAPH-20261228).
+
+    `.` `?` `!` 뒤 공백을 경계로 보되 날짜(2024. 12. 4. / 1. 26.)·번호 소제목(1. )·
+    괄호 내부·큰따옴표 안쪽 마침표·약어(No. vs. 등)는 경계로 보지 않는다.
+    따옴표·괄호 닫힘(." ?" .)) 뒤 공백은 경계로 처리한다.
+    """
+    n = len(text)
+    depth = [0] * (n + 1)
+    qdepth = [0] * (n + 1)
+    d = 0
+    q = 0
+    for i, ch in enumerate(text):
+        depth[i] = d
+        qdepth[i] = q
+        if ch in "([{（【「『":
+            d += 1
+        elif ch in ")]}）】」』":
+            d = max(0, d - 1)
+        if ch == '"':
+            q = 0 if q > 0 else 1
+        elif ch == "“":
+            q += 1
+        elif ch == "”":
+            q = max(0, q - 1)
+    depth[n] = d
+    qdepth[n] = q
+
+    masked = [False] * n
+    for rx in (READABILITY_DATE_FULL_RE, READABILITY_DATE_MD_RE):
+        for m in rx.finditer(text):
+            for k in range(m.start(), m.end()):
+                if text[k] == ".":
+                    masked[k] = True
+    for m in READABILITY_NUM_HEAD_RE.finditer(text):
+        masked[m.end() - 1] = True
+
+    bounds: list[int] = []
+    for m in READABILITY_BOUNDARY_RE.finditer(text):
+        s, e = m.start(), m.end()
+        if e >= n or not text[e].isspace():
+            continue
+        in_open_quote = qdepth[s] > 0 and text[e - 1] not in '"”’'
+        if text[s] == ".":
+            if masked[s] or depth[s] > 0 or in_open_quote or READABILITY_ABBREV_RE.search(text[: s + 1]):
+                continue
+        else:
+            if depth[s] > 0 or in_open_quote:
+                continue
+        bounds.append(e)
+    return bounds
+
+
+def readability_sentence_spans(text: str) -> list[tuple[int, int]]:
+    """문장별 (start, end) — 앞뒤 공백 제외."""
+    bounds = readability_sentence_bounds(text)
+    spans: list[tuple[int, int]] = []
+    prev = 0
+    for e in bounds:
+        seg = text[prev:e]
+        if seg.strip():
+            st = prev + (len(seg) - len(seg.lstrip()))
+            spans.append((st, e))
+        prev = e
+    tail = text[prev:]
+    if tail.strip():
+        st = prev + (len(tail) - len(tail.lstrip()))
+        spans.append((st, prev + len(tail.rstrip())))
+    return spans
+
+
+def readability_count_sentences(text: str) -> int:
+    return len(readability_sentence_spans(text))
+
+
+def _readability_ends_sentence(text: str) -> bool:
+    t = READABILITY_TRAILING_EMOJI_RE.sub("", text.rstrip())
+    return t.endswith((".", "?", "!", '."', '?"', '!"', ".”", "?”", "!”", ".)", "?)", "!)"))
+
+
+def readability_classify_block(block: str, in_store: bool) -> tuple[str, bool]:
+    """블록 분류: body(일반 본문) / store / store_head / tag / hashtag / summary /
+    list / caption / contact / heading / empty."""
+    lines = [l.strip() for l in block.split("\n") if l.strip()]
+    if not lines:
+        return "empty", in_store
+    if lines[0].startswith("📍 매장 정보"):
+        return "store_head", True
+    if in_store:
+        if all(
+            READABILITY_STORE_KEY_RE.match(l)
+            or READABILITY_TAG_START_RE.match(l)
+            or l.startswith("[네이버 지도")
+            or l.startswith("http")
+            for l in lines
+        ):
+            closed = any(l.startswith("[네이버 지도") for l in lines)
+            return "store", (False if closed else True)
+        in_store = False
+    if all(l.startswith("[") for l in lines):
+        return "tag", in_store
+    if all(l.startswith("#") for l in lines):
+        return "hashtag", in_store
+    if all(READABILITY_SUMMARY_KEY_RE.match(l) for l in lines):
+        return "summary", in_store
+    if all(READABILITY_BULLET_RE.match(l) for l in lines):
+        return "list", in_store
+    if len(lines) == 1 and lines[0].startswith("▲"):
+        return "caption", in_store
+    if len(lines) == 1 and lines[0].startswith("인천공장전문"):
+        return "contact", in_store
+    text = block.strip("\n")
+    if len(lines) == 1 and not readability_sentence_bounds(text) and not _readability_ends_sentence(text):
+        return "heading", in_store
+    return "body", in_store
+
+
+def find_readability_issues(body: str) -> tuple[list[tuple[int, str, int]], int]:
+    """일반 본문 문단 중 4문장 이상인 블록을 찾아 (목록, 일반 본문 최대 문장 수)를 돌려준다."""
+    issues: list[tuple[int, str, int]] = []
+    max_sent = 0
+    in_store = False
+    blocks = re.split(r"(\n\s*\n)", body)[::2]
+    for bi, block in enumerate(blocks):
+        kind, in_store = readability_classify_block(block, in_store)
+        if kind != "body":
+            continue
+        text = block.strip("\n")
+        k = readability_count_sentences(text)
+        if k > max_sent:
+            max_sent = k
+        if k > READABILITY_MAX_SENTENCES:
+            preview = re.sub(r"\s+", " ", text)[:32]
+            issues.append((bi, preview, k))
+    return issues, max_sent
 
 
 def mask_dates_phones_urls(text: str) -> str:
@@ -690,6 +854,23 @@ def validate_post(root: Path, post: dict) -> Report:
                     rep.add("warn", f"`10. 문의` 순서: {it}")
             elif FACTORY_INQUIRY_HEAD_RE.search(body):
                 rep.add("pass", "`10. 문의` 순서 정상 (요약 → 인천공장전문 → 해시태그)")
+
+    # ---- 문단 가독성 가드 (2026-12-28 · READABILITY-PARAGRAPH-20261228) ----
+    if body:
+        r_issues, r_max = find_readability_issues(body)
+        if r_issues:
+            worst = max(k for _, _, k in r_issues)
+            sample = ", ".join(f"{preview}…({k}문장)" for _, preview, k in r_issues[:2])
+            rep.add(
+                "fail",
+                f"가독성 문단: 일반 본문 문단 {len(r_issues)}곳에 4문장 이상 (최대 {worst}문장) → "
+                f"2~3문장씩 빈 줄로 분리: {sample}",
+            )
+        else:
+            rep.add(
+                "pass",
+                f"가독성 문단: 일반 본문 최대 {r_max}문장 (기준 {READABILITY_MAX_SENTENCES}문장 이하)",
+            )
 
     return rep
 
