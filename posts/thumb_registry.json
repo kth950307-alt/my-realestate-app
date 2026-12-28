@@ -698,6 +698,61 @@
       "bg_dhash": 54263958329646948,
       "thumb_sha256": "6895ca7d1e6a045fdab5822b08112b823e5e60ac1ed4e783176def45cc96c2e1",
       "thumb_dhash": 6985842547786358518
+    },
+    "2026-12-28-precedent-2024da264865-factory-commercial-lease-act": {
+      "template": "impact_cover_factory",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:factory",
+      "thumb_url": "posts/2026-12-28-precedent-2024da264865-factory-commercial-lease-act/thumb.png",
+      "bg_sha256": "df03e629792363da830995d007a8631f83d5c4f9f305f4562fd7831dab0f17c9",
+      "bg_dhash": 14412136766472387828,
+      "thumb_sha256": "45153d4ba64baf0a7f01f2211ec7ff4eccbfe520a668d0efb9ab1e72bc3c7cdc",
+      "thumb_dhash": 3346513672165227303
+    },
+    "2026-12-28-precedent-2026da205759-dagagu-broker-disclosure": {
+      "template": "magazine_cover_dagagu",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:dagagu",
+      "thumb_url": "posts/2026-12-28-precedent-2026da205759-dagagu-broker-disclosure/thumb.png",
+      "bg_sha256": "2afb6d0138dbe062fe25d17454766882945c3a6e95879ad098d676b02b6d069b",
+      "bg_dhash": 13300860763751664481,
+      "thumb_sha256": "294231b37cf57334beb1dff9002b8982614cf5f048bc84bd403e1f3578cc0f7e",
+      "thumb_dhash": 3620527408031160387
+    },
+    "2026-12-28-precedent-2026da201494-rent-waiver-assignee": {
+      "template": "impact_cover_waiver",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:waiver",
+      "thumb_url": "posts/2026-12-28-precedent-2026da201494-rent-waiver-assignee/thumb.png",
+      "bg_sha256": "eabf903d67fd5abbb4107e66d720407d51e2d75a741147fb025cbfd8fba922fb",
+      "bg_dhash": 17025637265472423181,
+      "thumb_sha256": "f712d59a24d3f3c19601ec9a96dce3256faf77cb16212fdcc19f2c95226b0fb8",
+      "thumb_dhash": 11392387876921634574
+    },
+    "2026-12-28-precedent-2020da255429-three-arrears-vat": {
+      "template": "magazine_cover_arrears3",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:arrears3",
+      "thumb_url": "posts/2026-12-28-precedent-2020da255429-three-arrears-vat/thumb.png",
+      "bg_sha256": "78e4903f03ef07e002b9263edabd6b692d399f9d28014e4539fe7d5f823da4d5",
+      "bg_dhash": 13304940226607968665,
+      "thumb_sha256": "a22b2a9a526c5f75c5ac59142b51209619626cb0e0ab6d8f015a286eff0fd5ff",
+      "thumb_dhash": 9092975310856778852
+    },
+    "2026-12-28-precedent-2023da270047-same-industry-convenience": {
+      "template": "impact_cover_useop",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:useop",
+      "thumb_url": "posts/2026-12-28-precedent-2023da270047-same-industry-convenience/thumb.png",
+      "bg_sha256": "0d32b5e195d490219ca9e2dd59a93b038aa257713dbf66712737eeb8ca26592b",
+      "bg_dhash": 8134792673455843388,
+      "thumb_sha256": "bd7fb5e001fb27b873af352ed41b2c3a6a16a19775d4dcacfd6b825417b7ae3a",
+      "thumb_dhash": 4490506859390794591
     }
   }
 }
