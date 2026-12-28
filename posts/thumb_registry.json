@@ -601,158 +601,202 @@
       "thumb_dhash": 13434927042454451802
     },
     "2026-12-28-precedent-2026da203203-renewal-refusal": {
-      "template": "magazine_cover_precedent",
+      "template": "magazine_cover_v2_2026da203203_9dd7",
       "palette": "navy",
       "variant": "big",
       "bg_id": "magazine_cover:big:precedent",
       "thumb_url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/thumb.png",
       "bg_sha256": "caf63519d3db439dc73c6d620697a3e7c4635b3769c66c82e766d4d96a800a96",
       "bg_dhash": 16630848654532850424,
-      "thumb_sha256": "6d434ef4e275b146c6cea31895e0b0d00fca1a273725203c9d41bd52e2ed5a71",
-      "thumb_dhash": 9001141445757235424
+      "thumb_sha256": "9a58ae5bba4008c8600fe64b9f000987a236745cf86252340c7fb09d55d72f08",
+      "thumb_dhash": 11150453847865422560
     },
     "2026-12-28-precedent-2024gadan305987-mold-leak": {
-      "template": "impact_cover_mold",
+      "template": "magazine_cover_v2_2024gadan305987_a57d",
       "palette": "navy",
       "variant": "big",
       "bg_id": "impact_cover:big:mold",
       "thumb_url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/thumb.png",
       "bg_sha256": "bd76b27cc302ce0a5eb45fae7477e9b9f81bef1aee70b8d0ade2b585af2c24bf",
       "bg_dhash": 16204205254825455840,
-      "thumb_sha256": "e518d1564d902b2004c1bb4a08b0568d79d83b192f0f55601c3cddefc5d3f83b",
-      "thumb_dhash": 3659412972996210784
+      "thumb_sha256": "ac515bb2f4097546f6a352b4a8d46b6fdf1d25f40b493fc1b1d124d34dd7e09e",
+      "thumb_dhash": 6122712803291017440
     },
     "2026-12-28-precedent-hyunsangtae-warranty-6months": {
-      "template": "magazine_cover_hyunsangtae",
+      "template": "magazine_cover_v2_hyunsangtae_a606",
       "palette": "navy",
       "variant": "big",
       "bg_id": "magazine_cover:big:hyunsangtae",
       "thumb_url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/thumb.png",
       "bg_sha256": "57bdb67e8cc45fa6230ccfdcfe53cc04d7dfd8102da9dfd235afb9f31a870598",
       "bg_dhash": 16730876497304412898,
-      "thumb_sha256": "e11149dce2115771982ae9f5d6170973bb56ba6a6ac48b22624a63dcc40640dc",
-      "thumb_dhash": 8411090244744757955
+      "thumb_sha256": "5349139bb87a113287679449c49896a50638a8d1f7541a313d59b3229cc2328e",
+      "thumb_dhash": 3781421108843234018
     },
     "2026-12-28-precedent-2025gadan12529-noise-rescission": {
-      "template": "impact_cover_noise",
+      "template": "magazine_cover_v2_2025gadan12529_df19",
       "palette": "navy",
       "variant": "big",
       "bg_id": "impact_cover:big:noise",
       "thumb_url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/thumb.png",
       "bg_sha256": "cec6feb25f0e3d7dd8e159af5d5d3219b645d8c69cebd837278765e7dd33a94d",
       "bg_dhash": 13606727861835173891,
-      "thumb_sha256": "f9e7d479432f8ea239b5fe3dcdb7b7033ad0d51042ca00122ee12c8d89bc792b",
-      "thumb_dhash": 13131082696515653665
+      "thumb_sha256": "5d6cfae0366161532452962feb20760b3c5466285b94fa86b4e9773fcfb6ddcc",
+      "thumb_dhash": 2069609030687954049
     },
     "2026-12-28-precedent-earnest-money-565": {
-      "template": "magazine_cover_gaegyeyak",
+      "template": "magazine_cover_v2_earnest_d7b0",
       "palette": "navy",
       "variant": "big",
       "bg_id": "magazine_cover:big:gaegyeyak",
       "thumb_url": "posts/2026-12-28-precedent-earnest-money-565/thumb.png",
       "bg_sha256": "f9037208fde17b6bfb583fd2116290e23365536c4cb3b1fdca8158d53bfcf7bf",
       "bg_dhash": 17358729888440221685,
-      "thumb_sha256": "ac7b1cb64e150a8f8983bfad361b8256075c851ae6515a37c759c18af930744a",
-      "thumb_dhash": 18039984929710266836
+      "thumb_sha256": "5a2d40dfa9710de3a8dd98cde74d9fde350df7c45733bc99291bc69e1295622c",
+      "thumb_dhash": 7132077826564414162
     },
     "2026-12-28-precedent-2024da305605-key-money-direct-business": {
-      "template": "impact_cover_premium",
+      "template": "magazine_cover_v2_2024da305605_8dd8",
       "palette": "navy",
       "variant": "big",
       "bg_id": "impact_cover:big:premium",
       "thumb_url": "posts/2026-12-28-precedent-2024da305605-key-money-direct-business/thumb.png",
       "bg_sha256": "53745457aec22f2ea682ef8ec09f3bbd2fe0120db6a452420178323abc3df924",
       "bg_dhash": 1785059108902765411,
-      "thumb_sha256": "6a7fc6d3368cb57c01640d5de447bc3c29888219b068fca02f9ad7429b7d52d0",
-      "thumb_dhash": 12882819441145020736
+      "thumb_sha256": "b031ee486a90aa16aea20c60bdb6297c659b492095c6bebc7a038aad1e81d1dd",
+      "thumb_dhash": 3520195168427966656
     },
     "2026-12-28-precedent-2025da210307-three-months-arrears": {
-      "template": "magazine_cover_arrears",
+      "template": "magazine_cover_v2_2025da210307_327d",
       "palette": "navy",
       "variant": "big",
       "bg_id": "magazine_cover:big:arrears",
       "thumb_url": "posts/2026-12-28-precedent-2025da210307-three-months-arrears/thumb.png",
       "bg_sha256": "47bcc207e7ed550b221af34b940aedb34e51c9955222bedb055941a6efad7e95",
       "bg_dhash": 8199309688003782953,
-      "thumb_sha256": "9ae90236709376194114bafccc447214dae464c1e2753ca0a9bcf83b54730829",
-      "thumb_dhash": 15328694413895691364
+      "thumb_sha256": "d26eaa0099c2acd68155e777a67e2fdb7bf4a8421e3634a2e9f250e9692abc91",
+      "thumb_dhash": 12877513663355055204
     },
     "2026-12-28-precedent-2024da315046-implicit-renewal": {
-      "template": "impact_cover_renewal",
+      "template": "magazine_cover_v2_2024da315046_10a8",
       "palette": "navy",
       "variant": "big",
       "bg_id": "impact_cover:big:renewal",
       "thumb_url": "posts/2026-12-28-precedent-2024da315046-implicit-renewal/thumb.png",
       "bg_sha256": "f33d9b74c83282d5c5089acea4c3087d058f657ce9492bbf9c140b5d3c3d1610",
       "bg_dhash": 17796097590952128226,
-      "thumb_sha256": "177a90dd5665528c070646f0af595f58aa5bad0e26a1a8dd0b3d447b1e3cd7fd",
-      "thumb_dhash": 13467722605339398115
+      "thumb_sha256": "0b45478e03d2097e9cbc4d6927f8e512992bba55e6ebdbf4f1521f7b79aa57ac",
+      "thumb_dhash": 15166463793338372034
     },
     "2026-12-28-precedent-2007da91336-repair-restoration": {
-      "template": "magazine_cover_repair",
+      "template": "magazine_cover_v2_2007da91336_96e6",
       "palette": "navy",
       "variant": "big",
       "bg_id": "magazine_cover:big:repair",
       "thumb_url": "posts/2026-12-28-precedent-2007da91336-repair-restoration/thumb.png",
       "bg_sha256": "37bf0091ab204aa7bc962faa5e57d52ccde7641ec3dd30fd4ee43b0014894572",
       "bg_dhash": 54263958329646948,
-      "thumb_sha256": "6895ca7d1e6a045fdab5822b08112b823e5e60ac1ed4e783176def45cc96c2e1",
-      "thumb_dhash": 6985842547786358518
+      "thumb_sha256": "955ac198335d68ca5f78dd45f100764ba9832a9afd50664ab7f971f18ab15e0e",
+      "thumb_dhash": 7238053138280586998
     },
     "2026-12-28-precedent-2024da264865-factory-commercial-lease-act": {
-      "template": "impact_cover_factory",
+      "template": "magazine_cover_v2_2024da264865_723c",
       "palette": "navy",
       "variant": "big",
       "bg_id": "impact_cover:big:factory",
       "thumb_url": "posts/2026-12-28-precedent-2024da264865-factory-commercial-lease-act/thumb.png",
       "bg_sha256": "df03e629792363da830995d007a8631f83d5c4f9f305f4562fd7831dab0f17c9",
       "bg_dhash": 14412136766472387828,
-      "thumb_sha256": "45153d4ba64baf0a7f01f2211ec7ff4eccbfe520a668d0efb9ab1e72bc3c7cdc",
-      "thumb_dhash": 3346513672165227303
+      "thumb_sha256": "15932e2226324f232cdec1348b3fc4ddc1230e47b0f436ee985a7a518f226093",
+      "thumb_dhash": 2175307712434268851
     },
     "2026-12-28-precedent-2026da205759-dagagu-broker-disclosure": {
-      "template": "magazine_cover_dagagu",
+      "template": "magazine_cover_v2_2026da205759_cc26",
       "palette": "navy",
       "variant": "big",
       "bg_id": "magazine_cover:big:dagagu",
       "thumb_url": "posts/2026-12-28-precedent-2026da205759-dagagu-broker-disclosure/thumb.png",
       "bg_sha256": "2afb6d0138dbe062fe25d17454766882945c3a6e95879ad098d676b02b6d069b",
       "bg_dhash": 13300860763751664481,
-      "thumb_sha256": "294231b37cf57334beb1dff9002b8982614cf5f048bc84bd403e1f3578cc0f7e",
-      "thumb_dhash": 3620527408031160387
+      "thumb_sha256": "24f0a912afe4913e7fc560a373b25f2696aa47b93b5c51984be0f8ff602693be",
+      "thumb_dhash": 1907343603299211331
     },
     "2026-12-28-precedent-2026da201494-rent-waiver-assignee": {
-      "template": "impact_cover_waiver",
+      "template": "magazine_cover_v2_2026da201494_7310",
       "palette": "navy",
       "variant": "big",
       "bg_id": "impact_cover:big:waiver",
       "thumb_url": "posts/2026-12-28-precedent-2026da201494-rent-waiver-assignee/thumb.png",
       "bg_sha256": "eabf903d67fd5abbb4107e66d720407d51e2d75a741147fb025cbfd8fba922fb",
       "bg_dhash": 17025637265472423181,
-      "thumb_sha256": "f712d59a24d3f3c19601ec9a96dce3256faf77cb16212fdcc19f2c95226b0fb8",
-      "thumb_dhash": 11392387876921634574
+      "thumb_sha256": "ea5c099e0b8c453ae12c9b961d8afcfb3c3ff836e8ab2d21615a70b205e2f476",
+      "thumb_dhash": 6519552780152284684
     },
     "2026-12-28-precedent-2020da255429-three-arrears-vat": {
-      "template": "magazine_cover_arrears3",
+      "template": "magazine_cover_v2_2020da255429_01e2",
       "palette": "navy",
       "variant": "big",
       "bg_id": "magazine_cover:big:arrears3",
       "thumb_url": "posts/2026-12-28-precedent-2020da255429-three-arrears-vat/thumb.png",
       "bg_sha256": "78e4903f03ef07e002b9263edabd6b692d399f9d28014e4539fe7d5f823da4d5",
       "bg_dhash": 13304940226607968665,
-      "thumb_sha256": "a22b2a9a526c5f75c5ac59142b51209619626cb0e0ab6d8f015a286eff0fd5ff",
-      "thumb_dhash": 9092975310856778852
+      "thumb_sha256": "10e9f95d422caba90c87391d8a5100a7921a9224a5ae168c13bd8b1f3044bf67",
+      "thumb_dhash": 6518044457894671460
     },
     "2026-12-28-precedent-2023da270047-same-industry-convenience": {
-      "template": "impact_cover_useop",
+      "template": "magazine_cover_v2_2023da270047_06e6",
       "palette": "navy",
       "variant": "big",
       "bg_id": "impact_cover:big:useop",
       "thumb_url": "posts/2026-12-28-precedent-2023da270047-same-industry-convenience/thumb.png",
       "bg_sha256": "0d32b5e195d490219ca9e2dd59a93b038aa257713dbf66712737eeb8ca26592b",
       "bg_dhash": 8134792673455843388,
-      "thumb_sha256": "bd7fb5e001fb27b873af352ed41b2c3a6a16a19775d4dcacfd6b825417b7ae3a",
-      "thumb_dhash": 4490506859390794591
+      "thumb_sha256": "7fe5d3f7ce5d1f8e4d5c4c28b58982e6ee76c36599b9cc32da8412e214430643",
+      "thumb_dhash": 2196097156114148447
+    },
+    "2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok": {
+      "template": "magazine_cover_lease_reg",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:lease_register",
+      "thumb_url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/thumb.png",
+      "bg_sha256": "97e0fbf6ba58983a0ac1d82e2ffa5ea69d93851f8c482e67962957f9d6e84b9f",
+      "bg_dhash": 16204640106865378018,
+      "thumb_sha256": "41c88a7d7db7854304324291bbd0ddee8c4e8f28912458792c37e5afae44f04f",
+      "thumb_dhash": 5942533754177948129
+    },
+    "2026-12-28-precedent-2023da269139-renewal-demand-balance": {
+      "template": "magazine_cover_renewal_dep",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:renewal_deposit",
+      "thumb_url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/thumb.png",
+      "bg_sha256": "cc3aef5f57264a1012df00c3f6084c72dbcff3f91d995ad6e2a54a9e9c266387",
+      "bg_dhash": 16172964133880674098,
+      "thumb_sha256": "de70d6a5dabadfd1cc86d55e72ce394232afee0b0757e54456b6161675734b9a",
+      "thumb_dhash": 6537008902986610599
+    },
+    "2026-12-28-precedent-2014da231378-partial-earnest-money": {
+      "template": "magazine_cover_earnest_part",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:earnest_part",
+      "thumb_url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/thumb.png",
+      "bg_sha256": "ea34faf99d18c2255874a865cd62b93f9da299d0f2af54c14c003c3f3b60a5d7",
+      "bg_dhash": 15885311838179261983,
+      "thumb_sha256": "52cf98ed72a8091b451443b587541c642aa240ad98e38b9f8ac67960e5663ce3",
+      "thumb_dhash": 2211895216417929917
+    },
+    "2026-12-28-precedent-2014na13609-landlord-repair-duty": {
+      "template": "magazine_cover_repair_duty",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:repair_duty",
+      "thumb_url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/thumb.png",
+      "bg_sha256": "0b96044593c680baa06cc49486162e0a4935c54f67c18e22b466459f12ea95cc",
+      "bg_dhash": 14973850619881705980,
+      "thumb_sha256": "e83390d9bba031befc5b89c3038469628b3f3ce5bcbc234a313f049c75e49c36",
+      "thumb_dhash": 1466518139860654334
     }
   }
 }

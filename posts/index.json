@@ -1,14 +1,362 @@
 [
   {
+    "slug": "2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "임차권등기와 대항력 · 점유 상실 후 임차권등기는 등기 시점부터 새 대항력, 소급 회복 안 됨 · 파기환송 (대법원 2025. 4. 15.)",
+    "title": "보증금 못 받아 임차권등기 걸어 두고 이사 갔는데 경매로 집 넘어가니 돈 못 받게 됐습니다 (2024다326398)",
+    "alt_titles": [
+      "임차권등기명령 결정받았다고 안심하고 이사 갔다간 경매서 보증금 8,227만 원 날립니다 (2024다326398)",
+      "전세 9,500만 원 중 1,272만 원만 받았습니다…이사한 날과 임차권등기 찍힌 날이 달랐습니다",
+      "근저당 6,600만 원이 먼저 잡힌 집, 등기 늦게 걸면 대항력 소급 회복 안 됩니다 (2025. 4. 15. 대법원)"
+    ],
+    "body_url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/5",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/5",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/5",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/5",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/5",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "장면 1 · 마지막 짐을 들고 빌라 문을 나서는 세입자 (재구성)",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 등기부 서류와 계산기를 놓고 확인하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 경매가 걸린 빌라 대문 앞 (재구성)",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 마지막 짐을 들고 빌라 문을 나서는 세입자 (재구성)",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 등기부 서류와 계산기를 놓고 확인하는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 경매가 걸린 빌라 대문 앞 (재구성)",
+        "url": "posts/2026-12-28-precedent-2024da326398-lease-registration-daehangnyeok/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "priority_score": 90,
+    "priority_reason": "대법원 2025. 4. 15. 선고 2024다326398(임대차보증금 반환): 대항력을 취득한 주택 임차인이 점유를 상실하면 대항력 소멸(인도·주민등록 유지 필요), 점유 상실 후 임차권등기를 마치면 소급 회복이 아니라 등기 시점부터 동일성 없는 새 대항력(주임법 제3조·제3조의3 제5항, 97다43468·2000다61466), 경매 매수인은 주임법 제3조 양수인 아님(99다59306), 근저당 2018. 1. 5.이 임차권등기 2019. 4. 8.보다 선순위라 경매서 함께 소멸 → 원심 서울중앙지법 2024나3298 파기·환송, 보증금 9,500만 원·배당 12,723,446원·잔액 82,276,554원",
+    "thumb_template": "magazine_cover_lease_reg",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
+    "thumb_bg": "magazine_cover:big:lease_register"
+  },
+  {
+    "slug": "2026-12-28-precedent-2023da269139-renewal-demand-balance",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "임차인 갱신요구와 잔금 · 갱신요구 안 하겠다던 임차인이 잔금일 직전 행사하면 매수인 잔금 거절 정당할 여지 · 파기환송 (대법원 2023. 12. 7.)",
+    "title": "세입자 이사 간다길래 아파트 샀는데 잔금일 직전 \"2년 더 살게요\" 통보받았습니다 (2023다269139)",
+    "alt_titles": [
+      "잔금 안 주고 버텼다가 계약 해제당할 뻔했습니다…대법원 \"갱신요구에 사정변경 생겨\"",
+      "매매 11억 원 아파트, 임차인 갱신요구 한 번에 잔금 1억 원대가 걸렸습니다 (민법 제536조 제2항)",
+      "실거주하려고 산 집인데 세입자가 갱신요구권을 행사했습니다, 잔금 거절 정당할 여지 (인천지법 환송)"
+    ],
+    "body_url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/5",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/5",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/5",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/5",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/5",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "장면 1 · 부동산 사무실에서 계약서를 확인하는 매수인 부부 (재구성)",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 소파에 앉아 통화하는 임차인 (재구성)",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 아파트 문 앞에서 등기 우편물을 받아 든 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 부동산 사무실에서 계약서를 확인하는 매수인 부부 (재구성)",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 소파에 앉아 통화하는 임차인 (재구성)",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 아파트 문 앞에서 등기 우편물을 받아 든 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2023da269139-renewal-demand-balance/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "priority_score": 89,
+    "priority_reason": "대법원 2023. 12. 7. 선고 2023다269139(소유권이전등기): 인도일 2021. 4. 22.·실제명도 2021. 12. 6. 특약, 임차인에 대한 반환청구권 양도에 의한 간접점유 이전은 잔금·소유권이전등기와 함께 이행 → 매수인이 선이행 잔금 의무자, 갱신요구권 미행사 확인 임차인이 잔금일 직전 주임법 제6조의3 제1항 갱신요구권 행사 → 매도인 현실인도 이행 곤란한 현저한 사정변경, 민법 제536조 제2항 불안의 항변권(97다5541·2019다215791)상 잔금 거절 정당 여부·매도인 해제권 재심리, 원심 인천지법 2023. 7. 14. 선고 2022나53870 파기·인천지법 환송",
+    "thumb_template": "magazine_cover_renewal_dep",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
+    "thumb_bg": "magazine_cover:big:renewal_deposit"
+  },
+  {
+    "slug": "2026-12-28-precedent-2014da231378-partial-earnest-money",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "계약금 일부 지급과 해약금 · 계약금 일부만 지급돼도 해약금 기준은 실제 받은 돈이 아닌 약정 계약금 전체 · 상고기각·확정 (대법원 2015. 4. 23.)",
+    "title": "계약금 1,000만 원만 먼저 냈더니 집주인이 2,000만 원 돌려주고 계약 끊으랍니다 (2014다231378)",
+    "alt_titles": [
+      "계약금 1억 1,000만 원 중 1,000만 원만 냈는데…해약금 기준은 약정 계약금 전체입니다",
+      "1,000만 원의 두 배 2,000만 원 공탁하고 계약 해지한다더니, 법원은 안 된다고 했습니다",
+      "매매 11억 원·위약금 7,700만 원…계약금 일부만 지급했을 때 해제 기준 (대법원 2015. 4. 23.)"
+    ],
+    "body_url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/5",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/5",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/5",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/5",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/5",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "장면 1 · 카페에서 휴대폰으로 송금하려는 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 은행 창구에서 통장과 봉투를 든 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 법원 복도에서 서류 봉투를 든 채 걸어가는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 카페에서 휴대폰으로 송금하려는 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 은행 창구에서 통장과 봉투를 든 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 법원 복도에서 서류 봉투를 든 채 걸어가는 모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014da231378-partial-earnest-money/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "priority_score": 88,
+    "priority_reason": "대법원 2015. 4. 23. 선고 2014다231378(손해배상(기)): 매매대금 11억 원·약정 계약금 1억 1,000만 원 중 1,000만 원만 먼저 지급, 다음 날 매도인 계좌 폐쇄·해제 통보 및 2,000만 원 공탁, 계약금 일부만 먼저 지급하고 잔액 나중 지급 약정이면 계약금계약 미성립으로 임의 해제 불가(2007다73611), 수령자가 해제 가능하더라도 해약금 기준은 '실제 교부받은 계약금'이 아닌 '약정 계약금' 전체(민법 제565조 제1항), 계좌 폐쇄로 미입금된 데 매수인 귀책 없어 특약 자동해제도 부정, 원심 서울고법 2014. 10. 23. 선고 2014나2010739(1,000만 원 반환+위약금 70% 감액 7,700만 원) 상고기각·확정. 묶음 1 가계약금(2022다247187) 편과 논점 분리",
+    "thumb_template": "magazine_cover_earnest_part",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
+    "thumb_bg": "magazine_cover:big:earnest_part"
+  },
+  {
+    "slug": "2026-12-28-precedent-2014na13609-landlord-repair-duty",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "임대인 수선의무와 통지의무 · 결로·곰팡이 하자는 인정됐으나 임차인이 민법 제634조 통지의무 미이행으로 수선 기회 상실 → 항소기각·확정 (서울중앙지법 2014. 6. 20.)",
+    "title": "천장서 물 떨어지고 곰팡이 핀 집, 말 안 하고 이사 나갔더니 손해배상 한 푼도 못 받았습니다 (2014나13609)",
+    "alt_titles": [
+      "결로·곰팡이 하자는 인정됐는데 818만 8,700원 청구가 전부 기각됐습니다…통지 한 번이 갈랐습니다",
+      "임대인에게 수리 요청 언제 했냐고요, 서면 통지 없이 이사 나가면 책임을 못 묻습니다 (민법 제634조)",
+      "다가구주택 4층, 보증금 1억 원·월 차임 110만 원…4개월 살고 나온 뒤 청구한 818만 원의 결말"
+    ],
+    "body_url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/5",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/5",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/5",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/5",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/5",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "장면 1 · 천장 결로와 곰팡이 핀 방에 서 있는 임차인 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 어두운 방에서 휴대폰으로 문자를 쓰는 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 곰팡이 핀 벽을 가리키며 이야기하는 집주인과 세입자 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 천장 결로와 곰팡이 핀 방에 서 있는 임차인 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 어두운 방에서 휴대폰으로 문자를 쓰는 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 곰팡이 핀 벽을 가리키며 이야기하는 집주인과 세입자 (재구성)",
+        "url": "posts/2026-12-28-precedent-2014na13609-landlord-repair-duty/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "priority_score": 87,
+    "priority_reason": "서울중앙지법 2014. 6. 20. 선고 2014나13609(손해배상(기), 확정): 서울 서초구 4층 다가구주택 65.24㎡, 보증금 1억 원·월 차임 110만 원, 2012. 10. 10. 입주 후 천장 결로·곰팡이(단열·방습 미비 하자, 계약 성립 당시 존재), 인도 당시 하자도 수선의무 대상·하자담보책임 별도(민법 제623조·제580조·제575조), 그러나 임차인이 민법 제634조 지체 없는 통지의무 미이행(서면 통지 없음, 이사 직전 중개사무소 통화뿐) → 통지 미비로 수선할 수 없었던 범위에서는 수선의무 불이행·하자담보책임 모두 부담하지 않고 기발생 손해만 책임, 8,188,700원 청구 1·2심 모두 기각(1심 2014. 2. 7. 선고 2013가소243895)",
+    "thumb_template": "magazine_cover_repair_duty",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
+    "thumb_bg": "magazine_cover:big:repair_duty"
+  },
+  {
     "slug": "2026-12-28-precedent-2023da270047-same-industry-convenience",
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "상가 업종제한 · 동종 여부는 명칭이 아니라 실제 품목·영업방식·위치·고객층·경쟁 정도로 · 무인 할인점도 편의점과 동종업종 가능 · 파기환송 (대법원 2023. 12. 14.)",
-    "title": "편의점 옆 무인 아이스크림 할인점, 업종 제한 위반일까? 판례로 딱 정리해드립니다 (2023다270047)",
+    "title": "편의점 옆에 무인 아이스크림 할인점이 들어왔는데 그냥 봐줘야 할까요 (2023다270047)",
     "alt_titles": [
-      "편의점이냐 무인 아이스크림 할인점이냐…대법원 \"24시간 무인계산대면 실질 차이 없다\"",
-      "아파트 배후상가 1층 43㎡ 바로 옆 점포…업종 제한 위반으로 영업금지 청구 가능해졌습니다",
-      "담배 40% 빼면 과자·아이스크림·음료가 주력…대법원 2023다270047 파기환송"
+      "이름만 무인 아이스크림 할인점이지 24시간 무인계산대에 과자·음료까지…편의점과 동종업종입니다",
+      "편의점 바로 옆 43㎡ 점포, 업종 제한 위반으로 영업금지 청구할 수 있습니다 (파기환송)",
+      "담배 비중 40% 빼면 과자·아이스크림·음료가 주력…대법원 2023다270047"
     ],
     "body_url": "posts/2026-12-28-precedent-2023da270047-same-industry-convenience/body.txt",
     "images": [
@@ -87,8 +435,8 @@
     ],
     "priority_score": 91,
     "priority_reason": "대법원 2023. 12. 14. 선고 2023다270047(영업금지등): 상가 분양계약 업종 제한은 점포 입점자 상호 묵시적 수인 의무(2009다61179, 2011다79258), 동종 여부는 사전 의미·영업내용·한국표준산업분류·상권·고객층·경쟁 정도로 판단(2006다63747), 무인 아이스크림 할인점이 편의점과 실질 차이 없으면 동종업종, 원심 서울고법 2021나17424 파기·환송",
-    "thumb_template": "impact_cover_useop",
-    "thumb_template_label": "① 임팩트형(트랙 A · 원인→결과 대비)",
+    "thumb_template": "magazine_cover_v2_2023da270047_06e6",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "impact_cover:big:useop"
   },
   {
@@ -96,11 +444,11 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "상가 3기 연체 갱신거절 · 기간 중 어느 때라도 3기분 연체 사실 있으면 가능 · 부가세 별도 약정이면 종료 후 점유 부당이득 부가세도 임차인 부담 · 상고기각 확정 (대법원 2021. 5. 13.)",
-    "title": "상가 월세 3기 밀렸다가 나중에 다 갚으면 갱신될까? 판례로 딱 정리해드립니다 (2020다255429)",
+    "title": "월세 3기 밀렸다가 나중에 다 갚았는데 갱신 거절당하고 부가세까지 내라고 합니다 (2020다255429)",
     "alt_titles": [
-      "다 갚았다고 안심했는데…3기 연체 한 번이면 계약갱신 거절되고 부가세까지 임차인 몫",
-      "'3기에 달하는 때' 해지와 '3기 연체한 사실' 갱신거절…문언 하나로 갱신이 막혔습니다",
-      "2017. 9. 8. 일부 지급까지 3개월 연체·2018. 8. 31. 종료…대법원 2020다255429 상고기각·확정"
+      "3기 연체를 다 갚아도 소용없었습니다…기간 중 한 번이라도 밀렸으면 갱신 거절 가능",
+      "2018. 8. 31. 계약 끝난 상가 계속 쓰면서 부가세까지…대법원 2020다255429 상고기각·확정",
+      "해지는 '3기에 달하는 때'를 따지지만 갱신거절은 '3기 연체한 사실'만 보면 됩니다"
     ],
     "body_url": "posts/2026-12-28-precedent-2020da255429-three-arrears-vat/body.txt",
     "images": [
@@ -179,7 +527,7 @@
     ],
     "priority_score": 92,
     "priority_reason": "대법원 2021. 5. 13. 선고 2020다255429(건물명도): 상가임대차법 제10조 제1항 제1호 갱신거절은 임대차기간 중 어느 때라도 3기분 연체 사실 있으면 가능(제10조의8 해지 문언과 구별, 2012다58975), 갱신요구 당시 3기 연체일 필요 없음, 부가세 별도 약정이면 종료 후 계속점유 차임 상당 부당이득 부가세도 임차인 부담(2002다38828), 상고기각·확정, 2025다210307 양수인 사안과 논점 구분",
-    "thumb_template": "magazine_cover_arrears3",
+    "thumb_template": "magazine_cover_v2_2020da255429_01e2",
     "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "magazine_cover:big:arrears3"
   },
@@ -188,11 +536,11 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "상가 차임면제·변경과 양수인 · 사업자등록 정정신고로 상가건물 임대차 현황서에 공시되지 않으면 새 임대인에게 대항 불가 · 파기환송 (대법원 2026. 6. 25.)",
-    "title": "종전 집주인과 월세 면제 약정했는데 새 집주인이 달라고 하면? 판례로 딱 정리해드립니다 (2026다201494)",
+    "title": "월세 깎아주기로 했는데 집주인 바뀌니 다시 내랍니다 (2026다201494)",
     "alt_titles": [
-      "'월세 40만 원은 기계 이자로 대체' 각서 써 줬는데…경매로 산 새 건물주에겐 통하지 않았습니다",
-      "유리한 계약 변경일수록 공시가 중요…사업자등록 정정신고 안 하면 새 임대인에게 차임 청구 당합니다",
-      "공장 392.62㎡·보증금 1억·월 차임 40만 원·각서 2장…대법원 2026다201494 파기환송"
+      "각서 두 장 써 줬는데 새 건물주가 밀린 월세 40만 원씩 청구해 왔습니다",
+      "사업자등록 정정신고 안 하고 차임 면제해 주면 새 임대인에게 대항 못 합니다 (파기환송)",
+      "경매로 산 새 집주인에게 유리한 계약 변경은 통하지 않았습니다, 대법원 2026. 6. 25. 선고"
     ],
     "body_url": "posts/2026-12-28-precedent-2026da201494-rent-waiver-assignee/body.txt",
     "images": [
@@ -271,8 +619,8 @@
     ],
     "priority_score": 93,
     "priority_reason": "대법원 2026. 6. 25. 선고 2026다201494(임료): 상가임대차법 제3조 제1항 사업자등록은 공시방법(2013다215676), 임차인에게 유리한 차임 면제 약정도 사업자등록 정정신고로 상가건물 임대차 현황서에 기재되는 등 공시되지 않으면 양수인 새 임대인에게 대항 불가, 2013. 8. 21. 각서는 상계 약정에 불과, 원심 수원지법 2025나53052 파기·환송",
-    "thumb_template": "impact_cover_waiver",
-    "thumb_template_label": "① 임팩트형(트랙 A · 원인→결과 대비)",
+    "thumb_template": "magazine_cover_v2_2026da201494_7310",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "impact_cover:big:waiver"
   },
   {
@@ -280,11 +628,11 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "다가구 중개 설명의무 · 임대인이 선순위 보증금 자료를 거부해도 세대수·주변 시세로 규모와 반환 위험을 추산해 설명해야 · 파기환송 (대법원 2026. 11. 12.)",
-    "title": "집주인이 보증금 자료 안 주면 중개사 책임도 끝일까? 세입자가 보증금 날린 뒤 법원이 내린 결론 (2026다205759)",
+    "title": "집주인이 자료 안 준다기에 중개사 말만 믿었더니 보증금 날렸습니다 (2026다205759)",
     "alt_titles": [
-      "확인설명서엔 '선순위 9억 원 정도', 실제는 14억 3,700만 원…경매서 보증금 날린 세입자, 중개사에 배상 청구",
-      "임대인이 자료 안 준다고 중개사 책임 끝은 아니다…대법원 \"세대수·주변 시세로 추산해 설명해야\"",
-      "20가구 다가구·보증금 1억 4,000만 원·근저당 12억 2,640만 원…대법원 2026다205759 파기환송"
+      "확인·설명서에 '선순위 9억 원 정도' 적혀 있었는데 실제는 14억 3,700만 원이었습니다",
+      "임대인이 자료 안 준다고 중개사 책임이 끝나는 게 아닙니다…세대수·시세로 추산해 설명해야",
+      "20가구 다가구주택 보증금 1억 4,000만 원, 경매서 한 푼도 못 받았습니다 (대법원 2026. 11. 12.)"
     ],
     "body_url": "posts/2026-12-28-precedent-2026da205759-dagagu-broker-disclosure/body.txt",
     "images": [
@@ -363,7 +711,7 @@
     ],
     "priority_score": 94,
     "priority_reason": "대법원 2026. 11. 12. 선고 2026다205759: 다가구주택 중개 공인중개사는 임대인이 선순위 보증금 자료 제공을 거부해도 건물 규모·전체 세대수·주변 시세로 선순위 임대차보증금채권 규모를 조사·확인해 설명할 의무(공인중개사법 제25조·제29조·제30조, 2024다283668), 확인·설명서에 구두 9억 원만 적은 사안에서 원심 서울중앙지법 2025나11010 파기·서울중앙지법 환송, 배상 비율·금액 미정",
-    "thumb_template": "magazine_cover_dagagu",
+    "thumb_template": "magazine_cover_v2_2026da205759_cc26",
     "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "magazine_cover:big:dagagu"
   },
@@ -372,11 +720,11 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "공장 상가임대차법 · 제조·가공과 함께 거래·수금 등 영리활동이 현장에서 이뤄지면 상가건물 · 계약서 제목만으로 배제 못 해 (대법원 2024. 11. 14.)",
-    "title": "공장으로 빌렸는데 상가임대차법 보호받을까? 계약서 제목보다 현장 영업이 갈랐습니다 (2024다264865)",
+    "title": "공장 월세 계약서 썼는데 현장에서 대금 받고 세금계산서 끊으니 상가임대차법 적용받았습니다 (2024다264865)",
     "alt_titles": [
-      "레이저용접 공장 287.5㎡+사무실 36.8㎡, 계약서에 '부동산(공장) 월세 계약서'라 썼어도…대법원 \"상가임대차법 적용\"",
-      "계약서 제목은 '공장'인데 현장 사무실서 대금 받고 세금계산서 끊었다면…상가건물 인정돼 파기환송",
-      "보증금 2,000만 원·월 차임 200만 원, 287.5㎡ 용접 작업장+36.8㎡ 사무실…2024다264865 파기환송 후 항소기각·확정"
+      "레이저용접 공장 287.5㎡+사무실 36.8㎡, 계약서 표제가 '부동산(공장) 월세 계약서'여도 상가건물입니다",
+      "제조·가공과 함께 거래·수금 같은 영리활동이 현장에서 이뤄지면 상가임대차법이 적용됩니다 (파기환송·확정)",
+      "보증금 2,000만 원·월 차임 200만 원, 공장이라도 계약서 제목만으로 배제 못 합니다 (대법원 2024. 11. 14.)"
     ],
     "body_url": "posts/2026-12-28-precedent-2024da264865-factory-commercial-lease-act/body.txt",
     "images": [
@@ -455,8 +803,8 @@
     ],
     "priority_score": 95,
     "priority_reason": "대법원 2024. 11. 14. 선고 2024다264865(건물인도): 공장이라도 제조·가공과 함께 대금 수수·세금계산서 발행 등 영리를 목적으로 하는 활동이 현장에서 함께 이뤄지면 상가임대차법 적용 상가건물(제2조 제1항, 제3조 제1항, 2009다40967), 계약서 표제 '부동산(공장) 월세 계약서'만으로 배제 못 해, 원심 창원지법 2022나62205 파기·환송, 환송 후 창원지법 2024나116502 항소기각·대법원 2025다213296 심리불속행기각 확정. 우리 공장·창고 임대 최우선 판례",
-    "thumb_template": "impact_cover_factory",
-    "thumb_template_label": "① 임팩트형(트랙 A · 원인→결과 대비)",
+    "thumb_template": "magazine_cover_v2_2024da264865_723c",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "impact_cover:big:factory"
   },
   {
@@ -464,11 +812,11 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "임대차 수선의무·원상복구 · '건물수리는 입주자가 한다' 특약은 소규모 수선에만 · 공장 판넬·문 파손 원상복구비 4,435만 원 보증금 공제",
-    "title": "월세계약서에 '건물 수리는 입주자가 한다'고 썼는데 점포 누수도 세입자 몫일까? 판례로 딱 정리해드립니다. (2007다91336)",
+    "title": "계약서에 \"건물 수리는 입주자가 한다\"고 썼는데 점포 누수까지 세입자가 고쳐야 할까요 (2007다91336)",
     "alt_titles": [
-      "대법원 \"수선의무 범위 명시 없는 면제 특약은 소규모 수선만…대파손·주요 구성부분 대수선·기본 설비 교체는 임대인 책임\"",
-      "신축 공장 처음 빌린 회사, 나갈 때 문·벽체 판넬 파손…원상회복비 34,920,800원 + 공사 24.5일 차임 9,432,500원 공제",
-      "대구지법 서부지원 2018가단50380, 보증금 1억 500만 원 중 4,435만 원 공제 뒤 1,898,517원 반환…누수 설비 손해 660만 원은 기각"
+      "'건물수리는 입주자가 한다' 특약은 소규모 수선만…점포 전면 누수는 임대인 책임입니다",
+      "신축 공장 빌린 회사가 나갈 때 판넬·문 파손 원상복구비 4,435만 원 보증금에서 공제됐습니다",
+      "대법원 2007다91336 + 대구지법 서부지원 2018가단50380, 보증금 1억 500만 원 중 189만 원만 돌려받았습니다"
     ],
     "body_url": "posts/2026-12-28-precedent-2007da91336-repair-restoration/body.txt",
     "images": [
@@ -547,8 +895,8 @@
     ],
     "priority_score": 94,
     "priority_reason": "대법원 2008. 3. 27. 선고 2007다91336: '건물수리는 입주자가 한다' 특약은 소규모 수선만 면제, 점포 전면 누수 대규모 수선은 임대인 책임(민법 제623조) + 대구지법 서부지원 2018. 11. 27. 선고 2018가단50380: 공장 4동 판넬·문 파손 원상복구비 34,920,800원+24.5일 차임 9,432,500원=44,353,300원 보증금 공제, 1,898,517원 반환",
-    "thumb_template": "magazine_cover_repair",
-    "thumb_template_label": "② 매거진 실사 커버형(트랙 B)",
+    "thumb_template": "magazine_cover_v2_2007da91336_96e6",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "magazine_cover:big:repair"
   },
   {
@@ -556,11 +904,11 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "민법 제639조 묵시적 갱신 · 기간 만료 후 차임증액청구권(민법 제628조) 행사만으로는 갱신 이의 아님 · 임대인 의사 객관적 추단 필요",
-    "title": "묵시적 갱신된 임대차, 월세 올려 달라는 내용증명만 보냈다면 계약이 끝날까? 판례로 딱 정리해드립니다. (2024다315046)",
+    "title": "월세 올려 달라는 내용증명 보냈는데 계약은 안 끝나고 그대로 갱신됐습니다 (2024다315046)",
     "alt_titles": [
-      "\"월차임 600만 원으로 올려 달라\" 내용증명 보내고 소송까지…대법원 \"민법 제639조 갱신 이의로 볼 수 없다\"",
-      "임대인의 이의는 묵시적·조건부도 가능하지만, 더 이상 임대차관계를 지속하지 않겠다는 의사를 객관적으로 추단할 사정이 있어야",
-      "춘천지법 2024나30875 파기환송…차임증액청구 내용증명과 소장, 1년 뒤 내용증명 모두 '갱신된 계약' 전제"
+      "월차임 600만 원으로 올려 달라며 내용증명·소송까지 갔는데 '갱신된 계약' 전제라는 대법원",
+      "차임증액청구권 행사는 묵시적 갱신 이의가 아닙니다…더 이상 지속하지 않겠다는 의사가 드러나야",
+      "기간 만료 뒤 차임 증액 요구만으로는 민법 제639조 갱신 이의가 될 수 없습니다 (파기환송)"
     ],
     "body_url": "posts/2026-12-28-precedent-2024da315046-implicit-renewal/body.txt",
     "images": [
@@ -639,8 +987,8 @@
     ],
     "priority_score": 91,
     "priority_reason": "대법원 2025. 3. 13. 선고 2024다315046: 기간 만료 후 민법 제628조 차임증액청구권 행사만으로는 민법 제639조 제1항 묵시적 갱신 이의 아님, 묵시적·조건부 이의는 의사 객관적 추단 사정 필요, 월차임 600만 원 요구 내용증명, 원심 춘천지법 2024나30875 파기환송",
-    "thumb_template": "impact_cover_renewal",
-    "thumb_template_label": "① 임팩트형(트랙 A · 하단 딥네이비 밴드)",
+    "thumb_template": "magazine_cover_v2_2024da315046_10a8",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "impact_cover:big:renewal"
   },
   {
@@ -648,11 +996,11 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "상가 차임 3기 연체 · 연체차임채권 양수 없이 임대인 지위 승계한 양수인도 갱신거절·권리금 보호의무 없음 · 상고기각 확정",
-    "title": "상가 3기 연체한 채 건물이 팔렸는데 새 건물주가 갱신 거절하면 어떻게 될까? 판례로 딱 정리해드립니다. (2025다210307)",
+    "title": "3기 연체한 적 있는 상가가 팔렸는데 새 건물주가 갱신 거절해 내보냅니다 (2025다210307)",
     "alt_titles": [
-      "임대차기간 중 3기 이상 차임 연체한 적 있으면…연체차임채권 넘겨받지 않은 새 건물주도 갱신거절·권리금 보호의무 없다",
-      "건물 살 때 '연체 없다' 확인해 놓고 3기 연체 내세우는 건 신의칙 위반일까…대법원 \"아니다\"",
-      "수원고법 2024나19481·19498 수긍, 대법원 2025. 6. 12. 상고기각…해지(제10조의8)와 갱신거절(제10조 제1항 제1호)은 문언이 다르다"
+      "연체차임채권 안 넘겨받은 새 건물주도 갱신 거절하고 권리금 보호의무 없습니다 (상고기각·확정)",
+      "건물 살 때 '연체 없다' 확인해 놓고 3기 연체 내세우는 건 신의칙 위반일까요, 대법원 \"아닙니다\"",
+      "임대차기간 중 3기 이상 연체한 적 있으면 됩니다, 수원고법 2024나19481·19498 수긍"
     ],
     "body_url": "posts/2026-12-28-precedent-2025da210307-three-months-arrears/body.txt",
     "images": [
@@ -731,8 +1079,8 @@
     ],
     "priority_score": 93,
     "priority_reason": "대법원 2025. 6. 12. 선고 2025다210307, 210308: 임대차기간 중 3기 이상 차임 연체 사실 있으면 연체차임채권 양수 없이 임대인 지위 승계한 양수인도 제10조 제1항 제1호로 갱신거절·제10조의4 제1항 단서로 권리금 회수기회 보호의무 없음, 신의칙·고액 차임 주장 배척, 상고기각 확정",
-    "thumb_template": "magazine_cover_arrears",
-    "thumb_template_label": "② 매거진 실사 커버형(트랙 B)",
+    "thumb_template": "magazine_cover_v2_2025da210307_327d",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "magazine_cover:big:arrears"
   },
   {
@@ -740,11 +1088,11 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "상가 권리금 · 임대인 직접 영업 계획만으로 신규임차인 거절은 정당한 사유 아님 · 주선 안 해도 배상 청구 (대법원 2025. 11. 20.)",
-    "title": "상가 권리금, 건물주가 '직접 장사하겠다'며 거절해도 배상받을 수 있을까? 판례로 딱 정리해드립니다. (2024다305605)",
+    "title": "권리금 5,000만 원 받고 나가려는데 건물주가 \"내가 직접 장사한다\"며 거절합니다 (2024다305605)",
     "alt_titles": [
-      "권리금 5,000만 원 받기로 한 새 임차인…새 건물주가 육계 도소매업 한다며 거절해도 배상 받을 수 있습니다",
-      "임차인이 신규임차인 인적사항을 제시하지 않았어도 배상 가능…임대인이 확정적 거절 의사를 밝히면 주선 불필요",
-      "대법원 2024다305605·305612, 울산지법 2024나11658·11665 파기환송…권리금 배상액은 환송 후 확정"
+      "임대인이 직접 영업 계획만 밝히고 신규임차인을 거절해도 배상받을 수 있습니다",
+      "새 임차인 인적사항을 제시하지 않았어도, 임대인이 확정적으로 거절하면 주선 없이 청구 가능",
+      "대법원 2024다305605·305612, 울산지법 2024나11658·11665 파기환송…배상액은 환송 후"
     ],
     "body_url": "posts/2026-12-28-precedent-2024da305605-key-money-direct-business/body.txt",
     "images": [
@@ -823,8 +1171,8 @@
     ],
     "priority_score": 92,
     "priority_reason": "대법원 2025. 11. 20. 선고 2024다305605, 305612: 임대인 직접 영업 계획만으로 신규임차인 거절은 정당한 사유 아님(상가임대차법 제10조의4 제1항 제4호), 확정적 거절 표시면 실제 주선 없이도 손해배상 청구 가능, 권리금 5,000만 원, 원심 파기·울산지법 환송",
-    "thumb_template": "impact_cover_premium",
-    "thumb_template_label": "① 임팩트형(트랙 A · 하단 딥네이비 밴드)",
+    "thumb_template": "magazine_cover_v2_2024da305605_8dd8",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "impact_cover:big:premium"
   },
   {
@@ -832,10 +1180,10 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "민법 제565조 해약금 · 문자로 조건 확정+송금이면 매매계약 · 가계약금은 해약금 아님",
-    "title": "가계약금 걸고 집주인이 안 판다는데 두 배 받을 수 있을까? 판례로 딱 정리해드립니다. (2022다247187)",
+    "title": "'가계약금'이라고 적어 뒀다고 변심으로 계약 깼다가 보증금 6,100만 원 날립니다 (2022다247187)",
     "alt_titles": [
-      "문자로 매매대금·계약금·중도금·잔금 지급일까지 정하고 송금했다면 이미 매매계약…단순 변심 해지 안 됩니다",
-      "'가계약금'이라고 적혀 있고 핵심 조건 미정이면 해약금 아닙니다…몰취·배액 없이 그대로 돌려받습니다",
+      "문자로 매매대금·계약금·중도금·잔금일까지 정하고 송금했으면 이미 매매계약입니다",
+      "가계약금이라 적혀 있고 핵심 조건이 미정이면 해약금 아닙니다, 몰취·배액 없이 그대로 돌려받습니다",
       "대법원 2022다247187·전주지법 2021나6726·대전지법 2025가단32732로 본 가계약금과 계약금의 경계"
     ],
     "body_url": "posts/2026-12-28-precedent-earnest-money-565/body.txt",
@@ -915,8 +1263,8 @@
     ],
     "priority_score": 90,
     "priority_reason": "민법 제565조 해약금: 문자로 매매대금·계약금·중도금·잔금 확정+송금이면 매매계약 성립(대전지법 천안지원 2025가단32732), 계약 후 변심 해지 불가·계약금 6,100만 원 몰취(2020가단16102), 가계약금은 조건 미정이면 해약금 아님·반환(2021나6726·2022다247187·2025가소314432), 2014다231378 언급",
-    "thumb_template": "magazine_cover_gaegyeyak",
-    "thumb_template_label": "② 매거진 실사 커버형(트랙 B)",
+    "thumb_template": "magazine_cover_v2_earnest_d7b0",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "magazine_cover:big:gaegyeyak"
   },
   {
@@ -924,10 +1272,10 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "전주지법 2025가단12529 · 하자담보 1개월 지나도 고지의무 위반으로 매매계약 해제 · 5,226만 원",
-    "title": "아파트 매매 뒤 급수펌프 소음 터졌는데 하자담보 기간 지났으면 끝일까? 판례로 딱 정리해드립니다. (2025가단12529)",
+    "title": "이사 가 보니 급수펌프 소음이 하루 8번 기준치 넘게 울립니다, 1개월 지났으면 끝일까요 (2025가단12529)",
     "alt_titles": [
-      "전주지법 2026. 6. 2. 선고 2025가단12529, 하자담보 1개월 특약 지났어도 고지의무 위반은 따로",
-      "하루 8회, 1회 10~16분 급수펌프 소음…작은방 기준치 초과, 매도인은 살면서 알았거나 알 수 있었다",
+      "하자담보 1개월 특약 지났어도 고지의무 위반은 따로입니다…계약 해제에 5,226만 원",
+      "작은방 소음이 법령 기준치를 넘었는데 매도인이 살면서 알았거나 알 수 있었습니다 (전주지법 2026. 6. 2.)",
       "매매대금 4,800만 원 반환 + 중개수수료 26만 원 + 위자료 400만 원 = 5,226만 원"
     ],
     "body_url": "posts/2026-12-28-precedent-2025gadan12529-noise-rescission/body.txt",
@@ -1007,8 +1355,8 @@
     ],
     "priority_score": 92,
     "priority_reason": "전주지법 2026. 6. 2. 선고 2025가단12529: 급수펌프 소음 하루 8회·1회 10~16분, 작은방이 공동주택관리법·소음·진동관리법 기준치 초과, '하자담보책임은 잔금일 이후 1개월' 제척기간 도과로 하자담보 해제는 기각하되 고지의무 위반(대법원 2012다200615)으로 계약 해제·위자료 400만 원, 합계 5,226만 원",
-    "thumb_template": "impact_cover_noise",
-    "thumb_template_label": "① 임팩트형(트랙 A · 하단 딥네이비 밴드)",
+    "thumb_template": "magazine_cover_v2_2025gadan12529_df19",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "impact_cover:big:noise"
   },
   {
@@ -1016,11 +1364,11 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "현 시설상태 특약은 설명·확인한 하자만 면책 · 하자를 안 날부터 6개월(민법 제582조) 제척기간",
-    "title": "아파트 매매 \"현 시설상태\" 특약했는데 숨은 누수·결로도 책임질까? 판례로 딱 정리해드립니다. (2020나43464·2022가단5316482)",
+    "title": "'현 시설상태' 특약 썼다고 숨은 누수까지 넘기고, 알게 된 날부터 6개월 지나면 청구도 기각됩니다 (2020나43464)",
     "alt_titles": [
-      "서울북부지법 2021. 10. 6. 선고 2020나43464, 현 시설상태 문구는 설명 듣거나 직접 확인한 하자만 면책",
-      "서울중앙지법 2024. 7. 9. 선고 2022가단5316482, 283억 건물 지하·창호 누수는 6개월 제척기간 도과",
-      "하자를 안 날부터 6개월(민법 제582조)…옥상 누수·화장실 배관 막힘만 남아 각 1,917,445원·958,722원"
+      "현 시설상태 문구는 설명 듣거나 직접 확인한 하자만 면책입니다 (서울북부지법 2021. 10. 6.)",
+      "지하·창호 누수는 안 날부터 6개월(민법 제582조) 지나 소송 걸어 기각됐습니다 (서울중앙지법 2022가단5316482)",
+      "옥상 누수·화장실 배관 막힘 9,587,229원 중 매도인 책임 50%만 인정됐습니다"
     ],
     "body_url": "posts/2026-12-28-precedent-hyunsangtae-warranty-6months/body.txt",
     "images": [
@@ -1089,8 +1437,8 @@
     ],
     "priority_score": 91,
     "priority_reason": "서울북부지법 2021. 10. 6. 선고 2020나43464·서울중앙지법 2024. 7. 9. 선고 2022가단5316482: '현 시설상태' 특약은 설명·확인한 하자만 면책, 2022. 4. 6. 알고 10. 19. 소 제기로 지하·창호 누수는 민법 제582조 6개월 제척기간 도과, 옥상 누수·화장실 배관 막힘 9,587,229원 책임 50%",
-    "thumb_template": "magazine_cover_hyunsangtae",
-    "thumb_template_label": "② 매거진 실사 커버형(트랙 B)",
+    "thumb_template": "magazine_cover_v2_hyunsangtae_a606",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "magazine_cover:big:hyunsangtae"
   },
   {
@@ -1098,11 +1446,11 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "인천 남동구 9.4억 아파트 곰팡이·누수 · '현 시설상태' 특약에도 1,213만 원 배상 (인천지법 2025. 11. 6.)",
-    "title": "아파트 잔금 후 곰팡이·누수 발견하면 누가 수리해야할까? 판례로 딱 정리해드립니다. (2024가단305987)",
+    "title": "이사 가니 곰팡이·누수가 터졌는데 집주인이 \"현 상태로 인수하기로 했잖아요\" 합니다 (2024가단305987)",
     "alt_titles": [
-      "인천 남동구 9억 4,000만 원 아파트, 입주 뒤 드레스룸 곰팡이·시트지 들뜸…발코니 배관 누수였다",
-      "'17년차 아파트 중대한 하자 빼고 매수인 수리' 특약, 법원 \"배관 누수는 중대한 하자·면책 아니다\"",
-      "하자보수비 15,162,748원에서 20% 감경, 천 원 미만 버림 1,213만 원…소송비용 원고 20%·매도인 80%"
+      "인천 남동구 9억 4,000만 원 아파트, 입주 3개월 뒤 드레스룸 곰팡이·배관 누수였습니다",
+      "'중대한 하자 빼고 매수인 수리' 특약 썼어도 배관 누수는 중대한 하자, 1,213만 원 배상",
+      "하자보수비 15,162,748원에서 노후도 20% 감경…소송비용 매도인 80% (인천지법 2025. 11. 6.)"
     ],
     "body_url": "posts/2026-12-28-precedent-2024gadan305987-mold-leak/body.txt",
     "images": [
@@ -1171,8 +1519,8 @@
     ],
     "priority_score": 94,
     "priority_reason": "인천지법 2025. 11. 6. 선고 2024가단305987: 남동구 9.4억 아파트 발코니 배관 누수·곰팡이, '현 시설상태·중대한 하자 빼고 매수인 수리' 특약에도 매도인 하자담보책임, 15,162,748원에서 20% 감경해 12,130,000원 배상",
-    "thumb_template": "impact_cover_mold",
-    "thumb_template_label": "① 임팩트형(트랙 A · 하단 딥네이비 밴드)",
+    "thumb_template": "magazine_cover_v2_2024gadan305987_a57d",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "impact_cover:big:mold"
   },
   {
@@ -1180,11 +1528,11 @@
     "date": "2026-12-28",
     "category": "부동산 뉴스",
     "short_title": "실거주 갱신거절 후 재임대 · 대법원 2026다203203 상고기각 · 배상 3,080만 원",
-    "title": "실거주 갱신거절하고 내보냈는데 다른 세입자 들이면 어떻게 될까? 판례로 딱 정리해드립니다. (2026다203203)",
+    "title": "실거주라며 세입자 내보냈는데 2년 안에 다시 세 놨으면 3,080만 원 물어냅니다 (2026다203203)",
     "alt_titles": [
-      "실거주 갱신거절 뒤 2년 안에 다시 세 놨다면, 집주인이 3,080만 원 물었습니다",
-      "계약갱신 실거주 거절 후 제3자 임대…대법원 \"예측 불가능성·불가피성 증명은 임대인\"",
-      "보증금 6억 6,000만 원 전세, 갱신거절 뒤 8억 2,000만 원 재임대…대법원 상고기각"
+      "보증금 6억 6,000만 원 전세 갱신거절 뒤 8억 2,000만 원에 다시 세 놨습니다, 대법원 상고기각",
+      "실거주 갱신거절 후 재임대, 예측 불가능성과 불가피성 모두 임대인이 증명해야 합니다",
+      "정당한 사유 입증 책임은 임대인 몫…배상 30,799,992원 확정 (2026. 9. 10. 대법원)"
     ],
     "body_url": "posts/2026-12-28-precedent-2026da203203-renewal-refusal/body.txt",
     "images": [
@@ -1273,8 +1621,8 @@
     ],
     "priority_score": 93,
     "priority_reason": "대법원 2026. 9. 10. 선고 2026다203203 상고기각: 실거주 갱신거절 뒤 갱신되었을 2년 안에 제3자 재임대, 제6조의3 제5항 '정당한 사유'는 예측 불가능성+불가피성·증명책임 임대인, 배상 30,799,992원",
-    "thumb_template": "magazine_cover_precedent",
-    "thumb_template_label": "② 매거진형(트랙 B · 상단 워터마크 + 하단 그라데이션)",
+    "thumb_template": "magazine_cover_v2_2026da203203_9dd7",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
     "thumb_bg": "magazine_cover:big:precedent"
   },
   {
