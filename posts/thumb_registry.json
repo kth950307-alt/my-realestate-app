@@ -544,6 +544,61 @@
       "bg_dhash": 15857403888653435904,
       "thumb_sha256": "680e42c12d23b3909f6ea7fefaab25f3c5d10d88951e8393db0e53c4554bffda",
       "thumb_dhash": 11245717870238420558
+    },
+    "2026-12-28-president-housing-comment": {
+      "template": "impact_cover_president",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:president",
+      "thumb_url": "posts/2026-12-28-president-housing-comment/thumb.png",
+      "bg_sha256": "d6b527df7156b8ac562362157d3d6ba6cf6547ca41bbe4d3955ab20bc297116a",
+      "bg_dhash": 12948149796068131584,
+      "thumb_sha256": "f113ffb673712d5b86037180e3ce5cb9058b30644d6d86427ed0aff0b64b0898",
+      "thumb_dhash": 12882731581451809029
+    },
+    "2026-12-28-kb-seoul-incheon-housing": {
+      "template": "magazine_cover_kb",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:kb",
+      "thumb_url": "posts/2026-12-28-kb-seoul-incheon-housing/thumb.png",
+      "bg_sha256": "e278e739b104864f19a162630ac1f2f773a9b5006fb830041051046536e77b85",
+      "bg_dhash": 8232257947846099152,
+      "thumb_sha256": "641773735e5726c9793a7ee4b2b496bd14ce38480cc9387aaf792a56a0020fec",
+      "thumb_dhash": 9111466478079623360
+    },
+    "2026-12-28-2027-private-supply-plan": {
+      "template": "impact_cover_2027plan",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:2027plan",
+      "thumb_url": "posts/2026-12-28-2027-private-supply-plan/thumb.png",
+      "bg_sha256": "713547fdff839b13f3dd41b743eaf2993adef4d63b80f5cb1aba9fa69fa8db5c",
+      "bg_dhash": 9062163194103139342,
+      "thumb_sha256": "f809d24698998037f9da86b6e9cae734a73d335f69698398f7e6ff1d9b11ac4f",
+      "thumb_dhash": 13462092962467358988
+    },
+    "2026-12-28-jamsil-ricenz-68weeks": {
+      "template": "magazine_cover_ricenz",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:ricenz",
+      "thumb_url": "posts/2026-12-28-jamsil-ricenz-68weeks/thumb.png",
+      "bg_sha256": "f185fe6fd678b6de1116689d7adf55048546f9abc1a387687483ff3fdb5147c9",
+      "bg_dhash": 16634587061132001536,
+      "thumb_sha256": "5f4fffccadb69d0b029c62cf1c0a09c83eeb33f9a344f1d71035bc9a2fede08f",
+      "thumb_dhash": 11131467592438646021
+    },
+    "2026-12-28-seoul-wolse-201-registered-rental": {
+      "template": "impact_cover_wolse",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:wolse",
+      "thumb_url": "posts/2026-12-28-seoul-wolse-201-registered-rental/thumb.png",
+      "bg_sha256": "941e63dda45b1050a7a3c12266750d0a6a7aac960b9a4373dac7d108c5bfb979",
+      "bg_dhash": 14282209410439114749,
+      "thumb_sha256": "b2aaab380edcaa2e5df70016d847bfd47b0f0b2439c669ab30beaa60e3db034c",
+      "thumb_dhash": 13434927042454451802
     }
   }
 }
