@@ -2982,7 +2982,7 @@
         return t.replace(/\n/g, '').length;
       }catch(e){ return (raw || '').replace(/\n/g, '').length; }
     }
-    /* 맛집·일상·체험단 전용 글자수 (2026-12-28 FOOD-LENGTH-3500-4000): [사진]/[영상] 태그 줄 제외, 공백 제외 순수 본문 */
+    /* 맛집·일상·체험단 전용 글자수 (2026-12-28 READABILITY-PARAGRAPH-20261228): [사진]/[영상] 태그 줄 제외, 공백 제외 순수 본문 1,500~2,500자 권장 */
     function countFoodChars(raw){
       const lines = String(raw || '').split(/\r?\n/).filter(l => !/^\s*\[(?:사진|영상)/.test(l));
       return lines.join('').replace(/\s+/g, '').length;
@@ -2995,10 +2995,10 @@
         if(n > 3500) return { cls: '', short: '길게 씀', label: '길게 씀 (공장 기준 3,500자 초과)' };
         return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (공장·매물 기준)' };
       }
-      if(type === 'food'){   /* 🍽️ 맛집·체험단 원고는 [사진] 줄 제외·공백 제외 순수 본문 3,500~4,000자 적정 (2026-12-28 FOOD-LENGTH-3500-4000) */
-        if(n < 3500) return { cls: 'short', short: '⚠️ 짧음', label: '⚠️ 짧음 (맛집·체험단 순수 본문 3,500자 미만)' };
-        if(n > 4000) return { cls: 'over', short: '⚠️ 김', label: '⚠️ 김 (맛집·체험단 순수 본문 4,000자 초과)' };
-        return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (순수 본문 3,500~4,000자)' };
+      if(type === 'food'){   /* 🍽️ 맛집·일상·체험단 원고는 [사진] 줄 제외·공백 제외 순수 본문 1,500~2,500자 적정 (억지 늘리기 금지) */
+        if(n < 1500) return { cls: 'short', short: '⚠️ 짧음', label: '⚠️ 짧음 (맛집·체험단 순수 본문 1,500자 미만)' };
+        if(n > 3000) return { cls: 'over', short: '⚠️ 김', label: '⚠️ 김 (권장 1,500~2,500자 · 억지 늘리기 확인)' };
+        return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (순수 본문 1,500~2,500자 권장)' };
       }
       if(n > 4300) return { cls: 'over', short: '⚠️ 김', label: '⚠️ 김 (초과)' };
       if(n < 2500) return { cls: 'short', short: '⚠️ 짧음', label: '⚠️ 짧음' };
