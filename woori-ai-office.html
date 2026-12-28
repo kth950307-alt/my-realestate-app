@@ -2926,6 +2926,11 @@
         return t.replace(/\n/g, '').length;
       }catch(e){ return (raw || '').replace(/\n/g, '').length; }
     }
+    /* 맛집·일상·체험단 전용 글자수 (2026-12-28 FOOD-LENGTH-3500-4000): [사진]/[영상] 태그 줄 제외, 공백 제외 순수 본문 */
+    function countFoodChars(raw){
+      const lines = String(raw || '').split(/\r?\n/).filter(l => !/^\s*\[(?:사진|영상)/.test(l));
+      return lines.join('').replace(/\s+/g, '').length;
+    }
     function fmtNum(n){ return (n == null) ? '' : Number(n).toLocaleString('ko-KR'); }
     function charBadge(n, type){
       if(n == null) return { cls: '', short: '', label: '' };
@@ -2934,10 +2939,10 @@
         if(n > 3500) return { cls: '', short: '길게 씀', label: '길게 씀 (공장 기준 3,500자 초과)' };
         return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (공장·매물 기준)' };
       }
-      if(type === 'food'){   /* 🍽️ 맛집·체험단 원고는 1,500~2,500자 적정 (2026-12-27 FOOD-RULE) */
-        if(n < 1500) return { cls: 'short', short: '⚠️ 짧음', label: '⚠️ 짧음 (맛집·체험단 기준 1,500자 미만)' };
-        if(n > 2500) return { cls: 'over', short: '⚠️ 김', label: '⚠️ 김 (맛집·체험단 기준 2,500자 초과)' };
-        return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (1,500~2,500자)' };
+      if(type === 'food'){   /* 🍽️ 맛집·체험단 원고는 [사진] 줄 제외·공백 제외 순수 본문 3,500~4,000자 적정 (2026-12-28 FOOD-LENGTH-3500-4000) */
+        if(n < 3500) return { cls: 'short', short: '⚠️ 짧음', label: '⚠️ 짧음 (맛집·체험단 순수 본문 3,500자 미만)' };
+        if(n > 4000) return { cls: 'over', short: '⚠️ 김', label: '⚠️ 김 (맛집·체험단 순수 본문 4,000자 초과)' };
+        return { cls: 'ok', short: '✅ 적정', label: '✅ 적정 (순수 본문 3,500~4,000자)' };
       }
       if(n > 4300) return { cls: 'over', short: '⚠️ 김', label: '⚠️ 김 (초과)' };
       if(n < 2500) return { cls: 'short', short: '⚠️ 짧음', label: '⚠️ 짧음' };
@@ -3075,13 +3080,15 @@
         const hit = bodyLenCache[p.slug];
         if(hit){ p._chars = hit.chars; p._bodyCache = hit.body; p._gate = hit.gate || checkPostGate(p, hit.body, hit.chars); return; }
         try{
-          if(p.body){ p._chars = countChars(p.body); p._gate = checkPostGate(p, p.body, p._chars); return; }
+          const isFood = (postCatKey(p) === 'food');
+          const cnt = (raw) => isFood ? countFoodChars(raw) : countChars(raw);
+          if(p.body){ p._chars = cnt(p.body); p._gate = checkPostGate(p, p.body, p._chars); return; }
           if(!p.body_url){ p._gate = checkPostGate(p, '', 0); return; }
           const r = await fetch(`${p.body_url}?t=${Date.now()}`);
           if(!r.ok){ p._gate = checkPostGate(p, '', 0); return; }
           const t = await r.text();
           p._bodyCache = t;
-          p._chars = countChars(t);
+          p._chars = cnt(t);
           p._gate = checkPostGate(p, t, p._chars);
           if(p.slug) bodyLenCache[p.slug] = { chars: p._chars, body: t, gate: p._gate };
         }catch(e){ p._gate = checkPostGate(p, '', 0); }
@@ -3375,7 +3382,7 @@
       if (p._gate && p._gate.status === 'fail') {
         badges.push(`<span class="status-badge fail" title="${gateEsc((p._gate.issues || []).map(x => x.msg).join('\n'))}">❌ 검수 실패</span>`);
       }
-      if (p._chars != null && p._chars > 3500) {
+      if (p._chars != null && p._chars > 3500 && postCatKey(p) !== 'food') {
         badges.push(`<span class="status-badge over" title="3,500자 초과 — 2,800~4,200자 기준 안인지 한 번 확인해 주세요">⚠️ ${fmtNum(p._chars)}자 검수</span>`);
       }
       if (!isPublished(p) && postCatKey(p) === 'news') {
@@ -4712,7 +4719,7 @@
       ];
 
       const pub = isPublished(p);
-      const chars = (p._chars != null) ? p._chars : countChars(bodyText);
+      const chars = (p._chars != null) ? p._chars : (postCatKey(p) === 'food' ? countFoodChars(bodyText) : countChars(bodyText));
       if(p._chars == null) p._chars = chars;
       if(!p._gate || p._gate.chars !== chars) p._gate = checkPostGate(p, bodyText, chars);
       const gate = p._gate;
