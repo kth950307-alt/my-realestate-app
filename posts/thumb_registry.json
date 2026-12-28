@@ -797,6 +797,50 @@
       "bg_dhash": 14973850619881705980,
       "thumb_sha256": "e83390d9bba031befc5b89c3038469628b3f3ce5bcbc234a313f049c75e49c36",
       "thumb_dhash": 1466518139860654334
+    },
+    "2026-12-28-precedent-2015da247745-overdue-rent-deposit-offset": {
+      "template": "magazine_cover_offset_cause",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:offset_cause",
+      "thumb_url": "posts/2026-12-28-precedent-2015da247745-overdue-rent-deposit-offset/thumb.png",
+      "bg_sha256": "75236e9e8e7d38647ad6eb2415b13d2e9efa66373d20eac99257c384e55b0951",
+      "bg_dhash": 16267452348726820020,
+      "thumb_sha256": "b18605b5828a0f1cddb43d4f348b01a5f4e4bbfe32d4ac44f25ca5fb7e0b9558",
+      "thumb_dhash": 1598987283650213619
+    },
+    "2026-12-28-precedent-2021da251929-landlord-succession-objection": {
+      "template": "magazine_cover_succession",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:landlord_succession",
+      "thumb_url": "posts/2026-12-28-precedent-2021da251929-landlord-succession-objection/thumb.png",
+      "bg_sha256": "06113fe5845627b90bc95188c3db3b306833e46b465e599fa4c99eb309feab6c",
+      "bg_dhash": 13299608204928718486,
+      "thumb_sha256": "a8c45a6f79d4951e2ba018d03712a21047c088eea5f717f79c15eedfb4fb584e",
+      "thumb_dhash": 1889891570762361426
+    },
+    "2026-12-28-precedent-2025da216444-officetel-sale-cancellation": {
+      "template": "magazine_cover_officetel",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:officetel_cancel",
+      "thumb_url": "posts/2026-12-28-precedent-2025da216444-officetel-sale-cancellation/thumb.png",
+      "bg_sha256": "863c6868c929e773e1e2c50bf5ade8255edbf625d1ade40b0cc0285ebeba4422",
+      "bg_dhash": 4848986494512045232,
+      "thumb_sha256": "fd7ff41cc42a8f68885bb20a9630238d36b5a747e8b2d09e94aaff4955d7dce1",
+      "thumb_dhash": 1322965885758375566
+    },
+    "2026-12-28-precedent-2016do18761-title-trust-embezzlement": {
+      "template": "magazine_cover_titletrust",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:title_trust",
+      "thumb_url": "posts/2026-12-28-precedent-2016do18761-title-trust-embezzlement/thumb.png",
+      "bg_sha256": "ac72d8aa27c1eb4ef1f09d23c023e2d2f244ddec1e0001c301769105f3da87d4",
+      "bg_dhash": 18223453766906819636,
+      "thumb_sha256": "e8cf538103a267acf2c72897ae208ba7e0ab646931fc324cc2b3961d1832cdd4",
+      "thumb_dhash": 13166377083660101098
     }
   }
 }
