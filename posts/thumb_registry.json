@@ -841,6 +841,50 @@
       "bg_dhash": 18223453766906819636,
       "thumb_sha256": "e8cf538103a267acf2c72897ae208ba7e0ab646931fc324cc2b3961d1832cdd4",
       "thumb_dhash": 13166377083660101098
+    },
+    "2026-12-28-precedent-2016da34007-title-trust-damages": {
+      "template": "magazine_cover_titletrust_damages",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:title_trust_damages",
+      "thumb_url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/thumb.png",
+      "bg_sha256": "5dde2c32726e7e3133c266e38b728e046fefcbfc48173c51924eb0fa70a2e26a",
+      "bg_dhash": 14201990158844830464,
+      "thumb_sha256": "75aff50fc04f29e8584ea1e109f9f92673958d88c0b69165f80013ea7e08c7cf",
+      "thumb_dhash": 2799156726170771460
+    },
+    "2026-12-28-precedent-2015da236141-burden-gift-filial": {
+      "template": "magazine_cover_burden_gift",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:burden_gift",
+      "thumb_url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/thumb.png",
+      "bg_sha256": "12cf705a748e265207ec782605aeaab9ec6bc3ab4cdd7ee7e42a2c01ca590df9",
+      "bg_dhash": 1726001035822911198,
+      "thumb_sha256": "186ddeb4bc1a10fcf97a3131161a4b9b929a105e889c40531e2f8695373796ed",
+      "thumb_dhash": 7124376002155748159
+    },
+    "2026-12-28-precedent-2025da219693-forced-share-retrial": {
+      "template": "magazine_cover_forced_share",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:forced_share",
+      "thumb_url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/thumb.png",
+      "bg_sha256": "1ef73d6ce59fdf39e3113c8ca9dfea746244c1301c5625ada1635996c866dde4",
+      "bg_dhash": 16365104161022672896,
+      "thumb_sha256": "11dc40633bd569bb8e8f117a753b5832a05f0b6bf25161712f7d0c9d4f53dbab",
+      "thumb_dhash": 7113609826890096768
+    },
+    "2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer": {
+      "template": "magazine_cover_inheritance_fraud",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:inheritance_fraud",
+      "thumb_url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/thumb.png",
+      "bg_sha256": "066e2a50af1106409dea54e6b044e901b185ce27ed96bc68045ddcf7b6795f28",
+      "bg_dhash": 12551377821314817216,
+      "thumb_sha256": "fe45aacfd4ee6b52b10bb89c4e18c7c050371d6acb4e7106ebd825313cfd503e",
+      "thumb_dhash": 7384384356805983872
     }
   }
 }

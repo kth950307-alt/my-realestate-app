@@ -1,5 +1,353 @@
 [
   {
+    "slug": "2026-12-28-precedent-2016da34007-title-trust-damages",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "명의신탁 임의처분 손해배상 · 횡령죄 불성립과 별개로 민법 제750조 불법행위 책임 성립, 시가 3억 원에서 대출금·보증금 공제한 1억 2,200만 원+사기 1,200만 원, 처 피고 1 공동책임 · 상고기각·확정 (대법원 2021. 6. 3.)",
+    "title": "믿고 명의 맡긴 집을 마음대로 팔아 버렸는데 횡령죄가 안 돼도 손해배상 1억 2,200만 원은 받아냅니다 (2016다34007)",
+    "alt_titles": [
+      "명의신탁 수탁자가 부동산을 임의로 팔아 버려도 횡령죄가 안 되면 끝일까요, 민사 배상은 별개입니다 (2016다34007)",
+      "처 명의로 등기해 두고 7개월 만에 3억 원에 팔아치운 남편, 부인까지 공동불법행위 1억 2,200만 원 배상 (2016다34007)",
+      "내 돈으로 산 부동산 명의 맡겼다가 임의 처분당했으면 처분 당시 시가 기준으로 민법 제750조 손해배상을 청구하세요 (2016다34007)"
+    ],
+    "body_url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/5",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/5",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/5",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/5",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/5",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "장면 1 · 법원 청사 앞 계단에 서서 서류 봉투를 들고 있는 남성의 뒷모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 책상 위에서 계약서에 서명하고 집 열쇠와 나무 모형을 두고 확인하는 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 등기 업무 창구 앞에서 서류를 들고 서 있는 여성의 뒷모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 법원 청사 앞 계단에 서서 서류 봉투를 들고 있는 남성의 뒷모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 책상 위에서 계약서에 서명하고 집 열쇠와 나무 모형을 두고 확인하는 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 등기 업무 창구 앞에서 서류를 들고 서 있는 여성의 뒷모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2016da34007-title-trust-damages/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "priority_score": 90,
+    "priority_reason": "대법원 2021. 6. 3. 선고 2016다34007(소유권말소등기(사), 상고기각·확정, 원심 부산고등법원 2016. 7. 7. 선고 2015나5347, 1심 부산지방법원 2015. 11. 4. 선고 2013가합16001): 2012. 3. 20. 원고와 피고 2가 피고 2의 처 피고 1 명의로 2억 7,500만 원 매매계약서 작성·소유권이전등기(피고 2 신용불량자), 같은 날 피고 1 명의 대출 1억 4,800만 원(원고 기존 대출원리금 77,908,460원 상환·취득세 등 14,876,500원·원고에 55,040,040원 송금), 2012. 10. 30. 피고 2가 피고 1 명의로 소외인에게 3억 원에 매도·소유권이전, 원심 손해액 3억 원-대출 1억 4,800만 원-임대차보증금 3,000만 원=1억 2,200만 원, 피고 2 사기 1,200만 원 별도 합 1억 3,400만 원, 피고 1 공동불법행위 책임, 대법원 '2016도18761 전원합의체로 횡령죄 불성립이나 민사책임은 별개(2006다6713), 부동산실명법 제4조 제1~3항·2013다218156 전원합의체에 따라 수탁자 임의처분은 소유권 침해→민법 제750조 불법행위', 상고 모두 기각",
+    "thumb_template": "magazine_cover_titletrust_damages",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
+    "thumb_bg": "magazine_cover:big:title_trust_damages"
+  },
+  {
+    "slug": "2026-12-28-precedent-2015da236141-burden-gift-filial",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "효도각서 부담부 증여 · 충실한 부양 약정 불이행 시 등기 이행 후에도 증여계약 해제·등기 말소 가능, 시가 20억 원 주택 원고 승소 확정 · 심리불속행 상고기각 (대법원 2015. 12. 10.)",
+    "title": "같이 살며 부모를 모시겠다는 각서 받고 20억 원 집을 넘겼는데 등기 넘기자마자 요양원만 권합니다 (2015다236141)",
+    "alt_titles": [
+      "효도각서 한 장 없이 아들에게 집 먼저 넘겼다간 부양 안 해도 등기 한 푼 못 돌려받습니다 (2015다236141)",
+      "자식이 부모를 충실히 부양하기로 약속하고 집을 받았다면 부담부 증여로 보고 등기까지 넘긴 집도 해제·반환 가능 (2015다236141)",
+      "2003년 증여한 시가 20억 원 주택, 아들 부부가 모친 간병 외면하고 막말까지 하자 12년 뒤 등기 말소 확정 (2015다236141)"
+    ],
+    "body_url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/5",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/5",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/5",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/5",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/5",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "장면 1 · 식탁에서 종이에 펜으로 무언가를 적는 아들의 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 침대에 누운 노모의 이불을 정리해 주는 간병인의 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 이사 가방과 상자들이 놓인 작은 아파트 소파에 나란히 앉은 노부부의 뒷모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 식탁에서 종이에 펜으로 무언가를 적는 아들의 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 침대에 누운 노모의 이불을 정리해 주는 간병인의 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 이사 가방과 상자들이 놓인 작은 아파트 소파에 나란히 앉은 노부부의 뒷모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2015da236141-burden-gift-filial/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "priority_score": 89,
+    "priority_reason": "대법원 2015. 12. 10. 선고 2015다236141(소유권이전등기말소, 심리불속행 상고기각·확정, 원심 서울고등법원 2015. 8. 20. 선고 2015나2014073, 1심 서울중앙지방법원 2015. 1. 30. 선고 2014가합42573): 2003. 12. 23. 증여(서울 종로구 2층 단독주택·대지 351.6㎡, 시가 20억 원 상당)·12. 29. 등기, 각서 '같은 집 동거·부모를 충실히 부양, 불이행 시 해제에 이의·청구 없이 즉시 원상회복', 부모 2층·아들 부부 1층, 2007년 이후 모친 허리디스크 간병은 딸·가사도우미, 2013. 11. 거동 불가 후 요양시설 권유, 2014. 6. 반환 요구에 막말, 2014. 7. 딸 집으로 이사·깨진 유리창 방치, 2014. 9. 12. 소장 부본 송달로 해제, 1·2심 부담부 증여(민법 제561조·제974조, 대법원 97다2177)로 부담 불이행 해제 적법→등기 말소, 대법원은 별도 법리 설시 없이 심리불속행 기각",
+    "thumb_template": "magazine_cover_burden_gift",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
+    "thumb_bg": "magazine_cover:big:burden_gift"
+  },
+  {
+    "slug": "2026-12-28-precedent-2025da219693-forced-share-retrial",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "유류분 헌법불합치 소급효 · 결정 당시 계속 중이던 유류분 소송에는 개정 민법(상속권 상실·보상적 증여 제외) 적용, 패륜·기여 주장 재심리 · 파기환송 (대법원 2026. 6. 25.)",
+    "title": "20년 부모 모신 형은 기여분도 못 받고 부양 저버린 형제들은 유류분 다 받게 생겼습니다 (2025다219693)",
+    "alt_titles": [
+      "부모 재산 다 받아간 형만 유류분 아니라고요? 패륜·기여 따져 다시 심리하라고 대법원이 뒤집었습니다 (2025다219693)",
+      "유류분 소송 계속 중이었으면 헌법불합치 소급효, 2024. 4. 25. 이후 상속도 개정 민법 적용됩니다 (2025다219693)",
+      "유언무효확인·유류분 반환 소송, 20년 부양했어도 구법으론 기여분 반영 못 했는데 판이 바뀌었습니다 (2025다219693)"
+    ],
+    "body_url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/5",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/5",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/5",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/5",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/5",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "장면 1 · 나무 테이블 위에 놓인 백지 서류와 액자, 서류를 짚어 보는 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 사무실 책상에서 장부를 살펴보는 여성의 옆모습, 창밖으로 버스가 보입니다 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 법원 복도 벤치에 떨어져 앉아 있는 가족들의 뒷모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 나무 테이블 위에 놓인 백지 서류와 액자, 서류를 짚어 보는 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 사무실 책상에서 장부를 살펴보는 여성의 옆모습, 창밖으로 버스가 보입니다 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 법원 복도 벤치에 떨어져 앉아 있는 가족들의 뒷모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2025da219693-forced-share-retrial/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "priority_score": 88,
+    "priority_reason": "대법원 2026. 6. 25. 선고 2025다219693(유언무효확인 등, 파기환송, 원심 광주고등법원 2025. 11. 12. 선고 2024나27577, 1심 광주지방법원 2024. 12. 10. 선고 2022가합54127): 피상속인 2021. 10. 24. 사망, 공동상속인 원고들 3인이 2022. 5. 20. 피고를 상대로 유류분반환 청구, 망인이 피고에게 부동산 3건·여객자동차터미널사업면허권 유증·증여, 피고 '원고들 유기·재산 횡령 패륜행위, 피고 20년 이상 부양·터미널 운영으로 재산 유지·증가 기여' 주장, 헌재 2024. 4. 25. 선고 2020헌가4 등 구 민법 제1112조·제1118조 헌법불합치(2025. 12. 31.까지 계속 적용), 원심 구법 적용해 피고 주장 배척·원고 청구 인용, 대법원 '계속 적용 명령 효력은 유류분 비율·대습상속·제1008조 준용 부분에만, 유류분상실사유 미규정·기여분 미준용 부분은 적용중지 상태(2024다208261)', 2024. 9. 20. 법률 제20432호→2026. 3. 17. 법률 제21454호(제1004조의2 상속권 상실·제1008조 단서 보상적 증여 제외·부칙 제2조 2024. 4. 25. 이후 상속개시 소급·제4조), 헌법불합치 소급효는 당해 사건 및 결정 당시 계속 중 사건에 미침(2008두18885)→신법 적용, 원심 파기·광주고등법원 환송(주심 신숙희)",
+    "thumb_template": "magazine_cover_forced_share",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
+    "thumb_bg": "magazine_cover:big:forced_share"
+  },
+  {
+    "slug": "2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer",
+    "date": "2026-12-28",
+    "category": "부동산 뉴스",
+    "short_title": "상속분할 사해행위 가액배상 · 채무초과 상속인의 상속분 포기는 사해행위, 가액배상 시 우선변제권 있는 임차보증금 공제 후 공동담보 범위만 · 파기환송 (대법원 2007. 7. 26.)",
+    "title": "빚진 어머니가 남편 집 상속분을 아들한테 넘겼는데 집값 전부가 아니라 임차보증금 9,500만 원 빼고 1,000만 원만 배상하랍니다 (2007다29119)",
+    "alt_titles": [
+      "채무초과 상태에서 상속분 포기하면 사해행위로 취소됩니다, 가액배상은 공동담보 범위 안에서만 (2007다29119)",
+      "상속재산 협의분할도 채권자 사해행위 취소 대상, 임차보증금 우선변제권 심리 없이 지분 전부 배상하게 한 원심 파기환송 (2007다29119)",
+      "집값 9,481만 원의 1/3을 배상하라는 원심을 대법원이 뒤집었습니다, 매매가 1억 2,500만 원 중 임차보증금 9,500만 원 공제 여부가 핵심 (2007다29119)"
+    ],
+    "body_url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/5",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/5",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/5",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/5",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/5",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "장면 1 · 나무 테이블 위에 놓인 백지 문서 뭉치와 붉은 도장, 인주 (재구성)",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 계산기 옆에 백지 서류와 집 열쇠를 놓고 버튼을 누르는 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 낡은 주택 대문 앞에서 종이를 들고 서 있는 남성의 뒷모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "scene_images": [
+      {
+        "label": "장면 1 · 나무 테이블 위에 놓인 백지 문서 뭉치와 붉은 도장, 인주 (재구성)",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/scene-1.png",
+        "filename": "scene-1.png"
+      },
+      {
+        "label": "장면 2 · 계산기 옆에 백지 서류와 집 열쇠를 놓고 버튼을 누르는 손 (재구성)",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/scene-2.png",
+        "filename": "scene-2.png"
+      },
+      {
+        "label": "장면 3 · 낡은 주택 대문 앞에서 종이를 들고 서 있는 남성의 뒷모습 (재구성)",
+        "url": "posts/2026-12-28-precedent-2007da29119-inheritance-fraudulent-transfer/scene-3.png",
+        "filename": "scene-3.png"
+      }
+    ],
+    "priority_score": 87,
+    "priority_reason": "대법원 2007. 7. 26. 선고 2007다29119(사해행위취소, 파기환송, 원심 서울남부지방법원 2007. 3. 29. 선고 2006나5982, 1심 서울남부지방법원 2006. 6. 28. 선고 2005가단74928): 원고가 소외 1에게 1997. 12. 17.까지 6,400만 원 대여·3,400만 원 미변제→2005. 1. 26. 대여금 승소(2004가단68803), 소외 1 남편 소외 2 2001. 7. 28. 사망(처 1/3, 자녀 3명 각 2/9), 2005. 7. 초경 협의분할로 처 1/3·자녀들 2/9 모두 피고 1에게→7. 11. 등기(당시 소외 1은 1/3 지분 외 재산 없음), 2005. 7. 18. 피고 1→피고 2 매매 1억 2,500만 원(기존 임차보증금 9,500만 원 공제, 3,000만 원 수령), 원심 2007. 3. 7. 가액 94,810,000원의 1/3=31,603,333원 가액배상, 대법원 '상속재산 분할협의는 재산권 목적 법률행위로 사해행위취소 대상(2000다51797)', '가액배상은 공동담보 범위 내(2003다40286), 주임법 제3조 제1항 대항력·확정일자 또는 제8조 소액임차인의 우선변제 보증금 공제(99다51197·51203, 99다58556)', 우선변제권 심리 누락으로 파기환송",
+    "thumb_template": "magazine_cover_inheritance_fraud",
+    "thumb_template_label": "② 매거진형(트랙 B · 원인→결과 대비)",
+    "thumb_bg": "magazine_cover:big:inheritance_fraud"
+  },
+  {
     "slug": "2026-12-28-precedent-2015da247745-overdue-rent-deposit-offset",
     "date": "2026-12-28",
     "category": "부동산 뉴스",
