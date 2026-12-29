@@ -885,6 +885,17 @@
       "bg_dhash": 12551377821314817216,
       "thumb_sha256": "0de24719020ac384916f097a3af7cc4c2d102bdbba7b83fad94754d9612e777c",
       "thumb_dhash": 17791558633676808080
+    },
+    "2026-12-30-hug-deundeun-jeonse-13th": {
+      "template": "magazine_cover_deundeun900",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:deundeun900",
+      "thumb_url": "posts/2026-12-30-hug-deundeun-jeonse-13th/thumb.png",
+      "bg_sha256": "b4c07cddd02468c224a6339a9cc7581160a486bfc5fb990b2d82dfc1aed941fd",
+      "bg_dhash": 16210949663223984457,
+      "thumb_sha256": "8924772f49d75d947c9e6c67b01a769a6648eee83b93be947b374108a0709017",
+      "thumb_dhash": 17502806998506726028
     }
   }
 }

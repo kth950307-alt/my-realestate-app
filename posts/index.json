@@ -1,5 +1,78 @@
 [
   {
+    "slug": "2026-12-30-hug-deundeun-jeonse-13th",
+    "date": "2026-12-30",
+    "category": "청약·공공임대",
+    "short_title": "HUG 든든전세주택 13차 900가구 · 서울 446·인천 311·경기 142·부산 1 · 12월 30일~1월 8일 접수 · 시세 90%·최장 8년",
+    "title": "HUG 든든전세주택 900가구, 1월 8일 마감…나이·소득·자산 제한 없이 시세 90%·최장 8년",
+    "alt_titles": [
+      "든든전세주택 13차 900가구, 올해 마지막 모집이자 역대 최대…올해 총 3,600가구",
+      "HUG 든든전세주택, 서울 446·인천 311·경기 142·부산 1가구…12월 30일부터 온라인 접수",
+      "시세 90% 이하 보증금에 최장 8년, HUG가 직접 임대인…당첨 발표 2027년 3월 24일 예정"
+    ],
+    "body_url": "posts/2026-12-30-hug-deundeun-jeonse-13th/body.txt",
+    "images": [
+      {
+        "label": "대표 썸네일",
+        "url": "posts/2026-12-30-hug-deundeun-jeonse-13th/thumb.png",
+        "filename": "thumb.png"
+      },
+      {
+        "label": "요약 슬라이드",
+        "url": "posts/2026-12-30-hug-deundeun-jeonse-13th/slide-0.png",
+        "filename": "slide-0.png"
+      },
+      {
+        "label": "슬라이드 1/8",
+        "url": "posts/2026-12-30-hug-deundeun-jeonse-13th/slide-1.png",
+        "filename": "slide-1.png"
+      },
+      {
+        "label": "슬라이드 2/8",
+        "url": "posts/2026-12-30-hug-deundeun-jeonse-13th/slide-2.png",
+        "filename": "slide-2.png"
+      },
+      {
+        "label": "슬라이드 3/8",
+        "url": "posts/2026-12-30-hug-deundeun-jeonse-13th/slide-3.png",
+        "filename": "slide-3.png"
+      },
+      {
+        "label": "슬라이드 4/8",
+        "url": "posts/2026-12-30-hug-deundeun-jeonse-13th/slide-4.png",
+        "filename": "slide-4.png"
+      },
+      {
+        "label": "슬라이드 5/8",
+        "url": "posts/2026-12-30-hug-deundeun-jeonse-13th/slide-5.png",
+        "filename": "slide-5.png"
+      },
+      {
+        "label": "슬라이드 6/8",
+        "url": "posts/2026-12-30-hug-deundeun-jeonse-13th/slide-6.png",
+        "filename": "slide-6.png"
+      },
+      {
+        "label": "슬라이드 7/8",
+        "url": "posts/2026-12-30-hug-deundeun-jeonse-13th/slide-7.png",
+        "filename": "slide-7.png"
+      },
+      {
+        "label": "슬라이드 8/8",
+        "url": "posts/2026-12-30-hug-deundeun-jeonse-13th/slide-8.png",
+        "filename": "slide-8.png"
+      }
+    ],
+    "priority_score": 90,
+    "priority_reason": "HUG 12.28 발표·12.23 사전안내: 제13차 든든전세주택 900가구(서울 446·인천 311·경기 142·부산 1), 올해 총 3,600가구(지난해 1,800가구의 2배), 신청 2026.12.30~2027.1.8 안심전세포털 온라인, 무주택세대구성원(나이·소득·자산 무관), 보증금 시세 90% 이하·최장 8년, 당첨 발표 2027.3.24 예정",
+    "deadline": "2027-01-08",
+    "deadline_label": "청약",
+    "deadline_note": "온라인 접수 2026.12.30 ~ 2027.1.8 · HUG 안심전세포털",
+    "thumb_template": "magazine_cover_deundeun900",
+    "thumb_template_label": "② 매거진 실사 커버형(트랙 B)",
+    "thumb_bg": "magazine_cover:big:deundeun900"
+  },
+  {
     "slug": "2026-12-29-raengkkotdon-yeokgok",
     "date": "2026-12-29",
     "category": "맛집·체험단",
