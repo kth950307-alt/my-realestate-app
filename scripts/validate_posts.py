@@ -527,12 +527,15 @@ def detect_type(post: dict, body: str) -> str:
     """글 유형 판별: category 우선, 없으면 본문·제목·slug 로 추정."""
     cat = str(post.get("category") or "").strip()
     if cat:
+        # 2026-12-29 원고함 3분할 탭: 판례·중개실무 / 청약·공공임대 / 부동산 뉴스·정책
+        # 판례·중개실무는 뉴스와 같은 검수 규칙(핵심 요약·2,800~4,200자·판례 이미지 기준)을 쓴다.
+        # ※ '청약·공공임대'에 '임대'가 들어 있어 공장 판정보다 먼저 걸러야 한다.
+        if any(k in cat for k in ("판례", "중개실무", "청약", "공공임대", "뉴스", "부동산", "정책")):
+            return "news"
         if any(k in cat for k in ("공장", "매물", "창고", "임대", "매매")):
             return "factory"
         if any(k in cat for k in ("맛집", "체험단", "일상")):
             return "food"
-        if any(k in cat for k in ("뉴스", "청약", "공공임대", "부동산")):
-            return "news"
 
     title_text = f"{post.get('slug', '')} {post.get('title', '')}"
     # 뉴스·청약의 가장 확실한 표식: '핵심 요약' 블록

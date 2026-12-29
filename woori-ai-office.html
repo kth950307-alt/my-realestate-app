@@ -299,9 +299,9 @@
       .composer #postText { flex: 1 1 calc(100% - 70px); }
     }
 
-    /* Mode Switcher — 상단 대분류 탭 6개 (사무실 상황판 / 부동산 뉴스 / 맛집·체험단·일상 / 공장·창고 / 썸네일 제작기 / 네이버 클립) */
+    /* Mode Switcher — 상단 대분류 탭 8개 (사무실 상황판 / 판례·중개실무 / 청약·공공임대 / 부동산 뉴스·정책 / 맛집·체험단·일상 / 공장·창고 / 썸네일 제작기 / 네이버 클립) — PC 4열×2줄 */
     .mode-bar {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
       margin-bottom: 14px;
     }
     .mode-btn {
@@ -322,12 +322,12 @@
     .tab-badge.zero { background: #eef2f0; color: var(--muted); }
     .mode-btn.active .tab-badge { background: rgba(255,255,255,0.22); color: #fff; }
     @media (max-width: 860px) {
-      .mode-bar { grid-template-columns: 1fr 1fr; }
-      .mode-btn[data-mode="office"] { grid-column: 1 / -1; }
-      .mode-btn[data-mode="clips"] { grid-column: 1 / -1; }
+      /* 모바일·태블릿: 2열×4줄 균등 배치 */
+      .mode-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 560px) {
-      .mode-btn { font-size: 12.5px; padding: 10px 8px; }
+      .mode-btn { font-size: 12px; padding: 10px 6px; gap: 4px; }
+      .mode-btn .tab-badge { padding: 1px 5px; }
     }
 
     /* 🎨 썸네일 제작기 탭 — 작업실의 thumbnail.html을 그대로 품는다 */
@@ -1069,7 +1069,9 @@
 
     <div class="mode-bar" id="mainTabs">
       <button class="mode-btn active" data-mode="office" onclick="switchMode('office')"><span class="mode-label">💬 사무실 상황판</span></button>
-      <button class="mode-btn" data-mode="news" onclick="switchMode('news')"><span class="mode-label">📰 부동산 뉴스</span><span class="tab-badge" id="tabBadge-news">-</span></button>
+      <button class="mode-btn" data-mode="precedent" onclick="switchMode('precedent')"><span class="mode-label">⚖️ 판례·중개실무</span><span class="tab-badge" id="tabBadge-precedent">-</span></button>
+      <button class="mode-btn" data-mode="cheongyak" onclick="switchMode('cheongyak')"><span class="mode-label">🏠 청약·공공임대</span><span class="tab-badge" id="tabBadge-cheongyak">-</span></button>
+      <button class="mode-btn" data-mode="news" onclick="switchMode('news')"><span class="mode-label">📰 부동산 뉴스·정책</span><span class="tab-badge" id="tabBadge-news">-</span></button>
       <button class="mode-btn" data-mode="food" onclick="switchMode('food')"><span class="mode-label">🍽️ 맛집·체험단·일상</span><span class="tab-badge" id="tabBadge-food">-</span></button>
       <button class="mode-btn" data-mode="factory" onclick="switchMode('factory')"><span class="mode-label">🏭 공장·창고</span><span class="tab-badge" id="tabBadge-factory">-</span></button>
       <button class="mode-btn" data-mode="thumb" onclick="switchMode('thumb')"><span class="mode-label">🎨 썸네일 제작기</span></button>
@@ -2269,12 +2271,12 @@
     }
 
     /* ============================================================
-       🗂️ 상단 대분류 탭 — office(사무실 상황판) · news(부동산 뉴스) · food(맛집·체험단·일상) · factory(공장·창고) · thumb(썸네일 제작기)
-       해시 라우팅: #office · #news · #food · #factory · #thumb (새로고침·북마크해도 같은 탭이 열린다)
+       🗂️ 상단 대분류 탭 — office(사무실 상황판) · precedent(판례·중개실무) · cheongyak(청약·공공임대) · news(부동산 뉴스·정책) · food(맛집·체험단·일상) · factory(공장·창고) · thumb(썸네일 제작기) · clips(네이버 클립)
+       해시 라우팅: #office · #precedent · #cheongyak · #news · #food · #factory · #thumb · #clips (새로고침·북마크해도 같은 탭이 열린다)
        ============================================================ */
     function modeFromHash() {
       const h = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
-      if (h === 'news' || h === 'food' || h === 'factory' || h === 'thumb' || h === 'clips') return h;
+      if (h === 'precedent' || h === 'cheongyak' || h === 'news' || h === 'food' || h === 'factory' || h === 'thumb' || h === 'clips') return h;
       return 'office';
     }
     function setModeHash(mode) {
@@ -2283,7 +2285,9 @@
       try { history.replaceState(null, '', want); } catch (e) { location.hash = mode; }
     }
     function tabLabel(mode) {
-      if (mode === 'news') return '📰 부동산 뉴스';
+      if (mode === 'precedent') return '⚖️ 판례·중개실무';
+      if (mode === 'cheongyak') return '🏠 청약·공공임대';
+      if (mode === 'news') return '📰 부동산 뉴스·정책';
       if (mode === 'food') return '🍽️ 맛집·체험단·일상';
       if (mode === 'factory') return '🏭 공장·창고';
       if (mode === 'thumb') return '🎨 썸네일 제작기';
@@ -2291,7 +2295,7 @@
       return '💬 사무실 상황판';
     }
     function switchMode(mode, fromHash) {
-      const m = (mode === 'news' || mode === 'food' || mode === 'factory' || mode === 'thumb' || mode === 'clips') ? mode : 'office';
+      const m = (mode === 'precedent' || mode === 'cheongyak' || mode === 'news' || mode === 'food' || mode === 'factory' || mode === 'thumb' || mode === 'clips') ? mode : 'office';
       const isOffice = m === 'office';
       const isThumb = m === 'thumb';
       const isClips = m === 'clips';
@@ -2323,7 +2327,7 @@
         return;
       }
       postCatFilter = m;
-      if (m === 'news') postNewsAutoOpen = true;
+      if (m === 'news' || m === 'cheongyak' || m === 'precedent') postNewsAutoOpen = true;
       updatePostsHead();
       if (postsCache.length) { renderPostPills(); showActiveForTab(); }
       /* 들어올 때마다 목록을 조용히 새로 받아 발행 대기 편수·배지를 최신으로 (화면은 캐시로 먼저 그림) */
@@ -2333,7 +2337,10 @@
       const t = document.getElementById('postsHeadTitle');
       const s = document.getElementById('postsHeadSub');
       if (t) t.textContent = (postCatFilter === 'food') ? '🍽️ 맛집·카페·체험단·일상'
-        : (postCatFilter === 'factory') ? '🏭 공장·창고·물류센터 매물' : '📰 부동산 뉴스·청약·공공임대';
+        : (postCatFilter === 'factory') ? '🏭 공장·창고·물류센터 매물'
+        : (postCatFilter === 'precedent') ? '⚖️ 판례·중개실무'
+        : (postCatFilter === 'cheongyak') ? '🏠 청약·공공임대'
+        : '📰 부동산 뉴스·정책';
       renderPostSortBar();
       if (!s) return;
       if (!postsCache.length) { s.textContent = '불러오는 중...'; return; }
@@ -2350,7 +2357,7 @@
         document.getElementById('postDetail').innerHTML = '<div class="post-box">이 탭에 아직 올라온 원고가 없습니다 — 새 원고가 들어오면 여기에 나옵니다.</div>';
         return;
       }
-      if (postCatFilter === 'news' && postNewsAutoOpen) {
+      if ((postCatFilter === 'news' || postCatFilter === 'cheongyak' || postCatFilter === 'precedent') && postNewsAutoOpen) {
         postNewsAutoOpen = false;
         const fp0 = vis.find(i => !isPublished(postsCache[i]));
         renderPostDetail(fp0 != null ? fp0 : vis[0]);
@@ -2391,7 +2398,7 @@
         /* 이 탭(뉴스/맛집)에 있는 원고 중 발행 대기 첫 편(뉴스 탭은 추천·마감순 1순위)을 연다 */
         const vis = orderedVisibleIndices();
         let idx;
-        if (postCatFilter === 'news' && postNewsAutoOpen) {
+        if ((postCatFilter === 'news' || postCatFilter === 'cheongyak' || postCatFilter === 'precedent') && postNewsAutoOpen) {
           postNewsAutoOpen = false;
           idx = vis.find(i => !isPublished(postsCache[i]));
           if (idx == null && vis.length) idx = vis[0];
@@ -3028,9 +3035,10 @@
     }
     function gateType(p, body){
       const cat = String((p && p.category) || '');
+      /* 판례·중개실무 / 청약·공공임대 / 부동산 뉴스·정책 모두 뉴스 검수 규칙(핵심 요약·분량·판례 이미지 기준) */
+      if(/판례|중개실무|뉴스|청약|공공임대|부동산|정책/.test(cat)) return 'news';
       if(/공장|매물|창고|임대|매매/.test(cat)) return 'factory';
       if(/맛집|체험단|일상/.test(cat)) return 'food';
-      if(/뉴스|청약|공공임대|부동산/.test(cat)) return 'news';
       const tt = `${(p && p.slug) || ''} ${(p && p.title) || ''}`;
       if(body && body.includes('핵심 요약')) return 'news';
       if(/공장|창고/.test(tt) && /평|층|호|임대|매매|보증금|월세/.test(tt)) return 'factory';
@@ -3182,11 +3190,16 @@
     function postCatKey(p){
       if (!p) return 'news';
       const cat = String(p.category || '').trim();
+      const slugLow = String(p.slug || '').toLowerCase();
       const tags = Array.isArray(p.tags) ? p.tags.join(' ') : '';
       const tt = `${p.title || ''} ${p.short_title || ''} ${(p.alt_titles || []).join(' ')} ${tags}`;
+      /* ⚖️ 판례·중개실무 탭 — category 우선, slug에 precedent 포함시도 판례 탭 */
+      if (/판례|중개실무/.test(cat) || slugLow.includes('precedent')) return 'precedent';
+      /* 🏠 청약·공공임대 탭 (※ '공공임대'의 '임대'가 공장 판정에 걸리지 않게 먼저 처리) */
+      if (/청약|공공임대|행복주택|장기전세|무순위|분양/.test(cat)) return 'cheongyak';
+      if (/뉴스|부동산|정책/.test(cat)) return 'news';
       if (/공장|창고|물류센터|지식산업센터|공장임대|공장매매/.test(cat)) return 'factory';
       if (/맛집|체험단|일상|내돈내산|카페|미용실|헤어/.test(cat)) return 'food';
-      if (/뉴스|청약|공공임대|부동산/.test(cat)) return 'news';
       if (p._gate && p._gate.type) return p._gate.type;   /* 본문까지 읽은 뒤에는 검수 게이트와 같은 판정 */
       if (/공장|창고|물류/.test(tt) && /(평|층|호|임대|매매|보증금|월세|권리금|화장실|주차)/.test(tt)) return 'factory';
       if (/맛집|체험단|미용실|헤어|족발|김밥|식빵|비빔밥|카페|디저트|모찌/.test(tt)) return 'food';
@@ -3196,12 +3209,14 @@
       const k = postCatKey(p);
       if (postCatFilter === 'food') return k === 'food';
       if (postCatFilter === 'factory') return k === 'factory';   /* 🏭 공장·창고 글만 모아보는 탭 */
+      if (postCatFilter === 'precedent') return k === 'precedent';
+      if (postCatFilter === 'cheongyak') return k === 'cheongyak';
       if (postCatFilter === 'news') return k === 'news';
       return true;
     }
     /* (카테고리 필터 바는 상단 대분류 탭으로 분리됨 — 예전 호출 호환용) */
     function setPostCat(cat){
-      if (cat === 'news' || cat === 'food' || cat === 'factory') switchMode(cat);
+      if (cat === 'precedent' || cat === 'cheongyak' || cat === 'news' || cat === 'food' || cat === 'factory') switchMode(cat);
     }
 
     /* ============================================================
@@ -3468,7 +3483,9 @@
       const allToday = slots.every(s => s.day === 0);
       const line = slots.map(s => slotLabel(s, true)).join(' · ');
       const tabName = (postCatFilter === 'food') ? '🍽️ 맛집·체험단·일상'
-        : (postCatFilter === 'factory') ? '🏭 공장·창고' : '📰 부동산 뉴스';
+        : (postCatFilter === 'factory') ? '🏭 공장·창고'
+        : (postCatFilter === 'precedent') ? '⚖️ 판례·중개실무'
+        : (postCatFilter === 'cheongyak') ? '🏠 청약·공공임대' : '📰 부동산 뉴스·정책';
       bar.classList.remove('empty');
       bar.innerHTML =
         `⏰ 추천 예약: <b>${line}</b>` +
@@ -3553,24 +3570,38 @@
       renderPostPills();
     }
 
-    /* 뉴스 탭 = 뉴스·청약·공영임대·부동산 일반 / 맛집 탭 = 맛집·카페·체험단·일상 / 공장 탭 = 공장·창고·물류센터 매물 */
+    /* 판례 탭 = 판례·중개실무 / 청약 탭 = 청약·공공임대 / 뉴스 탭 = 부동산 뉴스·정책 / 맛집 탭 = 맛집·카페·체험단·일상 / 공장 탭 = 공장·창고·물류센터 매물 */
     function tabPending(cat) {
       return postsCache.filter(p => {
         const k = postCatKey(p);
         const inCat = (cat === 'food') ? (k === 'food')
           : (cat === 'factory') ? (k === 'factory')
+          : (cat === 'precedent') ? (k === 'precedent')
+          : (cat === 'cheongyak') ? (k === 'cheongyak')
           : (k === 'news');
         return inCat && !isPublished(p);
       }).length;
     }
     function updateTabBadges() {
+      const precedent = document.getElementById('tabBadge-precedent');
+      const cheongyak = document.getElementById('tabBadge-cheongyak');
       const news = document.getElementById('tabBadge-news');
       const food = document.getElementById('tabBadge-food');
       const factory = document.getElementById('tabBadge-factory');
       const has = postsCache.length > 0;
+      const pv = has ? tabPending('precedent') : null;
+      const ck = has ? tabPending('cheongyak') : null;
       const n = has ? tabPending('news') : null;
       const f = has ? tabPending('food') : null;
       const fa = has ? tabPending('factory') : null;
+      if (precedent) {
+        precedent.textContent = has ? (pv ? `${pv}편` : '0') : '-';
+        precedent.classList.toggle('zero', has && !pv);
+      }
+      if (cheongyak) {
+        cheongyak.textContent = has ? (ck ? `${ck}편` : '0') : '-';
+        cheongyak.classList.toggle('zero', has && !ck);
+      }
       if (news) {
         news.textContent = has ? (n ? `${n}편` : '0') : '-';
         news.classList.toggle('zero', has && !n);
@@ -3664,7 +3695,9 @@
       };
 
       const catLabel = (postCatFilter === 'food') ? '맛집·체험단·일상 '
-        : (postCatFilter === 'factory') ? '공장·창고 ' : '부동산 뉴스 ';
+        : (postCatFilter === 'factory') ? '공장·창고 '
+        : (postCatFilter === 'precedent') ? '판례·중개실무 '
+        : (postCatFilter === 'cheongyak') ? '청약·공공임대 ' : '부동산 뉴스·정책 ';
       document.getElementById('pillsPending').innerHTML = pend.length
         ? pend.map(pill).join('')
         : `<div class="pill-empty">${catLabel}발행 대기 글이 없습니다 — 오늘 이 카테고리 원고는 모두 발행 완료!</div>`;
