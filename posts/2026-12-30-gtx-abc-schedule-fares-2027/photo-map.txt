@@ -1,0 +1,14 @@
+# 2026-12-30-gtx-abc-schedule-fares-2027 이미지 배치표
+
+thumb.png | 대표 썸네일 (900x900)
+slide-0.png | 저장용 핵심 요약 (핵심 요약 5줄)
+slide-1.png | 본문 소제목 1. GTX-A 지금: 두 구간으로 갈라져 운행
+slide-2.png | 본문 소제목 2. 삼성역 기둥 80개, 왜 보강으로 갔나
+slide-3.png | 본문 소제목 3. 무정차 통과하면 달라지는 것
+slide-4.png | 본문 소제목 4. GTX-A 요금: 기본 3,200원, 5km당 250원
+slide-5.png | 본문 소제목 5. GTX-B: 인천대입구~마석 82.8km, 2031년 목표
+slide-6.png | 본문 소제목 6. GTX-B 청학역, 본선 아닌 별도 사업
+slide-7.png | 본문 소제목 7. GTX-C: 덕정~수원 86.6km, 2031년 9월 준공 목표
+slide-8.png | 본문 소제목 8. 요금과 환승: B·C 요금은 아직 미확정
+
+원본 배경: bg.png (thumb 배경) · 슬라이드 원본 폴더: slides/

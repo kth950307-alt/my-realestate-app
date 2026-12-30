@@ -973,6 +973,61 @@
       "bg_dhash": 14576208926676142664,
       "thumb_sha256": "d2b7a20d6796c096db86e547fca1e665677adc2c194b0e5ef4cca205faa42a2e",
       "thumb_dhash": 1939530105313982698
+    },
+    "2026-12-30-jan-2027-sale-15878-gwacheon": {
+      "template": "impact_cover_gwacheon_jan2027",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:gwacheon_jan2027",
+      "thumb_url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/thumb.png",
+      "bg_sha256": "5a6dea92e9cd35e3e83e5a387b1e1d2600f1ddc23b8563fa132cd86104e5f85c",
+      "bg_dhash": 14892749409230987023,
+      "thumb_sha256": "f252aec1416574ae6d3abb39f730e1a467fd54d0af6f0a4c65a42a49b2a0794c",
+      "thumb_dhash": 13444571915233279797
+    },
+    "2026-12-30-capital-gains-tax-revision-2027": {
+      "template": "magazine_cover_capgains_2027",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:capgains_2027",
+      "thumb_url": "posts/2026-12-30-capital-gains-tax-revision-2027/thumb.png",
+      "bg_sha256": "a9ead003f5a97b9c89c0a09d56bb4b77fd3007819e23c74e7a3017e03191ffac",
+      "bg_dhash": 12985961725155032379,
+      "thumb_sha256": "15d996a92293459f2874a53fd45cc6c8c04b3dac1dbc98260cf157f27fff2558",
+      "thumb_dhash": 17506151902607228607
+    },
+    "2026-12-30-suwon-dangsu-happy-housing-reserve-120": {
+      "template": "impact_cover_suwon_dangsu_120",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:suwon_dangsu_120",
+      "thumb_url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/thumb.png",
+      "bg_sha256": "4040a1879561d83057b3d4fbaf75d238aa91baa457ac1f26c5195749dd455785",
+      "bg_dhash": 11226199446380854140,
+      "thumb_sha256": "10df57cfb2a20f08905db03e2bcc7e6eb45e69eb09d50cc32619b724dd705b0e",
+      "thumb_dhash": 11164043713295628149
+    },
+    "2026-12-30-incheon-geomdan-youth-purchase-rental-177": {
+      "template": "magazine_cover_geomdan_youth_177",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:geomdan_youth_177",
+      "thumb_url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/thumb.png",
+      "bg_sha256": "bd0a15e40855858e46a6169effec84ab74eab39f659dbf894250bc26afa3bda3",
+      "bg_dhash": 9561901387658737308,
+      "thumb_sha256": "fb2445606862169e4d65b05102485c9ca67b3f099f5b4a1e2384c84ecfa31bf6",
+      "thumb_dhash": 3653117155670931094
+    },
+    "2026-12-30-gtx-abc-schedule-fares-2027": {
+      "template": "impact_cover_gtx_abc",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:gtx_abc",
+      "thumb_url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/thumb.png",
+      "bg_sha256": "c7b5374d6747da373820bef343cd6c09639eddd807ffa4c8dd4f72c638c9fdc5",
+      "bg_dhash": 2937430606937591808,
+      "thumb_sha256": "0ec75bc9f80f006ade55e22881ea7a1fe8449f76b10d40fac6b7cc53d3ec9ec6",
+      "thumb_dhash": 13171579963277730816
     }
   }
 }

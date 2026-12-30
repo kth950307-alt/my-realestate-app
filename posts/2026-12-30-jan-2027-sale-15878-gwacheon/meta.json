@@ -1,0 +1,97 @@
+{
+  "slug": "2026-12-30-jan-2027-sale-15878-gwacheon",
+  "date": "2026-12-30",
+  "category": "청약·공공임대",
+  "short_title": "2027년 1월 분양 1만 5,878가구(직방 12.28) · 과천 4,071가구(일반 1,018) · 수도권 73% · 인천 계양 473가구 · 리얼투데이 12.30 일반분양 1만 2,453가구",
+  "title": "2027년 1월 아파트 분양 1만 5,878가구…과천 4,071가구 중 일반분양은 1,018가구뿐",
+  "alt_titles": [
+    "1월 아파트 분양 1만 5,878가구, 4가구 중 1가구가 과천…일반분양은 1,018가구",
+    "과천 4,071가구 쏟아지는데 청약 물량은 1,018가구뿐…분양가가 변수",
+    "직방 1월 분양 1만 5,878가구 vs 리얼투데이 2만 354가구, 왜 다를까"
+  ],
+  "body_url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/body.txt",
+  "images": [
+    {
+      "label": "대표 썸네일",
+      "url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/thumb.png",
+      "filename": "thumb.png"
+    },
+    {
+      "label": "요약 슬라이드",
+      "url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/slide-0.png",
+      "filename": "slide-0.png"
+    },
+    {
+      "label": "슬라이드 1/8",
+      "url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/slide-1.png",
+      "filename": "slide-1.png"
+    },
+    {
+      "label": "슬라이드 2/8",
+      "url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/slide-2.png",
+      "filename": "slide-2.png"
+    },
+    {
+      "label": "슬라이드 3/8",
+      "url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/slide-3.png",
+      "filename": "slide-3.png"
+    },
+    {
+      "label": "슬라이드 4/8",
+      "url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/slide-4.png",
+      "filename": "slide-4.png"
+    },
+    {
+      "label": "슬라이드 5/8",
+      "url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/slide-5.png",
+      "filename": "slide-5.png"
+    },
+    {
+      "label": "슬라이드 6/8",
+      "url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/slide-6.png",
+      "filename": "slide-6.png"
+    },
+    {
+      "label": "슬라이드 7/8",
+      "url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/slide-7.png",
+      "filename": "slide-7.png"
+    },
+    {
+      "label": "슬라이드 8/8",
+      "url": "posts/2026-12-30-jan-2027-sale-15878-gwacheon/slide-8.png",
+      "filename": "slide-8.png"
+    }
+  ],
+  "priority_score": 90,
+  "priority_reason": "직방 2026.12.28 2027년 1월 분양 계획: 23개 단지 1만 5,878가구(전년 동월 +73%), 일반분양 9,329가구(+140%), 수도권 1만 1,583가구(73%), 과천 디에이치르블리스 2,829+써밋그란디스 1,242=4,071가구(일반 1,018), 서울 번동 북서울하늘채시그니프 1,242가구(일반 658), 인천 계양신도시대방엘리움에듀파크 473가구 ; 리얼투데이 2026.12.30 1월 2만 354가구·일반분양 1만 2,453가구(수도권 56%)",
+  "thumb_template": "impact_cover_gwacheon_jan2027",
+  "thumb_template_label": "① 임팩트형(트랙 A · 하단 딥네이비 밴드)",
+  "thumb_bg": "impact_cover:big:gwacheon_jan2027",
+  "sources": [
+    "직방 빅데이터랩 2026.12.28 (연합뉴스·한국경제·매일경제·이투데이 보도)",
+    "리얼투데이 2026.12.30 (로이슈 보도)",
+    "대한주택건설협회 2026.12.30 2027년 1월 공급계획 (파이낸셜뉴스)",
+    "디지털타임스 2026.12.29 (과천 분양가) · 땅집고 2026.11.20 · 디벨로퍼뉴스 2026.11.20 (써밋그란디스)"
+  ],
+  "files": {
+    "body": "body.txt",
+    "thumb": "thumb.png",
+    "bg": "bg.png",
+    "slides_dir": "slides/",
+    "slide_files": [
+      "slide-0.png",
+      "slide-1.png",
+      "slide-2.png",
+      "slide-3.png",
+      "slide-4.png",
+      "slide-5.png",
+      "slide-6.png",
+      "slide-7.png",
+      "slide-8.png"
+    ],
+    "photo_map": "photo-map.txt",
+    "slides_manifest": "slides_manifest.json"
+  },
+  "reg_template": "impact_cover_gwacheon_jan2027",
+  "bg_id": "impact_cover:big:gwacheon_jan2027"
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "2026-12-30-suwon-dangsu-happy-housing-reserve-120",
+  "date": "2026-12-30",
+  "category": "청약·공공임대",
+  "short_title": "LH 수원당수 A-5블록 신혼희망타운 행복주택 예비 120호(12.23 공고) · 보증금 8,760만~1억 400만 원·월 37만 2,300~44만 2,000원 · 접수 1.5~1.7 · 당첨 4.15 · 주거약자용 80명",
+  "title": "수원당수 신혼희망타운 행복주택 예비 120호, 1월 5일 접수…보증금 8,760만 원부터",
+  "alt_titles": [
+    "수원당수 A-5블록 행복주택 예비 120명, 1월 5일~7일 LH청약플러스 접수",
+    "보증금 8,760만 원·월 37만 2,300원부터…수원당수 행복주택 예비 120호",
+    "주거약자용 80명·일반 40명…수원당수 행복주택 1월 5일 접수"
+  ],
+  "body_url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/body.txt",
+  "images": [
+    {
+      "label": "대표 썸네일",
+      "url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/thumb.png",
+      "filename": "thumb.png"
+    },
+    {
+      "label": "요약 슬라이드",
+      "url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/slide-0.png",
+      "filename": "slide-0.png"
+    },
+    {
+      "label": "슬라이드 1/8",
+      "url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/slide-1.png",
+      "filename": "slide-1.png"
+    },
+    {
+      "label": "슬라이드 2/8",
+      "url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/slide-2.png",
+      "filename": "slide-2.png"
+    },
+    {
+      "label": "슬라이드 3/8",
+      "url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/slide-3.png",
+      "filename": "slide-3.png"
+    },
+    {
+      "label": "슬라이드 4/8",
+      "url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/slide-4.png",
+      "filename": "slide-4.png"
+    },
+    {
+      "label": "슬라이드 5/8",
+      "url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/slide-5.png",
+      "filename": "slide-5.png"
+    },
+    {
+      "label": "슬라이드 6/8",
+      "url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/slide-6.png",
+      "filename": "slide-6.png"
+    },
+    {
+      "label": "슬라이드 7/8",
+      "url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/slide-7.png",
+      "filename": "slide-7.png"
+    },
+    {
+      "label": "슬라이드 8/8",
+      "url": "posts/2026-12-30-suwon-dangsu-happy-housing-reserve-120/slide-8.png",
+      "filename": "slide-8.png"
+    }
+  ],
+  "priority_score": 89,
+  "priority_reason": "LH 경기남부지역본부 2026.12.23 수원당수 A-5블록 신혼희망타운 행복주택 예비입주자 모집: 6개 주택형 120명(주거약자용 80명), 보증금 8,760만~1억 400만 원·월 37만 2,300~44만 2,000원, 접수 2027.1.5~1.7, 서류 대상자 1.13, 당첨 4.15, 계약 4.27~4.29",
+  "thumb_template": "impact_cover_suwon_dangsu_120",
+  "thumb_template_label": "① 임팩트형(트랙 A · 하단 딥네이비 밴드)",
+  "thumb_bg": "impact_cover:big:suwon_dangsu_120",
+  "sources": [
+    "LH청약플러스 수원당수 A-5블록 신혼희망타운 행복주택 예비입주자 모집공고 (2026.12.23, panId 2015122300021238)",
+    "LH청약플러스 공급정보·공급일정"
+  ],
+  "files": {
+    "body": "body.txt",
+    "thumb": "thumb.png",
+    "bg": "bg.png",
+    "slides_dir": "slides/",
+    "slide_files": [
+      "slide-0.png",
+      "slide-1.png",
+      "slide-2.png",
+      "slide-3.png",
+      "slide-4.png",
+      "slide-5.png",
+      "slide-6.png",
+      "slide-7.png",
+      "slide-8.png"
+    ],
+    "photo_map": "photo-map.txt",
+    "slides_manifest": "slides_manifest.json"
+  },
+  "reg_template": "impact_cover_suwon_dangsu_120",
+  "bg_id": "impact_cover:big:suwon_dangsu_120"
+}

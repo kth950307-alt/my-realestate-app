@@ -1,0 +1,94 @@
+{
+  "slug": "2026-12-30-incheon-geomdan-youth-purchase-rental-177",
+  "date": "2026-12-30",
+  "category": "청약·공공임대",
+  "short_title": "LH 인천지역본부 26년 8차 청년 매입임대(12.30 공고) · 검단구 성문어반스테이 오피스텔 59호·예비 177명 · 보증금 100만 원·월 39만 4,370원부터 · 접수 1.11~1.12 · 순번 3.18",
+  "title": "인천 검단 청년 매입임대 59호·예비 177명…보증금 100만 원·월 39만 4,370원부터",
+  "alt_titles": [
+    "검단구 청년 매입임대 59호, 1월 11일~12일 LH청약플러스 접수",
+    "인천 검단 성문어반스테이 오피스텔 59호…예비 177명 모집",
+    "보증금 100만 원에 월 39만 4,370원부터…검단 청년 매입임대 59호"
+  ],
+  "body_url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/body.txt",
+  "images": [
+    {
+      "label": "대표 썸네일",
+      "url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/thumb.png",
+      "filename": "thumb.png"
+    },
+    {
+      "label": "요약 슬라이드",
+      "url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/slide-0.png",
+      "filename": "slide-0.png"
+    },
+    {
+      "label": "슬라이드 1/8",
+      "url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/slide-1.png",
+      "filename": "slide-1.png"
+    },
+    {
+      "label": "슬라이드 2/8",
+      "url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/slide-2.png",
+      "filename": "slide-2.png"
+    },
+    {
+      "label": "슬라이드 3/8",
+      "url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/slide-3.png",
+      "filename": "slide-3.png"
+    },
+    {
+      "label": "슬라이드 4/8",
+      "url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/slide-4.png",
+      "filename": "slide-4.png"
+    },
+    {
+      "label": "슬라이드 5/8",
+      "url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/slide-5.png",
+      "filename": "slide-5.png"
+    },
+    {
+      "label": "슬라이드 6/8",
+      "url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/slide-6.png",
+      "filename": "slide-6.png"
+    },
+    {
+      "label": "슬라이드 7/8",
+      "url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/slide-7.png",
+      "filename": "slide-7.png"
+    },
+    {
+      "label": "슬라이드 8/8",
+      "url": "posts/2026-12-30-incheon-geomdan-youth-purchase-rental-177/slide-8.png",
+      "filename": "slide-8.png"
+    }
+  ],
+  "priority_score": 87,
+  "priority_reason": "LH 인천지역본부 2026.12.30 26년 8차 청년 매입임대 예비입주자 모집(인천): 인천 검단구 원당동 성문어반스테이 오피스텔 59호, 예비 177명(3배수), 전용 32.91~36.79㎡, 1순위 보증금 100만 원·월 39만 4,370원부터, 접수 2027.1.11~1.12, 순번 발표 3.18",
+  "thumb_template": "magazine_cover_geomdan_youth_177",
+  "thumb_template_label": "② 매거진 실사 커버형(트랙 B)",
+  "thumb_bg": "magazine_cover:big:geomdan_youth_177",
+  "sources": [
+    "LH청약플러스 [인천지역본부] 26년 8차 청년 매입임대주택 예비입주자 모집공고(인천) (2026.12.30, panId 2015122300021240) 공고문·공급주택목록·Q&A"
+  ],
+  "files": {
+    "body": "body.txt",
+    "thumb": "thumb.png",
+    "bg": "bg.png",
+    "slides_dir": "slides/",
+    "slide_files": [
+      "slide-0.png",
+      "slide-1.png",
+      "slide-2.png",
+      "slide-3.png",
+      "slide-4.png",
+      "slide-5.png",
+      "slide-6.png",
+      "slide-7.png",
+      "slide-8.png"
+    ],
+    "photo_map": "photo-map.txt",
+    "slides_manifest": "slides_manifest.json"
+  },
+  "reg_template": "magazine_cover_geomdan_youth_177",
+  "bg_id": "magazine_cover:big:geomdan_youth_177"
+}

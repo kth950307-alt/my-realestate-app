@@ -1,0 +1,97 @@
+{
+  "slug": "2026-12-30-gtx-abc-schedule-fares-2027",
+  "date": "2026-12-30",
+  "category": "부동산 뉴스·정책",
+  "short_title": "국토부 2026.12.21 GTX 삼성역 보강 발표 · GTX-A 2027년 5~6월 무정차 통과 목표 · GTX-A 요금 3,200원+5km당 250원 · GTX-B 2031년(청학역 2034년) · GTX-C 2026.9.15 본 착공·2031년 9월 준공",
+  "title": "GTX-A 삼성역 무정차 통과 2027년 5~6월 목표…GTX-B·C 2031년, 요금은 아직 미정",
+  "alt_titles": [
+    "GTX-A 삼성역 기둥 80개 보강…2027년 5~6월 무정차 통과 목표",
+    "GTX-B·C 2031년 개통 목표…GTX-A 요금 4,450원, B·C 요금은 미정",
+    "GTX-B 청학역 2034년 초 별도 개통…GTX-C는 2026년 9월 15일 본 착공"
+  ],
+  "body_url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/body.txt",
+  "images": [
+    {
+      "label": "대표 썸네일",
+      "url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/thumb.png",
+      "filename": "thumb.png"
+    },
+    {
+      "label": "요약 슬라이드",
+      "url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/slide-0.png",
+      "filename": "slide-0.png"
+    },
+    {
+      "label": "슬라이드 1/8",
+      "url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/slide-1.png",
+      "filename": "slide-1.png"
+    },
+    {
+      "label": "슬라이드 2/8",
+      "url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/slide-2.png",
+      "filename": "slide-2.png"
+    },
+    {
+      "label": "슬라이드 3/8",
+      "url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/slide-3.png",
+      "filename": "slide-3.png"
+    },
+    {
+      "label": "슬라이드 4/8",
+      "url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/slide-4.png",
+      "filename": "slide-4.png"
+    },
+    {
+      "label": "슬라이드 5/8",
+      "url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/slide-5.png",
+      "filename": "slide-5.png"
+    },
+    {
+      "label": "슬라이드 6/8",
+      "url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/slide-6.png",
+      "filename": "slide-6.png"
+    },
+    {
+      "label": "슬라이드 7/8",
+      "url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/slide-7.png",
+      "filename": "slide-7.png"
+    },
+    {
+      "label": "슬라이드 8/8",
+      "url": "posts/2026-12-30-gtx-abc-schedule-fares-2027/slide-8.png",
+      "filename": "slide-8.png"
+    }
+  ],
+  "priority_score": 91,
+  "priority_reason": "국토부 2026.12.21 GTX 삼성역 시공오류 정부합동점검 결과: 기둥 80개 단면증대 합성보강, 2027년 5~6월 무정차 통과 목표, 완전 개통 지연. GTX-A 82.3km·요금 3,200원+250원/5km, GTX-B 82.8km 2031년 목표·청학역 2034년 초(2,694억), GTX-C 86.6km 2026.9.15 본 착공·2031년 9월 준공·4조 9,272억",
+  "thumb_template": "impact_cover_gtx_abc",
+  "thumb_template_label": "① 임팩트형(트랙 A · 하단 딥네이비 밴드)",
+  "thumb_bg": "impact_cover:big:gtx_abc",
+  "sources": [
+    "국토교통부 보도자료 2026.12.21 GTX 삼성역 시공오류 정부합동점검 결과 및 보강 등 조치방안 발표",
+    "GTX-A 공식 누리집 운임제도·여객운송약관 (2026.9.1 시행)",
+    "인천광역시 2026.10.16 GTX-B 추가정거장(청학역) 중앙투자심사 통과 보도자료",
+    "국토교통부 보도자료 2026.9.14 GTX C노선 15일 착공 · 부천시청 GTX-B 사업개요"
+  ],
+  "files": {
+    "body": "body.txt",
+    "thumb": "thumb.png",
+    "bg": "bg.png",
+    "slides_dir": "slides/",
+    "slide_files": [
+      "slide-0.png",
+      "slide-1.png",
+      "slide-2.png",
+      "slide-3.png",
+      "slide-4.png",
+      "slide-5.png",
+      "slide-6.png",
+      "slide-7.png",
+      "slide-8.png"
+    ],
+    "photo_map": "photo-map.txt",
+    "slides_manifest": "slides_manifest.json"
+  },
+  "reg_template": "impact_cover_gtx_abc",
+  "bg_id": "impact_cover:big:gtx_abc"
+}

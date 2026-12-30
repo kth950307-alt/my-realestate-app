@@ -1,0 +1,96 @@
+{
+  "slug": "2026-12-30-capital-gains-tax-revision-2027",
+  "date": "2026-12-30",
+  "category": "부동산 뉴스·정책",
+  "short_title": "소득세법 개정(법률 제22151호·2026.12.22 공포) 2027.1.1 시행 · 10년 거주 1주택 기본공제 2,500만 원 · 다주택 중과 2027년 +5%p/+10%p · 2028년 장기거주 소득공제 · 비사업용 토지 중과 20%",
+  "title": "양도소득세 기본공제 250만 원→2,500만 원…10년 거주 1주택, 1월 1일 양도분부터",
+  "alt_titles": [
+    "양도소득세, 10년 거주 1주택 기본공제 2,500만 원…다주택 중과도 5%p로",
+    "2027년 1월 1일 양도소득세 개정…2주택 중과 20%p→5%p, 3주택 30%p→10%p",
+    "과세표준 2억 5,000만 원 2주택이면 3,750만 원 절세…2028년 장기거주 소득공제"
+  ],
+  "body_url": "posts/2026-12-30-capital-gains-tax-revision-2027/body.txt",
+  "images": [
+    {
+      "label": "대표 썸네일",
+      "url": "posts/2026-12-30-capital-gains-tax-revision-2027/thumb.png",
+      "filename": "thumb.png"
+    },
+    {
+      "label": "요약 슬라이드",
+      "url": "posts/2026-12-30-capital-gains-tax-revision-2027/slide-0.png",
+      "filename": "slide-0.png"
+    },
+    {
+      "label": "슬라이드 1/8",
+      "url": "posts/2026-12-30-capital-gains-tax-revision-2027/slide-1.png",
+      "filename": "slide-1.png"
+    },
+    {
+      "label": "슬라이드 2/8",
+      "url": "posts/2026-12-30-capital-gains-tax-revision-2027/slide-2.png",
+      "filename": "slide-2.png"
+    },
+    {
+      "label": "슬라이드 3/8",
+      "url": "posts/2026-12-30-capital-gains-tax-revision-2027/slide-3.png",
+      "filename": "slide-3.png"
+    },
+    {
+      "label": "슬라이드 4/8",
+      "url": "posts/2026-12-30-capital-gains-tax-revision-2027/slide-4.png",
+      "filename": "slide-4.png"
+    },
+    {
+      "label": "슬라이드 5/8",
+      "url": "posts/2026-12-30-capital-gains-tax-revision-2027/slide-5.png",
+      "filename": "slide-5.png"
+    },
+    {
+      "label": "슬라이드 6/8",
+      "url": "posts/2026-12-30-capital-gains-tax-revision-2027/slide-6.png",
+      "filename": "slide-6.png"
+    },
+    {
+      "label": "슬라이드 7/8",
+      "url": "posts/2026-12-30-capital-gains-tax-revision-2027/slide-7.png",
+      "filename": "slide-7.png"
+    },
+    {
+      "label": "슬라이드 8/8",
+      "url": "posts/2026-12-30-capital-gains-tax-revision-2027/slide-8.png",
+      "filename": "slide-8.png"
+    }
+  ],
+  "priority_score": 88,
+  "priority_reason": "소득세법 일부개정(법률 제22151호, 2026.12.22 공포, 2027.1.1 시행): 장기거주 1세대 1주택(10년 거주·양도가액 30억 이하) 기본공제 250만→2,500만 원, 조정대상지역 다주택 중과 2027년 +5%p/+10%p·2028년 +10%p/+15%p, 2028년 장기보유특별공제→장기거주 소득공제 전환, 비사업용 토지 2028년부터 중과 20%·소득공제 배제",
+  "thumb_template": "magazine_cover_capgains_2027",
+  "thumb_template_label": "② 매거진 실사 커버형(트랙 B)",
+  "thumb_bg": "magazine_cover:big:capgains_2027",
+  "sources": [
+    "소득세법 [시행 2027.1.1.] [법률 제22151호, 2026.12.22., 일부개정] 제103조·제104조·제95조, 부칙 제13·14조 (국가법령정보센터)",
+    "국가법령정보센터 제정·개정이유 (법제처)",
+    "조세일보 2026.12.24 · 삼성세무법인 세법개정 정리 (2026.12.23)"
+  ],
+  "files": {
+    "body": "body.txt",
+    "thumb": "thumb.png",
+    "bg": "bg.png",
+    "slides_dir": "slides/",
+    "slide_files": [
+      "slide-0.png",
+      "slide-1.png",
+      "slide-2.png",
+      "slide-3.png",
+      "slide-4.png",
+      "slide-5.png",
+      "slide-6.png",
+      "slide-7.png",
+      "slide-8.png"
+    ],
+    "photo_map": "photo-map.txt",
+    "slides_manifest": "slides_manifest.json"
+  },
+  "reg_template": "magazine_cover_capgains_2027",
+  "bg_id": "magazine_cover:big:capgains_2027"
+}
