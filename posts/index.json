@@ -1,5 +1,78 @@
 [
  {
+  "slug": "2026-12-30-goyang-changneung-s2-equity-sale",
+  "date": "2026-12-30",
+  "category": "청약·공공임대",
+  "short_title": "고양창릉 S-2블록 지분적립형 284세대 확정 · 59㎡ 230·84㎡ 54 · 59A 1층 5억 5,423만 6,000원부터 · 계약금 5,542만·입주 때 3억 7,373만 5,000원 · 일반 공공분양 773세대 별도 공고",
+  "title": "고양창릉 S-2블록 지분적립형 확정…계약금 5,542만, 입주 때 3억 7,374만",
+  "alt_titles": [
+   "고양창릉 S-2블록 지분적립형 청약, 1월 25일 특공·26~27일 일반…59A 계약금 5,542만",
+   "고양창릉 S-2블록 지분적립형 분양가 확정…59㎡ 5억 5,423만 6,000원부터, 84㎡ 7억 9,205만 7,000원부터",
+   "일반 공공분양 773세대와 지분적립형 284세대, 전매제한 3년과 10년·거주의무 3년과 5년이 갈린다"
+  ],
+  "body_url": "posts/2026-12-30-goyang-changneung-s2-equity-sale/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2026-12-30-goyang-changneung-s2-equity-sale/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2026-12-30-goyang-changneung-s2-equity-sale/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/8",
+    "url": "posts/2026-12-30-goyang-changneung-s2-equity-sale/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/8",
+    "url": "posts/2026-12-30-goyang-changneung-s2-equity-sale/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/8",
+    "url": "posts/2026-12-30-goyang-changneung-s2-equity-sale/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/8",
+    "url": "posts/2026-12-30-goyang-changneung-s2-equity-sale/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/8",
+    "url": "posts/2026-12-30-goyang-changneung-s2-equity-sale/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/8",
+    "url": "posts/2026-12-30-goyang-changneung-s2-equity-sale/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "슬라이드 7/8",
+    "url": "posts/2026-12-30-goyang-changneung-s2-equity-sale/slide-7.png",
+    "filename": "slide-7.png"
+   },
+   {
+    "label": "슬라이드 8/8",
+    "url": "posts/2026-12-30-goyang-changneung-s2-equity-sale/slide-8.png",
+    "filename": "slide-8.png"
+   }
+  ],
+  "priority_score": 96,
+  "priority_reason": "LH 고양창릉 S-2블록 지분적립형 분양주택 입주자모집공고(2026.12.30, panId=0000061242): 284세대(59㎡ 230·84㎡ 54), 59A 1층 5억 5,423만 6,000원부터 최고 84A 8억 4,208만 2,000원, 평균 59A 5억 9,276만 7,000원·84A 8억 3,034만 7,000원, 계약금 10%·입주 잔금 15%·LH 지분 75% 임대보증금(59A 2억 3,517만 7,000원), 2030.4.1 25%→4년마다 15%씩 2050.4.1 100%, 전매제한 10년·거주의무 5년·재당첨 10년, 1.25 특공·1.26~27 일반·2.18 발표·6.16~18 현장 계약·2030.1 입주, 일반 공공분양 773세대 별도 공고(전매 3년·거주의무 3년·2.17 발표·5.17~22 계약)",
+  "deadline": "2027-01-27",
+  "deadline_label": "청약",
+  "deadline_note": "특별공급 2027.1.25 · 일반공급 2027.1.26~27 · LH 청약플러스",
+  "thumb_template": "magazine_cover_changneung_s2",
+  "thumb_template_label": "② 매거진 실사 커버형(트랙 B)",
+  "thumb_bg": "magazine_cover:big:changneung_s2"
+ },
+ {
   "slug": "2026-12-30-jan-2027-sale-15878-gwacheon",
   "date": "2026-12-30",
   "category": "청약·공공임대",
