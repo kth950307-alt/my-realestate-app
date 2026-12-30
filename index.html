@@ -142,6 +142,7 @@
         .seg-btn[data-map-deal="ALL"].active { background: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(10,26,47,0.25); }
         .seg-btn[data-map-deal="임대"].active { background: var(--rent); color: #fff; box-shadow: 0 3px 10px rgba(29,91,216,0.3); }
         .seg-btn[data-map-deal="매매"].active { background: var(--sale); color: #fff; box-shadow: 0 3px 10px rgba(217,45,58,0.3); }
+        .seg-btn[data-map-deal="분양"].active { background: #15803D; color: #fff; box-shadow: 0 3px 10px rgba(21,128,61,0.32); }
         .seg-base .seg-btn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 8px rgba(10,26,47,0.14); font-weight: 900; }
         .map-dong-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
         .dong-chip { display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px; border: 1.5px solid #D5DCE6; background: #fff; color: #31415A; font-size: 15px; font-weight: 800; cursor: pointer; white-space: nowrap; transition: 0.15s; }
@@ -155,6 +156,7 @@
         .map-legend .lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
         .map-legend .lg-rent { background: #5B97FF; }
         .map-legend .lg-sale { background: #FF6B76; }
+        .map-legend .lg-ny { background: #4ADE80; }
         .map-legend .lg-all { background: var(--gold); }
         .map-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: var(--ink-2); background: #E8EDF3; z-index: 400; }
         .map-fallback { position: absolute; inset: 0; z-index: 450; background: #0A1A2F; color: #fff; padding: 22px; overflow: auto; display: none; }
@@ -193,6 +195,10 @@
         .dong-cluster.mode-sale { background: linear-gradient(160deg, #E23B48, #B7222F); border-color: #FFC9CE; }
         .dong-cluster.mode-sale .dc-name { color: #FFEDEF; }
         .dong-cluster.mode-sale .dc-split { color: #FFDDE0; }
+        .dong-cluster.mode-ny { background: linear-gradient(160deg, #16A34A, #15803D); border-color: #BBF7D0; }
+        .dong-cluster.mode-ny .dc-name { color: #ECFDF3; }
+        .dong-cluster.mode-ny .dc-split { color: #D1FAE0; }
+        .dong-cluster .dc-ny { position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: #16A34A; color: #fff; font-size: 10px; font-weight: 900; line-height: 16px; text-align: center; box-shadow: 0 0 0 1.5px #fff, 0 2px 5px rgba(10,26,47,0.3); }
         .dong-cluster.group { border-style: dashed; border-color: var(--gold-2); background: linear-gradient(160deg, #1B3558, #0A1A2F); }
         .dong-cluster.group .dc-name { font-size: 13px; }
         .dong-cluster.group .dc-split { color: var(--gold-2); }
@@ -527,6 +533,8 @@
             .map-toolbar { gap: 8px; }
             .seg { width: 100%; }
             .seg-btn { flex: 1; padding: 10px 8px; font-size: 15px; }
+            .seg-deal .seg-btn { flex: 1 1 auto; min-width: 0; padding: 10px 4px; font-size: 13px; gap: 2px; justify-content: center; }
+            .seg-deal .seg-cnt { font-size: 10.5px; padding: 1px 4px; }
             .map-dong-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; margin-left: -2px; margin-right: -2px; }
             .map-dong-chips::-webkit-scrollbar { display: none; }
             .dong-chip { padding: 8px 13px; font-size: 14px; }
@@ -685,6 +693,7 @@
                 <button type="button" class="seg-btn active" data-map-deal="ALL" onclick="setMapDeal('ALL')">전체 <span class="seg-cnt" id="map-deal-cnt-ALL">–</span></button>
                 <button type="button" class="seg-btn" data-map-deal="임대" onclick="setMapDeal('임대')">임대 <span class="seg-cnt" id="map-deal-cnt-임대">–</span></button>
                 <button type="button" class="seg-btn" data-map-deal="매매" onclick="setMapDeal('매매')">매매 <span class="seg-cnt" id="map-deal-cnt-매매">–</span></button>
+                <button type="button" class="seg-btn" data-map-deal="분양" onclick="setMapDeal('분양')">신축분양 <span class="seg-cnt" id="map-deal-cnt-분양">–</span></button>
             </div>
             <div class="seg seg-base" id="map-base-chips" role="group" aria-label="지도 종류">
                 <button type="button" class="seg-btn active" data-map-base="base" onclick="setMapBase('base')">🗺️ 일반지도</button>
@@ -694,7 +703,7 @@
         <div class="map-dong-chips" id="map-dong-chips" aria-label="권역 바로가기"></div>
         <div class="map-frame">
             <div id="prop-map" aria-label="인천 공장·창고 동별 물건 지도"></div>
-            <div class="map-legend"><span><i class="lg-dot lg-all"></i>전체</span><span><i class="lg-dot lg-rent"></i>임대</span><span><i class="lg-dot lg-sale"></i>매매</span><span>배지 숫자 = 공개 매물 수</span></div>
+            <div class="map-legend"><span><i class="lg-dot lg-all"></i>전체</span><span><i class="lg-dot lg-rent"></i>임대</span><span><i class="lg-dot lg-sale"></i>매매</span><span><i class="lg-dot lg-ny"></i>신축분양</span><span>배지 숫자 = 공개 매물 수</span></div>
             <div class="map-loading" id="map-loading">지도를 불러오는 중…</div>
             <div class="map-fallback" id="map-fallback"></div>
         </div>
@@ -1907,7 +1916,7 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
         function currentMapDeal() {
             const el = document.getElementById('f-deal');
             const v = el ? el.value : 'ALL';
-            return (v === '임대' || v === '매매') ? v : 'ALL';
+            return (v === '임대' || v === '매매' || v === '분양') ? v : 'ALL';
         }
 
         function syncMapDealUI() {
@@ -1918,10 +1927,12 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             const total = properties.length;
             const rent = properties.filter(function (p) { return p.deal === '임대'; }).length;
             const sale = properties.filter(function (p) { return p.deal === '매매'; }).length;
+            const ny = properties.filter(function (p) { return p.deal === '분양'; }).length;
             const setC = function (id, v) { const el = document.getElementById(id); if (el) el.innerText = total > 0 ? v : '–'; };
             setC('map-deal-cnt-ALL', total);
             setC('map-deal-cnt-임대', rent);
             setC('map-deal-cnt-매매', sale);
+            setC('map-deal-cnt-분양', ny);
         }
 
         function setMapDeal(value) {
@@ -2073,8 +2084,10 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             // 1) 동 중심 좌표에 부드러운 반경 원을 그린다 (개별 매물 좌표 아님)
             entries.forEach(function (e) {
                 const total = e.s.total;
-                const color = deal === '임대' ? '#1D5BD8' : (deal === '매매' ? '#D92D3A' : '#C8A24A');
-                const fill = deal === '임대' ? '#3B82F6' : (deal === '매매' ? '#EF4444' : '#C8A24A');
+                const nyOnly = (e.s['분양'] || 0) > 0 && (e.s['분양'] || 0) === total;
+                const nyGreen = deal === '분양' || (deal === 'ALL' && nyOnly);
+                const color = deal === '임대' ? '#1D5BD8' : (deal === '매매' ? '#D92D3A' : (nyGreen ? '#15803D' : '#C8A24A'));
+                const fill = deal === '임대' ? '#3B82F6' : (deal === '매매' ? '#EF4444' : (nyGreen ? '#22C55E' : '#C8A24A'));
                 const rad = Math.min(820, 260 + Math.sqrt(total) * 38);
                 try {
                     L.circle(e.ll, {
@@ -2085,20 +2098,37 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             });
 
             // 2) 가까운 동 배지는 서로 겹치지 않게 화면 픽셀에서만 살짝 밀어 배치한다
+            // 좌상단 범례 실측 크기 (신축분양 항목 추가로 넓어짐 · 데스크톱/모바일 줄바꿈 반영)
+            let lgW = isMobile ? 300 : 360, lgH = 64;
+            const lgEl = document.querySelector('.map-legend');
+            const mapBox = propMap.getContainer().getBoundingClientRect();
+            if (lgEl) {
+                const lr = lgEl.getBoundingClientRect();
+                lgW = Math.max(0, lr.right - mapBox.left) + 8;
+                lgH = Math.max(0, lr.bottom - mapBox.top) + 8;
+            }
+
             const pts = entries.map(function (e) {
                 const base = propMap.latLngToContainerPoint(L.latLng(e.ll[0], e.ll[1]));
-                return { s: e.s, ll: e.ll, bx: base.x, by: base.y };
+                const nyN = e.s['분양'] || 0;
+                const extraDeal = deal === '분양' && nyN > 0;
+                const extraAll = deal === 'ALL' && nyN > 0;
+                const extraAllSplit = extraAll && nyN === e.s.total;
+                const w = bw + (extraDeal ? (isMobile ? 22 : 14) : 0);
+                const h = bh + (extraDeal || extraAllSplit ? (isMobile ? 22 : 24) : 0);
+                return { s: e.s, ll: e.ll, bx: base.x, by: base.y, w: w, h: h };
             });
             pts.sort(function (a, b) { return b.s.total - a.s.total; });
             const placed = [];
-            const cand = [[0,0],[0,-1],[0,1],[-1,-0.6],[1,-0.6],[-1,0.6],[1,0.6],[-1,0],[1,0],[0,-1.9],[0,1.9],[-1,-1.5],[1,-1.5],[-1,1.5],[1,1.5],[-1.9,-0.6],[1.9,-0.6],[-1.9,0.6],[1.9,0.6],[-1.9,0],[1.9,0],[-1.9,-1.5],[1.9,-1.5],[-1.9,1.5],[1.9,1.5],[0,-2.8],[0,2.8],[-1,-2.4],[1,-2.4],[-1,2.4],[1,2.4]];
-            const sx = bw * 0.94, sy = bh * 0.92;
-            function collides(x, y) {
-                if (x < bw / 2 + 6 || x > mapW - bw / 2 - 6 || y < bh / 2 + 6 || y > mapH - bh / 2 - 6) return true;
-                if (y < 64 && x < (isMobile ? 300 : 360)) return true;   // 좌상단 범례
+            // 반경 3.5스텝까지 후보 (신축분양 배지로 넓어진 배지까지 안 겹치게 · 가까운 자리부터)
+            const cand = [[0,0],[0,-1],[0,1],[-1,-0.6],[1,-0.6],[-1,0.6],[1,0.6],[-1,0],[1,0],[0,-1.9],[0,1.9],[-1,-1.5],[1,-1.5],[-1,1.5],[1,1.5],[-1.9,-0.6],[1.9,-0.6],[-1.9,0.6],[1.9,0.6],[-1.9,0],[1.9,0],[-1.9,-1.5],[1.9,-1.5],[-1.9,1.5],[1.9,1.5],[0,-2.8],[0,2.8],[-1,-2.4],[1,-2.4],[-1,2.4],[1,2.4],[-2.4,-2],[-2.4,2],[2.4,-2],[2.4,2],[-2.4,-0.6],[2.4,-0.6],[-2.4,0.6],[2.4,0.6],[-2.4,0],[2.4,0],[0,-3.5],[0,3.5],[-1.5,-3],[1.5,-3],[-1.5,3],[1.5,3]];
+            const sx = bw * 0.94, sy = (bh + 8) * 0.95;
+            function collides(x, y, w, h) {
+                if (x < w / 2 + 6 || x > mapW - w / 2 - 6 || y < h / 2 + 6 || y > mapH - h / 2 - 6) return true;
+                if (y < lgH && x < lgW) return true;                     // 좌상단 범례
                 if (y < 96 && x > mapW - 64) return true;                 // 우상단 확대 버튼
                 for (let i = 0; i < placed.length; i++) {
-                    if (Math.abs(placed[i].x - x) < bw && Math.abs(placed[i].y - y) < bh) return true;
+                    if (Math.abs(placed[i].x - x) < ((placed[i].w + w) / 2) && Math.abs(placed[i].y - y) < ((placed[i].h + h) / 2)) return true;
                 }
                 return false;
             }
@@ -2106,23 +2136,32 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
                 let x = it.bx, y = it.by, found = false;
                 for (let i = 0; i < cand.length && !found; i++) {
                     const tx = it.bx + cand[i][0] * sx, ty = it.by + cand[i][1] * sy;
-                    if (!collides(tx, ty)) { x = tx; y = ty; found = true; }
+                    if (!collides(tx, ty, it.w, it.h)) { x = tx; y = ty; found = true; }
                 }
                 if (!found) {
-                    x = Math.min(mapW - bw / 2 - 6, Math.max(bw / 2 + 6, x));
-                    y = Math.min(mapH - bh / 2 - 6, Math.max(bh / 2 + 6, y));
+                    x = Math.min(mapW - it.w / 2 - 6, Math.max(it.w / 2 + 6, x));
+                    y = Math.min(mapH - it.h / 2 - 6, Math.max(it.h / 2 + 6, y));
                 }
-                placed.push({ x: x, y: y });
+                placed.push({ x: x, y: y, w: it.w, h: it.h });
             });
 
             placed.forEach(function (pl, idx) {
                 const s = pts[idx].s;
-                const modeCls = deal === '임대' ? 'mode-rent' : (deal === '매매' ? 'mode-sale' : 'mode-all');
+                const nyN = s['분양'] || 0;
+                const nyOnly = nyN > 0 && nyN === s.total;
+                const modeCls = deal === '분양' ? 'mode-ny' : (deal === '임대' ? 'mode-rent' : (deal === '매매' ? 'mode-sale' : (nyOnly ? 'mode-ny' : 'mode-all')));
                 const active = curRegion === s.dong || (REGION_GROUPS[curRegion] || []).indexOf(s.dong) >= 0;
-                const tip = s.dong + ' ' + s.total + '건 (임대 ' + (s['임대'] || 0) + ' · 매매 ' + (s['매매'] || 0) + ')';
+                const tipParts = [];
+                if (s['임대']) tipParts.push('임대 ' + s['임대']);
+                if (s['매매']) tipParts.push('매매 ' + s['매매']);
+                if (nyN) tipParts.push('신축분양 ' + nyN);
+                const tip = s.dong + ' ' + s.total + '건' + (tipParts.length ? ' (' + tipParts.join(' · ') + ')' : '');
+                let extra = '';
+                if (nyOnly) extra = '<span class="dc-split">신축분양 ' + nyN + '건</span>';
+                else if (deal === 'ALL' && nyN > 0) extra = '<span class="dc-ny" title="신축분양 ' + nyN + '건">' + nyN + '</span>';
                 const html = '<div class="dong-cluster ' + modeCls + (active ? ' active' : '') + '" onclick="event.stopPropagation(); selectDongFromMap(\'' + s.dong + '\')" title="' + tip + ' 매물 보기">' +
                              '<span class="dc-name">' + s.dong + '</span>' +
-                             '<span class="dc-count"><b>' + s.total + '</b>건</span></div>';
+                             '<span class="dc-count"><b>' + s.total + '</b>건</span>' + extra + '</div>';
                 const icon = L.divIcon({ className: 'dong-cluster-wrap', html: html, iconSize: [0, 0], iconAnchor: [0, 0] });
                 const ll = propMap.containerPointToLatLng([pl.x, pl.y]);
                 const mk = L.marker(ll, { icon: icon, keyboard: false, zIndexOffset: 500 });
@@ -2447,7 +2486,7 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
                         </div>
                         <div class="card-footer" onclick="event.stopPropagation()">
                             <button class="btn-detail" onclick="openDetailModal(${idx})">🔍 상세보기</button>
-                            <a href="tel:${p.deal === '매매' ? '032-582-6200' : '032-576-2600'}" class="btn-call">📞 ${p.deal === '매매' ? '매매 문의' : '임대 문의'}</a>
+                            <a href="tel:${p.deal === '임대' ? '032-576-2600' : '032-582-6200'}" class="btn-call">📞 ${p.deal === '임대' ? '임대 문의' : (p.deal === '분양' ? '분양 문의' : '매매 문의')}</a>
                             <button class="btn-inquiry" onclick="openInquiryModal(${idx})">💬 문자·카톡으로 이 매물 문의</button>
                         </div>
                     </div>
@@ -2839,8 +2878,8 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             const msg = `[우리부동산] 매물번호 ${p.id} 문의드립니다.\n· 매물: ${p.title}\n· 가격: ${p.price}\n· 위치: 인천 서구 ${p.region} / ${p.areaNum}평 / ${p.deal}`;
             window.__lastInquiryMsg = msg;
             const smsHref = 'sms:010-2660-8276?body=' + encodeURIComponent(msg);
-            const isSale = p.deal === '매매';
-            const saleBtn = `<a href="tel:032-582-6200" class="inq-btn ${isSale ? 'inq-btn-main' : 'inq-btn-tel'}">☎ 매매 문의 032-582-6200${isSale ? ' · 이 매물' : ''}</a>`;
+            const isSale = (p.deal === '매매' || p.deal === '분양');
+            const saleBtn = `<a href="tel:032-582-6200" class="inq-btn ${isSale ? 'inq-btn-main' : 'inq-btn-tel'}">☎ ${p.deal === '분양' ? '분양' : '매매'} 문의 032-582-6200${isSale ? ' · 이 매물' : ''}</a>`;
             const rentBtn = `<a href="tel:032-576-2600" class="inq-btn ${isSale ? 'inq-btn-tel' : 'inq-btn-main'}">🔑 임대 문의 032-576-2600${isSale ? '' : ' · 이 매물'}</a>`;
             document.getElementById('inq-body').innerHTML = `
                 <div class="inq-summary">
@@ -2966,7 +3005,7 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
                 <div class="detail-desc"><strong>💡 김태형 대표 공인중개사 현장 실사 브리핑</strong>\n${p.desc}</div>
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <a href="tel:${p.deal === '매매' ? '032-582-6200' : '032-576-2600'}" class="btn-save" style="flex:1; text-decoration:none; text-align:center; margin-top:0; background:${p.deal === '매매' ? '#C8A24A' : '#0A1A2F'}; color:${p.deal === '매매' ? '#0A1A2F' : '#fff'};">☎ ${p.deal === '매매' ? '매매 문의 032-582-6200' : '임대 문의 032-576-2600'}</a>
+                    <a href="tel:${p.deal === '임대' ? '032-576-2600' : '032-582-6200'}" class="btn-save" style="flex:1; text-decoration:none; text-align:center; margin-top:0; background:${p.deal === '임대' ? '#0A1A2F' : (p.deal === '분양' ? '#15803D' : '#C8A24A')}; color:${p.deal === '매매' ? '#0A1A2F' : '#fff'};">☎ ${p.deal === '임대' ? '임대 문의 032-576-2600' : (p.deal === '분양' ? '분양 문의 032-582-6200' : '매매 문의 032-582-6200')}</a>
                     <a href="tel:010-2660-8276" class="btn-save" style="flex:1; text-decoration:none; text-align:center; margin-top:0;">📞 010-2660-8276 직통 전화상담</a>
                     <a href="sms:010-2660-8276?body=[우리부동산] 매물번호 ${p.id} (${p.region} ${p.areaNum}평 ${p.deal}) 상세 문의드립니다." class="btn-export" style="flex:1; text-decoration:none; text-align:center; margin-top:0; background:var(--gold); color:#fff;">💬 이 매물번호로 문자 문의</a>
                 </div>
@@ -3519,7 +3558,7 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             const badgeText = isSale ? '매매' : (p.deal === '분양' ? '분양' : '임대');
             ctx.font = kkFont(900, 28);
             const bw = ctx.measureText(badgeText).width + 44;
-            ctx.fillStyle = isSale ? '#1d4ed8' : '#0f766e';
+            ctx.fillStyle = isSale ? '#1d4ed8' : (p.deal === '분양' ? '#15803D' : '#0f766e');
             kkRoundRect(ctx, PX + 22, PY + 22, bw, 54, 27);
             ctx.fill();
             ctx.fillStyle = '#ffffff';
