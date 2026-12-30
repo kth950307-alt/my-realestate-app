@@ -223,6 +223,22 @@
         .os-unit { font-size: 15px; font-weight: 800; color: var(--ink-2); }
         .os-hint { font-size: 13.5px; font-weight: 600; color: var(--ink-3); }
 
+        /* ⚡ 통합 매물 검색·필터 (A안) */
+        .uf-panel { padding-bottom: 12px; }
+        .uf-panel .os-label { flex: 0 0 78px; }
+        .uf-row-pair { gap: 10px 28px; flex-wrap: wrap; }
+        .uf-pair-item { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 0; }
+        .uf-pair-item .os-chips { flex: 1; }
+        .uf-area-wrap { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; flex: 1; min-width: 0; }
+        .uf-area-wrap .qf-chips { flex: 0 1 auto; min-width: 0; }
+        .uf-area-wrap .os-range { flex: 0 0 auto; }
+        .uf-area-inputs { padding-left: 14px; border-left: 1px dashed #D5DEEA; }
+        .uf-extra-wrap { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; flex: 1; min-width: 0; }
+        .uf-extra-wrap .os-range { flex: 0 0 auto; }
+        .uf-extra-wrap .os-input { width: 84px; }
+        .uf-mini-label { font-size: 14px; font-weight: 800; color: #4B5C74; }
+        .uf-row-search .qf-search-box { flex: 1; }
+
         .quick-filter-panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 22px 10px; margin-bottom: 18px; box-shadow: var(--shadow); }
         .qf-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
         .qf-head h2 { font-size: 19px; font-weight: 900; color: var(--navy); letter-spacing: -0.4px; }
@@ -522,6 +538,16 @@
             .qf-search-box { gap: 6px; }
             .qf-search-input { padding: 11px 12px; font-size: 15.5px; }
             .btn-detail-toggle { padding: 11px 12px; font-size: 14px; }
+            .uf-panel .os-label { flex: none; }
+            .uf-row-pair { display: block; }
+            .uf-pair-item { display: block; }
+            .uf-pair-item + .uf-pair-item { margin-top: 10px; }
+            .uf-area-wrap { display: block; }
+            .uf-area-wrap .qf-chips { width: 100%; margin-bottom: 8px; }
+            .uf-area-inputs { padding-left: 0; border-left: none; }
+            .uf-extra-wrap { display: block; }
+            .uf-extra-wrap .os-range { margin-bottom: 6px; }
+            .uf-mini-label { display: inline-block; min-width: 34px; }
             .pyeong-hero-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
             .pyeong-card { padding: 14px 10px; }
             .pyeong-card .py-title { font-size: 16px; }
@@ -671,104 +697,90 @@
 <main class="container">
     <section id="pane-list" class="tab-pane active">
 
-        <!-- ⚡ 손님 조건 1초 필터 -->
-        <div class="os-panel" id="oneshot-panel">
+        <!-- ⚡ 통합 매물 검색·필터 (A안: 1초 필터 + 원클릭 빠른 찾기 통합) -->
+        <div class="os-panel uf-panel" id="unified-filter">
             <div class="os-head">
                 <div>
-                    <div class="os-title">⚡ 손님 조건 1초 필터</div>
+                    <div class="os-title">⚡ 매물 검색·조건 필터</div>
                     <div class="os-sub">전화 받자마자 손님이 말한 조건만 눌러 주세요. 아래 매물이 바로 추려집니다.</div>
                 </div>
                 <div class="os-head-right">
-                    <button type="button" class="os-reset" onclick="resetOneShot()">조건 지우기</button>
+                    <button type="button" class="os-reset" onclick="resetFilters()">조건 초기화</button>
                     <div class="os-count" id="os-count">맞는 매물 <span>0</span>건</div>
                 </div>
             </div>
-            <div class="os-row">
-                <span class="os-label">동네</span>
-                <div class="os-chips" id="os-chips-region">
-                    <button type="button" class="qf-chip active" data-os-region="ALL" onclick="setOsRegion('ALL')">전체</button>
-                    <button type="button" class="qf-chip" data-os-region="석남동" onclick="setOsRegion('석남동')">석남동</button>
-                    <button type="button" class="qf-chip" data-os-region="가좌동" onclick="setOsRegion('가좌동')">가좌동</button>
-                    <button type="button" class="qf-chip" data-os-region="원창동" onclick="setOsRegion('원창동')">원창동</button>
-                    <button type="button" class="qf-chip" data-os-region="청라·경서" onclick="setOsRegion('청라·경서')">청라·경서</button>
-                    <button type="button" class="qf-chip" data-os-region="오류동" onclick="setOsRegion('오류동')">오류동(검단)</button>
-                    <button type="button" class="qf-chip" data-os-region="도화·주안" onclick="setOsRegion('도화·주안')">도화·주안</button>
-                </div>
-            </div>
-            <div class="os-row">
-                <span class="os-label">층수</span>
-                <div class="os-chips" id="os-chips-floor">
-                    <button type="button" class="qf-chip active" data-os-floor="ALL" onclick="setOsFloor('ALL')">전체</button>
-                    <button type="button" class="qf-chip" data-os-floor="1F" onclick="setOsFloor('1F')">1층</button>
-                    <button type="button" class="qf-chip" data-os-floor="2F+" onclick="setOsFloor('2F+')">2층 이상</button>
-                </div>
-            </div>
-            <div class="os-row">
-                <span class="os-label">평수</span>
-                <div class="os-range">
-                    <input type="number" inputmode="numeric" class="os-input" id="os-area-min" placeholder="최소" min="0" oninput="renderProperties()">
-                    <span class="os-unit">평 ~</span>
-                    <input type="number" inputmode="numeric" class="os-input" id="os-area-max" placeholder="최대" min="0" oninput="renderProperties()">
-                    <span class="os-unit">평</span>
-                    <span class="os-hint">비워두면 전체 평수</span>
-                </div>
-            </div>
-            <div class="os-row">
-                <span class="os-label">월세</span>
-                <div class="os-range">
-                    <input type="number" inputmode="numeric" class="os-input" id="os-rent" placeholder="최대" min="0" oninput="renderProperties()">
-                    <span class="os-unit">만원 이하</span>
-                    <span class="os-hint">월세를 넣으면 임대 매물만 보입니다</span>
-                </div>
-            </div>
-            <div class="os-row">
-                <span class="os-label">전력</span>
-                <div class="os-range">
-                    <input type="number" inputmode="numeric" class="os-input" id="os-power" placeholder="최소" min="0" oninput="renderProperties()">
-                    <span class="os-unit">kW 이상</span>
-                    <span class="os-hint">전력 '확인문의' 매물은 빠집니다</span>
-                </div>
-            </div>
-        </div>
 
-        <!-- 원클릭 빠른 필터 -->
-        <div class="quick-filter-panel" id="quick-filter">
-            <div class="qf-head">
-                <h2>⚡ 원클릭 빠른 찾기</h2>
-                <button type="button" class="qf-reset" onclick="resetFilters()">조건 초기화</button>
-            </div>
-            <div class="qf-row">
-                <span class="qf-label">거래구분</span>
-                <div class="qf-chips" id="chips-deal">
-                    <button type="button" class="qf-chip active" data-deal="ALL" onclick="setDealChip('ALL')">전체</button>
-                    <button type="button" class="qf-chip" data-deal="임대" onclick="setDealChip('임대')">🔑 임대</button>
-                    <button type="button" class="qf-chip" data-deal="매매" onclick="setDealChip('매매')">🏛️ 매매</button>
-                    <button type="button" class="qf-chip" data-deal="분양" onclick="setDealChip('분양')">🏗️ 분양</button>
+            <div class="os-row uf-row-pair">
+                <div class="uf-pair-item">
+                    <span class="os-label">거래구분</span>
+                    <div class="os-chips" id="chips-deal">
+                        <button type="button" class="qf-chip active" data-deal="ALL" onclick="setDealChip('ALL')">전체</button>
+                        <button type="button" class="qf-chip" data-deal="임대" onclick="setDealChip('임대')">🔑 임대</button>
+                        <button type="button" class="qf-chip" data-deal="매매" onclick="setDealChip('매매')">🏛️ 매매</button>
+                        <button type="button" class="qf-chip" data-deal="분양" onclick="setDealChip('분양')">🏗️ 분양</button>
+                    </div>
+                </div>
+                <div class="uf-pair-item">
+                    <span class="os-label">층수</span>
+                    <div class="os-chips" id="os-chips-floor">
+                        <button type="button" class="qf-chip active" data-os-floor="ALL" onclick="setOsFloor('ALL')">전체</button>
+                        <button type="button" class="qf-chip" data-os-floor="1F" onclick="setOsFloor('1F')">1층</button>
+                        <button type="button" class="qf-chip" data-os-floor="2F+" onclick="setOsFloor('2F+')">2층 이상</button>
+                    </div>
                 </div>
             </div>
-            <div class="qf-row">
-                <span class="qf-label">평수별</span>
-                <div class="qf-chips" id="chips-area">
-                    <button type="button" class="qf-chip active" data-area="ALL" onclick="setAreaChip('ALL')">전체</button>
-                    <button type="button" class="qf-chip" data-area="L50" onclick="setAreaChip('L50')">50평 이하</button>
-                    <button type="button" class="qf-chip" data-area="50TO100" onclick="setAreaChip('50TO100')">50~100평</button>
-                    <button type="button" class="qf-chip" data-area="100TO200" onclick="setAreaChip('100TO200')">100~200평</button>
-                    <button type="button" class="qf-chip" data-area="OVER200" onclick="setAreaChip('OVER200')">200평 이상</button>
-                </div>
-            </div>
-            <div class="qf-row">
-                <span class="qf-label">주요 지역</span>
-                <div class="qf-chips" id="chips-region">
+
+            <div class="os-row uf-row-region">
+                <span class="os-label">동네</span>
+                <div class="os-chips" id="chips-region">
                     <button type="button" class="qf-chip active" data-region="ALL" onclick="setRegionChip('ALL')">전체</button>
                     <button type="button" class="qf-chip" data-region="석남동" onclick="setRegionChip('석남동')">석남동</button>
                     <button type="button" class="qf-chip" data-region="가좌동" onclick="setRegionChip('가좌동')">가좌동</button>
                     <button type="button" class="qf-chip" data-region="원창동" onclick="setRegionChip('원창동')">원창동</button>
-                    <button type="button" class="qf-chip" data-region="도화·주안" onclick="setRegionChip('도화·주안')">도화·주안</button>
                     <button type="button" class="qf-chip" data-region="청라·경서" onclick="setRegionChip('청라·경서')">청라·경서</button>
+                    <button type="button" class="qf-chip" data-region="오류동" onclick="setRegionChip('오류동')">오류동(검단)</button>
+                    <button type="button" class="qf-chip" data-region="도화·주안" onclick="setRegionChip('도화·주안')">도화·주안</button>
                 </div>
             </div>
-            <div class="qf-row">
-                <span class="qf-label">검색</span>
+
+            <div class="os-row uf-row-area">
+                <span class="os-label">평수</span>
+                <div class="uf-area-wrap">
+                    <div class="qf-chips" id="chips-area">
+                        <button type="button" class="qf-chip active" data-area="ALL" onclick="setAreaChip('ALL')">전체</button>
+                        <button type="button" class="qf-chip" data-area="L50" onclick="setAreaChip('L50')">50평 이하</button>
+                        <button type="button" class="qf-chip" data-area="50TO100" onclick="setAreaChip('50TO100')">50~100평</button>
+                        <button type="button" class="qf-chip" data-area="100TO200" onclick="setAreaChip('100TO200')">100~200평</button>
+                        <button type="button" class="qf-chip" data-area="OVER200" onclick="setAreaChip('OVER200')">200평 이상</button>
+                    </div>
+                    <div class="os-range uf-area-inputs">
+                        <input type="number" inputmode="numeric" class="os-input" id="os-area-min" placeholder="최소" min="0" oninput="onAreaInput()">
+                        <span class="os-unit">평 ~</span>
+                        <input type="number" inputmode="numeric" class="os-input" id="os-area-max" placeholder="최대" min="0" oninput="onAreaInput()">
+                        <span class="os-unit">평</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="os-row uf-row-extra">
+                <span class="os-label">월세·전력</span>
+                <div class="uf-extra-wrap">
+                    <div class="os-range">
+                        <span class="uf-mini-label">월세</span>
+                        <input type="number" inputmode="numeric" class="os-input" id="os-rent" placeholder="최대" min="0" oninput="renderProperties()">
+                        <span class="os-unit">만원 이하</span>
+                    </div>
+                    <div class="os-range">
+                        <span class="uf-mini-label">전력</span>
+                        <input type="number" inputmode="numeric" class="os-input" id="os-power" placeholder="최소" min="0" oninput="renderProperties()">
+                        <span class="os-unit">kW 이상</span>
+                    </div>
+                    <span class="os-hint">월세를 넣으면 임대 매물만 · 전력 '확인문의' 매물은 빠집니다</span>
+                </div>
+            </div>
+
+            <div class="os-row uf-row-search">
+                <span class="os-label">검색</span>
                 <div class="qf-search-box">
                     <input type="text" id="f-keyword" class="qf-search-input" placeholder="매물번호·지역·도로·업종 검색" oninput="renderProperties()">
                     <button type="button" class="btn-detail-toggle" id="btn-detail-toggle" aria-expanded="false" aria-controls="detail-filters" onclick="toggleDetailFilters()"><span class="dt-label">🔍 상세조건 펼치기</span><span class="dt-caret">▾</span></button>
@@ -869,9 +881,6 @@
                             <option value="NO">호이스트 없음</option>
                         </select>
                     </div>
-                </div>
-                <div class="search-bottom" style="justify-content: flex-end;">
-                    <button class="btn-reset" onclick="resetFilters()">🔄 전체 조건 초기화</button>
                 </div>
             </div>
         </div><!-- /#detail-filters -->
@@ -1311,11 +1320,49 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             syncFromDropdown();
         }
 
+        // 평수 빠른 구간 칩 → 직접 입력칸(최소~최대 평) 동기화 값
+        const AREA_CHIP_PRESETS = {
+            'ALL': ['', ''],
+            'L50': ['', '50'],
+            '50TO100': ['50', '100'],
+            '100TO200': ['100', '200'],
+            'OVER200': ['200', '']
+        };
+
         function setAreaChip(value) {
             chipArea = value;
             // 한 번에 하나의 평수 조건만 적용되도록 기존 평수 카드·드롭다운은 '전체'로 되돌림
             document.getElementById('f-area').value = 'ALL';
             document.querySelectorAll('#area-cards-top .pyeong-card').forEach((c, i) => c.classList.toggle('active', i === 0));
+            // 직접 입력칸도 누른 구간에 맞춰 동기화 (구간 버튼 ↔ 최소/최대 입력 연동)
+            const preset = AREA_CHIP_PRESETS[value] || ['', ''];
+            const minEl = document.getElementById('os-area-min');
+            const maxEl = document.getElementById('os-area-max');
+            if (minEl) minEl.value = preset[0];
+            if (maxEl) maxEl.value = preset[1];
+            renderProperties();
+        }
+
+        // 직접 입력값이 구간 버튼과 정확히 같으면 그 구간 코드를, 아니면 ''를 돌려준다
+        function areaChipFromInputs() {
+            const min = osNum('os-area-min');
+            const max = osNum('os-area-max');
+            if (min === null && max === null) return 'ALL';
+            if (min === null && max === 50) return 'L50';
+            if (min === 50 && max === 100) return '50TO100';
+            if (min === 100 && max === 200) return '100TO200';
+            if (min === 200 && max === null) return 'OVER200';
+            return '';
+        }
+
+        // 평수 최소/최대 직접 입력 → 구간 버튼 활성 상태 정리
+        function onAreaInput() {
+            const preset = areaChipFromInputs();
+            chipArea = preset === '' ? 'ALL' : preset;
+            if (preset !== '' && preset !== 'ALL') {
+                document.getElementById('f-area').value = 'ALL';
+                document.querySelectorAll('#area-cards-top .pyeong-card').forEach((c, i) => c.classList.toggle('active', i === 0));
+            }
             renderProperties();
         }
 
@@ -1330,7 +1377,12 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             const deal = document.getElementById('f-deal').value;
             document.querySelectorAll('#chips-deal .qf-chip').forEach(b => b.classList.toggle('active', b.dataset.deal === deal));
 
-            document.querySelectorAll('#chips-area .qf-chip').forEach(b => b.classList.toggle('active', b.dataset.area === chipArea));
+            // 평수 구간 칩: 구간이 켜져 있으면 그 칩만, 직접 입력값이 구간과 다르면 아무 구간도 켜지 않는다
+            const hasAreaInput = osNum('os-area-min') !== null || osNum('os-area-max') !== null;
+            document.querySelectorAll('#chips-area .qf-chip').forEach(b => {
+                if (chipArea !== 'ALL') b.classList.toggle('active', b.dataset.area === chipArea);
+                else b.classList.toggle('active', b.dataset.area === 'ALL' && !hasAreaInput);
+            });
 
             const region = document.getElementById('f-region').value;
             let activeRegion = 'ALL';
@@ -2160,24 +2212,8 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             renderProperties();
         }
 
-        /* ═════════ ⚡ 손님 조건 1초 필터 ═════════ */
-        // 동네는 기존 지역 선택(f-region)과 같은 값을 쓴다 (두 곳이 따로 놀지 않게)
-        function osRegionChipValue() {
-            const v = document.getElementById('f-region').value;
-            if (v === 'ALL') return 'ALL';
-            for (const k in REGION_GROUPS) {
-                if (REGION_GROUPS[k].includes(v)) return k;
-            }
-            return v;
-        }
-
-        function setOsRegion(value) {
-            const sel = document.getElementById('f-region');
-            sel.value = value;
-            if (sel.value !== value) sel.value = 'ALL';
-            onRegionSelectChange();
-        }
-
+        /* ═════════ ⚡ 통합 검색·필터 – 층수 칩 ═════════ */
+        // 동네는 통합 박스의 지역 칩(f-region 공용) 하나로만 선택한다
         function setOsFloor(value) {
             osFloor = value;
             syncOsChips();
@@ -2185,8 +2221,6 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
         }
 
         function syncOsChips() {
-            const r = osRegionChipValue();
-            document.querySelectorAll('#os-chips-region .qf-chip').forEach(b => b.classList.toggle('active', b.dataset.osRegion === r));
             document.querySelectorAll('#os-chips-floor .qf-chip').forEach(b => b.classList.toggle('active', b.dataset.osFloor === osFloor));
         }
 
@@ -2198,18 +2232,6 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             if (!raw) return null;
             const n = parseFloat(raw);
             return Number.isFinite(n) ? n : null;
-        }
-
-        function resetOneShot() {
-            osFloor = 'ALL';
-            ['os-area-min', 'os-area-max', 'os-rent', 'os-power'].forEach(function (id) {
-                const el = document.getElementById(id);
-                if (el) el.value = '';
-            });
-            const sel = document.getElementById('f-region');
-            if (sel) sel.value = 'ALL';
-            syncOsChips();
-            renderProperties();
         }
 
         // 매물 층 표기 (시트 '해당층수' 값 → 없으면 제목·배지에서 찾는다)
@@ -2516,6 +2538,7 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             syncOsChips();
             syncFromDropdown();
             syncAreaDropdown();
+            syncDongChipsActive();
         }
 
         function openDetailModal(idx) {
