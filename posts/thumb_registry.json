@@ -896,6 +896,28 @@
       "bg_dhash": 16210949663223984457,
       "thumb_sha256": "8924772f49d75d947c9e6c67b01a769a6648eee83b93be947b374108a0709017",
       "thumb_dhash": 17502806998506726028
+    },
+    "2026-12-30-molit-6th-housing-briefing": {
+      "template": "magazine_cover_molit1230",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:molit1230",
+      "thumb_url": "posts/2026-12-30-molit-6th-housing-briefing/thumb.png",
+      "bg_sha256": "8e0a9d0b1c978b4d378e8fe22aa506cfeda6c7efbf6c267390a2a9dd841e9a89",
+      "bg_dhash": 6978567278283440127,
+      "thumb_sha256": "59b40fb430ba328cd195de8f86fda09fef964fc9a58ce916484852ef69ab5c39",
+      "thumb_dhash": 3961749264089989119
+    },
+    "2026-12-30-jamsil-els-eunma-30eok-collapse": {
+      "template": "impact_cover_jamsil30eok",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:jamsil30eok",
+      "thumb_url": "posts/2026-12-30-jamsil-els-eunma-30eok-collapse/thumb.png",
+      "bg_sha256": "08d74738dfc1b38a1fc4a1ec0aa8f17ceffedb4ef6d9664ffedd3f8fdbfb3ee2",
+      "bg_dhash": 7016688949332973433,
+      "thumb_sha256": "46df466e5da61464988589a55642e71955b6fa38fb6845e1e3cb5382070481e7",
+      "thumb_dhash": 11166313452524566131
     }
   }
 }
