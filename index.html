@@ -289,6 +289,24 @@
         .btn-reset { background: #F1F4F8; color: #2F3F57; border: 1px solid #CBD4E1; padding: 10px 18px; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; transition: 0.15s; }
         .btn-reset:hover { background: #E3E9F1; }
 
+        /* ⚡ 검색·필터 5가지 개선(가격 전환 · 스펙 칩 · 기타 지역 · 링크 복사) */
+        .os-head-right { flex-wrap: wrap; }
+        .os-copy-link { background: var(--navy); border: 1.5px solid var(--navy); color: #fff; font-size: 14px; font-weight: 800; padding: 9px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+        .os-copy-link:hover { background: #17324F; }
+        .os-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: #3F4E65; cursor: pointer; user-select: none; }
+        .os-check input { width: 16px; height: 16px; accent-color: var(--navy); margin: 0; cursor: pointer; }
+        .os-note { font-size: 13px; font-weight: 700; color: #7A5C16; background: #FBF6E9; border: 1px solid #EAD9AE; border-radius: 8px; padding: 4px 9px; }
+        .spec-extra-row { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #E2E8F0; }
+        .spec-seg-label { display: inline-flex; align-items: center; font-size: 13px; font-weight: 900; color: #64748B; padding: 0 2px 0 6px; }
+        .spec-seg-label:first-child { padding-left: 0; }
+        .other-region-box { background: #fff; border-radius: 16px; padding: 12px 22px; margin-bottom: 14px; border: 1px solid var(--line); }
+        .other-region-row { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; }
+        .other-region-row .os-label { flex: 0 0 auto; white-space: nowrap; }
+        .other-region-row .os-chips { flex-wrap: wrap; overflow-x: visible; }
+        .other-region-sub { font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+        .qf-chip.qf-chip-sm { padding: 7px 13px; font-size: 13.5px; }
+        .qf-chip.qf-chip-sm .qf-num { font-size: 12px; font-weight: 800; opacity: 0.8; margin-left: 4px; }
+
         /* ═════════ 6. 목록 · 카드 ═════════ */
         .list-anchor { scroll-margin-top: calc(var(--header-h) + 72px); height: 0; }
         .dong-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: linear-gradient(120deg, #0A1A2F, #17324F); color: #fff; border: 1px solid rgba(200,162,74,0.5); border-radius: 16px; padding: 14px 18px; margin-bottom: 16px; box-shadow: 0 8px 22px rgba(10,26,47,0.2); }
@@ -547,6 +565,9 @@
             .uf-area-inputs { padding-left: 0; border-left: none; }
             .uf-extra-wrap { display: block; }
             .uf-extra-wrap .os-range { margin-bottom: 6px; }
+            .uf-extra-wrap .os-check { display: flex; margin: 4px 0 6px; }
+            .uf-extra-wrap .os-hint, .uf-extra-wrap .os-note { display: block; margin: 4px 0; }
+            .other-region-sub { display: none; }
             .uf-mini-label { display: inline-block; min-width: 34px; }
             .pyeong-hero-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
             .pyeong-card { padding: 14px 10px; }
@@ -705,6 +726,7 @@
                     <div class="os-sub">전화 받자마자 손님이 말한 조건만 눌러 주세요. 아래 매물이 바로 추려집니다.</div>
                 </div>
                 <div class="os-head-right">
+                    <button type="button" class="os-copy-link" id="btn-copy-link" onclick="copyConditionLink()">🔗 조건 링크 복사</button>
                     <button type="button" class="os-reset" onclick="resetFilters()">조건 초기화</button>
                     <div class="os-count" id="os-count">맞는 매물 <span>0</span>건</div>
                 </div>
@@ -738,7 +760,6 @@
                     <button type="button" class="qf-chip" data-region="가좌동" onclick="setRegionChip('가좌동')">가좌동</button>
                     <button type="button" class="qf-chip" data-region="원창동" onclick="setRegionChip('원창동')">원창동</button>
                     <button type="button" class="qf-chip" data-region="청라·경서" onclick="setRegionChip('청라·경서')">청라·경서</button>
-                    <button type="button" class="qf-chip" data-region="오류동" onclick="setRegionChip('오류동')">오류동(검단)</button>
                     <button type="button" class="qf-chip" data-region="도화·주안" onclick="setRegionChip('도화·주안')">도화·주안</button>
                 </div>
             </div>
@@ -763,19 +784,26 @@
             </div>
 
             <div class="os-row uf-row-extra">
-                <span class="os-label">월세·전력</span>
+                <span class="os-label">가격·전력</span>
                 <div class="uf-extra-wrap">
-                    <div class="os-range">
-                        <span class="uf-mini-label">월세</span>
+                    <div class="os-range" id="price-rent-wrap">
+                        <span class="uf-mini-label" id="price-rent-label">월세</span>
                         <input type="number" inputmode="numeric" class="os-input" id="os-rent" placeholder="최대" min="0" oninput="renderProperties()">
                         <span class="os-unit">만원 이하</span>
+                    </div>
+                    <div class="os-range" id="price-sale-wrap" style="display:none;">
+                        <span class="uf-mini-label" id="price-sale-label">매매가</span>
+                        <input type="number" inputmode="decimal" step="0.1" class="os-input" id="os-price" placeholder="최대" min="0" oninput="renderProperties()">
+                        <span class="os-unit">억 이하</span>
                     </div>
                     <div class="os-range">
                         <span class="uf-mini-label">전력</span>
                         <input type="number" inputmode="numeric" class="os-input" id="os-power" placeholder="최소" min="0" oninput="renderProperties()">
                         <span class="os-unit">kW 이상</span>
                     </div>
-                    <span class="os-hint">월세를 넣으면 임대 매물만 · 전력 '확인문의' 매물은 빠집니다</span>
+                    <label class="os-check" for="power-include-unknown"><input type="checkbox" id="power-include-unknown" checked onchange="renderProperties()"> 전력 미확인('확인문의') 포함</label>
+                    <span class="os-hint" id="os-price-hint"></span>
+                    <span class="os-note" id="os-power-note" style="display:none;"></span>
                 </div>
             </div>
 
@@ -790,6 +818,13 @@
 
         <!-- 🔍 상세조건 묶음 (기본 접힘) -->
         <div id="detail-filters" class="detail-filters is-collapsed">
+            <div class="other-region-box" id="other-region-box">
+                <div class="other-region-row">
+                    <span class="os-label">기타 지역</span>
+                    <div class="os-chips" id="chips-other-region"></div>
+                    <span class="other-region-sub">메인 칩에 없는 권역도 빠짐없이</span>
+                </div>
+            </div>
             <div class="pyeong-hero-grid" id="area-cards-top">
                 <div class="pyeong-card active" onclick="setAreaPill('ALL', this)">
                     <span class="py-title">🏢 전체 평수</span>
@@ -815,12 +850,23 @@
 
             <div class="quick-bar-wrap">
                 <div class="quick-row">
-                    <span class="quick-label">🚛 핵심설비 퀵선택</span>
-                    <div class="pill-group">
-                        <button class="pill-btn" id="q-trailer" onclick="toggleQuickTrailer()">🚛 40ft 츄레라 진입가능만</button>
-                        <button class="pill-btn" id="q-hoist" onclick="toggleQuickHoist()">🏗️ 호이스트 설치매물만</button>
-                        <button class="pill-btn" id="q-power" onclick="toggleQuickPower()">⚡ 동력 100kW 이상</button>
+                    <span class="quick-label">🏭 공장 핵심 스펙</span>
+                    <div class="pill-group" id="spec-chips">
+                        <span class="spec-seg-label">층고</span>
+                        <button type="button" class="pill-btn spec-chip" id="spec-height-5" onclick="toggleSpecHeight('5')">5m 이상</button>
+                        <button type="button" class="pill-btn spec-chip" id="spec-height-7" onclick="toggleSpecHeight('7')">7m 이상</button>
+                        <span class="spec-seg-label">진입</span>
+                        <button type="button" class="pill-btn spec-chip" id="spec-trailer-yes" onclick="toggleSpecTrailer('YES')">🚛 40ft 츄레라</button>
+                        <button type="button" class="pill-btn spec-chip" id="spec-trailer-wing" onclick="toggleSpecTrailer('WING')">11톤/5톤 화물차</button>
+                        <span class="spec-seg-label">설비</span>
+                        <button type="button" class="pill-btn spec-chip" id="spec-hoist-yes" onclick="toggleSpecHoist()">🏗️ 호이스트·승강기</button>
+                        <button type="button" class="pill-btn spec-chip" id="spec-power-100" onclick="toggleQuickPower()">⚡ 전력 100kW 이상</button>
+                        <button type="button" class="pill-btn spec-chip" id="spec-yard" onclick="toggleSpecYard()">🏞️ 마당·야적</button>
                     </div>
+                </div>
+                <div class="spec-extra-row">
+                    <label class="os-check" for="spec-include-unknown"><input type="checkbox" id="spec-include-unknown" checked onchange="renderProperties()"> 스펙 미확인 매물도 포함 (확인문의·미기재)</label>
+                    <span class="os-hint" id="spec-unknown-note"></span>
                 </div>
             </div>
 
@@ -1247,6 +1293,13 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
 
         // ⚡ 손님 조건 1초 필터 상태 (층수 — 동네는 기존 지역 선택과 같은 값을 쓴다)
         let osFloor = 'ALL';
+        // 🏭 공장 핵심 스펙 필터 상태 (층고: ALL|5|7, 마당·야적: boolean)
+        let specHeight = 'ALL';
+        let specYard = false;
+        // 💰 현재 가격 필터 문맥 ('rent' = 전체/임대, 'sale' = 매매/분양)
+        let priceFilterContext = 'rent';
+        // 📊 직전 필터 결과의 미확인·확정 건수 안내용
+        let lastFilterStats = { powerConf: 0, powerUnk: 0, specUnk: 0 };
         // 📋 카톡 일괄 브리핑에 담아 둔 매물 (매물번호 기준 → 정렬·필터를 바꿔도 유지)
         let pickedIds = new Set();
 
@@ -1385,12 +1438,12 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             });
 
             const region = document.getElementById('f-region').value;
-            let activeRegion = 'ALL';
+            let activeRegion = (region === 'ALL') ? 'ALL' : null;
             if (region !== 'ALL') {
                 document.querySelectorAll('#chips-region .qf-chip').forEach(b => {
                     if (b.dataset.region === region) activeRegion = region;
                 });
-                if (activeRegion === 'ALL') {
+                if (activeRegion === null) {
                     // 드롭다운에서 개별 동(예: 도화동·송림동)을 고르면 해당 묶음 칩을 켜준다
                     document.querySelectorAll('#chips-region .qf-chip').forEach(b => {
                         const grp = REGION_GROUPS[b.dataset.region];
@@ -1399,6 +1452,7 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
                 }
             }
             document.querySelectorAll('#chips-region .qf-chip').forEach(b => b.classList.toggle('active', b.dataset.region === activeRegion));
+            syncSpecChips();
             syncOsChips();
         }
 
@@ -2142,18 +2196,13 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
 
         function setDealTab(dealType) {
             document.getElementById('pane-list').classList.add('active');
-            document.querySelectorAll('.nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
-            const t = document.getElementById('tab-' + dealType);
-            if (t) t.classList.add('active');
-
             document.getElementById('f-deal').value = dealType;
-            renderProperties();
-            syncMapDealUI();
-            renderMapClusters();
+            syncFromDropdown();
         }
 
         function syncFromDropdown() {
             const val = document.getElementById('f-deal').value;
+            applyDealChange(val);
             document.querySelectorAll('.nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
             const target = document.getElementById('tab-' + val);
             if (target) target.classList.add('active');
@@ -2180,36 +2229,85 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             renderProperties();
         }
 
-        function toggleQuickTrailer() {
+        function toggleSpecTrailer(val) {
             const sel = document.getElementById('f-trailer');
-            const btn = document.getElementById('q-trailer');
-            if (sel.value === 'YES') {
-                sel.value = 'ALL';
-                btn.classList.remove('active');
-            } else {
-                sel.value = 'YES';
-                btn.classList.add('active');
-            }
+            if (!sel) return;
+            sel.value = (sel.value === val) ? 'ALL' : val;
             renderProperties();
         }
 
-        function toggleQuickHoist() {
+        function toggleSpecHoist() {
             const sel = document.getElementById('f-hoist');
-            const btn = document.getElementById('q-hoist');
-            if (sel.value === 'YES') {
-                sel.value = 'ALL';
-                btn.classList.remove('active');
-            } else {
-                sel.value = 'YES';
-                btn.classList.add('active');
-            }
+            if (!sel) return;
+            sel.value = (sel.value === 'YES') ? 'ALL' : 'YES';
+            renderProperties();
+        }
+
+        function toggleSpecHeight(val) {
+            specHeight = (specHeight === val) ? 'ALL' : val;
+            renderProperties();
+        }
+
+        function toggleSpecYard() {
+            specYard = !specYard;
             renderProperties();
         }
 
         function toggleQuickPower() {
             quickPower100 = !quickPower100;
-            document.getElementById('q-power').classList.toggle('active', quickPower100);
             renderProperties();
+        }
+
+        function syncSpecChips() {
+            const trEl = document.getElementById('f-trailer');
+            const hsEl = document.getElementById('f-hoist');
+            const trailer = trEl ? trEl.value : 'ALL';
+            const hoist = hsEl ? hsEl.value : 'ALL';
+            const set = function (id, on) { const el = document.getElementById(id); if (el) el.classList.toggle('active', !!on); };
+            set('spec-height-5', specHeight === '5');
+            set('spec-height-7', specHeight === '7');
+            set('spec-trailer-yes', trailer === 'YES');
+            set('spec-trailer-wing', trailer === 'WING');
+            set('spec-hoist-yes', hoist === 'YES');
+            set('spec-power-100', quickPower100);
+            set('spec-yard', specYard);
+        }
+
+        // 💰 거래구분별 가격 필터 UI (전체/임대 = 월세 만원, 매매/분양 = 매매가·분양가 억)
+        function priceContextOfDeal(deal) {
+            return (deal === '매매' || deal === '분양') ? 'sale' : 'rent';
+        }
+
+        function updatePriceFilterUI(deal) {
+            const isSale = (deal === '매매' || deal === '분양');
+            const rentWrap = document.getElementById('price-rent-wrap');
+            const saleWrap = document.getElementById('price-sale-wrap');
+            if (rentWrap) rentWrap.style.display = isSale ? 'none' : '';
+            if (saleWrap) saleWrap.style.display = isSale ? '' : 'none';
+            const saleLabel = document.getElementById('price-sale-label');
+            if (saleLabel) saleLabel.textContent = deal === '분양' ? '분양가·매매가' : '매매가';
+            const hint = document.getElementById('os-price-hint');
+            if (hint) {
+                let t = '';
+                if (deal === '매매') t = '매매가는 억 단위 입력 · 매매가 미기재 매물은 문의';
+                else if (deal === '분양') t = '분양가·매매가 기준(억)으로 추림';
+                else if (deal === '임대') t = '입력한 월세 이하 임대 매물만 표시';
+                else t = '전체: 월세 조건은 임대 매물에만 적용 · 매매·분양은 그대로 표시';
+                hint.textContent = t;
+            }
+        }
+
+        // 거래구분 변경 시 이전 문맥의 가격 필터가 남아 다른 유형을 숨기지 않도록 문맥이 바뀌면 비운다
+        function applyDealChange(deal) {
+            const ctx = priceContextOfDeal(deal);
+            if (priceFilterContext !== ctx) {
+                const r = document.getElementById('os-rent');
+                const s = document.getElementById('os-price');
+                if (r) r.value = '';
+                if (s) s.value = '';
+            }
+            priceFilterContext = ctx;
+            updatePriceFilterUI(deal);
         }
 
         /* ═════════ ⚡ 통합 검색·필터 – 층수 칩 ═════════ */
@@ -2355,6 +2453,40 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             `;
         }
 
+        // 🏭 층고 숫자(m) 추출: 범위(7~9m)는 최댓값, 숫자가 없으면 미확인(null)
+        function propHeightMeters(p) {
+            const raw = String(p && p.height != null ? p.height : '').trim();
+            if (isSpecMissing(raw)) return null;
+            let vals = [];
+            const ms = raw.match(/\d+(?:\.\d+)?\s*m/g);
+            if (ms) vals = ms.map(function (x) { return parseFloat(x); });
+            else {
+                const ns = raw.match(/\d+(?:\.\d+)?/g);
+                if (ns) vals = ns.map(function (x) { return parseFloat(x); });
+            }
+            const nums = vals.filter(function (n) { return Number.isFinite(n) && n > 0; });
+            if (!nums.length) return null;
+            return Math.max.apply(null, nums);
+        }
+
+        // 🏞️ 마당·야적: 문구에 있으면 YES, 도로조건 자체가 비어 있으면 UNKNOWN, 적혀 있으나 없으면 NO
+        function propYardState(p) {
+            const roadTxt = String(p && p.roadRaw != null ? p.roadRaw : '') + ' ' + String(p && p.road != null ? p.road : '');
+            if (/마당|야드|야적/.test(roadTxt)) return 'YES';
+            const etc = String(p && p.title != null ? p.title : '') + ' ' + String(p && p.desc != null ? p.desc : '');
+            if (/마당|야드|야적/.test(etc)) return 'YES';
+            if (isSpecMissing(p && p.roadRaw)) return 'UNKNOWN';
+            return 'NO';
+        }
+
+        // 💰 매매·분양 금액(만원). 시트 숫자(depNum)를 우선 쓰고, 없으면 가격 문구에서 읽는다
+        function propSalePriceWon(p) {
+            const d = Number(p && p.depNum);
+            if (Number.isFinite(d) && d > 0) return d;
+            const v = priceSortValue(p);
+            return v > 0 ? v : null;
+        }
+
         function getFilteredItems() {
             const deal = document.getElementById('f-deal').value;
             const region = document.getElementById('f-region').value;
@@ -2362,13 +2494,21 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             const trailer = document.getElementById('f-trailer').value;
             const hoist = document.getElementById('f-hoist').value;
             const keyword = document.getElementById('f-keyword').value.trim().toLowerCase();
+            const specIncEl = document.getElementById('spec-include-unknown');
+            const powerIncEl = document.getElementById('power-include-unknown');
+            const includeUnknownSpec = !specIncEl || specIncEl.checked;
+            const includeUnknownPower = !powerIncEl || powerIncEl.checked;
 
-            // ⚡ 1초 필터 조건 (평수 범위 · 최대 월세 · 최소 전력)
+            // ⚡ 1초 필터 조건 (평수 범위 · 최대 월세/매매가 · 최소 전력)
             const osAreaMin = osNum('os-area-min');
             const osAreaMax = osNum('os-area-max');
             const osRent = osNum('os-rent');
+            const osPrice = osNum('os-price');   // 억 단위 (매매·분양)
             const osPower = osNum('os-power');
+            const isSaleDeal = (deal === '매매' || deal === '분양');
+            const powerThreshold = Math.max(osPower === null ? 0 : osPower, quickPower100 ? 100 : 0);
 
+            const stats = { powerConf: 0, powerUnk: 0, specUnk: 0 };
             const items = [];
             properties.forEach((p, idx) => {
                 if (deal !== 'ALL' && p.deal !== deal) return;
@@ -2385,11 +2525,26 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
                 if (chipArea === '50TO100' && (p.areaNum <= 50 || p.areaNum > 100)) return;
                 if (chipArea === '100TO200' && (p.areaNum <= 100 || p.areaNum > 200)) return;
                 if (chipArea === 'OVER200' && p.areaNum <= 200) return;
-                if (trailer !== 'ALL' && p.hasTrailer !== trailer) return;
                 if (hoist !== 'ALL' && p.hasHoist !== hoist) return;
-                if (quickPower100 && p.powerNum < 100) return;
 
-                // ⚡ 1초 필터: 층수 · 평수 범위 · 최대 월세 · 최소 전력
+                // 🏭 공장 핵심 스펙: 미확인 값은 '포함' 토글 ON일 때만 조건에 함께 통과시킨다
+                let specUnknownUsed = false;
+                if (trailer !== 'ALL') {
+                    if (p.hasTrailer === 'UNKNOWN') { if (!includeUnknownSpec) return; specUnknownUsed = true; }
+                    else if (p.hasTrailer !== trailer) return;
+                }
+                if (specHeight !== 'ALL') {
+                    const hm = propHeightMeters(p);
+                    if (hm === null) { if (!includeUnknownSpec) return; specUnknownUsed = true; }
+                    else if (hm < Number(specHeight)) return;
+                }
+                if (specYard) {
+                    const ys = propYardState(p);
+                    if (ys === 'UNKNOWN') { if (!includeUnknownSpec) return; specUnknownUsed = true; }
+                    else if (ys !== 'YES') return;
+                }
+
+                // ⚡ 1초 필터: 층수 · 평수 범위 · 가격 · 전력
                 if (osFloor !== 'ALL') {
                     const kind = propFloorKind(p);
                     if (osFloor === '1F' && kind !== '1F') return;
@@ -2397,34 +2552,240 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
                 }
                 if (osAreaMin !== null && !(Number(p.areaNum) >= osAreaMin)) return;
                 if (osAreaMax !== null && !(Number(p.areaNum) <= osAreaMax)) return;
-                if (osRent !== null) {
-                    // 월세 상한을 넣으면 임대 매물만 본다 (매매·분양은 월세로 비교할 수 없음)
-                    if (p.deal !== '임대') return;
+                if (osRent !== null && p.deal === '임대') {
+                    // 전체 조회에서는 월세 조건이 임대 매물에만 적용되고 매매·분양은 걸러지지 않는다
                     const r = propRentNum(p);
                     if (r === null || r > osRent) return;
                 }
-                if (osPower !== null) {
+                if (isSaleDeal && osPrice !== null) {
+                    const sp = propSalePriceWon(p);
+                    if (sp === null || sp > osPrice * 10000) return;
+                }
+                if (powerThreshold > 0) {
                     const pw = propPowerNum(p);
-                    if (pw === null || pw < osPower) return;
+                    if (pw === null) { if (!includeUnknownPower) return; stats.powerUnk++; }
+                    else if (pw < powerThreshold) return;
+                    else stats.powerConf++;
                 }
 
                 if (keyword) {
-                    const searchTarget = (p.id + p.title + p.region + p.road + p.hoist + p.desc + (isAdmin ? (p.secretAddr + p.secretOwner + p.secretMemo) : '')).toLowerCase();
+                    let searchTarget = (p.id + p.title + p.region + p.road + p.hoist + p.desc + (isAdmin ? (p.secretAddr + p.secretOwner + p.secretMemo) : '')).toLowerCase();
+                    if (String(p.region || '').indexOf('오류동') >= 0) searchTarget += ' 검단';
                     if (!searchTarget.includes(keyword)) return;
                 }
+                if (specUnknownUsed) stats.specUnk++;
                 items.push({ p: p, idx: idx });
             });
+            lastFilterStats = stats;
             return items;
+        }
+
+        function countSpecUnknowns() {
+            let h = 0, t = 0, y = 0;
+            properties.forEach(function (p) {
+                if (propHeightMeters(p) === null) h++;
+                if (p.hasTrailer === 'UNKNOWN') t++;
+                if (propYardState(p) === 'UNKNOWN') y++;
+            });
+            return { height: h, trailer: t, yard: y };
+        }
+
+        function updateFilterNotes() {
+            const stats = lastFilterStats || { powerConf: 0, powerUnk: 0, specUnk: 0 };
+            const powerActive = (osNum('os-power') !== null) || quickPower100;
+            const pwNote = document.getElementById('os-power-note');
+            if (pwNote) {
+                if (powerActive) {
+                    const incEl = document.getElementById('power-include-unknown');
+                    const inc = !incEl || incEl.checked;
+                    pwNote.style.display = '';
+                    pwNote.textContent = '전력 확정 충족 ' + stats.powerConf + '건 · 미확인 ' + stats.powerUnk + '건 ' + (inc ? '포함' : '제외');
+                } else {
+                    pwNote.style.display = 'none';
+                    pwNote.textContent = '';
+                }
+            }
+            const spNote = document.getElementById('spec-unknown-note');
+            if (spNote) {
+                const trEl = document.getElementById('f-trailer');
+                const specActive = (specHeight !== 'ALL') || specYard || (trEl && trEl.value !== 'ALL');
+                const incEl = document.getElementById('spec-include-unknown');
+                const inc = !incEl || incEl.checked;
+                if (!specActive) {
+                    const u = countSpecUnknowns();
+                    spNote.textContent = '스펙 미확인(층고 ' + u.height + '건 · 진입 ' + u.trailer + '건 · 마당 ' + u.yard + '건)은 토글 ON일 때 조건에 포함';
+                } else if (inc) {
+                    spNote.textContent = '선택 스펙 미확인 ' + stats.specUnk + '건 포함 중';
+                } else {
+                    spNote.textContent = '선택 스펙 미확인 매물 제외 중';
+                }
+            }
+        }
+
+        /* ═════════ 🗺️ 메인 칩에 없는 기타 지역 (오류동·검단 등) 빠짐없이 바로 접근 ═════════ */
+        const OTHER_REGION_LABELS = { '오류동': '오류동(검단)' };
+        function otherRegionLabel(r) { return OTHER_REGION_LABELS[r] || r; }
+
+        function mainRegionCoveredSet() {
+            const set = {};
+            ['석남동', '가좌동', '원창동'].forEach(function (r) { set[r] = true; });
+            Object.keys(REGION_GROUPS).forEach(function (k) {
+                (REGION_GROUPS[k] || []).forEach(function (r) { set[r] = true; });
+            });
+            return set;
+        }
+
+        function renderOtherRegionChips() {
+            const wrap = document.getElementById('chips-other-region');
+            if (!wrap) return;
+            const covered = mainRegionCoveredSet();
+            const deal = currentMapDeal();
+            const stats = {};
+            properties.forEach(function (p) {
+                if (deal !== 'ALL' && p.deal !== deal) return;
+                const r = String(p.region || '').trim();
+                if (!r || covered[r]) return;
+                stats[r] = (stats[r] || 0) + 1;
+            });
+            const cur = document.getElementById('f-region').value;
+            const keys = Object.keys(stats).sort(function (a, b) { return (stats[b] - stats[a]) || a.localeCompare(b); });
+            if (cur !== 'ALL' && !covered[cur] && !stats[cur]) { stats[cur] = 0; keys.push(cur); }
+            let html = '';
+            keys.forEach(function (r) {
+                const active = (cur === r);
+                html += '<button type="button" class="qf-chip qf-chip-sm' + (active ? ' active' : '') + '" data-other-region="' + String(r).replace(/"/g, '&quot;') + '" onclick="selectOtherRegion(this)">' + otherRegionLabel(r) + ' <span class="qf-num">(' + stats[r] + ')</span></button>';
+            });
+            if (!html) html = '<span class="other-region-sub">해당 권역 매물 없음</span>';
+            wrap.innerHTML = html;
+        }
+
+        function selectOtherRegion(btn) {
+            if (!btn) return;
+            const r = btn.getAttribute('data-other-region');
+            if (!r) return;
+            selectDongFromMap(r);
+        }
+
+        /* ═════════ 🔗 추린 조건 1클릭 공유 링크 (URL 쿼리 직렬화 · 자동 복원) ═════════ */
+        function buildConditionQuery() {
+            const p = new URLSearchParams();
+            const deal = document.getElementById('f-deal').value;
+            if (deal !== 'ALL') p.set('deal', deal);
+            const region = document.getElementById('f-region').value;
+            if (region !== 'ALL') p.set('region', region);
+            if (osFloor !== 'ALL') p.set('floor', osFloor);
+            const area = document.getElementById('f-area').value;
+            if (area !== 'ALL') p.set('area', area);
+            if (chipArea !== 'ALL') p.set('chip', chipArea);
+            const amin = osNum('os-area-min'); if (amin !== null) p.set('amin', String(amin));
+            const amax = osNum('os-area-max'); if (amax !== null) p.set('amax', String(amax));
+            const rent = osNum('os-rent'); if (rent !== null) p.set('rent', String(rent));
+            const price = osNum('os-price'); if (price !== null) p.set('price', String(price));
+            const power = osNum('os-power'); if (power !== null) p.set('power', String(power));
+            const powInc = document.getElementById('power-include-unknown');
+            if (powInc && !powInc.checked) p.set('powunk', '0');
+            if (specHeight !== 'ALL') p.set('height', specHeight);
+            const trailer = document.getElementById('f-trailer').value; if (trailer !== 'ALL') p.set('trailer', trailer);
+            const hoist = document.getElementById('f-hoist').value; if (hoist !== 'ALL') p.set('hoist', hoist);
+            if (specYard) p.set('yard', '1');
+            if (quickPower100) p.set('p100', '1');
+            const specInc = document.getElementById('spec-include-unknown');
+            if (specInc && !specInc.checked) p.set('spunk', '0');
+            const keyword = document.getElementById('f-keyword').value.trim(); if (keyword) p.set('q', keyword);
+            return p.toString();
+        }
+
+        function syncUrlFromFilters() {
+            try {
+                const qs = buildConditionQuery();
+                const url = location.pathname + (qs ? '?' + qs : '') + (location.hash || '');
+                history.replaceState(null, '', url);
+            } catch (e) {}
+        }
+
+        function copyConditionLink() {
+            const qs = buildConditionQuery();
+            const base = (location.origin && location.origin !== 'null')
+                ? (location.origin + location.pathname)
+                : location.href.split('#')[0].split('?')[0];
+            const url = base + (qs ? '?' + qs : '');
+            const done = function () {
+                kkToast(qs ? '🔗 추린 조건 링크를 복사했습니다' : '🔗 링크를 복사했습니다 (전체 조건)');
+                const btn = document.getElementById('btn-copy-link');
+                if (btn) {
+                    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+                    btn.textContent = '✅ 복사됨';
+                    setTimeout(function () { btn.textContent = btn.dataset.label; }, 1800);
+                }
+            };
+            const fallback = function () {
+                const ta = document.createElement('textarea');
+                ta.value = url;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); done(); }
+                catch (e) { kkToast('링크를 복사하지 못했습니다: ' + url); }
+                document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url).then(done).catch(fallback);
+            } else {
+                fallback();
+            }
+        }
+
+        function restoreFiltersFromUrl() {
+            let sp = null;
+            try { sp = new URLSearchParams(location.search || ''); } catch (e) { sp = null; }
+            const get = function (k) { return sp ? sp.get(k) : null; };
+            const setSel = function (id, v) {
+                if (v == null) return;
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (el.tagName === 'SELECT' && !Array.prototype.some.call(el.options, function (o) { return o.value === v; })) {
+                    const opt = document.createElement('option');
+                    opt.value = v;
+                    opt.textContent = v;
+                    el.appendChild(opt);
+                }
+                el.value = v;
+            };
+            setSel('f-deal', get('deal'));
+            const curDeal = document.getElementById('f-deal').value;
+            priceFilterContext = priceContextOfDeal(curDeal);
+            updatePriceFilterUI(curDeal);
+
+            setSel('f-region', get('region'));
+            const floor = get('floor'); if (floor === '1F' || floor === '2F+') osFloor = floor;
+            setSel('f-area', get('area'));
+            const chip = get('chip'); if (chip && AREA_CHIP_PRESETS[chip]) chipArea = chip;
+            const amin = get('amin'); if (amin !== null && amin !== '' && !isNaN(parseFloat(amin))) document.getElementById('os-area-min').value = amin;
+            const amax = get('amax'); if (amax !== null && amax !== '' && !isNaN(parseFloat(amax))) document.getElementById('os-area-max').value = amax;
+            const rent = get('rent'); if (rent !== null && rent !== '' && !isNaN(parseFloat(rent))) document.getElementById('os-rent').value = rent;
+            const price = get('price'); if (price !== null && price !== '' && !isNaN(parseFloat(price))) document.getElementById('os-price').value = price;
+            const power = get('power'); if (power !== null && power !== '' && !isNaN(parseFloat(power))) document.getElementById('os-power').value = power;
+            if (get('powunk') === '0') document.getElementById('power-include-unknown').checked = false;
+            const h = get('height'); if (h === '5' || h === '7') specHeight = h;
+            setSel('f-trailer', get('trailer'));
+            setSel('f-hoist', get('hoist'));
+            if (get('yard') === '1') specYard = true;
+            if (get('p100') === '1') quickPower100 = true;
+            if (get('spunk') === '0') document.getElementById('spec-include-unknown').checked = false;
+            const q = get('q'); if (q) document.getElementById('f-keyword').value = q;
+
+            syncOsChips();
+            syncQuickChips();
+            syncSpecChips();
         }
 
         // 24건씩 끊어 그리는 실제 렌더링
         function renderList() {
             syncMapDealUI();
-            const trailer = document.getElementById('f-trailer').value;
-            const hoist = document.getElementById('f-hoist').value;
             syncQuickChips();
-            document.getElementById('q-trailer').classList.toggle('active', trailer === 'YES');
-            document.getElementById('q-hoist').classList.toggle('active', hoist === 'YES');
+            syncSpecChips();
+            renderOtherRegionChips();
 
             const all = sortPropertyItems(getFilteredItems());
             const shown = all.slice(0, visibleCount);
@@ -2453,7 +2814,9 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             } else {
                 wrap.style.display = 'none';
             }
+            updateFilterNotes();
             renderBulkBar();
+            syncUrlFromFilters();
         }
 
         // 필터·정렬이 바뀌면 항상 24건부터 다시 보여준다.
@@ -2528,14 +2891,23 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             document.getElementById('f-keyword').value = '';
             chipArea = 'ALL';
             quickPower100 = false;
-            document.getElementById('q-power').classList.remove('active');
-            // ⚡ 1초 필터 조건도 함께 비운다
+            // ⚡ 1초 필터 조건도 함께 비운다 (가격 · 전력 · 스펙 · 토글 포함)
             osFloor = 'ALL';
-            ['os-area-min', 'os-area-max', 'os-rent', 'os-power'].forEach(function (id) {
+            specHeight = 'ALL';
+            specYard = false;
+            ['os-area-min', 'os-area-max', 'os-rent', 'os-price', 'os-power'].forEach(function (id) {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
+            const powInc = document.getElementById('power-include-unknown');
+            if (powInc) powInc.checked = true;
+            const specInc = document.getElementById('spec-include-unknown');
+            if (specInc) specInc.checked = true;
+            document.querySelectorAll('#area-cards-top .pyeong-card').forEach(function (c, i) { c.classList.toggle('active', i === 0); });
+            priceFilterContext = 'rent';
+            updatePriceFilterUI('ALL');
             syncOsChips();
+            syncSpecChips();
             syncFromDropdown();
             syncAreaDropdown();
             syncDongChipsActive();
@@ -3409,6 +3781,7 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderHeight);
 
         importVwKeyFromHash();
+        restoreFiltersFromUrl();
         initPropMap();
         syncHeaderHeight();
         updateZoneCounts();
