@@ -1737,7 +1737,8 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             '도화동': { lat: 37.4704, lng: 126.6633 },
             '송림동': { lat: 37.4760, lng: 126.6450 },
             '송현동': { lat: 37.4800, lng: 126.6380 },
-            '금곡동': { lat: 37.4725, lng: 126.6393 },
+            // 금곡동은 검단구(옛 서구) 금곡동 — 오류동 바로 위·동쪽(아이푸드파크 일대). 제물포구(옛 동구) 금곡동(37.4725, 126.6393)과 동명이동이라 좌표 주의
+            '금곡동': { lat: 37.6144, lng: 126.6380 },
             '청천동': { lat: 37.5160, lng: 126.7060 },
             '작전동': { lat: 37.5304, lng: 126.7258 },
             '오류동': { lat: 37.5850, lng: 126.6180 },
@@ -2141,7 +2142,8 @@ if (!window.L) { document.write('<script src="https://cdn.jsdelivr.net/npm/leafl
             const pts = Object.keys(stats).map(function (d) { return DONG_CENTERS[d]; }).filter(Boolean).map(function (c) { return [c.lat, c.lng]; });
             if (!pts.length) return;
             mapFitted = true;
-            try { propMap.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 13, animate: false }); } catch (e) {}
+            // 세로 여백 30: 검단 금곡동(37.6144)까지 포함해도 데스크톱에서 줌 12(인천 중심)가 유지되게 — 40이면 줌 11로 한 단계 축소됨
+            try { propMap.fitBounds(L.latLngBounds(pts), { padding: [40, 30], maxZoom: 13, animate: false }); } catch (e) {}
             setTimeout(function () { try { propMap.invalidateSize(); } catch (e) {} renderMapClusters(); }, 260);
         }
 
