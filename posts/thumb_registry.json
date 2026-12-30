@@ -918,6 +918,61 @@
       "bg_dhash": 7016688949332973433,
       "thumb_sha256": "46df466e5da61464988589a55642e71955b6fa38fb6845e1e3cb5382070481e7",
       "thumb_dhash": 11166313452524566131
+    },
+    "2026-12-30-loan-networth-2027": {
+      "template": "impact_cover_sunjasan2027",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:sunjasan2027",
+      "thumb_url": "posts/2026-12-30-loan-networth-2027/thumb.png",
+      "bg_sha256": "50c3f96bdd70aa4ec008f5febb1e345beb32382d03cebc498823425bd65a12c1",
+      "bg_dhash": 2104928861692025501,
+      "thumb_sha256": "97f2e4821149b834a935d5e352614b2616af5f767d5b813edf001b4be2891356",
+      "thumb_dhash": 11523280872081300911
+    },
+    "2026-12-30-lh-gongneung-yangwon-happy-239": {
+      "template": "magazine_cover_gongneung239",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:gongneung239",
+      "thumb_url": "posts/2026-12-30-lh-gongneung-yangwon-happy-239/thumb.png",
+      "bg_sha256": "358883dda5eca8b118d04c1708d36241200d3f10373a535d73226d78fc8967ce",
+      "bg_dhash": 9286531708237840054,
+      "thumb_sha256": "4f2765453e88aa30c2c76a14a822d87416ddde8d1f9069f862b2aa911d325115",
+      "thumb_dhash": 7670464638399180538
+    },
+    "2026-12-30-seoul-jan-3-cheongyak-compare": {
+      "template": "split_cover_seoul3places",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "split_cover:big:seoul3places",
+      "thumb_url": "posts/2026-12-30-seoul-jan-3-cheongyak-compare/thumb.png",
+      "bg_sha256": "92095d72d33207261cccb5b220557f24e36bb527622e6c522d0fa7e3958aca8c",
+      "bg_dhash": 14745533580942753231,
+      "thumb_sha256": "03abf6bc581bc2a3f7f8818cce20ca638302a933d6f997cd54532491a0647496",
+      "thumb_dhash": 7107496765378963174
+    },
+    "2026-12-30-cheongyak-tongjang-2027-rules": {
+      "template": "chart_cover_tongjang2027",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "chart_cover:big:tongjang2027",
+      "thumb_url": "posts/2026-12-30-cheongyak-tongjang-2027-rules/thumb.png",
+      "bg_sha256": "230851361e395f219adbde192e613e4b8f80dc71b0b9c39eaca532ade364ab38",
+      "bg_dhash": 11972343999569386476,
+      "thumb_sha256": "200876c03dccff4307e725ea7fe49569baf37ab3afaa3a33a73375e88fb59bb2",
+      "thumb_dhash": 12453291067707406799
+    },
+    "2026-12-30-cheongnyeon-ansim-3rd-1609": {
+      "template": "impact_cover_ansim1609",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:ansim1609",
+      "thumb_url": "posts/2026-12-30-cheongnyeon-ansim-3rd-1609/thumb.png",
+      "bg_sha256": "60095577967f53582ced285a1504ba98fc270a00bb6360220b6d3d971f4f1fb4",
+      "bg_dhash": 14576208926676142664,
+      "thumb_sha256": "d2b7a20d6796c096db86e547fca1e665677adc2c194b0e5ef4cca205faa42a2e",
+      "thumb_dhash": 1939530105313982698
     }
   }
 }
