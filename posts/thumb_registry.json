@@ -1039,6 +1039,61 @@
       "bg_dhash": 7688132452271326208,
       "thumb_sha256": "85f6f2e0009918d94302bdbf162fb8b71bc5de98ebf62bdd8cecd7ecd7a9b762",
       "thumb_dhash": 7704153290170762256
+    },
+    "2026-12-31-2026-housing-price-ranking-reversal": {
+      "template": "chart_cover_price2026",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "chart_cover:big:price2026",
+      "thumb_url": "posts/2026-12-31-2026-housing-price-ranking-reversal/thumb.png",
+      "bg_sha256": "1c69069d2b2121ddb510105584734dd5b643c3534e34edbe98b2fb3a2e5e5a32",
+      "bg_dhash": 6978491204528013327,
+      "thumb_sha256": "8b4dd06f53c0e939bbfc2c3b8365f8b4bab04d8b561f3bee9bd74155bc192c89",
+      "thumb_dhash": 13031972764812115975
+    },
+    "2026-12-31-2027-realestate-system-changes": {
+      "template": "impact_cover_2027calendar",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:2027calendar",
+      "thumb_url": "posts/2026-12-31-2027-realestate-system-changes/thumb.png",
+      "bg_sha256": "25384352e39977f31bec8bdecaa835c63e020e4672e559ef624e4c7e8227e117",
+      "bg_dhash": 16036216208844730283,
+      "thumb_sha256": "7cc8bdf7cee1d211bd9a7cf3d3c511cda3df71749149f3f41c84cbd86ea445db",
+      "thumb_dhash": 11164626122573237838
+    },
+    "2026-12-31-guri-galmae-s1-umi-lynn": {
+      "template": "magazine_cover_galmae_lynn",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:galmae_lynn",
+      "thumb_url": "posts/2026-12-31-guri-galmae-s1-umi-lynn/thumb.png",
+      "bg_sha256": "775194df105c8316d9a77f65b547471b8d2d63f39dc25ea1bc16df2351fdfe23",
+      "bg_dhash": 5400488647282391358,
+      "thumb_sha256": "b58e5be16a8fdf020351caa56a380177af78711c6032cdcd46ac578fe21b9c6e",
+      "thumb_dhash": 8120806080039941339
+    },
+    "2026-12-31-uiwang-chopyeong-a4-rental-191": {
+      "template": "split_cover_uiwang191",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "split_cover:big:uiwang191",
+      "thumb_url": "posts/2026-12-31-uiwang-chopyeong-a4-rental-191/thumb.png",
+      "bg_sha256": "2b7f2b5ca4a9a08c69f94f568c7145621925d4e7669d46d1e4cd1680c670c520",
+      "bg_dhash": 7527886367901892800,
+      "thumb_sha256": "4b23f21a5bd691b29baf61588e507488d8282b11aa0b74c795456cb568d2c405",
+      "thumb_dhash": 14187577178136651430
+    },
+    "2026-12-31-gyeonggi-south-newlywed-purchase-rental-380": {
+      "template": "poster_cover_newlywed380",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "poster_cover:big:newlywed380",
+      "thumb_url": "posts/2026-12-31-gyeonggi-south-newlywed-purchase-rental-380/thumb.png",
+      "bg_sha256": "955adfddc208b272030a984a81b4d6bf9fab8c1e7daeb1a68d1867e5bec7534d",
+      "bg_dhash": 3444352856198911638,
+      "thumb_sha256": "92072e2cb087c6b3987c28688b66a741ad23830f176b1e4ed22c9a5a32b2927d",
+      "thumb_dhash": 12850200227215807319
     }
   }
 }
