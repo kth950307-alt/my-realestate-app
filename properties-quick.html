@@ -2837,7 +2837,7 @@
   function chgDisp(it, v){
     if(v === "") return it.key === "memo" ? "(없음)" : "미입력";
     if(it.key === "dep" || it.key === "rent" || it.key === "price" || it.key === "maint") return chgComma(v) + "만 원";
-    if(it.key === "power") return /kw/i.test(v) ? v : v + "kW";
+    if(it.key === "power") return /\d/.test(v) ? (/kw/i.test(v) ? v : v + "kW") : v;
     return v;
   }
   function chgPropBits(prop){
@@ -2974,7 +2974,7 @@
     items.forEach(function(it){
       if(it.key === "memo") return;
       var it0 = chgItemOf(it.key);
-      H.push({ text: "구홈페이지 매물 상세: " + it.label + " " + chgDisp(it0, it.before) + " → " + chgDisp(it0, it.after) + " 로 수정" });
+      H.push({ text: "구홈페이지 매물 상세 " + it.label + ": " + chgDisp(it0, it.before) + " → " + chgDisp(it0, it.after) + " 반영 확인" });
     });
     if(memoNext) H.push({ text: "기타 변경 메모 반영: " + memoNext });
     H.push({ text: "홈페이지 목록 카드·상세 상단 요약에 옛 조건이 남아 있지 않은지 확인" });
