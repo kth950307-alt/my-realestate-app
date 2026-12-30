@@ -1094,6 +1094,72 @@
       "bg_dhash": 3444352856198911638,
       "thumb_sha256": "92072e2cb087c6b3987c28688b66a741ad23830f176b1e4ed22c9a5a32b2927d",
       "thumb_dhash": 12850200227215807319
+    },
+    "2026-12-31-precedent-2023da224327-trust-broker": {
+      "template": "precedent_v3_trust_broker",
+      "palette": "charcoal",
+      "variant": "curious_v3",
+      "bg_id": "precedent_v3:curious:trust_broker",
+      "thumb_url": "posts/2026-12-31-precedent-2023da224327-trust-broker/thumb.png",
+      "bg_sha256": "8255f330613c208b5b008bcb89b59aa5620d5a936dbe17a4c50572e809e4a122",
+      "bg_dhash": 17337894378601793027,
+      "thumb_sha256": "6c69111d55d5cf830641243584a778df9f0b6e84c56974199f6b66933f3764d6",
+      "thumb_dhash": 17506216449034506054
+    },
+    "2026-12-31-precedent-2017da268142-restoration-previous": {
+      "template": "precedent_v3_restoration_previous",
+      "palette": "charcoal",
+      "variant": "curious_v3",
+      "bg_id": "precedent_v3:curious:restoration_previous",
+      "thumb_url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/thumb.png",
+      "bg_sha256": "923411b5f03494823a7ff2a7e6dd9717039d5f3dfc3671ea174c80ae5f3494c1",
+      "bg_dhash": 16276917712296952172,
+      "thumb_sha256": "32e206ff8d2adede3ce2d3909865f13db367fc7581533a9c28317091cac1ad17",
+      "thumb_dhash": 17976252515442858353
+    },
+    "2026-12-31-precedent-2017da243723-gongmae-broker-fee": {
+      "template": "precedent_v3_gongmae_broker_fee",
+      "palette": "charcoal",
+      "variant": "curious_v3",
+      "bg_id": "precedent_v3:curious:gongmae_broker_fee",
+      "thumb_url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/thumb.png",
+      "bg_sha256": "04a632275be1022a7ca71930a02eab86c758f7f4bb1ff00621b039a0e10925b4",
+      "bg_dhash": 2195910749454790502,
+      "thumb_sha256": "1217abb0884dce6a629a3d67a9aeb4bad9083e865ccebe55a8079b940a6985d1",
+      "thumb_dhash": 8388007293990909695
+    },
+    "2026-12-31-precedent-97da22393-same-day-mortgage": {
+      "template": "precedent_v3_same_day_mortgage",
+      "palette": "charcoal",
+      "variant": "curious_v3",
+      "bg_id": "precedent_v3:curious:same_day_mortgage",
+      "thumb_url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/thumb.png",
+      "bg_sha256": "2d77cdc45d3147f635e3cd32749c03091b9566bb3b390da033a693eb68294a9e",
+      "bg_dhash": 17920714944085183271,
+      "thumb_sha256": "47e85b1cf6e908795c9b32f8ad9b19b964f0ed194d63cc0d8722ae0f905f60ba",
+      "thumb_dhash": 17450651732977326923
+    },
+    "2026-12-31-precedent-2022da256624-early-balance-rescission": {
+      "template": "precedent_v3_early_balance_rescission",
+      "palette": "charcoal",
+      "variant": "curious_v3",
+      "bg_id": "precedent_v3:curious:early_balance_rescission",
+      "thumb_url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/thumb.png",
+      "bg_sha256": "815a4da2d3b584196b47284d3779910ea8840bce8a47f5110219b0e8903c0485",
+      "bg_dhash": 2062593540859824385,
+      "thumb_sha256": "bd4789de015c0212afd6d9667efb7185faa89fd665463bb2d4e78d32d6b05091",
+      "thumb_dhash": 15761170317262157580
+    },
+    "2026-12-31-precedent-2018da248855-penalty-reduction": {
+      "template": "precedent_v3_penalty_reduction",
+      "palette": "charcoal",
+      "variant": "curious_v3",
+      "bg_id": "precedent_v3:curious:penalty_reduction",
+      "thumb_url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/thumb.png",
+      "bg_sha256": "b0b629132113e821873a3621c3a4d43f384a056c11332c5d38ec77b128ea4b12",
+      "bg_dhash": 1375589357897516802,
+      "thumb_sha256": "2e4b0e8dbcc46830849ed5edc066cb6b5772355c25929b198f92682ec33b1a1a",
+      "thumb_dhash": 2176992597066272262
     }
   }
 }

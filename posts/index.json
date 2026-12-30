@@ -1,5 +1,557 @@
 [
  {
+  "slug": "2026-12-31-precedent-2023da224327-trust-broker",
+  "date": "2026-12-31",
+  "category": "판례·중개실무",
+  "short_title": "신탁부동산 중개와 공인중개사 책임 · '잔금과 동시에 신탁 말소' 특약만 쓰고 신탁원부 제시·대항력 설명을 하지 않은 중개사 주의의무 위반 여지 · 파기환송",
+  "title": "신탁이 걸린 건물에 '잔금과 동시에 신탁 말소' 특약만 썼다면, 보증금 못 받을 때 중개사가 물어줄까요?",
+  "alt_titles": [
+   "신탁 걸린 건물인데 임대인은 주인이 아니었습니다, 중개사가 신탁원부를 보여줬어야 합니다",
+   "잔금과 동시에 신탁 말소 특약만 믿고 돈 냈다가 보증금 못 받으면 중개사 책임을 물을 수 있습니다",
+   "신탁부동산 중개 때 '신탁회사 동의 없으면 대항 못 한다'는 설명까지 했어야 합니다"
+  ],
+  "body_url": "posts/2026-12-31-precedent-2023da224327-trust-broker/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/6",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/6",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/6",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/6",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/6",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/6",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "장면 1 · 신탁원부를 살펴보는 임차인 (재구성)",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 중개사무소 책상 위에 놓인 서류 묶음과 도장 (재구성)",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 법원 앞에서 서류 봉투를 들고 선 임차인 (재구성)",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "scene_images": [
+   {
+    "label": "장면 1 · 신탁원부를 살펴보는 임차인 (재구성)",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 중개사무소 책상 위에 놓인 서류 묶음과 도장 (재구성)",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 법원 앞에서 서류 봉투를 들고 선 임차인 (재구성)",
+    "url": "posts/2026-12-31-precedent-2023da224327-trust-broker/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "priority_score": 95,
+  "priority_reason": "부산 신탁부동산 임대차 · 중개사가 '잔금과 동시에 신탁 말소' 특약만 작성, 신탁원부 제시·대항력 설명 자료 없음 · 임대인이 말소 이행 안 해 계약 해지, 보증금 일부만 반환 · 1·2심 '임차인이 신탁 사실 알고 있었다'며 중개사·공제협회 책임 부정 · 대법원 '신탁부동산 중개사는 신탁관계 확인·신탁원부 제시·수탁자 동의 없으면 대항 불가 설명 의무, 먼저 잔금 냈어도 인과관계 단절 아님' → 파기환송",
+  "thumb_template": "precedent_v3_trust_broker",
+  "thumb_template_label": "판례 v3 궁금증 2단(밝은 윗줄 + 굵은 아랫줄)",
+  "thumb_bg": "precedent_v3:curious:trust_broker"
+ },
+ {
+  "slug": "2026-12-31-precedent-2017da268142-restoration-previous",
+  "date": "2026-12-31",
+  "category": "판례·중개실무",
+  "short_title": "커피전문점 인수와 원상회복 · 전 임차인이 설치한 시설도 계약서에 원상회복 조항이 있으면 철거 의무, 프랜차이즈 카페 전용 시설은 다른 용도에 불필요 · 상고기각",
+  "title": "전 임차인이 깐 커피숍 인테리어 그대로 인수해 장사하다 나왔는데, 철거비를 보증금에서 떼인다면 막을 수 있을까요?",
+  "alt_titles": [
+   "커피숍을 그대로 넘겨받아 장사했는데 나갈 때 인테리어 철거비를 보증금에서 뗐습니다",
+   "내가 설치한 시설도 아닌데 원상회복 의무가 있습니다, 계약서 문구가 갈랐습니다",
+   "프랜차이즈 카페 시설은 다른 용도로 쓸 수 없어, 전 임차인 시설도 철거 대상입니다"
+  ],
+  "body_url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/6",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/6",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/6",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/6",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/6",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/6",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "장면 1 · 커피숍 카운터와 좌석 인테리어가 들어선 점포 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 영업 양수도 계약서에 서명하는 자리 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 비워진 점포에서 인테리어 철거가 진행되는 모습 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "scene_images": [
+   {
+    "label": "장면 1 · 커피숍 카운터와 좌석 인테리어가 들어선 점포 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 영업 양수도 계약서에 서명하는 자리 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 비워진 점포에서 인테리어 철거가 진행되는 모습 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da268142-restoration-previous/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "priority_score": 89,
+  "priority_reason": "2010년 2월 한 임차인이 커피전문점 시설 설치·프랜차이즈 운영 · A씨가 영업 양수해 건물주와 새 임대차계약(원상회복 조항 포함) · 종료 시 인테리어 미철거로 건물주가 철거비를 보증금에서 공제 · 1·2심·대법원 '임차인 원상회복 의무, 계약에 조항 있으면 전 임차인 시설도 철거 의무, 비용상환권 포기해도 면제 아님' · 대출이자 청구도 배척 → 상고기각",
+  "thumb_template": "precedent_v3_restoration_previous",
+  "thumb_template_label": "판례 v3 궁금증 2단(밝은 윗줄 + 굵은 아랫줄)",
+  "thumb_bg": "precedent_v3:curious:restoration_previous"
+ },
+ {
+  "slug": "2026-12-31-precedent-2017da243723-gongmae-broker-fee",
+  "date": "2026-12-31",
+  "category": "판례·중개실무",
+  "short_title": "공매 취득 알선과 중개보수 한도 · 공인중개사법 보수 한도 규정은 공매 알선에도 적용되는 강행법규, 한도 초과 약정은 초과 부분 무효 · 파기환송",
+  "title": "공매 토지 낙찰받게 해 준 공인중개사가 법정 한도보다 많은 수수료를 챙겼다면 돌려받을 수 있을까요?",
+  "alt_titles": [
+   "공매 토지 낙찰 도와준 공인중개사에게 법정 한도보다 많은 보수를 줬다면 돌려받을 수 있습니다",
+   "공매는 중개가 아니라는 1·2심 판단을 뒤집었습니다, 공매도 본질은 매매입니다",
+   "계약이 끝나지 않았을 때 받는 보수도 법정 한도를 넘을 수 없습니다"
+  ],
+  "body_url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/6",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/6",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/6",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/6",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/6",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/6",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "장면 1 · 공매 토지 도면과 서류를 놓고 상담하는 모습 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 입찰 서류와 계산기를 놓고 보수를 따져 보는 모습 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 법원 앞에서 서류 봉투를 들고 선 의뢰인 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "scene_images": [
+   {
+    "label": "장면 1 · 공매 토지 도면과 서류를 놓고 상담하는 모습 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 입찰 서류와 계산기를 놓고 보수를 따져 보는 모습 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 법원 앞에서 서류 봉투를 들고 선 의뢰인 (재구성)",
+    "url": "posts/2026-12-31-precedent-2017da243723-gongmae-broker-fee/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "priority_score": 90,
+  "priority_reason": "A씨, 공인중개사 B씨에게 국세징수법 공매 대상 토지 취득 알선 받고 보수 지급 약정 · 일부 토지는 매각 결정, 나머지는 공매보증금 미납으로 포기 · A씨 '법정 한도 초과 보수 돌려달라' 소송 · 1·2심 '공매 알선은 중개 아니다' 기각 · 대법원 '공매도 본질은 매매, 공인중개사법 보수 한도는 강행법규로 초과 부분 무효, 계약 미완성 보수도 한도 초과 불가' → 파기환송",
+  "thumb_template": "precedent_v3_gongmae_broker_fee",
+  "thumb_template_label": "판례 v3 궁금증 2단(밝은 윗줄 + 굵은 아랫줄)",
+  "thumb_bg": "precedent_v3:curious:gongmae_broker_fee"
+ },
+ {
+  "slug": "2026-12-31-precedent-97da22393-same-day-mortgage",
+  "date": "2026-12-31",
+  "category": "판례·중개실무",
+  "short_title": "같은 날 입주·전입신고·확정일자와 근저당 · 대항력은 인도·주민등록 다음 날부터, 확정일자를 같은 날 받아도 우선변제권도 다음 날부터 · 은행 선순위 배당 확정",
+  "title": "입주·전입신고와 확정일자를 같은 날 받았는데 그날 근저당이 잡혔다면 경매에서 돈 받을 수 있을까요?",
+  "alt_titles": [
+   "입주하고 전입신고하고 확정일자까지 받은 그날 은행 근저당이 잡혔습니다, 누가 먼저 받을까요",
+   "같은 날이라면 세입자 대항력은 다음 날 생겨 근저당에 밀립니다",
+   "확정일자를 같은 날 받았어도 경매 배당에서 은행이 먼저 받습니다"
+  ],
+  "body_url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/6",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/6",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/6",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/6",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/6",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/6",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "장면 1 · 이삿짐을 옮기며 새 아파트에 입주하는 모습 (재구성)",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 등기부를 살펴보는 은행 직원 (재구성)",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 법원 복도에서 배당 결과를 확인하는 세입자 (재구성)",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "scene_images": [
+   {
+    "label": "장면 1 · 이삿짐을 옮기며 새 아파트에 입주하는 모습 (재구성)",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 등기부를 살펴보는 은행 직원 (재구성)",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 법원 복도에서 배당 결과를 확인하는 세입자 (재구성)",
+    "url": "posts/2026-12-31-precedent-97da22393-same-day-mortgage/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "priority_score": 92,
+  "priority_reason": "1994년 9월 15일 아파트 임대차계약, 16일 입주·전입신고·확정일자 수령 · 같은 날 16일 은행 근저당권설정등기 · 경매에서 은행 선순위 배당 · 세입자 배당이의 · 항소심 '세입자 순위는 다음 날 17일 기준' · 대법원 '인도·주민등록 마치면 익일부터 대항력, 우선변제권도 같은 날 확정일자라도 다음 날부터 발생' → 세입자 상고기각",
+  "thumb_template": "precedent_v3_same_day_mortgage",
+  "thumb_template_label": "판례 v3 궁금증 2단(밝은 윗줄 + 굵은 아랫줄)",
+  "thumb_bg": "precedent_v3:curious:same_day_mortgage"
+ },
+ {
+  "slug": "2026-12-31-precedent-2022da256624-early-balance-rescission",
+  "date": "2026-12-31",
+  "category": "판례·중개실무",
+  "short_title": "분양권 잔금일 전 일방 송금과 계약금 해제 · '축 생신' 메모로 고지 없이 보낸 2,000만 원은 이행의 착수 아님, 잔금일은 매도인에게도 기한의 이익 · 상고기각",
+  "title": "잔금일 전에 '축 생신'이라고 2,000만 원 먼저 보냈다가 매도인이 계약금 2배 주고 계약을 끊는다면 막을 수 있을까요?",
+  "alt_titles": [
+   "분양권 4억 원에 계약금 2,000만 원, 잔금일 전 송금은 계약을 지켜 주지 못했습니다",
+   "잔금일이 매도인에게도 기한의 이익이면, 일방 송금은 이행의 착수가 아닙니다",
+   "'축 생신'이라며 2,000만 원 먼저 보냈지만 매도인의 계약금 2배 해제가 유효했습니다"
+  ],
+  "body_url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/6",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/6",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/6",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/6",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/6",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/6",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "장면 1 · 분양권 계약서와 통장을 놓고 살펴보는 모습 (재구성)",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 스마트폰으로 계좌이체를 하고 적요를 입력하는 손 (재구성)",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 법원 복도에서 공탁 서류를 들고 선 매도인 (재구성)",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "scene_images": [
+   {
+    "label": "장면 1 · 분양권 계약서와 통장을 놓고 살펴보는 모습 (재구성)",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 스마트폰으로 계좌이체를 하고 적요를 입력하는 손 (재구성)",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 법원 복도에서 공탁 서류를 들고 선 매도인 (재구성)",
+    "url": "posts/2026-12-31-precedent-2022da256624-early-balance-rescission/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "priority_score": 94,
+  "priority_reason": "2020년 11월 3일 분양권 약 4억 원 매수, 계약금 2,000만 원 · 잔금일 2021년 1월 4일, 협의로 앞당길 수 있다는 특약 · 11월 9일 고지 없이 '축 생신' 메모로 2,000만 원 4회 송금 · 매도인이 반환 의사 밝혔으나 거부 → 11월 23일 해제 통지, 12월 1일 6,000만 원 공탁 · 대법원 '잔금일은 매도인에게도 기한의 이익, 일방 송금은 이행의 착수 아님' → 해제 유효, 상고기각",
+  "thumb_template": "precedent_v3_early_balance_rescission",
+  "thumb_template_label": "판례 v3 궁금증 2단(밝은 윗줄 + 굵은 아랫줄)",
+  "thumb_bg": "precedent_v3:curious:early_balance_rescission"
+ },
+ {
+  "slug": "2026-12-31-precedent-2018da248855-penalty-reduction",
+  "date": "2026-12-31",
+  "category": "판례·중개실무",
+  "short_title": "위약벌과 감액 · 손해배상 조항과 별도로 정한 10억 원 위약벌은 민법 제398조 제2항을 유추적용해 감액할 수 없음, 전원합의체 판례 유지 · 상고기각",
+  "title": "손해배상 조항과 따로 '의무 어기면 10억 원'을 써 두면 법원이 적당히 깎아 줄까요?",
+  "alt_titles": [
+   "손해배상과 별도로 '의무 어기면 10억 원' 위약벌을 적으면 법원이 깎아 줄 수 없습니다",
+   "골프연습장 공동사업 10억 원 위약벌, 공사비 9억 8,800만 원보다 많아도 감액되지 않습니다",
+   "위약벌은 손해배상액 예정이 아니어서 실제 손해배상과 따로 청구됩니다"
+  ],
+  "body_url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/6",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/6",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/6",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/6",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/6",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/6",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "장면 1 · 스포츠센터 한 층에 골프연습장 시설을 짓는 공사 현장 (재구성)",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 계약서를 사이에 두고 마주 앉은 두 회사 대표 (재구성)",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 법원 앞 계단에 선 회사 대표 두 사람 (재구성)",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "scene_images": [
+   {
+    "label": "장면 1 · 스포츠센터 한 층에 골프연습장 시설을 짓는 공사 현장 (재구성)",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/scene-1.png",
+    "filename": "scene-1.png"
+   },
+   {
+    "label": "장면 2 · 계약서를 사이에 두고 마주 앉은 두 회사 대표 (재구성)",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/scene-2.png",
+    "filename": "scene-2.png"
+   },
+   {
+    "label": "장면 3 · 법원 앞 계단에 선 회사 대표 두 사람 (재구성)",
+    "url": "posts/2026-12-31-precedent-2018da248855-penalty-reduction/scene-3.png",
+    "filename": "scene-3.png"
+   }
+  ],
+  "priority_score": 93,
+  "priority_reason": "서울 영등포 스포츠센터 한 층 무상 제공·골프연습장 시설 설치 후 10년 운영·수익 절반 분배 공동사업계약 · 건물 쪽 회사가 운영 주체·기간 변경 요구 거절당하자 인터넷·유선통신 제한 등 공사 방해 → 운영사 해지 · 제10조 손해배상, 제11조 '손해배상과 별도로 의무 불이행 시 10억 원' · 1·2심 위약벌 감액 거부 · 대법원 전원합의체 '실손해 배상 조항과 별도로 정한 위약금은 위약벌, 민법 제398조 제2항 유추적용 감액 불가' → 상고기각(반대의견 6명)",
+  "thumb_template": "precedent_v3_penalty_reduction",
+  "thumb_template_label": "판례 v3 궁금증 2단(밝은 윗줄 + 굵은 아랫줄)",
+  "thumb_bg": "precedent_v3:curious:penalty_reduction"
+ },
+ {
   "slug": "2026-12-31-2026-housing-price-ranking-reversal",
   "date": "2026-12-31",
   "category": "부동산 뉴스·정책",
