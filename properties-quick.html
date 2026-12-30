@@ -238,14 +238,61 @@
   .mConfirm{background:#fffbeb; border:1.5px solid #fde68a; border-radius:12px; padding:11px 12px; margin-top:9px;}
   .mConfirm p{margin:0 0 8px; font-size:12px; font-weight:800; color:#92400e; line-height:1.6;}
   .mConfirm .acts{display:flex; gap:7px; flex-wrap:wrap;}
+  /* ───────── 🔁 조건변경 4채널 동시 반영 체크 ───────── */
+  .chList{display:flex; flex-direction:column; gap:5px; max-height:236px; overflow:auto; margin-top:8px;}
+  .chItem{display:flex; align-items:center; gap:8px; text-align:left; width:100%; font-family:inherit; font-size:12.5px; font-weight:700;
+    color:var(--ink2); background:#fff; border:1.5px solid #e6edf8; border-radius:10px; padding:8px 10px; cursor:pointer;}
+  .chItem:hover{border-color:#b9c6d8; background:#f8fafc;}
+  .chItem.on{border-color:var(--royal); background:var(--blue-soft); color:var(--royal-dark);}
+  .chItem .no{font-size:11px; font-weight:800; color:#94a3b8; flex:0 0 auto;}
+  .chItem .tt{flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .chSel{background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:12px; font-weight:700; color:var(--ink2); line-height:1.6; margin-top:10px;}
+  .chSel b{color:var(--navy);}
+  .chRow{display:grid; grid-template-columns:92px 1fr 1fr; gap:6px; align-items:center; margin-bottom:6px;}
+  .chRow .k{font-size:11.5px; font-weight:900; color:var(--ink2);}
+  .chRow input{width:100%; min-width:0; padding:8px 9px; border:1.5px solid #dfe4ea; border-radius:9px; font-family:inherit; font-size:13px; font-weight:700; color:var(--ink); background:#fff;}
+  .chRow input[readonly]{background:#f1f5f9; color:#64748b;}
+  .chRow input:focus{outline:none; border-color:var(--royal); box-shadow:0 0 0 3px rgba(37,99,235,.10);}
+  .chRow.warn input:not([readonly]){border-color:#f0b4a8; background:#fff8f6;}
+  .chHead{display:flex; gap:6px; font-size:10.5px; font-weight:800; color:#94a3b8; margin:0 0 4px;}
+  .chHead span{flex:1 1 0;}
+  .chHead span:first-child{flex:0 0 92px;}
+  .chOutBox{border:1px solid var(--blue-line); border-radius:12px; background:#fff; padding:10px 11px; margin-bottom:9px;}
+  .chOutBox .oh{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:6px;}
+  .chOutBox .oh b{font-size:12.5px; font-weight:900; color:var(--navy); letter-spacing:-.2px;}
+  .chOutBox .oh .ne{margin-left:auto; font-size:11px; font-weight:800; color:var(--muted);}
+  .chOutBox textarea{width:100%; border:0; outline:none; resize:vertical; background:#f8fafc; border-radius:8px; padding:9px 10px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; line-height:1.55; color:var(--ink); min-height:96px; white-space:pre-wrap;}
+  .chChkBtns{display:flex; gap:6px; flex-wrap:wrap;}
+  .chPill{display:inline-flex; align-items:center; gap:5px; font-family:inherit; font-size:11.5px; font-weight:900; border-radius:999px;
+    padding:6px 10px; border:1.5px solid #dfe4ea; background:#fff; color:var(--ink2); cursor:pointer;}
+  .chPill[aria-pressed="true"]{background:#ecfdf5; border-color:#6ee7b7; color:#047857;}
+  .chPill input{width:14px; height:14px; accent-color:#059669; margin:0; pointer-events:none;}
+  .chCheck{display:flex; align-items:flex-start; gap:7px; font-size:12px; font-weight:700; color:var(--ink2); padding:5px 0; border-bottom:1px dashed var(--line); line-height:1.5;}
+  .chCheck:last-child{border-bottom:0;}
+  .chCheck input{width:16px; height:16px; accent-color:var(--royal); margin-top:2px; flex:0 0 auto;}
+  .chHist{display:flex; flex-direction:column; gap:6px;}
+  .chHist .hi{border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:#fbfdff; font-size:11.5px; font-weight:700; color:var(--ink2); line-height:1.55;}
+  .chHist .hi b{color:var(--navy); font-size:12px;}
+  .chHist .hi .hb{display:flex; gap:4px; flex-wrap:wrap; margin-top:5px;}
+  .chHist .hb span{font-size:10px; font-weight:900; border-radius:6px; padding:2px 6px; background:#f1f5f9; color:#94a3b8;}
+  .chHist .hb span.on{background:#ecfdf5; color:#047857;}
+  .chHist .acts{display:flex; gap:5px; margin-top:6px;}
+  .chWarn{font-size:11px; font-weight:800; color:#b3261e; background:#fff1f0; border:1px solid #fbd5d0; border-radius:8px; padding:6px 9px; margin-top:6px; line-height:1.5;}
+  .chOk{font-size:11px; font-weight:800; color:#047857; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:6px 9px; margin-top:6px; line-height:1.5;}
+  .chEmpty{font-size:12px; font-weight:700; color:var(--muted); padding:10px; text-align:center;}
+
   @media (max-width:640px){
     .wrap{padding:11px 11px 96px;}
+    .chRow{grid-template-columns:76px 1fr 1fr;}
+    .chHead span:first-child{flex:0 0 76px;}
+    .chRow .k{font-size:10.5px;}
     .brand p{display:none;}
     .btn .label{display:none;}
     .btn.primary .label{display:inline;}
     .actionBar .info{display:none;}
     .mGrid{grid-template-columns:repeat(3, minmax(0,1fr));}
-    .modeTabs button{font-size:12px; padding:9px 4px; letter-spacing:-.6px;}
+    .modeTabs button{font-size:11px; padding:9px 2px; letter-spacing:-.7px;}
   }
 </style>
 </head>
@@ -327,6 +374,7 @@
     <button type="button" role="tab" data-mode="add" aria-selected="true">➕ 새 매물 등록</button>
     <button type="button" role="tab" data-mode="edit" aria-selected="false">✏️ 기존 매물 수정</button>
     <button type="button" role="tab" data-mode="multi" aria-selected="false">🏢 다호실 일괄</button>
+    <button type="button" role="tab" data-mode="change" aria-selected="false">🔁 조건변경 4채널</button>
   </div>
 
   <!-- ═════════ 새 매물 ═════════ -->
@@ -615,6 +663,101 @@
       <div class="mWarn" id="mRegResult" hidden></div>
     </div>
   </section>
+
+  <!-- ═════════ 조건변경 4채널 동시 반영 체크 ═════════ -->
+  <section id="changePane" hidden>
+    <div class="mIntro">
+      <b>🔁 임대조건 변경 4채널 동시 반영 체크</b>
+      <p>건물주 요청으로 보증금·월세·매매가·전력·관리비·호이스트·입주시기가 바뀌면 <b>한 번만 입력</b>하고 ① CRM·신규 홈페이지 수정 메모 ② 당근 부동산 복붙 문구 ③ 부동산뱅크 38자 수정 요약 ④ 구홈페이지(032-582-6200.com) 확인 체크리스트를 한꺼번에 만듭니다. 옛 조건이 다른 채널에 남지 않도록 4곳 반영 여부까지 기록합니다.</p>
+      <div class="mSteps"><span>① 매물 선택</span><span>② 바뀐 조건만 입력</span><span>③ 4채널 문구 동시 생성</span><span>④ 반영 완료 체크·이력</span></div>
+    </div>
+
+    <div class="card">
+      <h3>① 바뀐 매물 고르기 <span class="m">매물 장부에서 불러옴</span></h3>
+      <div class="searchbar" style="margin-bottom:4px;">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="chSearch" autocomplete="off" placeholder="매물번호 · 제목 · 권역 검색 (예: W-2611 / 석남)">
+        <button type="button" class="btn sm" id="chClearQ">✕</button>
+      </div>
+      <div class="chList" id="chList"></div>
+      <div id="chListEmpty"></div>
+      <div class="chSel" id="chSelInfo">매물을 고르면 현재 조건이 자동으로 채워집니다.</div>
+      <div class="setup-row" style="margin-top:8px;">
+        <button type="button" class="btn sm" id="btnChManual">✏️ 매물 직접 입력 (장부 미연결)</button>
+        <button type="button" class="btn sm" id="btnChClearSel">선택 해제</button>
+      </div>
+      <div class="grid3" id="chManual" hidden style="margin-top:8px;">
+        <div class="fld"><label for="chmNo">매물번호</label><input type="text" id="chmNo" placeholder="W-..."></div>
+        <div class="fld"><label for="chmRegion">권역(동)</label><input type="text" id="chmRegion" placeholder="석남동"></div>
+        <div class="fld"><label for="chmTitle">매물제목</label><input type="text" id="chmTitle" placeholder="석남동 지상 1층 60평 공장임대"></div>
+      </div>
+      <div class="setup-row" id="chManualApply" hidden>
+        <button type="button" class="btn sm primary" id="btnChManualApply">이 매물로 작업 시작</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>② 바뀐 조건만 입력 <span class="m">왼쪽 현재 → 오른쪽 변경 후</span></h3>
+      <div class="chHead"><span>항목</span><span>현재 (장부)</span><span>변경 후 (여기만 입력)</span></div>
+      <div id="chRows"></div>
+      <div class="hintline">바꾸지 않은 항목은 오른쪽 칸을 비워 두세요. 금액은 <b>만원</b> 단위 숫자, 전력은 <b>kW</b> 숫자로 적으면 됩니다. 메모는 글자로 적습니다.</div>
+    </div>
+
+    <div class="card">
+      <h3>③ 4채널 문구 동시 생성 <span class="m">1회 입력 → 4곳</span></h3>
+      <div class="chWarn" id="chSummary" hidden></div>
+      <div class="chOutBox">
+        <div class="oh"><b>① CRM · 신규 홈페이지 수정 메모</b><span class="ne" id="chCrmNe"></span>
+          <button type="button" class="btn sm primary" data-chcopy="crm">📋 복사</button></div>
+        <textarea id="chOutCrm" readonly rows="7" spellcheck="false"></textarea>
+      </div>
+      <div class="chOutBox">
+        <div class="oh"><b>② 당근 부동산 수정 복붙 문구</b><span class="ne" id="chDgNe"></span>
+          <button type="button" class="btn sm primary" data-chcopy="danggeun">📋 복사</button></div>
+        <textarea id="chOutDg" readonly rows="9" spellcheck="false"></textarea>
+        <div class="hintline" id="chDgMask"></div>
+      </div>
+      <div class="chOutBox">
+        <div class="oh"><b>③ 부동산뱅크 수정 요약 · 38자 매물특징</b><span class="ne" id="chBkNe"></span>
+          <button type="button" class="btn sm primary" data-chcopy="bank">📋 복사</button></div>
+        <div class="chRow" style="grid-template-columns:92px 1fr;">
+          <span class="k">38자 매물특징</span>
+          <input type="text" id="chFeat38" placeholder="호이스트 완비, 전력 확보, 즉시 입주">
+        </div>
+        <div class="hintline" id="chBankCnt">0 / 38자 · 숫자·평수 금지</div>
+        <div class="chWarn" id="chBankWarn" hidden></div>
+        <textarea id="chOutBk" readonly rows="7" spellcheck="false" style="margin-top:8px;"></textarea>
+      </div>
+      <div class="chOutBox">
+        <div class="oh"><b>④ 구홈페이지(032-582-6200.com) 수정 확인 항목</b><span class="ne" id="chHmNe"></span>
+          <button type="button" class="btn sm primary" data-chcopy="home">📋 복사</button></div>
+        <div id="chHomeChecks"></div>
+        <textarea id="chOutHm" readonly rows="7" spellcheck="false" style="margin-top:8px;"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>④ 4채널 반영 완료 체크 <span class="m">localStorage 저장</span></h3>
+      <div class="chChkBtns" id="chDoneBtns">
+        <button type="button" class="chPill" data-chdone="crm" aria-pressed="false"><input type="checkbox" tabindex="-1"> CRM(장부)</button>
+        <button type="button" class="chPill" data-chdone="danggeun" aria-pressed="false"><input type="checkbox" tabindex="-1"> 당근</button>
+        <button type="button" class="chPill" data-chdone="bank" aria-pressed="false"><input type="checkbox" tabindex="-1"> 부동산뱅크</button>
+        <button type="button" class="chPill" data-chdone="home" aria-pressed="false"><input type="checkbox" tabindex="-1"> 구홈페이지</button>
+      </div>
+      <div class="chOk" id="chDoneText" hidden></div>
+      <div class="hintline">체크할 때마다 변경 이력에 자동 저장됩니다. 4곳 모두 체크되면 “4채널 반영 완료”로 표시됩니다.</div>
+      <div class="setup-row">
+        <button type="button" class="btn" id="btnChSave">💾 이력에 기록</button>
+        <button type="button" class="btn" id="btnChReset">↺ 이 매물 작업 초기화</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>⑤ 최근 변경 이력 <span class="m" id="chHistCnt">0건</span></h3>
+      <div class="chHist" id="chHist"></div>
+      <div class="setup-row"><button type="button" class="btn sm" id="btnChHistClear">🗑️ 이력 전체 초기화</button></div>
+    </div>
+  </section>
 </div>
 
 <!-- 하단 액션 -->
@@ -736,7 +879,7 @@
     toast: $("toast"), connDot: $("connDot"), connText: $("connText"), connTime: $("connTime"),
     setupPanel: $("setupPanel"), cfgUrl: $("cfgUrl"), cfgPw: $("cfgPw"), cfgRemember: $("cfgRemember"),
     gsCode: $("gsCode"), modeTabs: $("modeTabs"), addPane: $("addPane"), editPane: $("editPane"),
-    multiPane: $("multiPane"),
+    multiPane: $("multiPane"), changePane: $("changePane"),
     plist: $("plist"), listEmpty: $("listEmpty"), editCard: $("editCard"), statRow: $("statRow"),
     addResult: $("addResult"), barInfo: $("barInfo"), btnGo: $("btnGo"), btnReset: $("btnReset"),
     qSearch: $("qSearch")
@@ -1204,6 +1347,7 @@
       stamp();
       renderStats();
       renderList();
+      if(state.mode === "change") chgRenderAll();
       return true;
     }).catch(function(e){
       state.loading = false;
@@ -1569,8 +1713,9 @@
     el.addPane.hidden = mode !== "add";
     el.editPane.hidden = mode !== "edit";
     if(el.multiPane) el.multiPane.hidden = mode !== "multi";
+    if(el.changePane) el.changePane.hidden = mode !== "change";
     var bar = document.querySelector(".actionBar");
-    if(bar) bar.hidden = (mode === "multi");
+    if(bar) bar.hidden = (mode === "multi" || mode === "change");
     el.btnReset.hidden = !(mode === "add" && (el.btnReset.dataset.show === "1"));
     if(mode === "edit"){
       if(!state.url || !state.pw){
@@ -1580,6 +1725,7 @@
         loadProps(false);
       }
     }
+    if(mode === "change"){ chgEnter(); }
     syncEditBar();
   }
 
@@ -2626,6 +2772,516 @@
     toast("이 호실을 단일 등록 폼에 채웠습니다 — 확인하고 [장부에 등록하기]");
   }
 
+  /* ══════════════ 🔁 조건변경 4채널 동시 반영 체크 ══════════════ */
+  /* ==== CHG-BEGIN ==== */
+  var CH_HIST_KEY = "woori_prop_change_hist_v1";
+  var CH_DRAFT_KEY = "woori_prop_change_draft_v1";
+  var CH_DONE_KEYS = ["crm", "danggeun", "bank", "home"];
+  var CH_DONE_NAME = { crm: "CRM(장부)", danggeun: "당근", bank: "부동산뱅크", home: "구홈페이지" };
+  var CH_ITEMS = [
+    { key: "dep",    label: "보증금",    unit: "만 원", short: "보증금",
+      cur: function(p){ return (/매매/.test(p["거래구분"] || "") && !/임대/.test(p["거래구분"] || "")) ? "" : num(p["보증금_매매가"]); } },
+    { key: "rent",   label: "월세",      unit: "만 원", short: "월세",
+      cur: function(p){ return num(p["월세"]); } },
+    { key: "price",  label: "매매가",    unit: "만 원", short: "매매가",
+      cur: function(p){ return (/매매/.test(p["거래구분"] || "") && !/임대/.test(p["거래구분"] || "")) ? num(p["보증금_매매가"]) : ""; } },
+    { key: "power",  label: "전력(kW)",  unit: "kW",    short: "전력",
+      cur: function(p){ return chgTrim(p["전력"]); } },
+    { key: "maint",  label: "관리비",    unit: "만 원", short: "관리비",
+      cur: function(p){ var m = String(p["가격설명"] || "").match(/관리비?\s*(?:월)?\s*([\d,]+)\s*만/); return m ? String(m[1]).replace(/,/g, "") : ""; } },
+    { key: "hoist",  label: "호이스트",  unit: "",       short: "호이스트",
+      cur: function(p){ var y = chgTrim(p["호이스트유무"]); if(y === "있음") return chgTrim(p["호이스트제원"]) || "있음"; return y || "없음"; } },
+    { key: "moveIn", label: "입주시기",  unit: "",       short: "입주시기",
+      cur: function(p){ return chgTrim(p["입주날짜"]); } },
+    { key: "memo",   label: "기타 메모", unit: "",       short: "기타 메모",
+      cur: function(p){ return ""; } }
+  ];
+
+  var CHG = { prop: null, cur: {}, next: {}, feat38: "", featTouched: false,
+    done: { crm: false, danggeun: false, bank: false, home: false }, recordId: null, built: null };
+
+  function chgTrim(v){ return String(v == null ? "" : v).replace(/\s+/g, " ").trim(); }
+  function chgNumStr(v){ return String(v == null ? "" : v).replace(/[^\d.]/g, ""); }
+  function chgPad(n){ return (n < 10 ? "0" : "") + n; }
+  function chgItemOf(key){
+    for(var i = 0; i < CH_ITEMS.length; i++) if(CH_ITEMS[i].key === key) return CH_ITEMS[i];
+    return { key: key, label: key, unit: "", short: key };
+  }
+  function chgNow(d){
+    d = d || new Date();
+    var ymd, hm, wd = "";
+    try {
+      var parts = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(d);
+      var o = {}; parts.forEach(function(x){ o[x.type] = x.value; });
+      ymd = o.year + "-" + o.month + "-" + o.day; hm = o.hour + ":" + o.minute; wd = o.weekday || "";
+    } catch(e){
+      ymd = d.getFullYear() + "-" + chgPad(d.getMonth() + 1) + "-" + chgPad(d.getDate());
+      hm = chgPad(d.getHours()) + ":" + chgPad(d.getMinutes());
+    }
+    return { iso: d.toISOString(), ymd: ymd, hm: hm, wd: wd,
+      text: ymd + (wd ? " (" + wd + ")" : "") + " " + hm + " KST", short: ymd + " " + hm };
+  }
+  function chgItems(prop, cur, next){
+    var out = [];
+    cur = cur || {}; next = next || {};
+    for(var i = 0; i < CH_ITEMS.length; i++){
+      var it = CH_ITEMS[i];
+      var b = chgTrim(cur[it.key]), a = chgTrim(next[it.key]);
+      if(!a) continue;
+      if(it.key !== "memo" && a === b) continue;
+      out.push({ key: it.key, label: it.short, before: b, after: a });
+    }
+    return out;
+  }
+  function chgComma(v){ return String(v == null ? "" : v).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function chgDisp(it, v){
+    if(v === "") return it.key === "memo" ? "(없음)" : "미입력";
+    if(it.key === "dep" || it.key === "rent" || it.key === "price" || it.key === "maint") return chgComma(v) + "만 원";
+    if(it.key === "power") return /kw/i.test(v) ? v : v + "kW";
+    return v;
+  }
+  function chgPropBits(prop){
+    if(!prop) return "";
+    return [prop["권역"], prop["해당층수"], prop["전용평수"] ? prop["전용평수"] + "평" : "", prop["거래구분"]].filter(Boolean).join(" · ");
+  }
+  function chgPropLine(prop){
+    if(!prop) return "";
+    var bits = chgPropBits(prop);
+    return chgTrim(prop["매물번호"] || "매물번호 없음") + (bits ? " · " + bits : "");
+  }
+  /* 공개 채널(당근)용 문구 — 상세주소·호실·법인명은 자동 마스킹 */
+  function chgPublicTitle(prop){
+    var t = chgTrim(prop["매물제목"] || "");
+    var safe = mSafe(t);
+    var out = safe.replace(/(\d{2,4})\s*호/g, "○○호");
+    return { text: out, masked: (safe !== t || out !== safe) };
+  }
+  function chgSuggestFeat38(prop, next){
+    prop = prop || {}; next = next || {};
+    var parts = [];
+    function push(x){ x = chgTrim(x); if(x && parts.indexOf(x) < 0) parts.push(x); }
+    var hoist = chgTrim(next.hoist != null && next.hoist !== "" ? next.hoist : (prop["호이스트유무"] || ""));
+    if(hoist && !/없음|미설치/.test(hoist)) push("호이스트 완비");
+    var kw = parseFloat(chgNumStr(next.power || prop["전력"] || "")) || 0;
+    if(kw >= 300) push("대용량 전력"); else if(kw >= 100) push("공장 전력"); else if(kw > 0) push("전력 확보");
+    var road = chgTrim(prop["도로조건"] || "");
+    if(/츄레라|트레일러|40ft/i.test(road)) push("트레일러 진입");
+    else if(/대형|8톤/.test(road)) push("대형화물차 진입");
+    else if(/5톤/.test(road)) push("화물차 진입 원활");
+    else if(/1톤|소형/.test(road)) push("차량 진입 가능");
+    var mv = chgTrim(next.moveIn || prop["입주날짜"] || "");
+    if(/즉시/.test(mv)) push("즉시 입주");
+    String(prop["핵심특징"] || "").split(/[,·\/、]+/).forEach(function(x){
+      x = chgTrim(x);
+      if(x && x.length <= 10 && !/[0-9]/.test(x) && !/(평|㎡|kW|kw|톤|층|호|동|만\s*원)/.test(x)) push(x);
+    });
+    if(!parts.length) parts = ["공장·창고 임대", "조건 상담 환영"];
+    var out = "";
+    for(var i = 0; i < parts.length; i++){
+      var cand = out ? out + ", " + parts[i] : parts[i];
+      if(cand.length <= 38) out = cand;
+    }
+    if(!out) out = parts[0].slice(0, 38);
+    out = mStripNumbers(out) || "공장·창고 임대";
+    return mSafe(out).slice(0, 38);
+  }
+  function chgFeatCheck(t){
+    var s = String(t || "");
+    var len = Array.from(s).length;
+    var issues = [];
+    if(!len) issues.push("38자 매물특징이 비었습니다");
+    if(len > 38) issues.push("38자 초과 (" + len + "자) → " + (len - 38) + "자 줄이기");
+    var digits = s.match(/[0-9]+/g);
+    if(digits) issues.push("숫자 금지: " + digits.filter(function(v, i, a){ return a.indexOf(v) === i; }).slice(0, 3).join(", "));
+    var py = s.match(/(평|㎡|제곱미터)/g);
+    if(py) issues.push("평·㎡ 표기 금지: " + py.filter(function(v, i, a){ return a.indexOf(v) === i; }).join(", "));
+    return { len: len, over: len > 38, issues: issues, ok: !issues.length };
+  }
+  function chgBuild(prop, cur, next, feat38, now){
+    prop = prop || {}; next = next || {}; now = now || chgNow();
+    var items = chgItems(prop, cur, next);
+    var no = chgTrim(prop["매물번호"] || "매물번호 없음");
+    var line = chgPropLine(prop);
+    var title = chgTrim(prop["매물제목"] || "");
+    var memoNext = chgTrim(next.memo || "");
+    var feat = chgTrim(feat38 || "");
+    var fc = chgFeatCheck(feat);
+    var pub = chgPublicTitle(prop);
+
+    /* ① CRM · 신규 홈페이지용 수정 메모 */
+    var L1 = [];
+    L1.push("[매물 조건 변경 메모]");
+    L1.push("일시: " + now.text);
+    L1.push("매물번호: " + no);
+    L1.push("매물: " + (title || line));
+    if(title && chgPropBits(prop)) L1.push("구분: " + chgPropBits(prop));
+    L1.push("");
+    if(items.length){
+      L1.push("변경 전 → 변경 후");
+      items.forEach(function(it){
+        var it0 = chgItemOf(it.key);
+        if(it.key === "memo") L1.push("- " + it.label + ": " + it.after);
+        else L1.push("- " + it.label + ": " + chgDisp(it0, it.before) + " → " + chgDisp(it0, it.after));
+      });
+    } else {
+      L1.push("변경 항목 없음 (② 변경 후 칸에 새 값을 입력하세요)");
+    }
+    L1.push("");
+    L1.push("반영할 곳: 비공개 장부(CRM) 해당 행 + 신규 홈페이지 공개 시트(가격설명·전력·입주 등)");
+    L1.push("※ 장부를 직접 고칠 때는 [✏️ 기존 매물 수정]에서 같은 값으로 저장하세요.");
+
+    /* ② 당근 부동산용 수정 복붙 문구 */
+    var L2 = [];
+    L2.push("[당근 부동산 수정 문구]");
+    L2.push("일시: " + now.short);
+    L2.push(line || ("매물번호 " + no));
+    if(pub.title && pub.title !== title) L2.push("제목: " + pub.title);
+    if(items.length){
+      L2.push("변경된 조건");
+      items.forEach(function(it){
+        var it0 = chgItemOf(it.key);
+        if(it.key === "memo") L2.push("- " + it.after);
+        else L2.push("- " + it.label + " " + chgDisp(it0, it.before) + " → " + chgDisp(it0, it.after));
+      });
+    } else {
+      L2.push("변경 항목 없음 (② 변경 후 칸에 새 값을 입력하세요)");
+    }
+    L2.push("");
+    L2.push("안내");
+    L2.push("- 부가세 별도");
+    L2.push("- 위반건축물 해당없음");
+    L2.push("- 상세 지번·호실·건물명·업체명은 쓰지 마세요 (동 이름까지만)");
+
+    /* ③ 부동산뱅크용 수정 요약 (38자 매물특징 규칙) */
+    var L3 = [];
+    L3.push("[부동산뱅크 수정 요약]");
+    L3.push("일시: " + now.short);
+    L3.push(line || ("매물번호 " + no));
+    L3.push("38자 매물특징(" + fc.len + "/38자): " + (feat || "(비어 있음)"));
+    if(fc.issues.length) L3.push("⚠ 38자 점검: " + fc.issues.join(" / "));
+    if(items.length){
+      L3.push("수정 항목: " + items.map(function(it){
+        var it0 = chgItemOf(it.key);
+        return it.key === "memo" ? it.after : (it.label + " " + chgDisp(it0, it.before) + " → " + chgDisp(it0, it.after));
+      }).join(" / "));
+    } else {
+      L3.push("수정 항목 없음 (② 변경 후 칸에 새 값을 입력하세요)");
+    }
+    L3.push("※ 매물특징 칸에는 위 38자 문구를 그대로 넣고, 상세설명의 조건 줄도 같은 값으로 고치세요.");
+
+    /* ④ 구홈페이지(032-582-6200.com) 수정 확인 항목 */
+    var H = [];
+    items.forEach(function(it){
+      if(it.key === "memo") return;
+      var it0 = chgItemOf(it.key);
+      H.push({ text: "구홈페이지 매물 상세: " + it.label + " " + chgDisp(it0, it.before) + " → " + chgDisp(it0, it.after) + " 로 수정" });
+    });
+    if(memoNext) H.push({ text: "기타 변경 메모 반영: " + memoNext });
+    H.push({ text: "홈페이지 목록 카드·상세 상단 요약에 옛 조건이 남아 있지 않은지 확인" });
+    H.push({ text: "매물 스펙표·사진 설명에 옛 조건(가격·전력·호이스트)이 적혀 있지 않은지 확인" });
+    H.push({ text: "모바일에서 저장 후 정상 표시되는지 확인" });
+    H.push({ text: "CRM 장부와 홈페이지 공개 시트 값이 같은지 확인" });
+    var L4 = [];
+    L4.push("[구홈페이지(032-582-6200.com) 수정 확인]");
+    L4.push("일시: " + now.text);
+    L4.push("매물번호: " + no);
+    L4.push("확인 항목");
+    H.forEach(function(h){ L4.push("[ ] " + h.text); });
+
+    return { items: items, feat: feat, featCheck: fc, homeChecks: H, masked: pub.masked, pubTitle: pub.text,
+      crm: L1.join("\n"), danggeun: L2.join("\n"), bank: L3.join("\n"), home: L4.join("\n"), now: now };
+  }
+  /* ==== CHG-END ==== */
+
+  function chgLoadHist(){ try { var a = JSON.parse(localStorage.getItem(CH_HIST_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+  function chgSaveHist(list){ try { localStorage.setItem(CH_HIST_KEY, JSON.stringify(list || [])); } catch(e){} }
+  function chgSaveDraft(){
+    try { localStorage.setItem(CH_DRAFT_KEY, JSON.stringify({ prop: CHG.prop, cur: CHG.cur, next: CHG.next, feat38: CHG.feat38, featTouched: CHG.featTouched, done: CHG.done, recordId: CHG.recordId })); } catch(e){}
+  }
+  function chgLoadDraft(){ try { return JSON.parse(localStorage.getItem(CH_DRAFT_KEY) || "null"); } catch(e){ return null; } }
+
+  function chgRenderList(){
+    var box = $("chList"), empty = $("chListEmpty");
+    if(!box) return;
+    var props = state.props || [];
+    if(!props.length){
+      box.innerHTML = "";
+      empty.innerHTML = '<div class="chEmpty">매물 장부를 아직 불러오지 못했습니다. [⚙ 연결 설정]을 확인하거나 <b>[✏️ 매물 직접 입력]</b>으로 시작하세요.</div>';
+      return;
+    }
+    var q = (($("chSearch") && $("chSearch").value) || "").trim().toLowerCase();
+    var list = sortedProps().filter(function(p){
+      if(!q) return true;
+      return [p["매물번호"], p["매물제목"], p["권역"], p["해당층수"], p["거래구분"]].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    var shown = list.slice(0, 40);
+    box.innerHTML = shown.map(function(p){
+      var on = CHG.prop && String(CHG.prop["매물번호"] || "") === String(p["매물번호"] || "") && String(CHG.prop["매물제목"] || "") === String(p["매물제목"] || "");
+      return '<button type="button" class="chItem' + (on ? " on" : "") + '" data-ch-row="' + p.row + '">' +
+        '<span class="no">' + esc(p["매물번호"] || "-") + '</span>' +
+        '<span class="tt">' + esc(p["매물제목"] || "(제목 없음)") + '</span>' +
+        '<span class="no">' + esc(p["권역"] || "") + '</span></button>';
+    }).join("");
+    empty.innerHTML = shown.length
+      ? (list.length > shown.length ? '<div class="chEmpty">' + list.length + '건 중 40건만 보입니다. 검색어로 좁혀 주세요.</div>' : '')
+      : '<div class="chEmpty">검색 결과가 없습니다.</div>';
+    Array.prototype.forEach.call(box.querySelectorAll(".chItem"), function(node){
+      node.addEventListener("click", function(){
+        var row = Number(node.dataset.chRow);
+        var p = (state.props || []).filter(function(x){ return Number(x.row) === row; })[0];
+        if(p) chgSelectProp(p);
+      });
+    });
+  }
+  function chgSelectProp(p){
+    CHG.prop = p ? JSON.parse(JSON.stringify(p)) : null;
+    CHG.cur = {}; CHG.next = {};
+    CHG.done = { crm: false, danggeun: false, bank: false, home: false };
+    CHG.recordId = null; CHG.featTouched = false;
+    if(p){
+      CH_ITEMS.forEach(function(it){ CHG.cur[it.key] = chgTrim(it.cur(p)); });
+      CHG.feat38 = chgSuggestFeat38(p, {});
+    } else CHG.feat38 = "";
+    chgSaveDraft();
+    chgRenderAll();
+  }
+  function chgRenderRows(){
+    var box = $("chRows");
+    if(!box) return;
+    if(!CHG.prop){ box.innerHTML = '<div class="chEmpty">먼저 ①에서 바뀐 매물을 고르세요.</div>'; return; }
+    box.innerHTML = CH_ITEMS.map(function(it){
+      var c = CHG.cur[it.key] || "";
+      var n = CHG.next[it.key] || "";
+      var ph = (it.key === "dep" || it.key === "rent" || it.key === "price" || it.key === "maint") ? "예: 1200"
+        : it.key === "power" ? "예: 50"
+        : it.key === "hoist" ? "예: 5T 호이스트 / 없음"
+        : it.key === "moveIn" ? "예: 즉시입주 / 2월 협의"
+        : "바뀐 내용 메모";
+      return '<div class="chRow" data-ch-item="' + it.key + '">' +
+        '<span class="k">' + esc(it.label) + '</span>' +
+        '<input type="text" readonly data-ch-cur="' + it.key + '" value="' + esc(c) + '" placeholder="(없음)">' +
+        '<input type="text" data-ch-next="' + it.key + '" value="' + esc(n) + '" placeholder="' + esc(ph) + '">' +
+      '</div>';
+    }).join("");
+  }
+  function chgRenderOutputs(autoFeat){
+    if(autoFeat && !CHG.featTouched && CHG.prop){
+      var sug = chgSuggestFeat38(CHG.prop, CHG.next);
+      CHG.feat38 = sug;
+      if($("chFeat38")) $("chFeat38").value = sug;
+    }
+    var now = chgNow();
+    var built = chgBuild(CHG.prop, CHG.cur, CHG.next, CHG.feat38, now);
+    var hasProp = !!CHG.prop;
+    CHG.built = hasProp ? built : null;
+    var sum = $("chSummary");
+    sum.hidden = !!(hasProp && built.items.length);
+    sum.textContent = hasProp ? "② 변경 후 칸에 바뀐 값을 하나 이상 입력하면 4채널 문구가 함께 채워집니다." : "①에서 바뀐 매물을 먼저 고르세요.";
+    $("chOutCrm").value = hasProp ? built.crm : "";
+    $("chOutDg").value = hasProp ? built.danggeun : "";
+    $("chOutBk").value = hasProp ? built.bank : "";
+    $("chOutHm").value = hasProp ? built.home : "";
+    $("chCrmNe").textContent = hasProp ? (built.items.length + "개 항목 · " + now.short) : "";
+    $("chDgNe").textContent = hasProp ? (built.items.length + "개 항목") : "";
+    $("chDgMask").textContent = hasProp
+      ? (built.masked ? "✅ 제목의 상세 주소·호실을 자동 마스킹했습니다. 지번·호실·건물명·업체명은 동 이름까지만 노출하세요."
+          : "지번·호실·건물명·업체명은 쓰지 마세요 (동 이름까지만). 부가세 별도·위반건축물 해당없음 문구는 유지했습니다.")
+      : "";
+    var fc = built.featCheck;
+    var cnt = $("chBankCnt");
+    cnt.textContent = fc.len + " / 38자 · 숫자·평수 금지" + (fc.over ? " · 초과!" : (fc.len >= 34 ? " · 거의 꽉 참" : ""));
+    cnt.style.color = fc.over ? "#b3261e" : (fc.len >= 34 ? "#b45309" : "#64748b");
+    var bw = $("chBankWarn");
+    bw.hidden = !(hasProp && fc.issues.length);
+    bw.textContent = fc.issues.length ? ("⚠ " + fc.issues.join(" / ")) : "";
+    $("chBkNe").textContent = hasProp ? (fc.len + "/38자") : "";
+    $("chHomeChecks").innerHTML = hasProp ? built.homeChecks.map(function(h, i){
+      return '<label class="chCheck"><input type="checkbox" data-ch-hc="' + i + '"><span>' + esc(h.text) + '</span></label>';
+    }).join("") : '<div class="chEmpty">매물을 고르면 확인 항목이 나옵니다.</div>';
+    $("chHmNe").textContent = hasProp ? (built.homeChecks.length + "개 항목") : "";
+  }
+  function chgRenderDone(){
+    Array.prototype.forEach.call(document.querySelectorAll("#chDoneBtns .chPill"), function(b){
+      var on = !!CHG.done[b.dataset.chdone];
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var inp = b.querySelector("input"); if(inp) inp.checked = on;
+    });
+    var doneN = CH_DONE_KEYS.filter(function(k){ return CHG.done[k]; }).length;
+    var box = $("chDoneText");
+    if(CHG.prop && doneN === 4){ box.hidden = false; box.textContent = "✅ 4채널 반영 완료 — CRM·당근·부동산뱅크·구홈페이지 모두 반영 체크됨"; }
+    else if(CHG.prop && doneN > 0){ box.hidden = false; box.textContent = doneN + " / 4채널 반영 완료 · 남은 곳: " + CH_DONE_KEYS.filter(function(k){ return !CHG.done[k]; }).map(function(k){ return CH_DONE_NAME[k]; }).join(", "); }
+    else box.hidden = true;
+  }
+  function chgRenderHist(){
+    var box = $("chHist"), list = chgLoadHist();
+    if(!box) return;
+    $("chHistCnt").textContent = list.length + "건";
+    if(!list.length){ box.innerHTML = '<div class="chEmpty">아직 기록된 변경 이력이 없습니다. 반영 체크를 누르거나 [💾 이력에 기록]을 누르면 여기에 쌓입니다.</div>'; return; }
+    box.innerHTML = list.map(function(r){
+      var itemsTxt = (r.items || []).map(function(it){
+        var it0 = chgItemOf(it.key);
+        return it.key === "memo" ? it.after : (it.label + " " + chgDisp(it0, it.before) + " → " + chgDisp(it0, it.after));
+      }).join(", ") || "항목 없음";
+      return '<div class="hi">' +
+        '<b>' + esc(r.atText || "") + '</b> · ' + esc(r.no || "") + (r.title ? ' · ' + esc(r.title) : '') + '<br>' +
+        esc(itemsTxt) +
+        '<div class="hb">' + CH_DONE_KEYS.map(function(k){ return '<span class="' + (r.done && r.done[k] ? "on" : "") + '">' + (r.done && r.done[k] ? "✓ " : "") + esc(CH_DONE_NAME[k]) + '</span>'; }).join("") + '</div>' +
+        '<div class="acts">' +
+          '<button type="button" class="btn sm" data-ch-hist="load" data-id="' + esc(r.id) + '">↩ 불러오기</button>' +
+          '<button type="button" class="btn sm" data-ch-hist="del" data-id="' + esc(r.id) + '">🗑 삭제</button>' +
+        '</div></div>';
+    }).join("");
+  }
+  function chgUpsertRecord(forceNew){
+    if(!CHG.prop){ toast("먼저 ①에서 바뀐 매물을 고르세요", true); return null; }
+    var built = CHG.built || chgBuild(CHG.prop, CHG.cur, CHG.next, CHG.feat38, chgNow());
+    if(forceNew && !built.items.length){ toast("② 변경 후 칸에 바뀐 값을 먼저 입력하세요", true); return null; }
+    var now = chgNow();
+    var list = chgLoadHist();
+    var rec = null;
+    if(CHG.recordId){ rec = list.filter(function(r){ return r.id === CHG.recordId; })[0] || null; }
+    var snap = { "매물번호": CHG.prop["매물번호"] || "", "매물제목": CHG.prop["매물제목"] || "", "권역": CHG.prop["권역"] || "", "해당층수": CHG.prop["해당층수"] || "", "전용평수": CHG.prop["전용평수"] || "", "거래구분": CHG.prop["거래구분"] || "" };
+    if(!rec){
+      rec = { id: "ch-" + Date.now() + "-" + Math.floor(Math.random() * 900 + 100), at: now.iso, atText: now.text,
+        no: snap["매물번호"] || "(번호 없음)", title: snap["매물제목"] || "", items: built.items, feat38: CHG.feat38,
+        done: { crm: !!CHG.done.crm, danggeun: !!CHG.done.danggeun, bank: !!CHG.done.bank, home: !!CHG.done.home }, snap: snap };
+      list.unshift(rec);
+      CHG.recordId = rec.id;
+    } else {
+      rec.at = now.iso; rec.atText = now.text;
+      rec.no = snap["매물번호"] || "(번호 없음)"; rec.title = snap["매물제목"] || "";
+      rec.items = built.items; rec.feat38 = CHG.feat38;
+      rec.done = { crm: !!CHG.done.crm, danggeun: !!CHG.done.danggeun, bank: !!CHG.done.bank, home: !!CHG.done.home };
+      rec.snap = snap;
+      list = [rec].concat(list.filter(function(r){ return r.id !== rec.id; }));
+    }
+    if(list.length > 30) list = list.slice(0, 30);
+    chgSaveHist(list);
+    chgSaveDraft();
+    chgRenderHist();
+    return rec;
+  }
+  function chgRenderAll(){
+    chgRenderList();
+    var info = $("chSelInfo");
+    if(CHG.prop){
+      info.innerHTML = '<b>' + esc(CHG.prop["매물번호"] || "수동 매물") + '</b> · ' + esc(CHG.prop["매물제목"] || "(제목 없음)") + '<br>' + esc(chgPropLine(CHG.prop)) +
+        (CHG.prop["상세지번"] ? '<br>상세지번(비공개·노출 금지): ' + esc(CHG.prop["상세지번"]) : "");
+    } else info.textContent = "매물을 고르면 현재 조건이 자동으로 채워집니다.";
+    chgRenderRows();
+    if($("chFeat38")) $("chFeat38").value = CHG.feat38 || "";
+    chgRenderOutputs(false);
+    chgRenderDone();
+    chgRenderHist();
+  }
+  function chgWire(){
+    if($("chSearch")) $("chSearch").addEventListener("input", chgRenderList);
+    if($("chClearQ")) $("chClearQ").addEventListener("click", function(){ $("chSearch").value = ""; chgRenderList(); });
+    if($("chRows")) $("chRows").addEventListener("input", function(e){
+      var t = e.target;
+      if(!t || !t.dataset || !t.dataset.chNext) return;
+      CHG.next[t.dataset.chNext] = t.value;
+      chgRenderOutputs(true);
+      chgSaveDraft();
+    });
+    if($("chFeat38")) $("chFeat38").addEventListener("input", function(){
+      CHG.feat38 = this.value; CHG.featTouched = true;
+      chgRenderOutputs(false);
+      chgSaveDraft();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-chcopy]"), function(b){
+      b.addEventListener("click", function(){
+        var k = b.dataset.chcopy;
+        var id = k === "crm" ? "chOutCrm" : k === "danggeun" ? "chOutDg" : k === "bank" ? "chOutBk" : "chOutHm";
+        var name = k === "crm" ? "CRM·홈페이지 메모" : k === "danggeun" ? "당근 문구" : k === "bank" ? "부동산뱅크 요약" : "구홈페이지 확인 항목";
+        var v = $(id) ? $(id).value : "";
+        if(!v){ toast("매물을 먼저 고르고 변경 값을 입력하세요", true); return; }
+        copyText(v, name + " 복사했습니다");
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#chDoneBtns .chPill"), function(b){
+      b.addEventListener("click", function(){
+        if(!CHG.prop){ toast("먼저 ①에서 매물을 고르세요", true); return; }
+        var k = b.dataset.chdone;
+        CHG.done[k] = !CHG.done[k];
+        chgUpsertRecord(false);
+        chgRenderDone();
+      });
+    });
+    if($("btnChSave")) $("btnChSave").addEventListener("click", function(){
+      var rec = chgUpsertRecord(true);
+      if(rec) toast("💾 변경 이력에 기록했습니다 (" + rec.no + ")");
+    });
+    if($("btnChReset")) $("btnChReset").addEventListener("click", function(){
+      CHG.next = {}; CHG.featTouched = false; CHG.recordId = null;
+      CHG.done = { crm: false, danggeun: false, bank: false, home: false };
+      if(CHG.prop) CHG.feat38 = chgSuggestFeat38(CHG.prop, {});
+      chgSaveDraft(); chgRenderAll();
+      toast("이 매물 작업을 초기화했습니다");
+    });
+    if($("btnChHistClear")) $("btnChHistClear").addEventListener("click", function(){
+      if(!chgLoadHist().length){ toast("지울 이력이 없습니다"); return; }
+      if(!window.confirm("변경 이력을 모두 지울까요?")) return;
+      chgSaveHist([]); CHG.recordId = null; chgSaveDraft(); chgRenderHist();
+      toast("변경 이력을 모두 지웠습니다");
+    });
+    if($("chHist")) $("chHist").addEventListener("click", function(e){
+      var b = e.target.closest && e.target.closest("button[data-ch-hist]"); if(!b) return;
+      var id = b.dataset.id;
+      var list = chgLoadHist();
+      if(b.dataset.chHist === "del"){
+        list = list.filter(function(r){ return r.id !== id; });
+        chgSaveHist(list);
+        if(CHG.recordId === id){ CHG.recordId = null; chgSaveDraft(); }
+        chgRenderHist();
+        toast("이력을 삭제했습니다");
+        return;
+      }
+      var r = list.filter(function(x){ return x.id === id; })[0];
+      if(!r) return;
+      var p = (state.props || []).filter(function(x){ return String(x["매물번호"] || "") === String(r.no || "") && String(x["매물제목"] || "") === String(r.title || ""); })[0];
+      if(!p && r.snap) p = r.snap;
+      if(!p){ toast("이 매물을 장부에서 찾지 못했습니다", true); return; }
+      CHG.prop = JSON.parse(JSON.stringify(p));
+      CHG.cur = {}; CH_ITEMS.forEach(function(it){ CHG.cur[it.key] = chgTrim(it.cur(CHG.prop)); });
+      CHG.next = {};
+      (r.items || []).forEach(function(it){ CHG.next[it.key] = it.after; });
+      CHG.feat38 = r.feat38 || chgSuggestFeat38(CHG.prop, CHG.next); CHG.featTouched = true;
+      CHG.done = Object.assign({ crm: false, danggeun: false, bank: false, home: false }, r.done || {});
+      CHG.recordId = r.id;
+      chgSaveDraft(); chgRenderAll();
+      toast("이력을 불러왔습니다 (" + r.no + ")");
+    });
+    if($("btnChClearSel")) $("btnChClearSel").addEventListener("click", function(){ chgSelectProp(null); });
+    if($("btnChManual")) $("btnChManual").addEventListener("click", function(){
+      var on = $("chManual").hidden;
+      $("chManual").hidden = !on;
+      $("chManualApply").hidden = !on;
+      if(on) $("chmNo").focus();
+    });
+    if($("btnChManualApply")) $("btnChManualApply").addEventListener("click", function(){
+      var no = chgTrim($("chmNo").value), rg = chgTrim($("chmRegion").value), tt = chgTrim($("chmTitle").value);
+      if(!no && !tt){ toast("매물번호나 제목을 하나 이상 적어 주세요", true); return; }
+      chgSelectProp({ row: -1, "매물번호": no || "수동입력", "권역": rg, "매물제목": tt, "거래구분": "", "보증금_매매가": "", "월세": "", "전력": "", "가격설명": "", "호이스트유무": "", "호이스트제원": "", "입주날짜": "", "도로조건": "", "핵심특징": "", "상세지번": "", "해당층수": "", "전용평수": "" });
+      $("chManual").hidden = true; $("chManualApply").hidden = true;
+      toast("수동 매물로 작업을 시작합니다");
+    });
+  }
+  function chgEnter(){
+    if(!CHG._inited){ chgWire(); CHG._inited = true; }
+    if(!CHG.prop){
+      var d = chgLoadDraft();
+      if(d && d.prop && typeof d.prop === "object"){
+        CHG.prop = d.prop; CHG.cur = d.cur || {}; CHG.next = d.next || {};
+        CHG.feat38 = d.feat38 || ""; CHG.featTouched = !!d.featTouched;
+        CHG.done = Object.assign({ crm: false, danggeun: false, bank: false, home: false }, d.done || {});
+        CHG.recordId = d.recordId || null;
+      }
+    }
+    if(!state.props && state.url && state.pw && !DEMO){ loadProps(false).then(function(){ chgRenderAll(); }); }
+    chgRenderAll();
+  }
+
   /* 확인용 내보내기 — 브라우저 콘솔에서 인식·문구를 바로 검수할 때 */
   window.propMulti = {
     parse: function(text){ return parseRooms(text, readMultiCommon()); },
@@ -2634,6 +3290,13 @@
     desc: function(r){ return roomDesc(r, readMultiCommon()); },
     row: function(r){ return roomSheetRow(r, readMultiCommon()); },
     title: function(r){ return roomTitle(r, readMultiCommon()); }
+  };
+  window.__propChange = {
+    items: function(prop, cur, next){ return chgItems(prop, cur, next); },
+    build: function(prop, cur, next, feat38, d){ return chgBuild(prop, cur, next, feat38, d ? chgNow(d) : chgNow()); },
+    suggestFeat38: function(prop, next){ return chgSuggestFeat38(prop, next); },
+    featCheck: function(t){ return chgFeatCheck(t); },
+    state: function(){ return CHG; }
   };
 
   /* ══════════════ 시작 ══════════════ */
@@ -2647,6 +3310,12 @@
   loadConfig();
   resetAddForm();
   syncAdd(true);
+
+  /* 작업실에서 #change 로 바로 열면 조건변경 4채널 탭부터 */
+  (function(){
+    var h = String(location.hash || "").replace(/^#/, "").split("&")[0];
+    if(h === "change") setMode("change");
+  })();
 
   /* 임장 지도에서 넘어올 때 적어 둔 쪽지(같은 브라우저 저장소)를 먼저 읽습니다 */
   (function(){

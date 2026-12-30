@@ -556,6 +556,19 @@
       color: #be123c; word-break: break-word;
     }
     .gate-issues.warn { color: var(--amber); }
+    /* 🧪 12/29 확정 양식 자동 검사기 (FOOD-INTRO-STANDARD / PRECEDENT-PLAIN-LANGUAGE) */
+    .gate-badge.std { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .gate-badge.std.pass { background: var(--mint-bg); color: var(--brand); border-color: #a7f3d0; }
+    .std-box { border-left: 4px solid #f59e0b; }
+    .std-box.pass { border-left-color: var(--brand); }
+    .std-sum { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.55; margin-bottom: 4px; }
+    .std-sum.pass { color: var(--brand); }
+    .std-sum.warn { color: var(--amber); }
+    .std-checks { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+    .std-checks li { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.5; }
+    .std-checks li.ok { color: var(--brand); }
+    .std-checks li.ng { color: #be123c; }
+    .std-checks li small { color: var(--muted); font-weight: 600; margin-left: 4px; }
     .slot-bar {
       background: var(--surface); border: 1px solid var(--border);
       border-left: 4px solid var(--brand); border-radius: 13px;
@@ -937,6 +950,60 @@
     .clip-filter-btn.active .clip-cnt { background: rgba(255,255,255,0.22); color: #fff; }
     .clip-filter-hint { font-size: 11.5px; color: var(--muted); margin-left: auto; line-height: 1.4; }
     .clip-filter-hint b { color: var(--brand); }
+    /* 🧹 클립함 10건 상한 배지 · 정리 도우미 */
+    .clip-cap-bar {
+      display: flex; align-items: center; gap: 6px 9px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 9px 12px; margin: 0 0 10px; box-shadow: var(--shadow);
+      font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.5;
+    }
+    .clip-cap-bar.cap-near { border-color: #fde68a; background: #fffdf5; }
+    .clip-cap-bar.cap-full { border-color: #fecdd3; background: #fff8f8; }
+    .clip-cap-badge {
+      display: inline-flex; align-items: center; font-size: 13px; font-weight: 800;
+      border-radius: 999px; padding: 3px 11px; background: var(--mint-bg); color: var(--brand);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .clip-cap-bar.cap-near .clip-cap-badge { background: var(--amber-bg); color: var(--amber); }
+    .clip-cap-bar.cap-full .clip-cap-badge { background: #ffe4e6; color: #be123c; }
+    .clip-cap-state { font-weight: 700; }
+    .clip-cap-bar.cap-full .clip-cap-state { color: #be123c; font-weight: 800; }
+    .clip-cap-est { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .clip-cap-go {
+      margin-left: auto; border: 1px solid var(--brand); background: var(--brand); color: #fff;
+      border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .clip-clean {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden;
+    }
+    .clip-clean > summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 11px 14px;
+      font-size: 13px; font-weight: 800; color: #92400e; line-height: 1.45;
+      background: linear-gradient(135deg, #fff7e6 0%, #fffdf7 100%);
+    }
+    .clip-clean > summary::-webkit-details-marker { display: none; }
+    .clip-clean-inner { padding: 10px 14px 13px; display: grid; gap: 8px; }
+    .clip-clean-note { font-size: 12px; color: var(--text); line-height: 1.55; }
+    .clip-clean-note b { color: #92400e; }
+    .clip-clean-list { display: grid; gap: 6px; }
+    .clip-clean-item {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px;
+      background: var(--surface-soft); cursor: pointer;
+    }
+    .clip-clean-item.on { border-color: var(--brand); background: var(--mint-bg); }
+    .clip-clean-item input { width: 16px; height: 16px; accent-color: var(--brand); flex: none; }
+    .clip-clean-main { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .clip-clean-main b { font-size: 12.5px; color: var(--text); word-break: break-all; }
+    .clip-clean-main small { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .clip-clean-main em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--brand); }
+    .clip-clean-nodrive { font-size: 11px; font-weight: 700; color: #be123c; }
+    .clip-clean-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .clip-clean-sum { flex: 1 1 200px; font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.5; }
+    .clip-clean-sum b { color: var(--brand); }
     .clip-list { display: grid; gap: 12px; margin-bottom: 10px; }
     .clip-card {
       display: flex; gap: 14px; align-items: stretch;
@@ -1235,6 +1302,23 @@
             <li><b>④ 광고·협찬 설정</b> — 체험단·협찬 글이면 <b>ON</b>.</li>
           </ul>
           <div class="clip-guide-warn">⚠️ <b>등록 예약(최대 30일)</b>은 PC 전용입니다. PC에서 만든 <b>초안은 모바일과 공유되지 않습니다.</b></div>
+        </div>
+      </details>
+
+      <div class="clip-cap-bar" id="clipCapBar">클립 용량 확인 중...</div>
+
+      <details class="clip-clean" id="clipCleanBox">
+        <summary>
+          <span>🧹 클립함 정리 도우미 — 10건 상한 · 오래된 클립 후보 고르기</span>
+          <span class="clip-guide-caret"></span>
+        </summary>
+        <div class="clip-clean-inner">
+          <div class="clip-clean-note">여기서는 <b>실제 파일을 지우지 않습니다</b>. 오래된·발행 완료 클립을 골라 정리 후보로 체크하면 드라이브 원본 링크를 확인해 주고, 정리 명령·요청문을 복사해 드립니다. 삭제는 드라이브 원본 확인 후 직접 진행하세요.</div>
+          <div class="clip-clean-list" id="clipCleanList"></div>
+          <div class="clip-clean-foot">
+            <span class="clip-clean-sum" id="clipCleanSum"></span>
+            <button type="button" class="clip-filter-btn" id="btnClipCleanCopy" onclick="copyClipCleanRequest()">📋 정리 명령·요청문 복사</button>
+          </div>
         </div>
       </details>
 
@@ -2349,6 +2433,8 @@
       let headTxt = `${list.length}편 · 발행 대기 ${list.length - done}편 · 발행 완료 ${done}편`;
       const kwN = kwPendingCountForTab();
       if (kwN > 0) headTxt += ` · 🏷️ 줄임말 주의 ${kwN}건`;
+      const stdN = list.filter(p => !isPublished(p) && p._std && p._std.issues && p._std.issues.length).length;
+      if (stdN > 0) headTxt += ` · 🧪 양식 점검 ${stdN}건`;
       s.textContent = headTxt;
     }
     function showActiveForTab() {
@@ -3142,20 +3228,21 @@
       await Promise.all(postsCache.map(async (p) => {
         if(p._chars != null && p._gate) return;
         const hit = bodyLenCache[p.slug];
-        if(hit){ p._chars = hit.chars; p._bodyCache = hit.body; p._gate = hit.gate || checkPostGate(p, hit.body, hit.chars); return; }
+        if(hit){ p._chars = hit.chars; p._bodyCache = hit.body; p._gate = hit.gate || checkPostGate(p, hit.body, hit.chars); p._std = hit.std !== undefined ? hit.std : checkPostStandard(p, hit.body); return; }
         try{
           const isFood = (postCatKey(p) === 'food');
           const cnt = (raw) => isFood ? countFoodChars(raw) : countChars(raw);
-          if(p.body){ p._chars = cnt(p.body); p._gate = checkPostGate(p, p.body, p._chars); return; }
-          if(!p.body_url){ p._gate = checkPostGate(p, '', 0); return; }
+          if(p.body){ p._chars = cnt(p.body); p._gate = checkPostGate(p, p.body, p._chars); p._std = checkPostStandard(p, p.body); return; }
+          if(!p.body_url){ p._gate = checkPostGate(p, '', 0); p._std = null; return; }
           const r = await fetch(`${p.body_url}?t=${Date.now()}`);
-          if(!r.ok){ p._gate = checkPostGate(p, '', 0); return; }
+          if(!r.ok){ p._gate = checkPostGate(p, '', 0); p._std = null; return; }
           const t = await r.text();
           p._bodyCache = t;
           p._chars = cnt(t);
           p._gate = checkPostGate(p, t, p._chars);
-          if(p.slug) bodyLenCache[p.slug] = { chars: p._chars, body: t, gate: p._gate };
-        }catch(e){ p._gate = checkPostGate(p, '', 0); }
+          p._std = checkPostStandard(p, t);
+          if(p.slug) bodyLenCache[p.slug] = { chars: p._chars, body: t, gate: p._gate, std: p._std };
+        }catch(e){ p._gate = checkPostGate(p, '', 0); p._std = null; }
       }));
     }
 
@@ -3676,6 +3763,7 @@
         const cb = charBadge(p._chars, postCatKey(p));
         const charTxt = (p._chars != null) ? ` · <span class="char-badge ${cb.cls}" style="padding:1px 7px;font-size:10.5px;">${fmtNum(p._chars)}자 ${cb.short}</span>` : '';
         const gateTxt = p._gate ? ` · ${gateBadgeHtml(p._gate)}` : '';
+        const stdTxt = stdBadgeHtml(p._std);
         const slotTxt = (!pub && slotByIx[i]) ? `<span class="slot">⏰ ${slotLabel(slotByIx[i], false)}</span>` : '';
         const catChip = (postCatKey(p) === 'factory') ? '<span class="cat-chip">🏭 공장</span>' : '';
         const recLine = newsRecLineHtml(p, rankMap[i] || null, !pub);
@@ -3689,7 +3777,7 @@
           <span class="pill-top"><span class="pill-title">${catChip}${gateEsc(p.short_title || p.title)}${pub ? '<span class="pb">발행</span>' : ''}</span>${dupBadge}${postBadgesHtml(p)}</span>
           ${recLine}
           ${recWhy}
-          <small>${p.date || ''} · 이미지 ${(p.images || []).length}장${gateTxt}${charTxt} ${slotTxt}</small>
+          <small>${p.date || ''} · 이미지 ${(p.images || []).length}장${gateTxt}${stdTxt ? ' · ' + stdTxt : ''}${charTxt} ${slotTxt}</small>
           ${dupLine}
         </button>`;
       };
@@ -4066,6 +4154,145 @@
       renderClips();
     }
 
+    /* ============================================================
+       🧹 클립함 10건 상한 배지 · 정리 도우미 (2026-12-30 EFFICIENCY-UPGRADE)
+       · clips/index.json size_bytes 합산 (없으면 25MB 추정) → "10 / 10건 · 약 164MB"
+       · 상한(10건) 도달/임박 경고 · 오래된 클립 후보 체크 → 드라이브 원본 링크 확인
+       · 정리 명령·요청문 복사 (실제 파일 삭제는 하지 않는다 — 후보 정리만)
+       ============================================================ */
+    const CLIP_CAP = 10;
+    const CLIP_DEFAULT_BYTES = 25 * 1024 * 1024;
+    const CLIP_CLEAN_LS_KEY = 'woori_clip_clean_sel_v1';
+    let clipCleanSel = {};
+    try {
+      const rawSel = JSON.parse(localStorage.getItem(CLIP_CLEAN_LS_KEY) || '{}');
+      clipCleanSel = (rawSel && typeof rawSel === 'object' && !Array.isArray(rawSel)) ? rawSel : {};
+    } catch (e) { clipCleanSel = {}; }
+    function clipSaveCleanSel(){ try { localStorage.setItem(CLIP_CLEAN_LS_KEY, JSON.stringify(clipCleanSel)); } catch (e) {} }
+    function clipHasSize(c){ const n = Number(c && c.size_bytes); return isFinite(n) && n > 0; }
+    function clipBytes(c){ return clipHasSize(c) ? Number(c.size_bytes) : CLIP_DEFAULT_BYTES; }
+    function clipFmtMb(bytes){
+      const mb = Math.max(0, Number(bytes) || 0) / 1048576;
+      if (mb >= 100) return Math.round(mb) + 'MB';
+      return (Math.round(mb * 10) / 10).toFixed(1).replace(/\.0$/, '') + 'MB';
+    }
+    function clipTotalBytes(){ return (clipsCache || []).reduce((s, c) => s + clipBytes(c), 0); }
+    function renderClipCap(){
+      const bar = document.getElementById('clipCapBar');
+      if (!bar) return;
+      const total = clipsCache.length;
+      const bytes = clipTotalBytes();
+      const estN = clipsCache.filter(c => !clipHasSize(c)).length;
+      const cls = total >= CLIP_CAP ? 'cap-full' : (total >= CLIP_CAP - 2 ? 'cap-near' : 'cap-ok');
+      const stateTxt = total >= CLIP_CAP
+        ? ('⚠️ ' + CLIP_CAP + '건 상한 도달 — 오래된 클립을 정리해야 새 클립을 올릴 수 있습니다')
+        : (total >= CLIP_CAP - 2 ? ('⚠️ 상한 임박 — ' + (CLIP_CAP - total) + '건 더 올리면 ' + CLIP_CAP + '건 상한')
+        : ('여유 ' + (CLIP_CAP - total) + '건 남음'));
+      bar.className = 'clip-cap-bar ' + cls;
+      bar.innerHTML = `<span class="clip-cap-badge">${total} / ${CLIP_CAP}건 · 약 ${clipFmtMb(bytes)}</span>` +
+        `<span class="clip-cap-state">${stateTxt}</span>` +
+        (estN ? `<span class="clip-cap-est">용량 미등록 ${estN}건은 25MB로 추정</span>` : '') +
+        (total >= CLIP_CAP ? '<button type="button" class="clip-cap-go" onclick="openClipClean()">🧹 정리 도우미 열기</button>' : '');
+    }
+    function openClipClean(){
+      const d = document.getElementById('clipCleanBox');
+      if (d) {
+        d.open = true;
+        try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      }
+      renderClipClean();
+    }
+    function clipCleanCandidates(){
+      /* 오래된 순(created_at 오름차순)으로 정리 후보를 보여 준다 */
+      return clipsCache.map((c, i) => ({ c: c, i: i })).sort((a, b) => {
+        const da = String(a.c.created_at || ''), db = String(b.c.created_at || '');
+        if (da !== db) return da < db ? -1 : 1;
+        return b.i - a.i;
+      });
+    }
+    function renderClipClean(){
+      const list = document.getElementById('clipCleanList');
+      if (!list) return;
+      const cands = clipCleanCandidates();
+      if (!cands.length) {
+        list.innerHTML = '<div class="clip-clean-note">등록된 클립이 없습니다.</div>';
+        paintClipCleanSum();
+        return;
+      }
+      list.innerHTML = cands.map((o, n) => {
+        const c = o.c;
+        const slug = String(c.slug || ('clip-' + o.i));
+        const on = !!clipCleanSel[slug];
+        const pub = clipIsPublished(c);
+        const drive = String(c.drive_url || '').trim();
+        const meta = [String(c.created_at || ''), clipFmtMb(clipBytes(c)), pub ? '발행완료' : '미발행', clipHasSize(c) ? '' : '용량 추정'].filter(Boolean).join(' · ');
+        const chkId = 'clipCleanChk' + n;
+        return `<div class="clip-clean-item ${on ? 'on' : ''}" data-clean-slug="${gateEsc(slug)}">
+          <input type="checkbox" id="${chkId}" ${on ? 'checked' : ''} onchange="toggleClipClean('${gateEsc(slug)}', this.checked)">
+          <label class="clip-clean-main" for="${chkId}"><b>${gateEsc(slug)}</b><small>${gateEsc(String(c.title || ''))}</small><em>${gateEsc(meta)}</em></label>
+          ${drive ? `<a class="clip-act" href="${gateEsc(drive)}" target="_blank" rel="noopener">↗ 드라이브 원본</a>`
+                  : `<span class="clip-clean-nodrive">drive_url 미등록 · 드라이브에서 직접 확인</span>`}
+        </div>`;
+      }).join('');
+      paintClipCleanSum();
+    }
+    function paintClipCleanSum(){
+      const sum = document.getElementById('clipCleanSum');
+      if (!sum) return;
+      const sel = clipsCache.filter(c => clipCleanSel[String(c.slug || '')]);
+      const bytes = sel.reduce((s, c) => s + clipBytes(c), 0);
+      const after = clipsCache.length - sel.length;
+      sum.innerHTML = sel.length
+        ? `선택 <b>${sel.length}건</b> · 약 <b>${clipFmtMb(bytes)}</b> 정리 예상 → 남는 클립 <b>${after} / ${CLIP_CAP}건</b>`
+        : '정리 후보를 체크하면 예상 용량과 정리 요청문이 만들어집니다.';
+    }
+    function toggleClipClean(slug, on){
+      if (on) clipCleanSel[slug] = true; else delete clipCleanSel[slug];
+      clipSaveCleanSel();
+      renderClipClean();
+    }
+    function buildClipCleanRequest(){
+      const sel = clipsCache.map((c, i) => ({ c: c, i: i })).filter(o => clipCleanSel[String(o.c.slug || '')])
+        .sort((a, b) => String(a.c.created_at || '').localeCompare(String(b.c.created_at || '')));
+      const total = clipsCache.length;
+      const bytes = sel.reduce((s, o) => s + clipBytes(o.c), 0);
+      let nowK = '';
+      try {
+        const d = new Date();
+        nowK = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d) + ' ' +
+          new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
+      } catch (e) {}
+      const L = [];
+      L.push('[클립함 정리 요청] ' + nowK + ' KST');
+      L.push('현재 ' + total + ' / ' + CLIP_CAP + '건 · 약 ' + clipFmtMb(clipTotalBytes()));
+      if (!sel.length) {
+        L.push('정리 후보가 선택되지 않았습니다. [🧹 클립함 정리 도우미]에서 오래된 클립을 체크하세요.');
+        return L.join('\n');
+      }
+      L.push('정리 후보 ' + sel.length + '건 · 약 ' + clipFmtMb(bytes) + ' (정리 후 ' + (total - sel.length) + ' / ' + CLIP_CAP + '건)');
+      sel.forEach(o => {
+        const c = o.c;
+        const d = String(c.drive_url || '').trim();
+        L.push('- clips/' + String(c.slug || '') + ' | ' + String(c.created_at || '') + ' | 약 ' + clipFmtMb(clipBytes(c)) + ' | 드라이브 원본: ' + (d || 'drive_url 미등록 (드라이브에서 직접 확인)'));
+      });
+      L.push('');
+      L.push('실행 절차 (로컬 저장소 work/factory3_repo, main 브랜치)');
+      L.push('1) git fetch origin && git reset --hard origin/main');
+      L.push('2) 드라이브 원본 폴더에 final.mp4가 있는지 편마다 확인 (위 링크)');
+      L.push('3) 후보 폴더 삭제: rm -rf ' + sel.map(o => "'clips/" + String(o.c.slug || '') + "'").join(' '));
+      L.push('4) clips/index.json 배열에서 위 slug 항목 삭제 (다른 항목은 그대로)');
+      L.push('5) git add -A && git commit -m "Prune old clips: ' + sel.length + '건 정리 (' + (total - sel.length) + '/' + CLIP_CAP + ')" && git push origin main');
+      L.push('6) GitHub Actions pages-build-deployment success 확인 + clips/index.json 라이브 HTTP 200 확인');
+      L.push('');
+      L.push('※ cover.jpg·naver_clip.txt·insta_caption.txt는 용량이 작으니 남겨도 됩니다. final.mp4는 드라이브 원본 확인 후에만 지웁니다.');
+      return L.join('\n');
+    }
+    function copyClipCleanRequest(){
+      const txt = buildClipCleanRequest();
+      window.__lastClipCleanRequest = txt;
+      copyText(txt, '클립 정리 요청문');
+    }
+
     const CLIP_STATUS_LABEL = { ready: '공개 준비 완료', draft: '준비 중', done: '발행 완료' };
 
     function clipAbsUrl(u){
@@ -4170,6 +4397,8 @@
       if (sub) sub.textContent = total
         ? (total + '편 · 미발행 ' + unpubN + '편 · 발행완료 ' + pubN + '편')
         : (clipsFetching ? '불러오는 중...' : '0편');
+      renderClipCap();
+      renderClipClean();
       if (!list) return;
       if (!total) {
         list.innerHTML = '<div class="post-box">아직 등록된 클립이 없습니다. clips/index.json에 편을 추가하면 여기에 카드가 나옵니다.</div>';
@@ -4522,6 +4751,162 @@
     window.pbToggle = pbToggle;
     window.pbResetChecks = pbResetChecks;
 
+    /* ============================================================
+       🧪 12/29 확정 양식 자동 검사기 (2026-12-30 EFFICIENCY-UPGRADE)
+       · FOOD-INTRO-STANDARD-20261229 — 맛집·체험단·일상 도입부/금지 표현 검사
+       · PRECEDENT-PLAIN-LANGUAGE-20261229 — 판례 사건번호 1회·법률 용어 검사
+       ============================================================ */
+    /* ==== STD-CHECK-BEGIN ==== */
+    const STD_GREETING = '안녕하세요, 인천 서구에서 공장·창고 부동산을 하는 김소장입니다.';
+    const STD_EXP_PHRASE = '협찬은 받아도 절대 꾸며내지 않습니다.';
+    const STD_OWN_PHRASE = '직접 내 돈 내고 먹어본 솔직한 후기입니다.';
+    const STD_LEGAL_TERMS = ['원고','피고','소외인','원심','상고기각','청구기각','부당이득','연체차임','반소','상계','동시이행','자동채권','채권양도','유치권','근저당','원상회복','명도','점유','가집행','파기환송','귀책사유','배액배상','임대인','임차인','소멸시효','청구권'];
+    function stdIsSubtitleLine(line){
+      const s = String(line || '').trim();
+      if (!s) return false;
+      const c = s.codePointAt(0);
+      if (!(c >= 0x2000)) return false;
+      if (c >= 0xAC00 && c <= 0xD7A3) return false;
+      if (/^[\-•·✔✅#※\[\]]/.test(s)) return false;
+      return true;
+    }
+    function stdSplitIntro(body){
+      const lines = String(body || '').replace(/\r\n?/g, '\n').split('\n');
+      let gi = -1;
+      for (let i = 0; i < lines.length; i++) {
+        if (/^\s*안녕하세요[^\n]*김소장입니다/.test(lines[i])) { gi = i; break; }
+      }
+      let si = -1;
+      for (let i = (gi >= 0 ? gi + 1 : 0); i < lines.length; i++) {
+        if (stdIsSubtitleLine(lines[i])) { si = i; break; }
+      }
+      return lines.slice(gi >= 0 ? gi + 1 : 0, si >= 0 ? si : lines.length).join('\n');
+    }
+    function stdSameEndingRuns(text){
+      const runs = [];
+      const paras = String(text || '').split(/\n\s*\n/);
+      paras.forEach(par => {
+        const lines = par.split('\n').map(x => x.trim()).filter(Boolean);
+        let prev = '', cnt = 0;
+        lines.forEach(line => {
+          if (/^\[(?:사진|영상)/.test(line) || /^[#✔•]/.test(line)) { prev = ''; cnt = 0; return; }
+          const sents = line.split(/(?<=[.?!])\s+/).map(x => x.trim()).filter(x => x.length >= 10);
+          sents.forEach(s => {
+            const m = s.match(/([가-힣]{2,4})[.!?]?$/);
+            const e = m ? m[1] : '';
+            if (e && e === prev) cnt++; else { prev = e; cnt = 1; }
+            if (cnt === 3) runs.push(e);
+          });
+        });
+      });
+      return runs;
+    }
+    function stdCheckFood(p, body){
+      const issues = [], checks = [];
+      const add = (level, msg) => issues.push({ level, msg });
+      const b = String(body || '');
+      const cat = String((p && p.category) || '');
+      const isExp = /체험단/.test(cat) || /^\s*\[[^\]]*스폰서\s*배너/m.test(b);
+      const hasGreet = b.includes(STD_GREETING);
+      checks.push({ ok: hasGreet, label: '통일 인삿말', note: hasGreet ? '' : '안녕하세요, 인천 서구에서 공장·창고 부동산을 하는 김소장입니다.' });
+      if (!hasGreet) add('warn', '통일 인삿말 없음: "안녕하세요, 인천 서구에서 공장·창고 부동산을 하는 김소장입니다."');
+      if (isExp) {
+        const hasExp = b.includes(STD_EXP_PHRASE);
+        checks.push({ ok: hasExp, label: '체험단 신뢰 선언', note: hasExp ? '' : STD_EXP_PHRASE });
+        if (!hasExp) add('warn', '체험단 신뢰 선언 없음: "협찬은 받아도 절대 꾸며내지 않습니다."');
+      } else {
+        const hasOwn = b.includes(STD_OWN_PHRASE);
+        checks.push({ ok: hasOwn, label: '내돈내산 선언', note: hasOwn ? '' : '일상·제품 리뷰는 해당 없음' });
+      }
+      const intro = stdSplitIntro(b);
+      const priceHits = intro.match(/\d[\d,]*\s*(?:만\s*)?원|만\s*원|합계|1인당/g) || [];
+      const priceOk = !priceHits.length;
+      checks.push({ ok: priceOk, label: '도입부 메뉴·가격·합계 없음', note: priceOk ? '' : [...new Set(priceHits)].slice(0, 5).join(', ') });
+      if (!priceOk) add('warn', `도입부(첫 소제목 전)에 메뉴·가격·합계 표현 ${priceHits.length}건: ${[...new Set(priceHits)].slice(0, 4).join(', ')}`);
+      const dashN = (b.match(/[\u2014\u2013\u2015]/g) || []).length + (b.match(/(?:^|[^\w가-힣])ㅡ+(?=$|[^\w가-힣])/gm) || []).length;
+      checks.push({ ok: !dashN, label: '긴 줄표·대시 없음', note: dashN ? dashN + '건' : '' });
+      if (dashN) add('warn', `긴 줄표·대시 ${dashN}건 → 쉼표·마침표·괄호로 교체`);
+      const vouchHits = b.match(/체험권|지원금|제공\s*받아|제공받아|협찬\s*금액|원어치|링블\s*포인트|차액/g) || [];
+      checks.push({ ok: !vouchHits.length, label: '체험권·지원금 언급 없음', note: vouchHits.length ? [...new Set(vouchHits)].slice(0, 4).join(', ') : '' });
+      if (vouchHits.length) add('warn', `체험권·지원 금액 언급 ${vouchHits.length}건: ${[...new Set(vouchHits)].slice(0, 4).join(', ')}`);
+      const aiHits = b.match(/호기심이\s*생겼습니다|다채로운|살펴보겠습니다|알아보겠습니다|결론적으로|요약하자면|종합하면|도움이\s*되셨으면/g) || [];
+      const runs = stdSameEndingRuns(b);
+      const toneOk = !aiHits.length && !runs.length;
+      checks.push({ ok: toneOk, label: 'AI 문체·같은 어미 3연속 없음',
+        note: toneOk ? '' : [...new Set(aiHits)].concat(runs.map(x => "'" + x + "' 3연속")).slice(0, 4).join(', ') });
+      if (aiHits.length) add('warn', `딱딱한 AI 문체 ${aiHits.length}건: ${[...new Set(aiHits)].slice(0, 4).join(', ')}`);
+      if (runs.length) add('warn', `같은 어미 3문장 연속: ${[...new Set(runs)].map(x => "'" + x + "'").join(', ')}`);
+      const status = issues.some(i => i.level === 'fail') ? 'fail' : (issues.length ? 'warn' : 'pass');
+      return { type: 'food', label: 'FOOD-INTRO-STANDARD-20261229', status, issues, checks, isExp, introChars: intro.replace(/\s+/g, '').length };
+    }
+    function stdCheckPrecedent(p, body){
+      const issues = [], checks = [];
+      const add = (level, msg) => issues.push({ level, msg });
+      const b = String(body || '');
+      const cns = b.match(/\d{4}[가-힣]{1,3}\d+/g) || [];
+      const refLine = b.match(/^\s*참고\s*:.*$/m);
+      let caseOk = true, caseNote = '';
+      if (cns.length > 1) {
+        caseOk = false;
+        caseNote = `사건번호 ${cns.length}회 표기`;
+        add('warn', `사건번호 ${cns.length}회 표기 → 맨 아래 "참고:" 1줄만 남기고 본문·요약에서 빼기 (${[...new Set(cns)].slice(0, 4).join(', ')})`);
+      } else if (cns.length === 1 && !(refLine && /\d{4}[가-힣]{1,3}\d+/.test(refLine[0]))) {
+        caseOk = false; caseNote = '참고: 1줄 밖에 있음';
+        add('warn', '사건번호 1회가 맨 아래 "참고:" 1줄에 없음');
+      } else if (cns.length === 0) {
+        caseOk = false; caseNote = '사건번호 없음';
+        add('warn', '사건번호 없음 → 맨 아래 "참고: 대법원 YYYY년 판결 (사건번호)" 1줄 추가');
+      }
+      checks.push({ ok: caseOk, label: '사건번호 참고 1줄만', note: caseNote });
+      const hits = [];
+      STD_LEGAL_TERMS.forEach(t => { const n = (b.match(new RegExp(t, 'g')) || []).length; if (n) hits.push({ term: t, n: n }); });
+      const total = hits.reduce((s, x) => s + x.n, 0);
+      const selHits = hits.filter(x => x.term !== '임대인' && x.term !== '임차인');
+      const selTotal = selHits.reduce((s, x) => s + x.n, 0);
+      const legalOk = total < 3 && selTotal < 2;
+      const topHits = hits.sort((a, b) => b.n - a.n).slice(0, 5).map(x => x.term + ' ' + x.n).join(', ');
+      checks.push({ ok: legalOk, label: '어려운 법률 용어 최소화', note: total ? (total + '회: ' + topHits) : '없음' });
+      if (total >= 3) add('warn', `어려운 법률 용어 ${total}회 → 쉬운 말로 풀어쓰기 (${topHits})`);
+      else if (selTotal >= 2) add('warn', `어려운 법률 용어 ${selTotal}회 → 한 번 더 확인 (${selHits.map(x => x.term + ' ' + x.n).join(', ')})`);
+      const status = issues.some(i => i.level === 'fail') ? 'fail' : (issues.length ? 'warn' : 'pass');
+      return { type: 'precedent', label: 'PRECEDENT-PLAIN-LANGUAGE-20261229', status, issues, checks, caseNoCount: cns.length, legalCount: total, legalHits: hits };
+    }
+    function checkPostStandard(p, body){
+      const cat = String((p && p.category) || '');
+      const slug = String((p && p.slug) || '').toLowerCase();
+      if (/판례|중개실무/.test(cat) || slug.includes('precedent')) return stdCheckPrecedent(p, body);
+      if (/맛집|체험단|일상|내돈내산|카페|미용실|헤어/.test(cat)) return stdCheckFood(p, body);
+      return null;
+    }
+    /* ==== STD-CHECK-END ==== */
+    window.__stdCheck = { food: stdCheckFood, precedent: stdCheckPrecedent, run: checkPostStandard };
+    window.__clipCap = { cap: CLIP_CAP, bytes: clipBytes, total: clipTotalBytes, fmt: clipFmtMb, buildRequest: buildClipCleanRequest };
+    function stdBadgeHtml(std){
+      if (!std || !std.issues.length) return '';
+      const tip = std.issues.map(i => (i.level === 'fail' ? '❌ ' : '⚠️ ') + i.msg).join('\n');
+      return `<span class="gate-badge std" title="${gateEsc(tip)}">🧪 양식 ${std.issues.length}건</span>`;
+    }
+    function renderStdBox(p, std){
+      if (!std) return '';
+      const pass = std.status === 'pass';
+      const head = pass ? '✅ 12/29 확정 양식 기준을 모두 통과했습니다.' : `⚠️ 점검할 항목 ${std.issues.length}건 — 아래 내용을 확인하세요.`;
+      const checks = (std.checks || []).map(c =>
+        `<li class="${c.ok ? 'ok' : 'ng'}">${c.ok ? '✔' : '✕'} ${gateEsc(c.label)}${c.note ? `<small>${gateEsc(c.note)}</small>` : ''}</li>`).join('');
+      return `
+        <div class="post-box std-box ${pass ? 'pass' : ''}">
+          <div class="post-sec-title">
+            <span>🧪 12/29 확정 양식 검사 ${stdBadgeHtml(std)}</span>
+            <span class="hook-rule">${gateEsc(std.label)}</span>
+          </div>
+          <div class="std-sum ${std.status}">${head}</div>
+          ${gateIssuesHtml({ status: std.status, issues: std.issues })}
+          <ul class="std-checks">${checks}</ul>
+          ${std.type === 'food' ? `<div class="copy-hint">도입부 = 인삿말 다음부터 첫 이모지 소제목(📍 매장 정보 등) 직전까지 (${fmtNum(std.introChars)}자).</div>`
+            : `<div class="copy-hint">사건번호는 글 전체에서 1번, 맨 아래 <b>참고:</b> 1줄만. 본문·요약·제목·총평에는 다시 쓰지 않습니다.</div>`}
+          ${isPublished(p) ? `<div class="copy-hint">이 글은 기발행 글이라 확정 기준 적용 예외입니다(참고용).</div>` : ''}
+        </div>`;
+    }
+
     async function renderPostDetail(idx) {
       activePostIdx = idx;
       renderPostPills();
@@ -4545,6 +4930,8 @@
       const chars = (p._chars != null) ? p._chars : (postCatKey(p) === 'food' ? countFoodChars(bodyText) : countChars(bodyText));
       if(p._chars == null) p._chars = chars;
       if(!p._gate || p._gate.chars !== chars) p._gate = checkPostGate(p, bodyText, chars);
+      p._std = checkPostStandard(p, bodyText);
+      const std = p._std;
       const gate = p._gate;
       const cb = charBadge(chars, postCatKey(p));
       const alert = p && p.slug ? postAlerts[p.slug] : null;
@@ -4583,6 +4970,8 @@
         ${recDetailHtml}
 
         ${alertHtml}
+
+        ${renderStdBox(p, std)}
 
         <div class="action-bar">
           <button type="button" class="btn-insta" id="instaSendBtn" onclick="sendToMongsil()">📸 몽실이 인스타로 보내기</button>
