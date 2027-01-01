@@ -1160,6 +1160,61 @@
       "bg_dhash": 1375589357897516802,
       "thumb_sha256": "2e4b0e8dbcc46830849ed5edc066cb6b5772355c25929b198f92682ec33b1a1a",
       "thumb_dhash": 2176992597066272262
+    },
+    "2027-01-01-local-migration-tax-exemption-second-home": {
+      "template": "impact_cover_localmigration",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "impact_cover:big:localmigration",
+      "thumb_url": "posts/2027-01-01-local-migration-tax-exemption-second-home/thumb.png",
+      "bg_sha256": "ae410bd992277af43d5c8168923fd2f4a5ad9529a9d51ac28e7d162cba423682",
+      "bg_dhash": 17375455276391465218,
+      "thumb_sha256": "a27922ea005197dd84e5d888f62c93569218b226121f8c84c1b76dd78f0ccc5b",
+      "thumb_dhash": 11427517041150531593
+    },
+    "2027-01-01-nts-standard-market-value-officetel-commercial": {
+      "template": "magazine_cover_ntsvalue",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:ntsvalue",
+      "thumb_url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/thumb.png",
+      "bg_sha256": "3f342166461cb322f64f73b7622df5e605899e88c0a8d4440609c645a97a67c6",
+      "bg_dhash": 17042450822976032993,
+      "thumb_sha256": "d05baacc0c537c4780a8e61b50c76826beac252b7f6d94283bee6523a80d0f0e",
+      "thumb_dhash": 4229694158172531416
+    },
+    "2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans": {
+      "template": "chart_cover_jeonse99",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "chart_cover:big:jeonse99",
+      "thumb_url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/thumb.png",
+      "bg_sha256": "b11388a19a6fcbcd1fbcc2ff845bbc2ec036e40ed96732987ab902fbaac7f8d5",
+      "bg_dhash": 17796213401418474510,
+      "thumb_sha256": "ac51a5447e821a39b73c79173c2e46676ab4be5fdaacbfdff779273a8c4abe70",
+      "thumb_dhash": 12455437552053993989
+    },
+    "2027-01-01-remodeling-consent-70-banpo-hyundai-charge": {
+      "template": "split_cover_remodel70",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "split_cover:big:remodel70",
+      "thumb_url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/thumb.png",
+      "bg_sha256": "57b724b2f3011a6fbd6949ce56136e07af17be3c4b589e8f8cb5a9540548b193",
+      "bg_dhash": 17362171332422900113,
+      "thumb_sha256": "50fb682f428d123454f4f8bf054dc1513fb24d4739f3a52b90d89be3891cb21d",
+      "thumb_dhash": 16485081764935894564
+    },
+    "2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027": {
+      "template": "poster_cover_bucheon345",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "poster_cover:big:bucheon345",
+      "thumb_url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/thumb.png",
+      "bg_sha256": "110747fb9852c36309ca1cf915ed3bafcf245125524dc3c2ecc7732f6458f131",
+      "bg_dhash": 9691908653724123364,
+      "thumb_sha256": "7a1aae0a203060a3e837a3da6023e6ba512a91314a72d12fe222e8c111d12f51",
+      "thumb_dhash": 13703627999093830774
     }
   }
 }

@@ -1,5 +1,355 @@
 [
  {
+  "slug": "2027-01-01-local-migration-tax-exemption-second-home",
+  "date": "2027-01-01",
+  "category": "부동산 뉴스·정책",
+  "short_title": "조세특례제한법 제71조의3(법률 제22152호·2026.12.22 공포) 2027.1.1 시행 · 60세 이상 50%(한도 5억)·60세 미만 지방주택 취득 이주 25%(한도 2억) · 2028년 30%/15% · 보유 중 5년 거주+양도일 현재 2년 계속 거주 · 양도 전후 6개월 이주 · 5년 내 수도권 재취득·재이주 추징 · 지방 세컨드홈 접경지·인구감소관심지역 공시가격 4억→6억, 취득기한 2029년 말",
+  "title": "수도권 집 팔고 지방 이주하면 양도세 최대 5억 감면…1월 1일 오늘부터",
+  "alt_titles": [
+   "60세 이상 50%·60세 미만 25%…수도권 1주택 지방 이주 양도세 감면, 1월 1일 시행",
+   "지방 세컨드홈 공시가격 4억→6억, 취득기한 2029년 말까지…세부 범위는 2월 시행령",
+   "5년 거주에 2년 계속 거주, 양도 전후 6개월 이주…양도세 감면 받으려면"
+  ],
+  "body_url": "posts/2027-01-01-local-migration-tax-exemption-second-home/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2027-01-01-local-migration-tax-exemption-second-home/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2027-01-01-local-migration-tax-exemption-second-home/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/8",
+    "url": "posts/2027-01-01-local-migration-tax-exemption-second-home/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/8",
+    "url": "posts/2027-01-01-local-migration-tax-exemption-second-home/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/8",
+    "url": "posts/2027-01-01-local-migration-tax-exemption-second-home/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/8",
+    "url": "posts/2027-01-01-local-migration-tax-exemption-second-home/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/8",
+    "url": "posts/2027-01-01-local-migration-tax-exemption-second-home/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/8",
+    "url": "posts/2027-01-01-local-migration-tax-exemption-second-home/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "슬라이드 7/8",
+    "url": "posts/2027-01-01-local-migration-tax-exemption-second-home/slide-7.png",
+    "filename": "slide-7.png"
+   },
+   {
+    "label": "슬라이드 8/8",
+    "url": "posts/2027-01-01-local-migration-tax-exemption-second-home/slide-8.png",
+    "filename": "slide-8.png"
+   }
+  ],
+  "priority_score": 95,
+  "priority_reason": "조세특례제한법 제71조의3(법률 제22152호, 2026.12.22 공포, 2027.1.1 시행): 수도권 주택을 팔고 지방 이주하는 1세대 1주택자 양도세 감면. 60세 이상 2027년 50%(한도 5억)·2028년 30%(3억), 60세 미만 지방 주택 취득 이주 2027년 25%(2억)·2028년 15%(1억). 보유 중 5년 이상 거주+양도일 현재 2년 이상 계속 거주, 특수관계인 외 양도, 양도일 전후 6개월 이주, 5년 내 수도권 재취득·재이주·양도 주택 재취득 시 추징. 지방 세컨드홈 접경지·비수도권 인구감소관심지역 4억→6억, 추가 비수도권 지역 4억 이하, 비수도권 인구감소지역 9억 유지, 취득기한 2029년 말까지, 2027.2 정기 시행령에서 세부 지역 확정",
+  "thumb_template": "impact_cover_localmigration",
+  "thumb_template_label": "① 임팩트형(트랙 A · 하단 딥네이비 밴드)",
+  "thumb_bg": "impact_cover:big:localmigration"
+ },
+ {
+  "slug": "2027-01-01-nts-standard-market-value-officetel-commercial",
+  "date": "2027-01-01",
+  "category": "부동산 뉴스·정책",
+  "short_title": "국세청 2026.12.31 정기 고시 · 전국 오피스텔 -0.47%·상업용 -0.81% 2년 연속 동반 하락 · 서울만 2.07%·0.28% 상승, 인천 -3.02%·-1.91%, 경기 -1.41%·-1.56%, 대구 -5.28% · 고시 256만 호(오피스텔 137만·상업용 119만) · 2027.1.1 이후 상속·증여·양도분 적용 · 기준시가는 재산세·종부세와 무관 · 재산정 1.4~2.2",
+  "title": "오피스텔·상가 기준시가 2년 연속 하락…전국 -0.47%·-0.81%, 서울만 올랐다",
+  "alt_titles": [
+   "국세청 2027 기준시가 고시…인천 오피스텔 -3.02%, 경기 -1.41%",
+   "기준시가 내려도 재산세·종부세는 그대로…증여·양도 환산취득가액에 쓴다",
+   "오피스텔 1위 ASTY 논현 ㎡당 14,933천 원…상가 1위 잠실주공5단지 29,417천 원"
+  ],
+  "body_url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/8",
+    "url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/8",
+    "url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/8",
+    "url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/8",
+    "url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/8",
+    "url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/8",
+    "url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "슬라이드 7/8",
+    "url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/slide-7.png",
+    "filename": "slide-7.png"
+   },
+   {
+    "label": "슬라이드 8/8",
+    "url": "posts/2027-01-01-nts-standard-market-value-officetel-commercial/slide-8.png",
+    "filename": "slide-8.png"
+   }
+  ],
+  "priority_score": 91,
+  "priority_reason": "국세청 2026.12.31 2027년 오피스텔·상업용 건물 기준시가 정기 고시: 전국 오피스텔 -0.47%, 상업용 건물 -0.81%로 2026년(-0.63%/-0.68%)에 이어 2년 연속 동반 하락. 오피스텔은 2024년 -4.77%부터 4년째 마이너스. 서울만 오피스텔 2.07%·상업용 0.28% 상승, 인천 -3.02%·-1.91%, 경기 -1.41%·-1.56%, 대구 -5.28%·-2.46%, 세종 -3.67%·-3.30%. 고시 256만 호(오피스텔 137만·상업용 119만), 2026.9.1 기준 조사, 2027.1.1 이후 상속·증여·양도분 적용. 기준시가는 지방세·종부세·건보료에 미활용. 재산정 신청 2027.1.4~2.2, 통지 2.26",
+  "thumb_template": "magazine_cover_ntsvalue",
+  "thumb_template_label": "② 매거진 실사 커버형(트랙 B)",
+  "thumb_bg": "magazine_cover:big:ntsvalue"
+ },
+ {
+  "slug": "2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans",
+  "date": "2027-01-01",
+  "category": "부동산 뉴스·정책",
+  "short_title": "한국부동산원 12월 넷째 주(12.28 기준·12.31 발표) · 서울 매매 -0.08% 5주 연속 하락 · 서울 전세 0.00% 98주 연속 상승 뒤 99주째 보합 전환 · 2027년 갱신 만기 3만 4,635건(2026년 1만 4,993건의 2.3배) · 신한·우리 1.1, KB 1.4, 하나 1.5 대출 재개",
+  "title": "서울 아파트값 5주 연속 하락…전셋값 98주 연속 상승 뒤 99주째 보합 전환",
+  "alt_titles": [
+   "서울 전셋값 99주째 보합…2027년 갱신 만기 3만 4,635건, 1월 은행 대출 재개",
+   "신한·우리 1월 1일, KB 1월 4일, 하나 1월 5일…신용대출 한도 연소득까지 돌아온다",
+   "송파 전셋값 -0.29%·강남 0.22%…서울 전셋값 멈춤 뒤 강남북 온도차"
+  ],
+  "body_url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/8",
+    "url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/8",
+    "url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/8",
+    "url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/8",
+    "url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/8",
+    "url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/8",
+    "url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "슬라이드 7/8",
+    "url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/slide-7.png",
+    "filename": "slide-7.png"
+   },
+   {
+    "label": "슬라이드 8/8",
+    "url": "posts/2027-01-01-seoul-jeonse-flat-renewal-wave-bank-loans/slide-8.png",
+    "filename": "slide-8.png"
+   }
+  ],
+  "priority_score": 94,
+  "priority_reason": "한국부동산원 2026.12.31 발표 12월 넷째 주(12.28 기준): 서울 아파트 -0.08% 5주 연속 하락(전주 -0.11%), 25개 구 중 12개 하락, 송파 -0.58%·강남 -0.28%·서초 -0.18%. 서울 전셋값 0.00%로 98주 연속 상승 뒤 99주째 보합 전환(지난해 2월 첫째 주 이후 상승, 전주 0.03%). 올해 서울 전세 9.89%·매매 8.55%. 2027년 갱신 만기 서울 아파트 전세 3만 4,635건(12.20 기준, 2026년 1만 4,993건의 2.3배), 보증금 격차 중앙값 1억 7,250만 원. 신한·우리 1.1, KB 1.4, 하나 1.5 신용대출 한도 연소득 이내·MCI/MCG·타행 대환 재개",
+  "thumb_template": "chart_cover_jeonse99",
+  "thumb_template_label": "④ 차트형(상단 실사 + 하단 지표 카드)",
+  "thumb_bg": "chart_cover:big:jeonse99"
+ },
+ {
+  "slug": "2027-01-01-remodeling-consent-70-banpo-hyundai-charge",
+  "date": "2027-01-01",
+  "category": "부동산 뉴스·정책",
+  "short_title": "주택법 시행령(대통령령 제36860호) 2027.1.1 시행 · 리모델링 허가 전체 동의율 75%→70%, 동별 50% 유지 · 수직증축 안전성 검토기관 2곳→3곳 · 강남 첫 재초환 반포현대 174억 8,000만 원·1인당 2억 1,850만 원 · 전국 79개 단지 예상 5조 3,336억 원",
+  "title": "리모델링 허가 동의율 75%→70%…1월 1일 오늘부터, 반포현대는 1인당 2억 1,850만 원",
+  "alt_titles": [
+   "오늘부터 공동주택 리모델링 전체 동의 70%면 허가…동별 50%는 그대로",
+   "반포현대 재초환 174억 8,000만 원 부과…강남 첫 사례, 1인당 2억 1,850만 원",
+   "리모델링 문턱 낮췄는데 재초환은 1인당 2억…정비사업 실수요자 체크포인트"
+  ],
+  "body_url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/8",
+    "url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/8",
+    "url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/8",
+    "url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/8",
+    "url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/8",
+    "url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/8",
+    "url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "슬라이드 7/8",
+    "url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/slide-7.png",
+    "filename": "slide-7.png"
+   },
+   {
+    "label": "슬라이드 8/8",
+    "url": "posts/2027-01-01-remodeling-consent-70-banpo-hyundai-charge/slide-8.png",
+    "filename": "slide-8.png"
+   }
+  ],
+  "priority_score": 93,
+  "priority_reason": "주택법 시행령 일부개정(대통령령 제36860호, 2026.11.24 공포): 2027.1.1 이후 리모델링 허가 신청분부터 전체 동의율 75%→70%, 동별 50% 유지, 개별 동 70%, 수직증축 안전성 검토기관 한국부동산원 추가(2곳→3곳). 서초구 2026.12.30 반포현대 재건축부담금 174억 8,000만 원 부과(1인당 평균 2억 1,850만 원, 사전 통지 179억 2,000만 원·2억 2,375만 원에서 감소), 강남권 첫 부과. 2018년 예정액 1억 3,569만 원 대비 64.9% 증가, 정상주택가격상승분 27.2% vs 실거래 100.9% 쟁점. 전국 79개 단지 5조 3,336억 원, 은마 84㎡ 추가분담금 4억 3,000만+재초환 4억 6,000만=약 9억 원",
+  "thumb_template": "split_cover_remodel70",
+  "thumb_template_label": "③ 분할형(좌측 딥네이비 패널 + 우측 실사)",
+  "thumb_bg": "split_cover:big:remodel70"
+ },
+ {
+  "slug": "2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027",
+  "date": "2027-01-01",
+  "category": "부동산 뉴스·정책",
+  "short_title": "2026.12.31 부천시장·부평구청장 2027 신년사 · 부천 3·4·5 프로젝트(소사역 3중·대장역 4중·부천종합운동장역 5중) · 국가 철도망 계획안에 광역급행철도 D·E·F 부천 경유 반영 · KTX-이음 소사역 정차 승인 목표 · 중동 1기 신도시 특별정비구역 · 부평 굴포천 2단계 1.45㎞ · GTX-B 복합환승센터 · 1113공병단",
+  "title": "부천 3·4·5 프로젝트에 KTX-이음 소사역…부평은 굴포천 2단계·1113공병단",
+  "alt_titles": [
+   "소사역 3중·대장역 4중·부천종합운동장역 5중…부천시장 2027 신년사",
+   "굴포천 1.45㎞ 2단계 복원 기본구상…부평구청장 2027 신년사, 1113공병단 구체화",
+   "철도망 계획안 반영과 사업 확정은 다르다…부천·부평 신년사 읽는 법"
+  ],
+  "body_url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/body.txt",
+  "images": [
+   {
+    "label": "대표 썸네일",
+    "url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/thumb.png",
+    "filename": "thumb.png"
+   },
+   {
+    "label": "요약 슬라이드",
+    "url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/slide-0.png",
+    "filename": "slide-0.png"
+   },
+   {
+    "label": "슬라이드 1/8",
+    "url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/slide-1.png",
+    "filename": "slide-1.png"
+   },
+   {
+    "label": "슬라이드 2/8",
+    "url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/slide-2.png",
+    "filename": "slide-2.png"
+   },
+   {
+    "label": "슬라이드 3/8",
+    "url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/slide-3.png",
+    "filename": "slide-3.png"
+   },
+   {
+    "label": "슬라이드 4/8",
+    "url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/slide-4.png",
+    "filename": "slide-4.png"
+   },
+   {
+    "label": "슬라이드 5/8",
+    "url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/slide-5.png",
+    "filename": "slide-5.png"
+   },
+   {
+    "label": "슬라이드 6/8",
+    "url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/slide-6.png",
+    "filename": "slide-6.png"
+   },
+   {
+    "label": "슬라이드 7/8",
+    "url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/slide-7.png",
+    "filename": "slide-7.png"
+   },
+   {
+    "label": "슬라이드 8/8",
+    "url": "posts/2027-01-01-bucheon-345-project-bupyeong-gulpocheon-2027/slide-8.png",
+    "filename": "slide-8.png"
+   }
+  ],
+  "priority_score": 92,
+  "priority_reason": "2026.12.31 조용익 부천시장·차준택 부평구청장 2027 신년사: 부천 3·4·5 프로젝트(소사역 3중·대장역 4중·부천종합운동장역 5중), 2026.12 제5차 국가철도망 구축계획안 GTX-D·E·F 부천 경유 반영(계획안 단계), KTX-이음 소사역 정차 시 자체 사전타당성 조사 경제성 확인·2027년 승인 목표, 대장~홍대선 착공·경인선 지하화 국가계획 반영, 중동 1기 신도시 특별정비구역 지정 등 후속 절차, 대장산단 SK R&D센터 건축허가·상동 콘텐츠·AI 콤팩트시티. 부평 굴포천 2단계 복원 1.45㎞ 기본구상, GTX-B 복합환승센터, 제1113공병단 도시개발구역 지정(2027), 캠프마켓",
+  "thumb_template": "poster_cover_bucheon345",
+  "thumb_template_label": "⑤ 화이트 카드 포스터형(상단 실사 + 오렌지 수치 칩)",
+  "thumb_bg": "poster_cover:big:bucheon345"
+ },
+ {
   "slug": "2026-12-31-tokyo-ueno-asakusa-day1",
   "date": "2026-12-31",
   "category": "일상·맛집",
