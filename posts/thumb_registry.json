@@ -1215,6 +1215,50 @@
       "bg_dhash": 9691908653724123364,
       "thumb_sha256": "7a1aae0a203060a3e837a3da6023e6ba512a91314a72d12fe222e8c111d12f51",
       "thumb_dhash": 13703627999093830774
+    },
+    "2027-01-01-precedent-2026da206767-multi-house-broker": {
+      "template": "precedent_v3_multi_house_broker",
+      "palette": "charcoal",
+      "variant": "curious_v3",
+      "bg_id": "precedent_v3:curious:multi_house_broker",
+      "thumb_url": "posts/2027-01-01-precedent-2026da206767-multi-house-broker/thumb.png",
+      "bg_sha256": "88004d1fd0f7bb590a19ca8e75c4d3266edd98ab0a72b6f37848ab02e96d0153",
+      "bg_dhash": 10235580668657701505,
+      "thumb_sha256": "d1d2e3587910b3f4a2793a23a987d6bb6ec5dbbda12606f202f9abcc78943604",
+      "thumb_dhash": 17470081237812130454
+    },
+    "2027-01-01-precedent-2026da207164-trust-commercial-deposit": {
+      "template": "precedent_v3_trust_commercial_deposit",
+      "palette": "charcoal",
+      "variant": "curious_v3",
+      "bg_id": "precedent_v3:curious:trust_commercial_deposit",
+      "thumb_url": "posts/2027-01-01-precedent-2026da207164-trust-commercial-deposit/thumb.png",
+      "bg_sha256": "2d0796bb3bf3bc694f2d90f2431101b5650912c5a8a1e2608e4466a02d47f39d",
+      "bg_dhash": 7245177768194287912,
+      "thumb_sha256": "f5bb262f4af7a600e5962f035cdbfbfe23a3b3ae3c2f4e0eaa4c8b75b618653f",
+      "thumb_dhash": 16931857751932846891
+    },
+    "2027-01-01-gyeonggi-south-newlywed-purchase-rental-type2-256": {
+      "template": "magazine_cover_newlywed_type2_256",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "magazine_cover:big:newlywed_type2_256",
+      "thumb_url": "posts/2027-01-01-gyeonggi-south-newlywed-purchase-rental-type2-256/thumb.png",
+      "bg_sha256": "8ce3ef5b8f8e01ccbde33b6ccc61c7a676ba7313fc88b6faa9d026cc7fd84fc7",
+      "bg_dhash": 3869937795835860867,
+      "thumb_sha256": "99a2f79e941d82df5643232657f7f0a45f0ccb6027d06ad89edf8429330715f4",
+      "thumb_dhash": 8690446081972475841
+    },
+    "2027-01-01-gwangmyeong-happy-house-seoul-landlord-rental": {
+      "template": "split_cover_gwangmyeong_seoul",
+      "palette": "navy",
+      "variant": "big",
+      "bg_id": "split_cover:big:gwangmyeong_seoul",
+      "thumb_url": "posts/2027-01-01-gwangmyeong-happy-house-seoul-landlord-rental/thumb.png",
+      "bg_sha256": "80e0502ee4a26500573313f8dd0f3e444001815eee5b0d8cea76327959183300",
+      "bg_dhash": 199948741176401919,
+      "thumb_sha256": "d91e778877b2fcf1f4b5f49fc38f894686a2373c87bea357d65ae53d36354fd4",
+      "thumb_dhash": 343476738149713126
     }
   }
 }
