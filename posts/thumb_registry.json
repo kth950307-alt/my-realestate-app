@@ -1259,6 +1259,39 @@
       "bg_dhash": 199948741176401919,
       "thumb_sha256": "d91e778877b2fcf1f4b5f49fc38f894686a2373c87bea357d65ae53d36354fd4",
       "thumb_dhash": 343476738149713126
+    },
+    "2026-12-16-boseok-bibimbap": {
+      "template": "food_photo_hook_boseok",
+      "palette": "food",
+      "variant": "hook2",
+      "bg_id": "food:2026-12-16-boseok-bibimbap:20261213_145515.jpg",
+      "thumb_url": "posts/2026-12-16-boseok-bibimbap/thumb.png",
+      "bg_sha256": "62089b7401018cd2e1239ba95bdf089b2cc2ee1dc6b4b1695458cc1472c70fe1",
+      "bg_dhash": 13835939214560162866,
+      "thumb_sha256": "8b763234241ff6f278e73b9f8d68d569985892a5a2325d1747e1563679d86e97",
+      "thumb_dhash": 6918428061451022665
+    },
+    "2026-12-16-mideum-susan": {
+      "template": "food_photo_hook_mideum",
+      "palette": "food",
+      "variant": "hook2",
+      "bg_id": "food:2026-12-16-mideum-susan:20261130_214204.jpg",
+      "thumb_url": "posts/2026-12-16-mideum-susan/thumb.png",
+      "bg_sha256": "d3abb7a5f56e8ea2f394b14511fe56a28622ba938e7a01f3fb9f3f79c88eeb08",
+      "bg_dhash": 10098815510065557452,
+      "thumb_sha256": "111615c1b8610dbd2fc755ff35bb718c95d14100e1ead5695e321c054455dff6",
+      "thumb_dhash": 2752599958010571179
+    },
+    "2026-12-16-yeokgok-cafe-caramel": {
+      "template": "food_photo_hook_caramel",
+      "palette": "food",
+      "variant": "hook2",
+      "bg_id": "food:2026-12-16-yeokgok-cafe-caramel:20261212_025204.jpg",
+      "thumb_url": "posts/2026-12-16-yeokgok-cafe-caramel/thumb.png",
+      "bg_sha256": "696c3cdbaa9abcb4f757ac97187127f98f253ef4331cfb7e4450be151dc58b4f",
+      "bg_dhash": 11999150920796495929,
+      "thumb_sha256": "fde26f9c0052b1517df39ddbec23b446d4a9c1f43e210a8f7911eefb4891caba",
+      "thumb_dhash": 9623502163066511456
     }
   }
 }
